@@ -143,6 +143,24 @@
   #phoneMedia { background:#000; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#667; font-size:1vw; }
 
   #phoneMedia video, #phoneMedia img { width:100%; height:100%; object-fit:contain; }
+  /* Only the audited Unit 2 card sources get the new handset. Legacy and pilot cards retain their layout. */
+  #phoneMedia.phone-revised {
+    box-sizing:border-box; transform:scale(1.045,1.035); border-radius:12% / 6%;
+    border:clamp(3px,.65cqw,12px) solid #080a0e; background:#080a0e;
+    box-shadow:0 0 0 1px #292e37,0 2px 3px #0009; overflow:hidden;
+  }
+  #phoneMedia .phone-art {
+    position:relative; width:100%; height:100%; min-width:0; min-height:0;
+    overflow:hidden; container-type:size; background:white; border-radius:9% / 5%;
+  }
+  #phoneMedia .phone-art-clip {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); overflow:hidden;
+  }
+  #phoneMedia .phone-art-source {
+    position:absolute; display:block; top:50%; left:50%; max-width:none; max-height:none;
+    object-fit:fill;
+  }
+  #playToggle.phone-revised-play { box-shadow:0 0 0 1px #fff7,0 2px 8px #0009; }
 
   #playToggle { position:absolute; display:flex; align-items:center; justify-content:center; border:none; border-radius:50%; background:rgba(20,24,31,.72); color:#fff; cursor:pointer; padding:0; aspect-ratio:1/1; }
 
@@ -279,6 +297,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script src="layout.js"></script>
+  <script src="u2-phone-crops.js"></script>
 
 <script>
 
@@ -871,6 +890,37 @@ ui('loading','');return api;
 
     }
 
+    function renderPhoneMedia(phone, source, isVideo) {
+      const crop=(Number(currentUnit?.id)===2 && Number(currentLesson?.id)!==4)
+        ? window.LMNPhoneCrops?.[source] : null;
+      phone.classList.toggle("phone-revised", Boolean(crop));
+      phone.replaceChildren();
+      if(!source){phone.textContent="media";return false;}
+      const media=document.createElement(isVideo ? "video" : "img");
+      media.src=source;
+      if(isVideo){
+        media.id="cardVideo";media.playsInline=true;media.setAttribute("webkit-playsinline","");
+        media.preload="metadata";
+      }else media.alt="";
+      if(!crop){phone.append(media);return false;}
+      const [x0,y0,x1,y1,w,h,bleed]=crop;
+      const frame=document.createElement("div"), clip=document.createElement("div");
+      frame.className="phone-art";clip.className="phone-art-clip";media.className="phone-art-source";
+      const cw=x1-x0,ch=y1-y0,ar=cw/ch;
+      if(bleed){
+        clip.style.width=clip.style.height="100%";
+        media.style.width="max("+(100*w/cw)+"cqw,"+(100*w/ch)+"cqh)";
+        media.style.height="max("+(100*h/cw)+"cqw,"+(100*h/ch)+"cqh)";
+      }else{
+        clip.style.width="min(100cqw,"+(100*ar)+"cqh)";
+        clip.style.height="min(100cqh,"+(100/ar)+"cqw)";
+        media.style.width=(100*w/cw)+"%";media.style.height=(100*h/ch)+"%";
+      }
+      media.style.transform="translate("+(-50*(x0+x1)/w)+"%,"+(-50*(y0+y1)/h)+"%)";
+      clip.append(media);frame.append(clip);phone.append(frame);
+      return true;
+    }
+
     function showSlide(){
 
       stopOtherAudio();slideRevision++;
@@ -907,7 +957,7 @@ ui('loading','');return api;
 
       const isVideo = !!media && ( mt.indexOf("video")>-1 || ( mt!=="image" && mt!=="img" && /\.(mp4|m4v|mov|webm|ogv)(\?|#|$)/i.test(media) ) );
 
-      pm.innerHTML = media ? (isVideo ? '<video id="cardVideo" src="'+media+'" playsinline webkit-playsinline preload="metadata"></video>' : '<img src="'+media+'" alt="">') : "media";
+      const revisedPhone = renderPhoneMedia(pm,media,isVideo);
 
       const oldBtn=document.getElementById("playToggle"); if(oldBtn) oldBtn.remove();
 
@@ -915,7 +965,10 @@ ui('loading','');return api;
 
         const b=document.createElement("button");
 
-        b.id="playToggle"; b.setAttribute("style",pxs(CARD.playbtn));
+        b.id="playToggle";
+        b.setAttribute("style",pxs(revisedPhone ? {left:85.2,top:79.9,width:3.55,height:6.3} : CARD.playbtn));
+        if(revisedPhone)b.className="phone-revised-play";
+        b.type="button"; b.setAttribute("aria-label","Play or pause phone media");
 
         b.innerHTML=PLAY_ICON;
 
