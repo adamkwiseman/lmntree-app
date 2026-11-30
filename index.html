@@ -805,9 +805,18 @@ ui('loading','');return api;
 
       if(!unlocked){const hint=document.createElement('span');hint.className='hub-unlock-hint';hint.textContent='Watch the video to unlock';stage.append(hint);}
 
-      for(const [name,position,label] of [['read',HUB.read,'Read & Write'],['games',HUB.games,'Practice Games']]){hubButton(stage,name,position,label+' — coming soon',()=>{},true);statusBadge(stage,'coming',position,'Soon');}
+      const practiceReady=Number(currentUnit?.id)===2 && Number(currentLesson?.lesson_number)===1;
+      hubButton(stage,'read',HUB.read,'Read & Write - coming soon',()=>{},true);
+      statusBadge(stage,'coming',HUB.read,'Soon');
+      hubButton(stage,'games',HUB.games,practiceReady?'Practice Games':'Practice Games - coming soon',()=>{
+        stopOtherAudio();
+        const picker=new URL('./practice/unit-2/lesson-1/',location.href);
+        if(currentLang)picker.searchParams.set('lmnLang',currentLang);
+        window.open(picker.href,'_blank','noopener');
+      },!practiceReady);
+      statusBadge(stage,practiceReady?'ready':'coming',HUB.games,practiceReady?'Go':'Soon');
 
-      const footer=document.createElement('div');footer.className='hub-footer';footer.textContent='Read & Write and Practice Games are coming soon.';stage.append(footer);
+      const footer=document.createElement('div');footer.className='hub-footer';footer.textContent=practiceReady?'Read & Write is coming soon.':'Read & Write and Practice Games are coming soon.';stage.append(footer);
 
       const objectives=document.createElement('section');objectives.className='hub-objectives';let items=currentLesson.in_this_lesson;
 
