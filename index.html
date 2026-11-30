@@ -244,11 +244,21 @@
 
 
 
-</style>
+.lesson-panel-layer{position:absolute;inset:0;container-type:inline-size;pointer-events:none}.lesson-panel-play[hidden]{display:none}.hub-action.lesson-practice-action{z-index:2}.lesson-panel-practice{position:absolute;left:53.9%;top:54.05%;width:44.9%;height:17.55%;display:flex;align-items:stretch;isolation:isolate;border-radius:1cqw;overflow:hidden;background:#e7f5f9}.lesson-panel-practice img{width:42%;height:100%;object-fit:cover;object-position:48% 49%;clip-path:polygon(0 0,100% 0,85% 100%,0 100%);position:relative;z-index:1}.lesson-panel-copy{color:#122840;position:absolute;top:0;bottom:0;display:grid;align-content:center;justify-items:start;gap:.25cqw;padding:.3cqw 0;isolation:isolate}.lesson-panel-copy h2{margin:0;color:#1766a8;font:italic 900 3.02cqw/.99 'Arial Black','Segoe UI',sans-serif;letter-spacing:-.065em;paint-order:stroke fill;-webkit-text-stroke:.33cqw #111e2b;text-shadow:.18cqw .26cqw #fff;white-space:nowrap}.lesson-panel-copy p{font-weight:750;font-size:1.33cqw;margin:.65cqw 0 0;line-height:1.05}.lesson-panel-practice .lesson-panel-copy{left:37%;right:8%;padding-left:2.1%;}.lesson-panel-practice:after,.lesson-panel-show:after{position:absolute;inset:0;content:'';background:radial-gradient(#1765a436 .08cqw,transparent .11cqw) right center/.45cqw .45cqw,linear-gradient(111deg,#b4e5f7,#f5fbfa 39%,#d6f1ed 82%);z-index:-1;mask-image:linear-gradient(90deg,transparent 20%,#000 45%)}.lesson-panel-step{position:absolute;left:1.1%;top:50%;transform:translateY(-50%);z-index:3;display:grid;place-items:center;width:8.2%;aspect-ratio:1;color:white;border:.22cqw solid #d7f4ff;background:#154b7cdb;border-radius:50%;font:bold 2.65cqw/1 'Segoe UI',sans-serif}.lesson-panel-play{position:absolute;z-index:3;right:2%;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:9.3%;aspect-ratio:1;color:#fff;border:.24cqw solid #d3fff4;background:#167761;border-radius:50%;font-size:1.8cqw;text-decoration:none}.lesson-panel-play:focus-visible{outline:.3cqw solid gold;outline-offset:.2cqw}.lesson-panel-show{position:absolute;isolation:isolate;left:69.35%;top:74.57%;width:29.48%;height:16.45%;border-radius:0 1cqw 1cqw 0;overflow:hidden;background:#f3d9b7}.lesson-panel-show:after{background:radial-gradient(#aa541548 .09cqw,transparent .12cqw) right center/.53cqw .53cqw,linear-gradient(113deg,#edc198 0%,#fff3e2 31%,#f5d2a7 95%);mask-image:none}.lesson-panel-show .lesson-panel-copy{left:3.1%;right:2%;gap:.1cqw}.lesson-panel-show h2{color:#d67433;font-size:2.48cqw}.lesson-panel-show .soon{font-weight:850;font-size:1cqw;background:#293650;color:#fff;text-transform:uppercase;letter-spacing:.075em;padding:.35cqw .6cqw;margin-top:.5cqw;border-radius:.25cqw}.lesson-panel-copy h2{line-height:1;margin:0;white-space:normal;text-shadow:none;-webkit-text-stroke:0}.lesson-panel-copy h2 svg{display:block;width:100%;height:auto;overflow:visible}.lesson-panel-copy h2 text{font-family:'Arial Rounded MT Bold','Trebuchet MS','Arial',sans-serif;font-size:65px;font-weight:900;font-style:italic;stroke:#182225;stroke-width:10px;stroke-linejoin:round;paint-order:stroke fill;fill:var(--title-fill)}.lesson-panel-practice h2{width:15.25cqw;--title-fill:#77add2}.lesson-panel-show h2{width:27.1cqw;--title-fill:#e5a165}.lesson-panel-copy p{margin:.4cqw 0 0}
+.lesson-panel-copy h2{transform:rotate(-2.7deg);transform-origin:left center}
+.lesson-panel-practice{--panel-wash:#e1e5df;--panel-shadow:#9cbec7;--panel-ink:#396781;background:linear-gradient(105deg,var(--panel-shadow),var(--panel-wash) 60%,#b4cbd0)}
+.lesson-panel-show{--panel-wash:#e8e0d7;--panel-shadow:#c9ad93;--panel-ink:#8e674c;background:linear-gradient(105deg,var(--panel-shadow),var(--panel-wash) 48%,#d0b599)}
+.lesson-panel-practice:after,.lesson-panel-show:after{inset:0;background:
+repeating-linear-gradient(133deg,transparent 0 .33cqw,color-mix(in srgb,var(--panel-ink) 24%,transparent) .34cqw .39cqw,transparent .40cqw .65cqw),
+radial-gradient(color-mix(in srgb,var(--panel-ink) 38%,transparent) .068cqw,transparent .085cqw) 0 0/.44cqw .44cqw;
+mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 98%);opacity:.67}
+.lesson-panel-practice .lesson-panel-copy{left:36.7%}.lesson-panel-show .lesson-panel-copy{left:2.6%}
+.lesson-panel-practice h2{--title-fill:#7daac8}.lesson-panel-show h2{--title-fill:#cc9569}
+.lesson-panel-show .lesson-panel-copy{align-content:center;transform:translateY(.35cqw)}.lesson-panel-show h2{width:26.6cqw}</style>
 
 </head>
 
-<body>
+<body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
 
   <button id="calBtn" onclick="toggleCal()" hidden>Calibrate</button>
 
@@ -806,17 +816,20 @@ ui('loading','');return api;
       if(!unlocked){const hint=document.createElement('span');hint.className='hub-unlock-hint';hint.textContent='Watch the video to unlock';stage.append(hint);}
 
       const practiceReady=Number(currentUnit?.id)===2 && Number(currentLesson?.lesson_number)===1;
-      hubButton(stage,'read',HUB.read,'Read & Write - coming soon',()=>{},true);
-      statusBadge(stage,'coming',HUB.read,'Soon');
-      hubButton(stage,'games',HUB.games,practiceReady?'Practice Games':'Practice Games - coming soon',()=>{
-        stopOtherAudio();
-        const picker=new URL('./practice/unit-2/lesson-1/',location.href);
-        if(currentLang)picker.searchParams.set('lmnLang',currentLang);
-        window.open(picker.href,'_blank','noopener');
-      },!practiceReady);
-      statusBadge(stage,practiceReady?'ready':'coming',HUB.games,practiceReady?'Go':'Soon');
+      const newPanels=document.getElementById('lessonPanelDesign').content.cloneNode(true);
+      newPanels.querySelector('.lesson-panel-play').hidden=!practiceReady;
+      stage.append(newPanels);
+      if(practiceReady){
+        const practiceButton=hubButton(stage,'practice',HUB.read,'Practice It',()=>{
+          stopOtherAudio();
+          const picker=new URL('./practice/unit-2/lesson-1/',location.href);
+          if(currentLang)picker.searchParams.set('lmnLang',currentLang);
+          window.open(picker.href,'_blank','noopener');
+        });
+        practiceButton.classList.add('lesson-practice-action');
+      }
 
-      const footer=document.createElement('div');footer.className='hub-footer';footer.textContent=practiceReady?'Read & Write is coming soon.':'Read & Write and Practice Games are coming soon.';stage.append(footer);
+      const footer=document.createElement('div');footer.className='hub-footer';footer.textContent='Choose an available activity.';stage.append(footer);
 
       const objectives=document.createElement('section');objectives.className='hub-objectives';let items=currentLesson.in_this_lesson;
 
