@@ -827,6 +827,14 @@ ui('loading','');return api;
           window.open(picker.href,'_blank','noopener');
         });
         practiceButton.classList.add('lesson-practice-action');
+        stage.querySelector('.lesson-panel-show .lesson-panel-copy p').textContent='Play Northline Relay.';
+        const showButton=hubButton(stage,'show',HUB.games,'Show What You Know',()=>{
+          stopOtherAudio();
+          const picker=new URL('./show-what-you-know/unit-2/lesson-1/',location.href);
+          if(currentLang)picker.searchParams.set('lmnLang',currentLang);
+          window.open(picker.href,'_blank','noopener');
+        });
+        showButton.classList.add('lesson-practice-action');
       }
 
       const footer=document.createElement('div');footer.className='hub-footer';footer.textContent='Choose an available activity.';stage.append(footer);

@@ -1,0 +1,82 @@
+(()=>{'use strict';
+const data=window.NorthlineTranslations;
+const {langs,aliases,endpoint}=window.NorthlineSiteTranslation;
+const normalized=x=>String(x||'').trim().toLowerCase().replaceAll('_','-');
+const toCode=input=>{
+ const raw=normalized(input),alias=Object.hasOwn(aliases,raw)?aliases[raw]:raw;
+ return langs.find(l=>normalized(l.code)===alias)?.code||langs.find(l=>normalized(l.code)===alias.split('-')[0])?.code||'';
+};
+const query=w=>{try{return w&&new URLSearchParams(w.location.search).get('lmnLang');}catch{return '';}};
+const saved=(w,key)=>{try{return w&&w.localStorage.getItem(key);}catch{return '';}};
+const select=document.querySelector('#translationLanguage');
+select.add(new Option('Choose language',''));
+for(const {code,label} of langs)select.add(new Option(label,code));
+select.value=toCode(query(window))||toCode(query(window.parent))||toCode(saved(window,'lmnLang'))||toCode(saved(window.parent,'lmnLang'))||toCode(saved(window,'northlineTranslationLang'))||toCode(navigator.language)||'';
+const label='Listen to audio translation';
+const globe='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19a8 8 0 1 1 1-15.5M3.8 11h8M11.8 3.2a12 12 0 0 0 0 15.5M15 10.5h2l2.5-2.3v10.6L17 16.5h-2zM22 11.5a3 3 0 0 1 0 4"/></svg>';
+const markup=(key)=>data[key]?'<button type="button" data-nr-translation="'+key+'" class="translationPlay" title="'+label+'" aria-label="'+label+'">'+globe+'</button>':'';
+let button=null, pending=null;
+const cache=new Map();
+function sourceText(key){
+ const clips=window.CLIPS;
+ const clip=(...ids)=>ids.map(i=>clips[i]).filter(Boolean).join(' ');
+ const target=window.CARDS.find(q=>q.id===key);
+ if(target?.type==='B'||target?.type==='C')return clip(...target.prompt);
+ return ({
+  INTRO:()=>clip('INTRO-01'), WARM:()=>'Choose the star, then tap the box. You can also drag the star into the box.',
+  PARTA:()=>clip('A-START','A-ALT'), PARTB:()=>clip('B-START'), PARTC:()=>clip('C-START'),
+  LEG1:()=>clip('LEG-01')+' Use the arrow keys or the controls below the game. Press X to speed up and Space to slow down. To land, slow down and hold the down arrow.',
+  LEG2:()=>clip('LEG-02')+' Use the arrow keys or the controls below the game. Use the up arrow to accelerate, the down arrow or Space to brake, and X to boost.',
+  LEG3:()=>clip('LEG-03')+' Use the left and right arrows or the controls below the game. Press the up arrow or Space to speed up and the down arrow or X to slow down.',
+  REVIEW:()=>clip('REVIEW')+' You can still earn part of the points by answering correctly on a later try.',
+  BREAK:()=>'Continue with the questions you have left. You can take a short break if you need one.'
+ })[key]?.()||'';
+}
+function plainTranslation(value){
+ if(typeof value!=='string')return '';
+ // Decode HTML-escaped translation text before sending it to text-to-speech.
+ // Only matched entity tokens are parsed, never arbitrary translated markup.
+ const decoder=document.createElement('textarea');
+ return value.replace(/&(?:#\d{1,8}|#x[0-9a-f]{1,8}|[a-z][a-z0-9]{1,31});/gi,entity=>{
+  decoder.innerHTML=entity;
+  return decoder.value;
+ }).trim();
+}
+async function request(action,text,lang,signal){
+ const result=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({action,text,lang}),signal});
+ if(!result.ok)throw Error('Translation service unavailable');
+ return result.json();
+}
+async function resolve(key,code){
+ const fixed=data[key]?.[code]||'', english=sourceText(key), pack=fixed?'translation-audio/'+code+'/'+key+'.mp3':'';
+ if(!english||!code)return {path:'',text:'',notice:''};
+ if(navigator.onLine===false)return {path:pack,text:fixed,notice:pack?'':'Connect to the internet to hear this language.'};
+ const id=code+':'+key;
+ if(cache.has(id))return cache.get(id);
+ const ctl=new AbortController();pending=ctl;let translated='';
+ const timer=setTimeout(()=>ctl.abort(),7800);
+ try{
+  translated=code==='en'?english:plainTranslation((await request('translate',english,code,ctl.signal)).translation);
+  if(typeof translated!=='string'||!(translated=translated.trim()))throw Error('No translation');
+  const voice=(await request('speak',translated,code,ctl.signal)).audio;
+  if(typeof voice!=='string'||voice.length<40||voice.length>3_000_000||!/^[A-Za-z0-9+/=]+$/.test(voice))throw Error('No translation audio');
+  const result={path:'data:audio/mpeg;base64,'+voice,text:translated,notice:''};
+  if(cache.size>=110)cache.delete(cache.keys().next().value);
+  cache.set(id,result);return result;
+ }catch{
+  return {path:pack,text:translated||fixed,notice:pack?'':translated?'Audio unavailable for this language. Read the translation below.':'Translation unavailable. Try again when you are online.'};
+ }finally{
+  clearTimeout(timer);if(pending===ctl)pending=null;
+ }
+}
+
+function clear(){pending?.abort();pending=null;if(button){button.removeAttribute('aria-busy');button=null;}const box=document.querySelector('#translationFallback');if(box){box.replaceChildren();box.hidden=true;}}
+function show(value,code){
+ const box=document.querySelector('#translationFallback');
+ if(!box||!value)return;
+ const p=document.createElement('span');p.dir='auto';p.lang=code;p.textContent=value;box.replaceChildren(p);box.hidden=false;
+}
+function start(el){clear();const box=document.querySelector('#translationFallback');if(box)box.hidden=true;button=el;el.setAttribute('aria-busy','true');}
+function stop(el){if(button===el){el.removeAttribute('aria-busy');button=null;}}
+const onChange=fn=>select.addEventListener('change',()=>{try{localStorage.setItem('northlineTranslationLang',select.value);if(select.value)localStorage.setItem('lmnLang',select.value);}catch{}fn();});
+window.NorthlineTranslate=Object.freeze({markup,start,stop,clear,show,onChange,resolve,isBusy:()=>Boolean(button),pick:()=>select.focus(),code:()=>select.value});})();

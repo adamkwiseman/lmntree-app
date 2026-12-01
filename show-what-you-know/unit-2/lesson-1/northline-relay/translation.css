@@ -1,0 +1,8 @@
+.translationPlay{display:inline-grid;place-items:center;vertical-align:middle;padding:.25rem;min-height:36px;min-width:38px;height:36px;color:#acffe7;background:#155060;border-color:#65aeaf;flex:none}
+.translationPlay:hover:not(:disabled),.translationPlay[aria-busy=true]{background:#1a6870;color:#e6fff8;border-color:#b5ffde}
+.translationTools{display:flex;align-items:center;gap:.42rem;max-width:100%;flex-wrap:wrap}
+.translateBar{display:flex;justify-content:flex-end;align-items:center;gap:.45rem;padding:.3rem clamp(.65rem,4vw,3rem);background:#0d2233;color:#cae6f0;border-bottom:1px solid #244352;font-size:.78rem}
+.translateBar select{font:inherit;color:inherit;background:#163344;border:1px solid #4e7789;border-radius:.45rem;min-height:34px;max-width:10rem;padding:0 .35rem}
+.translationFallback{max-width:min(90vw,800px);margin:.45rem auto;background:#163344;border:1px solid #4e7789;border-radius:8px;padding:.42rem .65rem;color:#effbff;font-size:.92rem}
+.translationFallback[hidden]{display:none}
+@media (max-width:390px){.translateBar{justify-content:center}.translationPlay{min-width:36px}}
