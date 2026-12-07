@@ -270,7 +270,9 @@ body{background:#f8cb86;color:#111543;font:16px/1.4 system-ui,sans-serif}
 .sb-library li a:hover{background:#e7f9ea}
 .sb-library li small{display:block;color:#4d5b79;font-size:.8rem}
 .sp-player .sp-hear-sentence{margin:0 auto .3rem}
-.sp-player .sp-transfer{margin:2px;min-width:44px;min-height:44px;width:44px;padding:0;border-radius:8px;font-size:1em;flex:none}
 .sp-player .sp-bank-tile,.sp-player .sp-placed{max-width:100%;display:inline-flex;align-items:center}
 .sp-player .sp-word{overflow-wrap:anywhere;font-size:clamp(.81em,3vw,1em)}
-@media(max-width:480px){.sp-player .sp-transfer{width:40px;min-width:40px;min-height:44px}.sb-nav{font-size:.875rem}}
+.sp-player .sp-tap-mode{margin-inline-start:auto;min-height:40px;padding:.35em .6em;font-size:.76em;font-weight:750}
+.sp-player .sp-tap-mode[aria-pressed=true]{background:var(--sp-accent-fill);color:var(--sp-accent-ink)}
+.sp-player .sp-word:focus-visible{outline-offset:-4px}
+@media(max-width:480px){.sb-nav{font-size:.875rem}}

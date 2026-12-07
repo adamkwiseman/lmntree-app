@@ -530,12 +530,13 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     const hit=doc.elementFromPoint?.(e.clientX,e.clientY)?.closest?.("[data-sp-drop]");
     return hit&&wrap.contains(hit)?hit:null;
   }
+  let tapMoves=false;
   function moveTile(node,id,inSentence){
     const p=getPiece(id);
     node.dataset.key=String(id);node.setAttribute("aria-label",p.text);
-    node.setAttribute("aria-description",inSentence?"Press Enter to hear. Shift Enter or Delete moves it to the word bank. Arrow keys reorder.":"Press Enter to hear. Shift Enter adds it to your sentence.");
+    node.setAttribute("aria-description",tapMoves?(inSentence?"Tap to return this tile to the word bank. Drag or use arrow keys to reorder.":"Tap or drag to add this tile to your sentence."):inSentence?"Press Enter to hear. Shift Enter or Delete moves it to the word bank. Arrow keys reorder.":"Press Enter to hear. Shift Enter adds it to your sentence.");
     let suppressClick=false;
-    node.addEventListener("click",e=>{if(suppressClick&&e.detail>0){suppressClick=false;return;}speaker(p);});
+    node.addEventListener("click",e=>{if(suppressClick&&e.detail>0){suppressClick=false;return;}if(tapMoves){if(built.includes(id))discard(id);else put(id);focusPiece("word",id);}else speaker(p);});
     node.addEventListener("keydown",e=>{
       const old=built.indexOf(id);
       if(e.shiftKey&&(e.key==="Enter"||e.key===" ")){
@@ -699,14 +700,6 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         const word=button(p.text,null,"word","word");
 
         word.classList.remove("sp-button");moveTile(word,key,inSentence);chip.append(word);
-        const transfer=button(inSentence?"−":"+",()=>{
-          if(inSentence){discard(key);focusPiece("word",key);}
-          else{put(key);focusPiece("word",key);}
-        },"move-piece","transfer");
-        transfer.dataset.key=String(key);
-        transfer.setAttribute("aria-label",(inSentence?"Remove ":"Add ")+p.text+(inSentence?" from your sentence":" to your sentence"));
-        chip.append(transfer);
-
         if(bad)chip.append(el("span","sp-first-hint","Check this first"));
         return chip;
       }
@@ -720,7 +713,13 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const ns="http://www.w3.org/2000/svg",icon=doc.createElementNS(ns,"svg");
       icon.setAttribute("viewBox","0 0 24 24");icon.setAttribute("aria-hidden","true");icon.setAttribute("focusable","false"); const playMark=doc.createElementNS(ns,"path");playMark.setAttribute("d","M7 4v16l13-8Z");playMark.setAttribute("fill","currentColor");icon.append(playMark);read.append(icon);
       const heading=el("div","sp-sentence-heading");
-      heading.append(el("h4","sp-shelf-label","Your sentence"));assembly.append(read);
+      const tapMode=button("Tap to move",()=>{
+        tapMoves=!tapMoves;
+        render();focus("tap-to-move");
+      },"tap-to-move","quiet sp-tap-mode");
+      tapMode.setAttribute("aria-pressed",String(tapMoves));
+      tapMode.title="Optional: tap a tile to place or remove it instead of hearing it. Dragging still works.";
+      heading.append(el("h4","sp-shelf-label","Your sentence"),tapMode);assembly.append(read);
       page.append(heading,assembly,el("h4","sp-shelf-label","Word bank"),shelf);
       const verify=button("Check sentence",check,"check","check");verify.disabled=built.length!==item.pieces.length;
       footer.append(verify);return;
