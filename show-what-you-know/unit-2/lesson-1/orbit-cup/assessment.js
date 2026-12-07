@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), root=$('#app'), A=window.ART, Q=window.CAR
 const parts={A:{n:1,name:'Words'},B:{n:2,name:'Picture Questions'},C:{n:3,name:'Match the Picture'}};
 const VO=window.OrbitCopy, GUIDE=window.OrbitGuide;
 const L=[{id:'orbit',n:'01',title:'First Touch',audio:'LEG-01'},{id:'orbit',n:'02',title:'Crossfire',audio:'LEG-02'},{id:'orbit',n:'03',title:'Final Orbit',audio:'LEG-03'}];
-let mode='cover',current=null,next=0,retry=[],round=1,prevOrder={},order=[],choice=null,locked=false,miss=null,phase=0,frame=null,currentLeg=null,bonusUsed=false,voiceOn=true,sfxOn=true,musicOn=true,ac,active=null,busy=false;
+let mode='cover',current=null,next=0,retry=[],round=1,prevOrder={},order=[],choice=null,locked=false,miss=null,phase=0,frame=null,currentLeg=null,bonusUsed=false,voiceOn=true,sfxOn=true,musicOn=true,active=null,busy=false;
 const tries=new Map(), points=new Map();
 const partOne=Q.filter(q=>q.type==='A'), gateNeed=Math.ceil(partOne.length*.80);
 const gateRight=()=>partOne.reduce((n,q)=>n+Number(points.has(q.id)),0);
@@ -45,8 +45,6 @@ root.addEventListener('click',async e=>{
   if(ok&&mode==='intro')demo();
  }finally{release();TR.stop(b);}
 });
-function tone(f,after,len=.15,vol=.042,type='triangle'){if(!sfxOn)return;try{ac??=new AudioContext();ac.resume().catch(()=>{});const t=ac.currentTime+after,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02);}catch{}}
-async function loseSound(){if(!sfxOn)return;tone(177,0,.21,.09,'triangle');tone(110,.21,.25,.068,'triangle');await wait(478);}
 $('#voiceToggle').onclick=e=>{voiceOn=!voiceOn;const video=$('#guideVideo');if(video&&!voiceOn)video.muted=true;e.target.textContent=voiceOn?'Voice on':'Voice off';e.target.setAttribute('aria-pressed',String(!voiceOn));if(!voiceOn&&TR.isBusy())stopAudio();else if(!voiceOn&&['voice','translation'].includes(active?.kind))active.end()};
 $('#soundToggle').onclick=e=>{sfxOn=!sfxOn;soundtrack.setEffects(sfxOn);e.target.textContent=sfxOn?'Effects on':'Effects off';e.target.setAttribute('aria-pressed',String(!sfxOn));if(!sfxOn&&active?.kind==='effect')active.end()};
 $('#musicToggle').onclick=e=>{musicOn=!musicOn;soundtrack.setMusic(musicOn);e.target.textContent=musicOn?'Music on':'Music off';e.target.setAttribute('aria-pressed',String(musicOn));};
@@ -79,7 +77,7 @@ for(const b of root.querySelectorAll('[data-pick]')){b.onclick=()=>{if(locked)re
  if(!isB)b.ondragstart=e=>{if(locked){e.preventDefault();return;}choice=Number(b.dataset.pick);e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(choice));};
 }
 if(!isB){const d=$('#drop');d.ondragover=e=>{if(!locked){e.preventDefault();d.classList.add('over');}};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const raw=e.dataTransfer.getData('text/plain');if(/^[0-3]$/.test(raw))submit(Number(raw),review);};d.onclick=()=>{if(choice!==null)submit(choice,review);else announce('Choose a '+(isA?'word':'picture')+' first.');};}
-readQuestion();
+if(!isA)readQuestion();
 }
 function select(i){choice=i;for(const b of root.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',String(Number(b.dataset.pick)===i));$('#drop').classList.add('chosen');}
 async function submit(i,review){if(locked||!current||!Number.isInteger(i)||i<0||i>3)return;locked=true;stopAudio();const token=phase,q=current,attempt=(tries.get(q.id)||0)+1;
@@ -88,7 +86,7 @@ for(const b of root.querySelectorAll('[data-pick],[data-say],#drop,#replay,#capt
 root.querySelector('[data-pick="'+i+'"]').classList.add(good?'correct':'wrong');$('#weight').textContent=pct(total(),review?Q.length:next)+'%';
 const feedback=$('#feedback');
 if(good){feedback.innerHTML='<div class="burst">Great job!</div><strong>'+esc(CL[q.success])+'</strong>';await play('../../../assessment-correct.wav','effect');if(phase!==token)return;await speak([q.success],token);if(phase!==token)return;await wait(480);if(phase===token)forward(review,q);}
-else {feedback.innerHTML='<span class="shake" aria-hidden="true">🙁</span><strong>Try again later.</strong>';await loseSound();if(phase!==token)return;await speak(['TRY-AGAIN'],token);if(phase!==token)return;root.querySelector('[data-pick="0"]').classList.add('correct');feedback.innerHTML='<div class="reveal">✓ '+esc(CL[q.reveal])+'</div><p class="quiet">This question will come back.</p><button class="primary" id="advance" disabled aria-label="Next question">Next&nbsp; →</button>';await speak([q.reveal],token);if(phase!==token)return;$('#advance').disabled=false;$('#advance').onclick=()=>forward(review,q);$('#advance').focus({preventScroll:true});}
+else {feedback.innerHTML='<span class="shake" aria-hidden="true">🙁</span><strong>Try again later.</strong>';await play('../../../assessment-try-again.wav','effect');if(phase!==token)return;await speak(['TRY-AGAIN'],token);if(phase!==token)return;root.querySelector('[data-pick="0"]').classList.add('correct');feedback.innerHTML='<div class="reveal">✓ '+esc(CL[q.reveal])+'</div><p class="quiet">This question will come back.</p><button class="primary" id="advance" disabled aria-label="Next question">Next&nbsp; →</button>';await speak([q.reveal],token);if(phase!==token)return;$('#advance').disabled=false;$('#advance').onclick=()=>forward(review,q);$('#advance').focus({preventScroll:true});}
 }
 let pass=[],crossed=new Set();
 function forward(review,q){if(gateActive){continueGate();return;}if(review){continueReview();return;}const ahead=Q[next];if(ahead&&ahead.type===q.type){nextItem();return;}const leg=parts[q.type].n-1;if(!crossed.has(leg)){crossed.add(leg);if(leg===0){continueGate();return;}legIntro(leg,false);}else if(ahead)showPart(ahead.type);else reviewStart();}

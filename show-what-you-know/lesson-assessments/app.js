@@ -7,8 +7,15 @@ const qUnit=/^[12]$/.test(qp.get('unit')||'')&&/^\d{1,2}$/.test(qp.get('lesson')
 const langConfig=window.NorthlineSiteTranslation;
 const gameBase='../unit-2/lesson-1/orbit-cup/games/orbit.html?v=arrow-keys';
 const sections=['Listen and choose','Look and choose','English in context'];
-const directions=['Listen to the English. Choose the picture that matches.','Look at the picture. Choose the English that matches.','Choose the best answer for this situation.'];
-const audio=new Audio(), synth=window.speechSynthesis;let audioTurn=0, speaking=null;let finalBreak=false, activeMatch=null, currentAbort=null, frame=null, card=null, bank=null, queue=[], section=1, attempts=new Map(), points=new Map(), seen=new Set(), misses=[], running=false, mode='wait', first=false, continuation=null, feedback=false;
+const directions=['Listen to the English. Choose the picture that matches.','Look at each picture. Choose the English that matches.','Listen or read. Choose the best answer for each situation.'];
+const repeatedDirections=new Set([
+ 'Look at the picture. Choose the line that matches.',
+ 'Look at the picture. Choose the best answer.',
+ 'Which words match the picture?',
+ 'Choose the word for the picture.',
+ 'Choose the words for the picture.'
+]);
+const audio=new Audio(), synth=window.speechSynthesis;let audioTurn=0, speaking=null, pendingDirections=null;let finalBreak=false, activeMatch=null, currentAbort=null, frame=null, card=null, bank=null, queue=[], section=1, attempts=new Map(), points=new Map(), seen=new Set(), misses=[], running=false, mode='wait', first=false, continuation=null, feedback=false;
 function h(tag,attrs={},...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='onClick')n.addEventListener('click',v);else if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(v!==null&&v!==undefined)n.setAttribute(k,String(v));}for(const child of kids.flat())if(child!=null)n.append(child instanceof Node?child:document.createTextNode(String(child)));return n;}
 function button(label,fn, cls='',extra={}){return h('button',{type:'button',class:cls,onClick:fn,...extra},label);}
 function say(url,unavailable){if(!url)return;stopAudio();const turn=audioTurn;audio.src=url;audio.play().catch(e=>{if(turn===audioTurn&&e?.name!=='AbortError')unavailable?.();});}
@@ -16,14 +23,18 @@ function readQuestion(q,link){
  const retry=()=>{link.title='Audio did not play. Try pressing Listen again.';};
  const url=asset('audio',q.audio);
  if(url){say(url,retry);return;}
- stopAudio();if(!synth||!window.SpeechSynthesisUtterance){retry();return;}
- const line=new SpeechSynthesisUtterance(q.prompt);line.lang='en-CA';line.rate=.91;
+ speakText(q.prompt,ok=>{if(!ok)retry();});
+}
+function speakText(text,done,maxWait){
+ stopAudio();if(!synth||!window.SpeechSynthesisUtterance){done?.(false);return;}
+ const line=new SpeechSynthesisUtterance(text);line.lang='en-CA';line.rate=.91;
  const voices=synth.getVoices();
  line.voice=voices.find(v=>v.localService&&v.lang.toLowerCase()==='en-ca')||voices.find(v=>v.localService&&v.lang.toLowerCase()==='en-us')||voices.find(v=>v.localService&&/^en(?:-|$)/i.test(v.lang))||null;
  speaking=line;
- const done=()=>{if(speaking===line)speaking=null;};
- line.onend=done;line.onerror=()=>{if(speaking===line){done();retry();}};
- try{synth.speak(line);}catch{done();retry();}
+ const finish=(ok,cancel=false)=>{if(speaking!==line)return;clearTimeout(timer);speaking=null;if(cancel)synth.cancel();done?.(ok);};
+ const timer=maxWait?setTimeout(()=>finish(false,true),maxWait):null;
+ line.onend=()=>finish(true);line.onerror=()=>finish(false);
+ try{synth.speak(line);}catch{finish(false);}
 }
 function stopAudio(){audioTurn++;audio.pause();audio.removeAttribute('src');audio.load();if(speaking){speaking=null;synth?.cancel();}if(currentAbort){currentAbort.abort();currentAbort=null;}}
 function set(page,focus=true){stopAudio();message.hidden=true;main.replaceChildren(page);if(focus)main.querySelector('h1,h2')?.focus({preventScroll:true});scrollTo(0,0);}
@@ -60,25 +71,25 @@ function translation(text){
 function asset(kind,id){return id==null?null:bank.assets[String(id)]?.[kind];}
 function pickList(q){let out=q.choices.map((x,i)=>({...x,correct:i===q.answer,i}));for(let j=out.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[out[j],out[k]]=[out[k],out[j]];}return out;}
 function art(id,alt){const src=asset('image',id);return src?h('img',{src,alt,draggable:false}):null;}
-function resetAll(){stopAudio();queue=[];section=1;attempts=new Map();points=new Map();seen=new Set();misses=[];running=false;first=false;finalBreak=false;mode='cover';cover();}
+function resetAll(){stopAudio();pendingDirections=null;queue=[];section=1;attempts=new Map();points=new Map();seen=new Set();misses=[];running=false;first=false;finalBreak=false;mode='cover';cover();}
 function meter(){const fill=h('b');fill.style.width=100*seen.size/bank.items.length+'%';return h('div',{class:'progress','aria-hidden':'true'},fill);}
 function cover(){
  mode='cover';
  set(h('section',{class:'cover'},h('div',{class:'eyebrow'},'TEST EDITION · UNIT '+bank.unit+' / LESSON '+bank.lesson),heading('h1',bank.title),h('p',{},bank.items.length+' questions. Three short sections.'),h('p',{},'Score 80% in Section 1 to unlock a soccer break. Soccer doesn’t change your English score.'),h('p',{class:'sub'},'Questions play automatically. Tap Listen to hear a question again. No microphone or account is needed.'),h('div',{class:'actions'},button('Start assessment',()=>{running=true;startSection(1);},'primary'),translation('Answer the English questions. When you pass the first section, you can play a short soccer match.'))));
 }
-function startSection(s){section=s;queue=bank.items.filter(x=>x.section===s).slice();first=true;next();}
+function startSection(s){section=s;pendingDirections=directions[s-1];queue=bank.items.filter(x=>x.section===s).slice();first=true;next();}
 function next(){
  if(queue.length){showQuestion(queue.shift());return;}
  const sectionItems=bank.items.filter(q=>q.section===section),got=sectionItems.filter(q=>points.has(q.id)).length;
  if(mode==='review-question'||mode==='review'){showResults();return;}
  if(section===1&&got*100<sectionItems.length*80){mode='gate';const remain=sectionItems.filter(q=>!points.has(q.id));
-  set(h('section',{class:'card'},h('div',{class:'eyebrow'},'SECTION 1 · TRY AGAIN'),heading('h2','One more try'),h('p',{},got+' / '+sectionItems.length+' correct. Reach 80% to unlock soccer.'),button('Retry missed questions',()=>{queue=remain.slice();first=false;next();},'primary')));return;}
+  set(h('section',{class:'card'},h('div',{class:'eyebrow'},'SECTION 1 · TRY AGAIN'),heading('h2','One more try'),h('p',{},got+' / '+sectionItems.length+' correct. Reach 80% to unlock soccer.'),button('Retry missed questions',()=>{pendingDirections='Try the missed questions. '+directions[0];queue=remain.slice();first=false;next();},'primary')));return;}
  if(section<3){const after=section+1;breakScreen(section,()=>startSection(after));return;}
  if(!finalBreak){finalBreak=true;breakScreen(3,finish);return;}
  finish();
 }
 function finish(){
- const remain=bank.items.filter(q=>!points.has(q.id));if(remain.length){mode='review';set(h('section',{class:'card'},heading('h2','Review missed questions'),h('p',{},'Correct answers on a retry still earn partial credit.'),h('div',{class:'actions'},button('Start review',()=>{queue=remain.slice();first=false;mode='review';next();},'primary'),button('See score now',showResults))));return;}
+ const remain=bank.items.filter(q=>!points.has(q.id));if(remain.length){mode='review';set(h('section',{class:'card'},heading('h2','Review missed questions'),h('p',{},'Correct answers on a retry still earn partial credit.'),h('div',{class:'actions'},button('Start review',()=>{pendingDirections='Try the questions you missed.';queue=remain.slice();first=false;mode='review';next();},'primary'),button('See score now',showResults))));return;}
  showResults();
 }
 function showQuestion(q){
@@ -99,7 +110,10 @@ function showQuestion(q){
   choices.append(wrap);
  }
  set(h('section',{class:'card'},h('div',{class:'hud'},h('span',{class:'eyebrow'},mode==='review-question'?'REVIEW':'SECTION '+section+' · '+sections[section-1]),h('strong',{},seen.size+' / '+bank.items.length+' seen')),meter(),h('div',{class:'stem'+(image?' has-image':'')},image,h('div',{},heading('h2',q.prompt),players)),choices,target));
- readQuestion(q,listen);
+ const shouldRead=Boolean(asset('audio',q.audio))||!repeatedDirections.has(q.prompt);
+ const playItem=()=>{if(shouldRead&&!feedback&&card===q&&listen.isConnected)readQuestion(q,listen);};
+ const intro=pendingDirections;pendingDirections=null;
+ if(intro)speakText(intro,playItem,7000);else playItem();
 }
 function resolve(option,wrap,q,controls,target){
  if(feedback||card!==q)return;feedback=true;stopAudio();
@@ -112,12 +126,10 @@ function resolve(option,wrap,q,controls,target){
  // Keep the short success sound intact even if the learner immediately presses Continue.
  if(answerBtn)target.append(' ',answerBtn);
  target.append(' ',nextBtn);
- if(option.correct){
-  nextBtn.disabled=true;if(answerBtn)answerBtn.disabled=true;
-  const ready=()=>{if(card!==q||!nextBtn.isConnected)return;nextBtn.disabled=false;if(answerBtn)answerBtn.disabled=false;nextBtn.focus({preventScroll:true});};
-  setTimeout(ready,500);
-  say('../assessment-correct.wav',ready);
- }else nextBtn.focus({preventScroll:true});
+ nextBtn.disabled=true;if(answerBtn)answerBtn.disabled=true;
+ let timer;const ready=()=>{clearTimeout(timer);if(card!==q||!nextBtn.isConnected)return;nextBtn.disabled=false;if(answerBtn)answerBtn.disabled=false;nextBtn.focus({preventScroll:true});};
+ timer=setTimeout(ready,option.correct?500:320);
+ say(option.correct?'../assessment-correct.wav':'../assessment-try-again.wav',ready);
 }
 function breakScreen(s,after){
  mode='break';continuation=after;const title=s===1?'Great work!':s===2?'Game time! Let’s play!':'Final Orbit';const cue=s===3?'Play one last match or continue to your results.':'Play a short Orbit Cup match or continue to the next section.';
