@@ -5,7 +5,7 @@ const qp=new URLSearchParams(location.search);
 const params={unit:Number(qp.get('unit')),lesson:Number(qp.get('lesson'))};
 const qUnit=/^[12]$/.test(qp.get('unit')||'')&&/^\d{1,2}$/.test(qp.get('lesson')||'');
 const langConfig=window.NorthlineSiteTranslation;
-const gameBase='../unit-2/lesson-1/orbit-cup/games/orbit.html';
+const gameBase='../unit-2/lesson-1/orbit-cup/games/orbit.html?v=arrow-keys';
 const sections=['Listen and choose','Look and choose','English in context'];
 const directions=['Listen to the English. Choose the picture that matches.','Look at the picture. Choose the English that matches.','Choose the best answer for this situation.'];
 const audio=new Audio();let finalBreak=false, activeMatch=null, currentAbort=null, frame=null, card=null, bank=null, queue=[], section=1, attempts=new Map(), points=new Map(), seen=new Set(), misses=[], running=false, mode='wait', first=false, continuation=null, feedback=false;
