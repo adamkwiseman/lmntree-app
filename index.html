@@ -815,9 +815,11 @@ ui('loading','');return api;
 
       if(!unlocked){const hint=document.createElement('span');hint.className='hub-unlock-hint';hint.textContent='Watch the video to unlock';stage.append(hint);}
 
-      const practiceReady=Number(currentUnit?.id)===2 && Number(currentLesson?.lesson_number)===1;
+      const unitNumber=Number(currentUnit?.unit_number ?? currentUnit?.id), lessonNumber=Number(currentLesson?.lesson_number);
+      const practiceReady=unitNumber===2 && lessonNumber===1;
+      const assessmentReady=Number.isInteger(lessonNumber) && lessonNumber>=1 && (unitNumber===1?lessonNumber<=15:unitNumber===2&&lessonNumber<=12);
       const newPanels=document.getElementById('lessonPanelDesign').content.cloneNode(true);
-      newPanels.querySelector('.lesson-panel-play').hidden=!practiceReady;
+      newPanels.querySelector('.lesson-panel-play').hidden=!assessmentReady;
       stage.append(newPanels);
       if(practiceReady){
         const practiceButton=hubButton(stage,'practice',HUB.read,'Practice It',()=>{
@@ -827,10 +829,13 @@ ui('loading','');return api;
           window.open(picker.href,'_blank','noopener');
         });
         practiceButton.classList.add('lesson-practice-action');
-        stage.querySelector('.lesson-panel-show .lesson-panel-copy p').textContent='Play Northline Relay.';
+      }
+      if(assessmentReady){
+        stage.querySelector('.lesson-panel-show .lesson-panel-copy p').textContent=practiceReady?'Choose a game.':'Try the lesson assessment.';
         const showButton=hubButton(stage,'show',HUB.games,'Show What You Know',()=>{
           stopOtherAudio();
-          const picker=new URL('./show-what-you-know/unit-2/lesson-1/',location.href);
+          const picker=new URL(practiceReady?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/',location.href);
+          if(!practiceReady){picker.searchParams.set('unit',unitNumber);picker.searchParams.set('lesson',lessonNumber);}
           if(currentLang)picker.searchParams.set('lmnLang',currentLang);
           window.open(picker.href,'_blank','noopener');
         });
