@@ -47,6 +47,7 @@ function mountSentencePlayer(root,project){
   let audio=null,utterance=null,cueGeneration=0,slideTimer=null,tileDrag=null,resultText="",burstOverlay=null,showModelText=false,openedInstructions=false;
   let mic=null,recording=null;
   const takes=new Map();
+  const timingFeedback=project?.recordingTimingFeedback!==false;
   const micPolicy=doc.permissionsPolicy||doc.featurePolicy;
   let policyAllowsMic=true;
   try{if(micPolicy?.allowsFeature)policyAllowsMic=micPolicy.allowsFeature("microphone");}catch{}
@@ -207,6 +208,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   function abortCapture(){
     const prior=recording;recording=null;pauseMic();
     if(prior){silence();clearTimeout(prior.timer);try{if(prior.recorder?.state==="recording")prior.recorder.stop();}catch{}}
+    unwrapMic();
   }
   function clearRecorder(){
     abortCapture();unwrapMic();
@@ -248,7 +250,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     silence();const state={key:x.key,phase:"pending",timer:null};recording=state;
     try{
       if(!healthy()){
-        unwrapMic();recordStatus("Allow microphone access. You only need to allow it once for this activity.","cancel-record");
+        unwrapMic();recordStatus("Allow microphone access to record, or cancel and choose Next.","cancel-record");
         const got=await win.navigator.mediaDevices.getUserMedia({audio:true});
         if(!active(state)){for(const track of got?.getTracks?.()||[])track.stop();return;}
         mic=got;pauseMic();
@@ -261,7 +263,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       }
       pauseMic();state.phase="model";recordStatus("Listen to the model sentence…","cancel-record");
       const src=modelSrc(x);
-      const profile=src?readModel(src):Promise.resolve(null);
+      const profile=timingFeedback&&src?readModel(src):Promise.resolve(null);
       const played=await listen(src,modelLine(x));if(!active(state))return;
       if(!played){recordStatus("Model audio did not play. Get ready to speak.","cancel-record");}
       state.phase="countdown";
@@ -278,7 +280,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const cue=source(project?.instructions?.startBeep,"audio")||recordStartBeep();
       if(cue){recordStatus("Get ready","cancel-record");await listen(cue,"",950);}
       if(active(state))beginCapture(state,profile);
-    }catch(e){finishRecordError(state,e?.name==="NotAllowedError"?"Microphone access was blocked. Open the downloaded HTML in Edge or Chrome, allow microphone access, then try again.":"Could not open the microphone. Check that a microphone is connected and that Windows and your browser allow it.",true);}
+    }catch(e){finishRecordError(state,e?.name==="NotAllowedError"?"Microphone access was blocked. Allow it in your browser and try again, or choose Next.":"Could not open the microphone. Check that a microphone is connected and that Windows and your browser allow it.",true);}
   }
   function beginCapture(state,profile){
     if(!active(state))return;
@@ -296,16 +298,16 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       r.addEventListener("error",()=>finishRecordError(state,"Could not record. Check the microphone and try again.",true));
       r.addEventListener("stop",()=>{
         if(!active(state))return;
-        clearTimeout(state.timer);pauseMic();
+        clearTimeout(state.timer);unwrapMic();
         if(!chunks.length){finishRecordError(state,"No audio was captured. Try recording again.");return;}
         try{
           const clip=new win.Blob(chunks,{type:r.mimeType||chunks[0]?.type||""});
           const url=win.URL.createObjectURL(clip),prior=takes.get(state.key);
           if(prior)win.URL.revokeObjectURL(prior);
           takes.set(state.key,url);matchResult=null;
-          const student=clip.arrayBuffer().then(soundProfile).catch(()=>null);
-          void review(state,Promise.all([student,profile])).catch(()=>finishRecordError(state,"Could not compare this take. Try again."));
-        }catch{finishRecordError(state,"Could not save this take. Try again.");}
+          const comparison=timingFeedback?Promise.all([clip.arrayBuffer().then(soundProfile).catch(()=>null),profile]):null;
+          void review(state,comparison).catch(()=>finishRecordError(state,"Could not play this take. Try again."));
+        }catch{finishRecordError(state,"Could not prepare this take. Try again.");}
       });
       r.start(250);state.phase="recording";state.timer=setTimeout(()=>stopRecording(state),30000);
       recordStatus("Recording… Select Stop when you finish.","stop-record");
@@ -315,7 +317,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(!active(state)||state.phase!=="recording")return;
     clearTimeout(state.timer);state.phase="saving";
     try{
-      recordStatus("Saving your take…");
+      recordStatus("Preparing playback…");
       state.timer=setTimeout(()=>finishRecordError(state,"Could not finish recording. Try again."),4000);
       state.recorder.stop();
     }catch{finishRecordError(state,"Could not finish recording. Try again.");}
@@ -410,7 +412,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" focusable="false">'+marks[kind]+'</svg>';
     b.prepend(icon);if(label)b.setAttribute("aria-label",label);return b;
   }
-  let demoSeen=false;
+  let demoSeen=false,videoSeen=false;
   function buildDemo(){
     const group=el("div","sb-demo"), graphic=el("div","sb-demo-graphic");let end=null;
     graphic.setAttribute("role","img");graphic.setAttribute("aria-label","Example: move one word tile from the word bank into the sentence tray.");
@@ -680,7 +682,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   function nextSuccess(){
     if(recording){status("Stop recording before moving on.");return;}
     if(phase!=="record"||slideTimer)return;
-    silence();phase="leaving";wrap.dataset.phase=phase;page.classList.add("sp-leaving");
+    silence();clearRecorder();phase="leaving";wrap.dataset.phase=phase;page.classList.add("sp-leaving");
     const control=seek("next");if(control)control.disabled=true;
     slideTimer=setTimeout(()=>{page.classList.remove("sp-leaving");openNext();},win.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?0:280);
   }
@@ -725,6 +727,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const hear=visualButton(button("Listen",()=>play(modelSrc(item),modelLine(item)),"hint-model","primary sb-listen"),"listen","Listen to the model sentence");
       picture.append(illustration(),hear);
       const controls=el("div","sb-prompt-tools");controls.append(buildDemo());
+      if(typeof win.sentenceBuilderVideoButton==="function"){controls.prepend(win.sentenceBuilderVideoButton(doc,silence,!videoSeen));videoSeen=true;}
       const directions=instructionClip("audio");
       if(directions&&!project?.instructions?.text&&!project?.instructions?.video){
         const row=el("div","sp-instruction-pair");row.append(howToButton(directions,"build-instructions","Hear build instructions"));instructionTranslate(project?.instructions?.buildTranscript,row);controls.append(row);
@@ -792,7 +795,10 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         }
         page.append(controls);
         if(matchResult)page.append(scoreCard());
-        page.append(canRecord?stageMic():el("p","sp-help","Say the sentence out loud. No recording needed."));
+        if(canRecord){
+          page.append(stageMic());
+          if(!recording)page.append(el("p","sp-help","Recording is optional. The clip stays on this device and clears when you continue."));
+        }else page.append(el("p","sp-help","Say the sentence out loud. No recording needed."));
         const next=button("Next →",nextSuccess,"next","primary");next.disabled=Boolean(recording)||phase==="leaving";footer.append(next);
       }
       if(flash)burst();
