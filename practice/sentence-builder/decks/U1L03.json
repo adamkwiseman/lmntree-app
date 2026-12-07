@@ -19,7 +19,16 @@
       "model": {
         "text": "Chicken, please.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10308.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L03-08.webp",
+      "displayBox": [
+        440,
+        440,
+        5,
+        0,
+        419,
+        393
+      ]
     },
     {
       "id": "U1L03-SB02",
@@ -39,7 +48,16 @@
       "model": {
         "text": "A cookie, please.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10316.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L03-16.webp",
+      "displayBox": [
+        431,
+        431,
+        12,
+        13,
+        424,
+        425
+      ]
     },
     {
       "id": "U1L03-SB03",
@@ -59,7 +77,16 @@
       "model": {
         "text": "No, thank you.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10319.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L03-19.webp",
+      "displayBox": [
+        442,
+        442,
+        6,
+        42,
+        439,
+        431
+      ]
     },
     {
       "id": "U1L03-SB04",
@@ -79,7 +106,16 @@
       "model": {
         "text": "Something to drink?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10314.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L03-14.webp",
+      "displayBox": [
+        450,
+        450,
+        24,
+        16,
+        428,
+        440
+      ]
     },
     {
       "id": "U1L03-SB05",
@@ -99,7 +135,16 @@
       "model": {
         "text": "Something to eat?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10313.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L03-08.webp",
+      "displayBox": [
+        440,
+        440,
+        5,
+        0,
+        419,
+        393
+      ]
     },
     {
       "id": "U1L03-SB06",
@@ -135,7 +180,16 @@
       "model": {
         "text": "Can we have two cups of water, please?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10330.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L03-28.webp",
+      "displayBox": [
+        442,
+        442,
+        7,
+        38,
+        425,
+        436
+      ]
     }
   ]
 }

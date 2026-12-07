@@ -132,7 +132,15 @@
       "model": {
         "text": "Please come back to class.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/391.mp3"
-      }
+      },
+      "displayBox": [
+        192,
+        273,
+        5,
+        6,
+        186,
+        265
+      ]
     }
   ]
 }

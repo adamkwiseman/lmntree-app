@@ -18,7 +18,16 @@
       "model": {
         "text": "Please wait.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10425.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L04-26.webp",
+      "displayBox": [
+        647,
+        647,
+        0,
+        10,
+        626,
+        627
+      ]
     },
     {
       "id": "U1L04-SB02",
@@ -38,7 +47,16 @@
       "model": {
         "text": "Wash your hands.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10417.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L04-18.webp",
+      "displayBox": [
+        440,
+        440,
+        2,
+        43,
+        433,
+        439
+      ]
     },
     {
       "id": "U1L04-SB03",
@@ -61,7 +79,16 @@
       "model": {
         "text": "It’s at the back.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10424.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L04-25.webp",
+      "displayBox": [
+        436,
+        436,
+        11,
+        154,
+        424,
+        330
+      ]
     },
     {
       "id": "U1L04-SB04",
@@ -81,7 +108,16 @@
       "model": {
         "text": "Yes, you can.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10413.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L04-13.webp",
+      "displayBox": [
+        440,
+        440,
+        2,
+        40,
+        440,
+        436
+      ]
     },
     {
       "id": "U1L04-SB05",
@@ -101,7 +137,16 @@
       "model": {
         "text": "Where’s the washroom?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10423.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L04-25.webp",
+      "displayBox": [
+        436,
+        436,
+        11,
+        154,
+        424,
+        330
+      ]
     },
     {
       "id": "U1L04-SB06",
@@ -130,7 +175,16 @@
       "model": {
         "text": "Can I go to the washroom?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10415.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L04-13.webp",
+      "displayBox": [
+        440,
+        440,
+        2,
+        40,
+        440,
+        436
+      ]
     }
   ]
 }

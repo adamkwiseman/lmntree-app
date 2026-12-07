@@ -21,7 +21,16 @@
       "model": {
         "text": "I want fruit.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11212.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L12-12.webp",
+      "displayBox": [
+        565,
+        565,
+        1,
+        114,
+        558,
+        455
+      ]
     },
     {
       "id": "U1L12-SB02",
@@ -41,7 +50,16 @@
       "model": {
         "text": "How many apples?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11220.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L12-20.webp",
+      "displayBox": [
+        565,
+        565,
+        0,
+        120,
+        564,
+        448
+      ]
     },
     {
       "id": "U1L12-SB03",
@@ -68,7 +86,16 @@
       "model": {
         "text": "How much is the bread?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11221.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L12-21.webp",
+      "displayBox": [
+        565,
+        565,
+        41,
+        163,
+        532,
+        438
+      ]
     },
     {
       "id": "U1L12-SB04",
@@ -97,7 +124,16 @@
       "model": {
         "text": "Put the apple in the basket.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11227.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L12-26.webp",
+      "displayBox": [
+        565,
+        565,
+        0,
+        111,
+        565,
+        443
+      ]
     },
     {
       "id": "U1L12-SB05",
@@ -123,7 +159,16 @@
       "model": {
         "text": "Can I pay by card?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11228.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L12-27.webp",
+      "displayBox": [
+        565,
+        565,
+        0,
+        119,
+        565,
+        447
+      ]
     },
     {
       "id": "U1L12-SB06",
@@ -152,7 +197,16 @@
       "model": {
         "text": "Can I have two bananas, please?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11224.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L12-24.webp",
+      "displayBox": [
+        565,
+        565,
+        0,
+        117,
+        565,
+        444
+      ]
     }
   ]
 }

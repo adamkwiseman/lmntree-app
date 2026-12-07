@@ -24,7 +24,16 @@
       "model": {
         "text": "The pink one, please.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11121.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L11-20.webp",
+      "displayBox": [
+        524,
+        524,
+        0,
+        110,
+        518,
+        439
+      ]
     },
     {
       "id": "U1L11-SB02",
@@ -56,7 +65,16 @@
       "model": {
         "text": "I need a pencil and a sharpener.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11124.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L11-23.webp",
+      "displayBox": [
+        524,
+        524,
+        2,
+        95,
+        518,
+        438
+      ]
     },
     {
       "id": "U1L11-SB03",
@@ -82,7 +100,16 @@
       "model": {
         "text": "Do you have any markers?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11126.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L11-25.webp",
+      "displayBox": [
+        524,
+        524,
+        0,
+        92,
+        511,
+        432
+      ]
     },
     {
       "id": "U1L11-SB04",
@@ -114,7 +141,16 @@
       "model": {
         "text": "Can I see the blue backpack, please?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11129.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L11-27.webp",
+      "displayBox": [
+        565,
+        565,
+        16,
+        128,
+        547,
+        447
+      ]
     },
     {
       "id": "U1L11-SB05",
@@ -149,7 +185,16 @@
       "model": {
         "text": "I need an eraser and a pencil case.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11125.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L11-09.webp",
+      "displayBox": [
+        524,
+        524,
+        21,
+        114,
+        497,
+        397
+      ]
     },
     {
       "id": "U1L11-SB06",
@@ -178,7 +223,16 @@
       "model": {
         "text": "First choose a backpack. Then find two school supplies.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11132.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L11-30.webp",
+      "displayBox": [
+        565,
+        565,
+        8,
+        144,
+        557,
+        430
+      ]
     }
   ]
 }

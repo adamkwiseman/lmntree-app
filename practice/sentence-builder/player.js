@@ -9,7 +9,7 @@ function mountSentencePlayer(root,project){
   const colour=(v,def)=>typeof v==="string"&&/^#[0-9A-F]{6}$/i.test(v)?v:def;
   const source=(v,kind)=>typeof v==="string"&&(/^(?:https:|blob:)/i.test(v)||/^\/(?:practice|show-what-you-know)\/[A-Za-z0-9_./-]+\.(?:webp|jpe?g|png|mp3|wav)$/i.test(v)||new RegExp("^data:"+kind+"/","i").test(v))?v:"";
   const wrap=el("div","sp-player");
-  wrap.dataset.look=t.look==="desk"?"desk":"classic";
+  wrap.dataset.look="desk";wrap.classList.add("sb-modern");
   const css=(key,value)=>wrap.style.setProperty("--sp-"+key,value);
   const colours={background:"#151d37",panel:"#243455",text:"#ffffff",accent:"#ffac59",accentText:"#15213b",tile:"#f1fbff",tileText:"#14213b",stageColor:"#101a31",frameColor:"#101a31",success:"#92f2cd",placedTile:"#e5fdf0",errorColor:"#ffb4ad",checkColor:t.accent||"#ffac59",checkText:t.accentText||"#15213b",trayBorder:"#101a39"};
   for(const [k,v] of Object.entries(colours))css(k,colour(t[k],v));
@@ -36,7 +36,7 @@ function mountSentencePlayer(root,project){
       fontFace.load().then(f=>{if(!disposed){doc.fonts.add(f);css("font",JSON.stringify(name)+", system-ui, sans-serif");}}).catch(()=>{});
     }catch{}
   }
-  const bg=source(t.bgImage,"image");
+  const bg="";
   if(bg){const img=el("img","sp-bg");img.alt="";img.src=bg;img.setAttribute("aria-hidden","true");img.addEventListener("error",()=>img.remove(),{once:true});wrap.append(img);}
   const stage=el("div","sp-stage"), head=el("header","sp-header"), stepper=el("div","sp-steps"), page=el("section","sp-page"), live=el("p","sp-live"), footer=el("footer","sp-footer");
   const title=el("h2","sp-title",project?.title||"Sentence Builder");
@@ -399,11 +399,46 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(sound)play(sound,"",say);else say();
     return txt;
   }
+  function visualButton(b,kind,label){
+    const marks={
+      listen:'<path d="M3 9h4l5-4v14l-5-4H3zM15 9q4 3 0 6m3-9q7 6 0 12"/>',
+      move:'<rect x="2" y="4" width="8" height="7" rx="2"/><path d="M14 7h7m-3-3 3 3-3 3M9 20l-3-4c-.8-1 .3-2 1.2-1.4l1.3 1v-4c0-1.2 2-1.2 2 0v2l2-.4c2.1-.4 3.5 1.1 3.1 3.1L15 20z"/>',
+      check:'<path d="m4 12 5 5L20 6"/>',
+      replay:'<path d="M5 11a7 7 0 1 1 1 6M2 6v6h6"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/>'
+    };
+    const icon=el("span","sb-icon");icon.setAttribute("aria-hidden","true");
+    icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" focusable="false">'+marks[kind]+'</svg>';
+    b.prepend(icon);if(label)b.setAttribute("aria-label",label);return b;
+  }
+  let demoSeen=false;
+  function buildDemo(){
+    const group=el("div","sb-demo"), graphic=el("div","sb-demo-graphic");let end=null;
+    graphic.setAttribute("role","img");graphic.setAttribute("aria-label","Example: move one word tile from the word bank into the sentence tray.");
+    graphic.innerHTML='<svg viewBox="0 0 200 79" aria-hidden="true" focusable="false"><rect x="9" y="46" width="57" height="28" rx="8" fill="#dcefea"/><rect x="124" y="11" width="67" height="36" rx="10" fill="#f1faf7" stroke="#28746d" stroke-width="2" stroke-dasharray="4 4"/><path d="M77 53q19-4 33-23m-9 1 9-1 0 9" stroke="#2f6a65" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g class="sb-demo-moving"><rect x="12" y="49" width="49" height="22" rx="6" fill="#ffd27b" stroke="#183e43" stroke-width="1.5"/><path d="M22 60h29" stroke="#183e43" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/><path d="m33 74-7-8c-2-2 0-4 2-3l4 3v-9c0-2 4-2 4 0v4l3-1 4 2 4 0 2 5-2 7z" fill="#fff9ed" stroke="#183e43" stroke-width="1.5" stroke-linejoin="round"/></g></svg>';
+    const replay=visualButton(button("Show me",run,"demo","quiet sb-demo-button"),"replay","Replay how to move a word");
+    function run(){clearTimeout(end);graphic.hidden=false;graphic.classList.remove("sb-demo-playing");void graphic.offsetWidth;graphic.classList.add("sb-demo-playing");end=win.setTimeout(()=>{graphic.classList.remove("sb-demo-playing");graphic.hidden=true},2900);}
+    graphic.hidden=true;group.append(replay,graphic);
+    if(!demoSeen){demoSeen=true;run();}
+    return group;
+  }
   function illustration(){
-    const holder=el("div","sp-picture"),asset=source(item.image,"image");
-    const missing=()=>holder.replaceChildren(el("span","sp-missing","Picture unavailable"));
-    if(asset){const img=el("img");img.src=asset;img.alt=String(item.alt||"Sentence scene");img.draggable=false;img.addEventListener("error",missing,{once:true});holder.append(img);}
-    else {missing();holder.classList.add("sp-picture-empty");}
+    const holder=el("div","sp-picture"),asset=source(item.displayImage,"image")||source(item.image,"image"),original=source(item.image,"image");
+    const missing=()=>{holder.classList.add("sp-picture-empty");holder.replaceChildren(el("span","sp-missing","Picture unavailable"));};
+    if(asset){
+      const img=el("img");img.alt=String(item.alt||"Sentence scene");img.draggable=false;
+      const frame=(box)=>{
+        const [w,h,l,t,r,b]=box,cw=r-l,ch=b-t;
+        holder.style.setProperty("--sb-ratio",String(cw/ch));
+        img.style.width=100*w/cw+"%";img.style.height=100*h/ch+"%";
+        img.style.left=-100*l/cw+"%";img.style.top=-100*t/ch+"%";
+      };
+      const box=item.displayBox,valid=Array.isArray(box)&&box.length===6&&box.every(Number.isFinite)&&box[2]>=0&&box[3]>=0&&box[4]<=box[0]&&box[5]<=box[1]&&box[4]>box[2]&&box[5]>box[3];
+      if(valid)frame(box);
+      let failedOver=false;
+      img.addEventListener("load",()=>{if(!valid||failedOver)frame([img.naturalWidth,img.naturalHeight,0,0,img.naturalWidth,img.naturalHeight]);});
+      img.addEventListener("error",()=>{if(!failedOver&&original&&original!==asset){failedOver=true;img.src=original;}else missing();});
+      img.src=asset;holder.append(img);
+    }else missing();
     return holder;
   }
   const onFirstSentence=()=>Boolean(item&&item.key===items[0]?.key);
@@ -675,6 +710,8 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     burstOverlay?.remove();burstOverlay=null;page.classList.remove("sp-leaving");wrap.dataset.phase=phase;
     clearDrag();stepper.replaceChildren();page.replaceChildren();footer.replaceChildren();
     const count=el("span","sp-step",completed.size+" of "+items.length+" sentences complete");count.setAttribute("aria-current","step");stepper.append(count);
+    const meter=el("span","sb-progress");meter.setAttribute("aria-hidden","true");for(let i=0;i<items.length;i++)meter.append(el("i",i<completed.size?"sb-lit":""));
+    stepper.append(meter);
     const instructions=guide();
     if(instructions&&(phase==="build"||project?.instructions?.text||project?.instructions?.video))page.append(instructions);
     if(!items.length){page.append(titleFor("Add a sentence to get started"));return;}
@@ -683,13 +720,16 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       page.append(titleFor("Sentence practice complete"),el("p","sp-summary","You put all "+items.length+" sentences together."));return;
     }
     if(phase==="build"){
-      if(wrap.dataset.look!=="desk"||title.textContent!=="Build the sentence")page.append(titleFor("Build the sentence"));
-
-      page.append(illustration(),visualGuide());
-      const hear=button("▶ Listen to the model",()=>play(modelSrc(item),modelLine(item)),"hint-model","quiet sp-hear-sentence");
-      page.append(hear);
-
-
+      const label=titleFor("Build the sentence");label.classList.add("sb-sr");page.append(label);
+      const layout=el("div","sb-layout"),picture=el("div","sb-prompt-pane"),actions=el("div","sb-action-pane");
+      const hear=visualButton(button("Listen",()=>play(modelSrc(item),modelLine(item)),"hint-model","primary sb-listen"),"listen","Listen to the model sentence");
+      picture.append(illustration(),hear);
+      const controls=el("div","sb-prompt-tools");controls.append(buildDemo());
+      const directions=instructionClip("audio");
+      if(directions&&!project?.instructions?.text&&!project?.instructions?.video){
+        const row=el("div","sp-instruction-pair");row.append(howToButton(directions,"build-instructions","Hear build instructions"));instructionTranslate(project?.instructions?.buildTranscript,row);controls.append(row);
+      }
+      picture.append(controls);layout.append(picture,actions);page.append(layout);
       const assembly=el("div","sp-build");assembly.setAttribute("aria-label","Your sentence");dropPlace(assembly,built.length);const assemblyWords=el("div","sp-build-words");assembly.append(assemblyWords);
       if(!built.length){const empty=el("span","sp-drop-empty");empty.setAttribute("aria-hidden","true");assemblyWords.append(empty);}
       function wordTile(key,inSentence,at=-1){
@@ -720,9 +760,10 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       tapMode.setAttribute("aria-pressed",String(tapMoves));
       tapMode.title="Optional: tap a tile to place or remove it instead of hearing it. Dragging still works.";
       heading.append(el("h4","sp-shelf-label","Your sentence"),tapMode);assembly.append(read);
-      page.append(heading,assembly,el("h4","sp-shelf-label","Word bank"),shelf);
-      const verify=button("Check sentence",check,"check","check");verify.disabled=built.length!==item.pieces.length;
-      footer.append(verify);return;
+      visualButton(tapMode,"move");
+      actions.append(heading,assembly,el("h4","sp-shelf-label","Word bank"),shelf);
+      const verify=visualButton(button("Check",check,"check","check"),"check","Check sentence");verify.disabled=built.length!==item.pieces.length;
+      actions.append(verify);return;
     }
     if(phase==="reveal"){
       page.append(titleFor("Look at the full sentence"),illustration(),el("p","sp-answer",modelText()),modelPlayIcon("primary"));

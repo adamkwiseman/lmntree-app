@@ -133,7 +133,15 @@
       "model": {
         "text": "I’ll show you the English room.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/490.mp3"
-      }
+      },
+      "displayBox": [
+        227,
+        244,
+        5,
+        7,
+        220,
+        237
+      ]
     }
   ]
 }

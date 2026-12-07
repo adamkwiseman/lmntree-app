@@ -18,7 +18,16 @@
       "model": {
         "text": "We’re here!",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10726.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L07-30.webp",
+      "displayBox": [
+        700,
+        700,
+        16,
+        14,
+        685,
+        687
+      ]
     },
     {
       "id": "U1L07-SB02",
@@ -42,7 +51,16 @@
       "model": {
         "text": "Look at the city.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10711.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L07-11.webp",
+      "displayBox": [
+        443,
+        443,
+        12,
+        19,
+        421,
+        431
+      ]
     },
     {
       "id": "U1L07-SB03",
@@ -65,7 +83,16 @@
       "model": {
         "text": "I see a house.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10714.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L07-15.webp",
+      "displayBox": [
+        443,
+        443,
+        13,
+        19,
+        422,
+        426
+      ]
     },
     {
       "id": "U1L07-SB04",
@@ -89,7 +116,16 @@
       "model": {
         "text": "It’s orange, not red.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10721.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L07-23.webp",
+      "displayBox": [
+        443,
+        443,
+        28,
+        113,
+        416,
+        321
+      ]
     },
     {
       "id": "U1L07-SB05",
@@ -119,7 +155,16 @@
       "model": {
         "text": "Can you show me the store?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10722.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L07-24.webp",
+      "displayBox": [
+        620,
+        620,
+        16,
+        26,
+        605,
+        603
+      ]
     },
     {
       "id": "U1L07-SB06",
@@ -148,7 +193,16 @@
       "model": {
         "text": "First I see a road; then I see a house.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10725.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L07-27.webp",
+      "displayBox": [
+        443,
+        443,
+        12,
+        16,
+        425,
+        431
+      ]
     }
   ]
 }

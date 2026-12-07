@@ -24,7 +24,16 @@
       "model": {
         "text": "This is my mother.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10616.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L06-17.webp",
+      "displayBox": [
+        440,
+        440,
+        14,
+        13,
+        421,
+        424
+      ]
     },
     {
       "id": "U1L06-SB02",
@@ -42,7 +51,16 @@
       "model": {
         "text": "I’m hungry.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10618.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L06-19.webp",
+      "displayBox": [
+        440,
+        440,
+        20,
+        22,
+        415,
+        423
+      ]
     },
     {
       "id": "U1L06-SB03",
@@ -65,7 +83,16 @@
       "model": {
         "text": "Please say it again.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10624.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L06-24.webp",
+      "displayBox": [
+        440,
+        440,
+        16,
+        14,
+        420,
+        426
+      ]
     },
     {
       "id": "U1L06-SB04",
@@ -91,7 +118,16 @@
       "model": {
         "text": "Let’s go to the car.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10625.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L06-25.webp",
+      "displayBox": [
+        440,
+        440,
+        18,
+        22,
+        428,
+        431
+      ]
     },
     {
       "id": "U1L06-SB05",
@@ -112,7 +148,16 @@
       "model": {
         "text": "Are you tired?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10620.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L06-13.webp",
+      "displayBox": [
+        440,
+        440,
+        24,
+        18,
+        427,
+        428
+      ]
     },
     {
       "id": "U1L06-SB06",
@@ -141,7 +186,16 @@
       "model": {
         "text": "First Sarah says welcome. Then we go to the car.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10630.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L06-30.webp",
+      "displayBox": [
+        440,
+        440,
+        9,
+        27,
+        431,
+        430
+      ]
     }
   ]
 }

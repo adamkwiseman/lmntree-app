@@ -23,7 +23,16 @@
       "model": {
         "text": "Rice or noodles?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10917.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L09-16.webp",
+      "displayBox": [
+        532,
+        532,
+        5,
+        8,
+        527,
+        520
+      ]
     },
     {
       "id": "U1L09-SB02",
@@ -46,7 +55,16 @@
       "model": {
         "text": "Do you like it?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10918.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L09-18.webp",
+      "displayBox": [
+        532,
+        532,
+        5,
+        14,
+        526,
+        520
+      ]
     },
     {
       "id": "U1L09-SB03",
@@ -69,7 +87,16 @@
       "model": {
         "text": "Can you use chopsticks?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10920.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L09-21.webp",
+      "displayBox": [
+        532,
+        532,
+        5,
+        18,
+        519,
+        532
+      ]
     },
     {
       "id": "U1L09-SB04",
@@ -92,7 +119,16 @@
       "model": {
         "text": "I can use chopsticks.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10921.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L09-22.webp",
+      "displayBox": [
+        532,
+        532,
+        13,
+        12,
+        527,
+        522
+      ]
     },
     {
       "id": "U1L09-SB05",
@@ -119,7 +155,16 @@
       "model": {
         "text": "Put it in the garbage.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10923.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L09-24.webp",
+      "displayBox": [
+        532,
+        532,
+        13,
+        0,
+        526,
+        509
+      ]
     },
     {
       "id": "U1L09-SB06",
@@ -151,7 +196,16 @@
       "model": {
         "text": "First we eat; then we clean up.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10925.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L09-26.webp",
+      "displayBox": [
+        532,
+        532,
+        6,
+        42,
+        529,
+        521
+      ]
     }
   ]
 }

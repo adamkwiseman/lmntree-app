@@ -24,7 +24,16 @@
       "model": {
         "text": "The cup is red.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11026.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L10-24.webp",
+      "displayBox": [
+        493,
+        341,
+        14,
+        3,
+        461,
+        337
+      ]
     },
     {
       "id": "U1L10-SB02",
@@ -47,7 +56,16 @@
       "model": {
         "text": "This one is white.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11027.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L10-new-3.webp",
+      "displayBox": [
+        531,
+        341,
+        30,
+        0,
+        493,
+        337
+      ]
     },
     {
       "id": "U1L10-SB03",
@@ -70,7 +88,16 @@
       "model": {
         "text": "This one is black.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11028.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L10-new-4.webp",
+      "displayBox": [
+        507,
+        341,
+        18,
+        25,
+        497,
+        341
+      ]
     },
     {
       "id": "U1L10-SB04",
@@ -87,7 +114,16 @@
       "model": {
         "text": "It’s yellow.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11020.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L10-20.webp",
+      "displayBox": [
+        493,
+        341,
+        55,
+        23,
+        448,
+        341
+      ]
     },
     {
       "id": "U1L10-SB05",
@@ -110,7 +146,16 @@
       "model": {
         "text": "The brown one, please.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11036.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L10-new-6.webp",
+      "displayBox": [
+        660,
+        555,
+        5,
+        66,
+        633,
+        486
+      ]
     },
     {
       "id": "U1L10-SB06",
@@ -139,7 +184,16 @@
       "model": {
         "text": "We need meat and fruit tomorrow.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11034.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L10-29.webp",
+      "displayBox": [
+        507,
+        343,
+        14,
+        6,
+        477,
+        334
+      ]
     }
   ]
 }

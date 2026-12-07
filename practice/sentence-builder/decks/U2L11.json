@@ -107,7 +107,15 @@
       "model": {
         "text": "Two plus three equals five.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/605.mp3"
-      }
+      },
+      "displayBox": [
+        177,
+        414,
+        7,
+        6,
+        169,
+        406
+      ]
     },
     {
       "id": "U2L11-SB06",

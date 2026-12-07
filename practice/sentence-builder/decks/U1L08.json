@@ -21,7 +21,16 @@
       "model": {
         "text": "Open the door.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10821.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L08-20.webp",
+      "displayBox": [
+        700,
+        700,
+        7,
+        16,
+        690,
+        694
+      ]
     },
     {
       "id": "U1L08-SB02",
@@ -41,7 +50,16 @@
       "model": {
         "text": "How many plates?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10814.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L08-14.webp",
+      "displayBox": [
+        432,
+        432,
+        4,
+        7,
+        429,
+        427
+      ]
     },
     {
       "id": "U1L08-SB03",
@@ -70,7 +88,16 @@
       "model": {
         "text": "Put the plate on the table.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10822.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L08-21.webp",
+      "displayBox": [
+        438,
+        438,
+        5,
+        9,
+        430,
+        432
+      ]
     },
     {
       "id": "U1L08-SB04",
@@ -93,7 +120,16 @@
       "model": {
         "text": "There are four forks.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10824.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L08-23.webp",
+      "displayBox": [
+        438,
+        438,
+        5,
+        9,
+        432,
+        432
+      ]
     },
     {
       "id": "U1L08-SB05",
@@ -122,7 +158,16 @@
       "model": {
         "text": "Can I have a spoon, please?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10825.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L08-09.webp",
+      "displayBox": [
+        438,
+        438,
+        62,
+        50,
+        407,
+        409
+      ]
     },
     {
       "id": "U1L08-SB06",
@@ -154,7 +199,16 @@
       "model": {
         "text": "Put a spoon next to the plate.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10828.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L08-27.webp",
+      "displayBox": [
+        464,
+        464,
+        17,
+        14,
+        447,
+        448
+      ]
     }
   ]
 }

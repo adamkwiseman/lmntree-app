@@ -21,7 +21,16 @@
       "model": {
         "text": "Wash your face.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11312.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L13-12.webp",
+      "displayBox": [
+        524,
+        524,
+        0,
+        85,
+        524,
+        438
+      ]
     },
     {
       "id": "U1L13-SB02",
@@ -42,7 +51,16 @@
       "model": {
         "text": "Brush your teeth.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11313.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L13-13.webp",
+      "displayBox": [
+        524,
+        524,
+        0,
+        86,
+        524,
+        439
+      ]
     },
     {
       "id": "U1L13-SB03",
@@ -65,7 +83,16 @@
       "model": {
         "text": "I’m ready for bed.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11322.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L13-22.webp",
+      "displayBox": [
+        524,
+        524,
+        6,
+        86,
+        524,
+        436
+      ]
     },
     {
       "id": "U1L13-SB04",
@@ -95,7 +122,16 @@
       "model": {
         "text": "Put the fruit in the fridge.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11318.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L13-18.webp",
+      "displayBox": [
+        524,
+        524,
+        1,
+        88,
+        524,
+        438
+      ]
     },
     {
       "id": "U1L13-SB05",
@@ -124,7 +160,16 @@
       "model": {
         "text": "Can you close the fridge, please?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11320.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L13-20.webp",
+      "displayBox": [
+        524,
+        524,
+        2,
+        90,
+        523,
+        440
+      ]
     },
     {
       "id": "U1L13-SB06",
@@ -154,7 +199,16 @@
       "model": {
         "text": "Before bed, I brush my teeth.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11331.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L13-30.webp",
+      "displayBox": [
+        561,
+        561,
+        1,
+        113,
+        561,
+        448
+      ]
     }
   ]
 }

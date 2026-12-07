@@ -21,7 +21,16 @@
       "model": {
         "text": "Ready for school?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11510.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L15-new-1.webp",
+      "displayBox": [
+        495,
+        495,
+        0,
+        0,
+        495,
+        495
+      ]
     },
     {
       "id": "U1L15-SB02",
@@ -38,7 +47,16 @@
       "model": {
         "text": "Let’s walk.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11512.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L15-11.webp",
+      "displayBox": [
+        495,
+        495,
+        0,
+        1,
+        495,
+        495
+      ]
     },
     {
       "id": "U1L15-SB03",
@@ -58,7 +76,16 @@
       "model": {
         "text": "Please wait here.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11514.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L15-13.webp",
+      "displayBox": [
+        650,
+        433,
+        0,
+        0,
+        650,
+        433
+      ]
     },
     {
       "id": "U1L15-SB04",
@@ -84,7 +111,16 @@
       "model": {
         "text": "You go in this door.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11513.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L15-12.webp",
+      "displayBox": [
+        660,
+        570,
+        48,
+        14,
+        616,
+        556
+      ]
     },
     {
       "id": "U1L15-SB05",
@@ -113,7 +149,16 @@
       "model": {
         "text": "Can you show me the entrance?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11527.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L15-19.webp",
+      "displayBox": [
+        660,
+        660,
+        23,
+        39,
+        644,
+        632
+      ]
     },
     {
       "id": "U1L15-SB06",
@@ -142,7 +187,16 @@
       "model": {
         "text": "Come with me. I’ll show you.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/11528.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L15-27.webp",
+      "displayBox": [
+        662,
+        662,
+        0,
+        0,
+        661,
+        662
+      ]
     }
   ]
 }

@@ -21,7 +21,16 @@
       "model": {
         "text": "Your passport, please.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10520.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L05-06.webp",
+      "displayBox": [
+        441,
+        441,
+        21,
+        66,
+        427,
+        401
+      ]
     },
     {
       "id": "U1L05-SB02",
@@ -44,7 +53,16 @@
       "model": {
         "text": "I’m at the airport.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10514.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L05-17.webp",
+      "displayBox": [
+        650,
+        650,
+        22,
+        34,
+        631,
+        639
+      ]
     },
     {
       "id": "U1L05-SB03",
@@ -68,7 +86,16 @@
       "model": {
         "text": "This is my sister.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10523.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L05-24.webp",
+      "displayBox": [
+        440,
+        440,
+        9,
+        8,
+        433,
+        427
+      ]
     },
     {
       "id": "U1L05-SB04",
@@ -88,7 +115,16 @@
       "model": {
         "text": "Where are you?",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10517.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L05-17.webp",
+      "displayBox": [
+        650,
+        650,
+        22,
+        34,
+        631,
+        639
+      ]
     },
     {
       "id": "U1L05-SB05",
@@ -117,7 +153,16 @@
       "model": {
         "text": "The officer asks for my passport.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10530.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L05-29.webp",
+      "displayBox": [
+        440,
+        440,
+        9,
+        8,
+        436,
+        430
+      ]
     },
     {
       "id": "U1L05-SB06",
@@ -146,7 +191,16 @@
       "model": {
         "text": "First we give our passport. Then, we go out.",
         "audio": "/show-what-you-know/lesson-assessments/assets/audio/10528.mp3"
-      }
+      },
+      "displayImage": "/practice/sentence-builder/assets/sentence-art/U1L05-28.webp",
+      "displayBox": [
+        441,
+        441,
+        9,
+        46,
+        430,
+        395
+      ]
     }
   ]
 }
