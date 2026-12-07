@@ -64,15 +64,16 @@ let question=q.prompt.map(id=>esc(CL[id])).join(' ');
 if(isB&&q.prompt.length>1)question='<span>“'+esc(CL[q.prompt[0]])+'”</span><small>'+esc(CL[q.prompt[1]])+'</small>';
 const art=isC?'':'<figure class="visual" role="img" aria-label="'+esc(isA?'Picture to name':'Scene for the question')+'">'+illustrate(q.id)+'</figure>';
 screen('<section class="section"><div class="question-card"><div class="qbar"><div><div class="eyebrow">'+(review?'Review · ':'Part '+p.n+' · ')+p.name+'</div><div class="count" id="attemptTag">'+q.id+' · Attempt '+((tries.get(q.id)||0)+1)+'</div></div><div class="translationTools"><button id="replay" aria-label="'+(isA?'Play directions':isB?'Play question':'Play prompt')+'">▶ '+(isA?'Directions':isB?'Question':'Listen')+'</button>'+tr(isA?'PARTA':q.id)+'</div></div>'+art+'<h2 tabindex="-1" data-focus class="questionline">'+(isA?'Choose the word.':isB?question:'Which picture matches?')+'</h2>'+(isC?'<p id="caption" class="questionline" hidden>'+question+'</p><button id="captionBtn" style="display:block;margin:0 auto .65rem">Show words</button>':'')+'<div class="choices">'+opt+'</div>'+(isB?'':'<button class="drop" id="drop">Place your '+(isA?'word':'picture')+' here</button>')+'<div id="feedback" class="feedback" aria-live="polite"></div>'+stats(review)+(review&&round>=3?'<button id="reviewExit" class="quiet">Finish assessment</button>':'')+'</div></section>');
-$('#replay').onclick=()=>{if(!locked)speak(isA?['A-START']:q.prompt);};
+const readQuestion=()=>{if(!locked){stopAudio();speak(isA?['A-START']:q.prompt);}};
+$('#replay').onclick=readQuestion;
 if(isC)$('#captionBtn').onclick=()=>{const open=$('#caption').hidden;$('#caption').hidden=!open;$('#captionBtn').textContent=open?'Hide words':'Show words';};
 if($('#reviewExit'))$('#reviewExit').onclick=()=>{if(!locked)results();};
-for(const b of root.querySelectorAll('[data-say]'))b.onclick=()=>{if(!locked)speak([b.dataset.say]);};
-for(const b of root.querySelectorAll('[data-pick]')){b.onclick=()=>{if(locked)return;const i=Number(b.dataset.pick);if(isB)submit(i,review);else{select(i);if(isA)speak([q.options[i].audio]);}};
+for(const b of root.querySelectorAll('[data-say]'))b.onclick=()=>{if(!locked){stopAudio();speak([b.dataset.say]);}};
+for(const b of root.querySelectorAll('[data-pick]')){b.onclick=()=>{if(locked)return;const i=Number(b.dataset.pick);if(isB)submit(i,review);else{select(i);if(isA){stopAudio();speak([q.options[i].audio]);}}};
  if(!isB)b.ondragstart=e=>{if(locked){e.preventDefault();return;}choice=Number(b.dataset.pick);e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(choice));};
 }
 if(!isB){const d=$('#drop');d.ondragover=e=>{if(!locked){e.preventDefault();d.classList.add('over');}};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const raw=e.dataTransfer.getData('text/plain');if(/^[0-3]$/.test(raw))submit(Number(raw),review);};d.onclick=()=>{if(choice!==null)submit(choice,review);else announce('Choose a '+(isA?'word':'picture')+' first.');};}
-if(!isA)speak(q.prompt);
+readQuestion();
 }
 function select(i){choice=i;for(const b of root.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',String(Number(b.dataset.pick)===i));$('#drop').classList.add('chosen');}
 async function submit(i,review){if(locked||!current||!Number.isInteger(i)||i<0||i>3)return;locked=true;stopAudio();const token=phase,q=current,attempt=(tries.get(q.id)||0)+1;
@@ -80,7 +81,7 @@ tries.set(q.id,attempt);const good=i===0;if(good)points.set(q.id,1/attempt);else
 for(const b of root.querySelectorAll('[data-pick],[data-say],#drop,#replay,#captionBtn,#reviewExit,[data-nr-translation]'))b.disabled=true;
 root.querySelector('[data-pick="'+i+'"]').classList.add(good?'correct':'wrong');$('#weight').textContent=pct(total(),review?Q.length:next)+'%';
 const feedback=$('#feedback');
-if(good){feedback.innerHTML='<div class="burst">Great job!</div><strong>'+esc(CL[q.success])+'</strong>';const applause=play('assets/applause.wav','effect');await applause;if(phase!==token)return;await speak([q.success],token);if(phase!==token)return;await wait(480);if(phase===token)forward(review,q);}
+if(good){feedback.innerHTML='<div class="burst">Great job!</div><strong>'+esc(CL[q.success])+'</strong>';await play('../../../assessment-correct.wav','effect');if(phase!==token)return;await speak([q.success],token);if(phase!==token)return;await wait(480);if(phase===token)forward(review,q);}
 else {feedback.innerHTML='<span class="shake" aria-hidden="true">🙁</span><strong>Try again later.</strong>';await loseSound();if(phase!==token)return;await speak(['TRY-AGAIN'],token);if(phase!==token)return;root.querySelector('[data-pick="0"]').classList.add('correct');feedback.innerHTML='<div class="reveal">✓ '+esc(CL[q.reveal])+'</div><p class="quiet">This question will come back.</p><button class="primary" id="advance" disabled aria-label="Next question">Next&nbsp; →</button>';await speak([q.reveal],token);if(phase!==token)return;$('#advance').disabled=false;$('#advance').onclick=()=>forward(review,q);$('#advance').focus({preventScroll:true});}
 }
 let pass=[],crossed=new Set();
