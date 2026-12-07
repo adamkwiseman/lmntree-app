@@ -9,7 +9,8 @@ window.sentenceBuilderVideoButton=function(doc,stopPracticeAudio,autoStart=false
     if(doc.querySelector(".sb-video-dialog"))return;
     const dialog=el("dialog","sb-video-dialog"),header=el("header","sb-video-header");
     const title=el("h2","","How to build a sentence");
-    const close=el("button","sb-video-close","Skip ↪");
+    const close=el("button","sb-video-close");
+    close.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 7l18 18M25 7 7 25" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>';
     close.type="button";close.setAttribute("aria-label","Skip video");close.title="Skip video";
     const video=el("video","sb-demo-video");
     video.controls=true;video.playsInline=true;video.preload="metadata";
