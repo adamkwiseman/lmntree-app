@@ -86,7 +86,8 @@ body:has(.sb-modern),body:has(.sb-library){background:#d8eae6;color:#142d3f}
 @media(max-width:720px){.sb-video-dialog{width:94vw;border-radius:14px}.sb-modern .sb-video-button{font-size:.75rem}}
 
 /* Original LMN speech-tree mark, framed and faded in the page, not baked into the art. */
-body:has(.sb-modern){background:#edf3ee;isolation:isolate}
+body:has(.sb-modern){background:#fff2c9;isolation:isolate}
+body:has(.sb-modern) .sb-nav{background:#fff7df}
 body:has(.sb-modern)::before,.sb-modern .sp-header::before{
   content:"";position:fixed;pointer-events:none;z-index:-1;right:9vw;bottom:-3vh;
   width:min(47vw,46vh,490px);aspect-ratio:1;
