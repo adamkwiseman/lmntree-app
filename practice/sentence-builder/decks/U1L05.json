@@ -1,0 +1,152 @@
+{
+  "unit": 1,
+  "lesson": 5,
+  "scene": "Arriving at the airport",
+  "items": [
+    {
+      "id": "U1L05-SB01",
+      "alt": "The officer asks for a passport.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10503.webp",
+      "pieces": [
+        {
+          "text": "Your"
+        },
+        {
+          "text": "passport,"
+        },
+        {
+          "text": "please."
+        }
+      ],
+      "model": {
+        "text": "Your passport, please.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10520.mp3"
+      }
+    },
+    {
+      "id": "U1L05-SB02",
+      "alt": "Ahmed is at the airport.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10514.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "at"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "airport."
+        }
+      ],
+      "model": {
+        "text": "I’m at the airport.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10514.mp3"
+      }
+    },
+    {
+      "id": "U1L05-SB03",
+      "alt": "Ahmed introduces his sister.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10523.webp",
+      "pieces": [
+        {
+          "text": "This"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "sister.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10505.mp3"
+        }
+      ],
+      "model": {
+        "text": "This is my sister.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10523.mp3"
+      }
+    },
+    {
+      "id": "U1L05-SB04",
+      "alt": "Someone asks about Ahmed’s location.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10514.webp",
+      "pieces": [
+        {
+          "text": "Where"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "you?"
+        }
+      ],
+      "model": {
+        "text": "Where are you?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10517.mp3"
+      }
+    },
+    {
+      "id": "U1L05-SB05",
+      "alt": "The officer needs to see a passport.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10530.webp",
+      "pieces": [
+        {
+          "text": "The"
+        },
+        {
+          "text": "officer"
+        },
+        {
+          "text": "asks"
+        },
+        {
+          "text": "for"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "passport."
+        }
+      ],
+      "model": {
+        "text": "The officer asks for my passport.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10530.mp3"
+      }
+    },
+    {
+      "id": "U1L05-SB06",
+      "alt": "The family gives the passport before leaving.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10528.webp",
+      "pieces": [
+        {
+          "text": "First"
+        },
+        {
+          "text": "we give"
+        },
+        {
+          "text": "our passport."
+        },
+        {
+          "text": "Then,"
+        },
+        {
+          "text": "we"
+        },
+        {
+          "text": "go out."
+        }
+      ],
+      "model": {
+        "text": "First we give our passport. Then, we go out.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10528.mp3"
+      }
+    }
+  ]
+}

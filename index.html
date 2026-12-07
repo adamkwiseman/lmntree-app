@@ -816,26 +816,27 @@ ui('loading','');return api;
       if(!unlocked){const hint=document.createElement('span');hint.className='hub-unlock-hint';hint.textContent='Watch the video to unlock';stage.append(hint);}
 
       const unitNumber=Number(currentUnit?.unit_number ?? currentUnit?.id), lessonNumber=Number(currentLesson?.lesson_number);
-      const practiceReady=unitNumber===2 && lessonNumber===1;
+      const originalPractice=unitNumber===2 && lessonNumber===1;
       const assessmentReady=Number.isInteger(lessonNumber) && lessonNumber>=1 && (unitNumber===1?lessonNumber<=15:unitNumber===2&&lessonNumber<=12);
       const newPanels=document.getElementById('lessonPanelDesign').content.cloneNode(true);
       newPanels.querySelector('.lesson-panel-play').hidden=!assessmentReady;
       stage.append(newPanels);
-      if(practiceReady){
+      if(assessmentReady){
         const practiceButton=hubButton(stage,'practice',HUB.read,'Practice It',()=>{
           stopOtherAudio();
-          const picker=new URL('./practice/unit-2/lesson-1/',location.href);
+          const picker=new URL(originalPractice?'./practice/unit-2/lesson-1/':'./practice/sentence-builder/',location.href);
+          if(!originalPractice){picker.searchParams.set('unit',unitNumber);picker.searchParams.set('lesson',lessonNumber);}
           if(currentLang)picker.searchParams.set('lmnLang',currentLang);
           window.open(picker.href,'_blank','noopener');
         });
         practiceButton.classList.add('lesson-practice-action');
       }
       if(assessmentReady){
-        stage.querySelector('.lesson-panel-show .lesson-panel-copy p').textContent=practiceReady?'Choose a game.':'Try the lesson assessment.';
+        stage.querySelector('.lesson-panel-show .lesson-panel-copy p').textContent=originalPractice?'Choose a game.':'Try the lesson assessment.';
         const showButton=hubButton(stage,'show',HUB.games,'Show What You Know',()=>{
           stopOtherAudio();
-          const picker=new URL(practiceReady?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/',location.href);
-          if(!practiceReady){picker.searchParams.set('unit',unitNumber);picker.searchParams.set('lesson',lessonNumber);}
+          const picker=new URL(originalPractice?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/',location.href);
+          if(!originalPractice){picker.searchParams.set('unit',unitNumber);picker.searchParams.set('lesson',lessonNumber);}
           if(currentLang)picker.searchParams.set('lmnLang',currentLang);
           window.open(picker.href,'_blank','noopener');
         });

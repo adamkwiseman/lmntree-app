@@ -1,0 +1,157 @@
+{
+  "unit": 2,
+  "lesson": 3,
+  "scene": "Finding a desk and meeting Kyle and Amara",
+  "items": [
+    {
+      "id": "U2L03-SB01",
+      "alt": "Ahmed asks permission to sit.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20709.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "sit"
+        },
+        {
+          "text": "down?"
+        }
+      ],
+      "model": {
+        "text": "Can I sit down?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20709.mp3"
+      }
+    },
+    {
+      "id": "U2L03-SB02",
+      "alt": "Ahmed and Kyle shake hands.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20707.webp",
+      "pieces": [
+        {
+          "text": "Nice"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "meet"
+        },
+        {
+          "text": "you."
+        }
+      ],
+      "model": {
+        "text": "Nice to meet you.",
+        "audio": "/practice/sentence-builder/assets/20707.mp3"
+      }
+    },
+    {
+      "id": "U2L03-SB03",
+      "alt": "Amara gives a compliment about shoes.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20717.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "like"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "shoes."
+        }
+      ],
+      "model": {
+        "text": "I like your shoes.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20717.mp3"
+      }
+    },
+    {
+      "id": "U2L03-SB04",
+      "alt": "Kyle asks where Ahmed is from.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20718.webp",
+      "pieces": [
+        {
+          "text": "Where"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "from?"
+        }
+      ],
+      "model": {
+        "text": "Where are you from?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20718.mp3"
+      }
+    },
+    {
+      "id": "U2L03-SB05",
+      "alt": "Kyle asks which language Ahmed speaks.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20725.webp",
+      "pieces": [
+        {
+          "text": "What"
+        },
+        {
+          "text": "language"
+        },
+        {
+          "text": "do"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "speak?"
+        }
+      ],
+      "model": {
+        "text": "What language do you speak?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20725.mp3"
+      }
+    },
+    {
+      "id": "U2L03-SB06",
+      "alt": "Ahmed asks for help learning English.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20728.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "help"
+        },
+        {
+          "text": "me"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "English?"
+        }
+      ],
+      "model": {
+        "text": "Can you help me to learn English?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20728.mp3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "unit": 2,
+  "lesson": 9,
+  "scene": "Meeting the English teacher",
+  "items": [
+    {
+      "id": "U2L09-SB01",
+      "alt": "Ahmed is reassured at school.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/475.webp",
+      "pieces": [
+        {
+          "text": "Don’t"
+        },
+        {
+          "text": "worry."
+        }
+      ],
+      "model": {
+        "text": "Don’t worry.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/475.mp3"
+      }
+    },
+    {
+      "id": "U2L09-SB02",
+      "alt": "Mr. Glover invites Ahmed to come with him.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/484.webp",
+      "pieces": [
+        {
+          "text": "Come"
+        },
+        {
+          "text": "with"
+        },
+        {
+          "text": "me."
+        }
+      ],
+      "model": {
+        "text": "Come with me.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/484.mp3"
+      }
+    },
+    {
+      "id": "U2L09-SB03",
+      "alt": "Kyle is shown in the classroom.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/459.webp",
+      "pieces": [
+        {
+          "text": "Kyle"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "here."
+        }
+      ],
+      "model": {
+        "text": "Kyle is here.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/459.mp3"
+      }
+    },
+    {
+      "id": "U2L09-SB04",
+      "alt": "Ahmed is trying to find Kyle.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/456.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "looking"
+        },
+        {
+          "text": "for"
+        },
+        {
+          "text": "Kyle."
+        }
+      ],
+      "model": {
+        "text": "I’m looking for Kyle.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/456.mp3"
+      }
+    },
+    {
+      "id": "U2L09-SB05",
+      "alt": "Ahmed asks for a repetition.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/499.webp",
+      "pieces": [
+        {
+          "text": "Please"
+        },
+        {
+          "text": "say"
+        },
+        {
+          "text": "it"
+        },
+        {
+          "text": "again."
+        }
+      ],
+      "model": {
+        "text": "Please say it again.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/499.mp3"
+      }
+    },
+    {
+      "id": "U2L09-SB06",
+      "alt": "A teacher points out where the English room is.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/490.webp",
+      "pieces": [
+        {
+          "text": "I’ll"
+        },
+        {
+          "text": "show"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "English"
+        },
+        {
+          "text": "room."
+        }
+      ],
+      "model": {
+        "text": "I’ll show you the English room.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/490.mp3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "unit": 2,
+  "lesson": 12,
+  "scene": "Finding friends at recess",
+  "items": [
+    {
+      "id": "U2L12-SB01",
+      "alt": "A student is playing at recess.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/648.webp",
+      "pieces": [
+        {
+          "text": "She"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "playing.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/650.mp3"
+        }
+      ],
+      "model": {
+        "text": "She is playing.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/648.mp3"
+      }
+    },
+    {
+      "id": "U2L12-SB02",
+      "alt": "The bell signals a change at school.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/679.webp",
+      "pieces": [
+        {
+          "text": "The"
+        },
+        {
+          "text": "bell"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "ringing."
+        }
+      ],
+      "model": {
+        "text": "The bell is ringing.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/679.mp3"
+      }
+    },
+    {
+      "id": "U2L12-SB03",
+      "alt": "Ahmed thinks about his friends.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/660.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "miss"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "friends."
+        }
+      ],
+      "model": {
+        "text": "I miss my friends.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/660.mp3"
+      }
+    },
+    {
+      "id": "U2L12-SB04",
+      "alt": "Ahmed looks for his friends at recess.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/632.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "looking"
+        },
+        {
+          "text": "for"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "friends."
+        }
+      ],
+      "model": {
+        "text": "I’m looking for my friends.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/632.mp3"
+      }
+    },
+    {
+      "id": "U2L12-SB05",
+      "alt": "A student asks to join the game.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/673.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "play"
+        },
+        {
+          "text": "with"
+        },
+        {
+          "text": "you?"
+        }
+      ],
+      "model": {
+        "text": "Can I play with you?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/673.mp3"
+      }
+    },
+    {
+      "id": "U2L12-SB06",
+      "alt": "The students decide to play together.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/677.webp",
+      "pieces": [
+        {
+          "text": "Let’s"
+        },
+        {
+          "text": "play"
+        },
+        {
+          "text": "together."
+        }
+      ],
+      "model": {
+        "text": "Let’s play together.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/677.mp3"
+      }
+    }
+  ]
+}

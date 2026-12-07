@@ -1,0 +1,160 @@
+{
+  "unit": 1,
+  "lesson": 8,
+  "scene": "The new apartment and the table",
+  "items": [
+    {
+      "id": "U1L08-SB01",
+      "alt": "The apartment door needs to be opened.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10821.webp",
+      "pieces": [
+        {
+          "text": "Open"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "door."
+        }
+      ],
+      "model": {
+        "text": "Open the door.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10821.mp3"
+      }
+    },
+    {
+      "id": "U1L08-SB02",
+      "alt": "Look at the plates on the table.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10814.webp",
+      "pieces": [
+        {
+          "text": "How"
+        },
+        {
+          "text": "many"
+        },
+        {
+          "text": "plates?"
+        }
+      ],
+      "model": {
+        "text": "How many plates?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10814.mp3"
+      }
+    },
+    {
+      "id": "U1L08-SB03",
+      "alt": "A plate is placed on the table.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10822.webp",
+      "pieces": [
+        {
+          "text": "Put"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "plate"
+        },
+        {
+          "text": "on"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "table."
+        }
+      ],
+      "model": {
+        "text": "Put the plate on the table.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10822.mp3"
+      }
+    },
+    {
+      "id": "U1L08-SB04",
+      "alt": "Four forks are shown.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10824.webp",
+      "pieces": [
+        {
+          "text": "There"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "four"
+        },
+        {
+          "text": "forks."
+        }
+      ],
+      "model": {
+        "text": "There are four forks.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10824.mp3"
+      }
+    },
+    {
+      "id": "U1L08-SB05",
+      "alt": "Someone asks for a spoon.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10809.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "have"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "spoon,"
+        },
+        {
+          "text": "please?"
+        }
+      ],
+      "model": {
+        "text": "Can I have a spoon, please?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10825.mp3"
+      }
+    },
+    {
+      "id": "U1L08-SB06",
+      "alt": "A spoon is placed beside a plate.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10828.webp",
+      "pieces": [
+        {
+          "text": "Put"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "spoon"
+        },
+        {
+          "text": "next"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "plate."
+        }
+      ],
+      "model": {
+        "text": "Put a spoon next to the plate.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10828.mp3"
+      }
+    }
+  ]
+}

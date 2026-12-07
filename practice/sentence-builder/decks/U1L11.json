@@ -1,0 +1,184 @@
+{
+  "unit": 1,
+  "lesson": 11,
+  "scene": "Choosing School Supplies",
+  "items": [
+    {
+      "id": "U1L11-SB01",
+      "alt": "Yasmin chooses the pink item.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11121.webp",
+      "pieces": [
+        {
+          "text": "The"
+        },
+        {
+          "text": "pink"
+        },
+        {
+          "text": "one,"
+        },
+        {
+          "text": "please."
+        }
+      ],
+      "model": {
+        "text": "The pink one, please.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11121.mp3"
+      }
+    },
+    {
+      "id": "U1L11-SB02",
+      "alt": "The student needs a pencil and sharpener.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11124.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "need"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "pencil"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "sharpener."
+        }
+      ],
+      "model": {
+        "text": "I need a pencil and a sharpener.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11124.mp3"
+      }
+    },
+    {
+      "id": "U1L11-SB03",
+      "alt": "The shopper asks for markers.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11126.webp",
+      "pieces": [
+        {
+          "text": "Do"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "have"
+        },
+        {
+          "text": "any"
+        },
+        {
+          "text": "markers?"
+        }
+      ],
+      "model": {
+        "text": "Do you have any markers?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11126.mp3"
+      }
+    },
+    {
+      "id": "U1L11-SB04",
+      "alt": "The shopper asks to see a blue backpack.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11129.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "see"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "blue"
+        },
+        {
+          "text": "backpack,"
+        },
+        {
+          "text": "please?"
+        }
+      ],
+      "model": {
+        "text": "Can I see the blue backpack, please?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11129.mp3"
+      }
+    },
+    {
+      "id": "U1L11-SB05",
+      "alt": "The shopper needs an eraser and pencil case.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11109.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "need"
+        },
+        {
+          "text": "an"
+        },
+        {
+          "text": "eraser"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "pencil"
+        },
+        {
+          "text": "case."
+        }
+      ],
+      "model": {
+        "text": "I need an eraser and a pencil case.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11125.mp3"
+      }
+    },
+    {
+      "id": "U1L11-SB06",
+      "alt": "First choose a backpack, then find the supplies.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11132.webp",
+      "pieces": [
+        {
+          "text": "First"
+        },
+        {
+          "text": "choose"
+        },
+        {
+          "text": "a backpack."
+        },
+        {
+          "text": "Then"
+        },
+        {
+          "text": "find"
+        },
+        {
+          "text": "two school supplies."
+        }
+      ],
+      "model": {
+        "text": "First choose a backpack. Then find two school supplies.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11132.mp3"
+      }
+    }
+  ]
+}

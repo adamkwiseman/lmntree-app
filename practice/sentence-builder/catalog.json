@@ -1,0 +1,164 @@
+[
+  {
+    "unit": 1,
+    "lesson": 1,
+    "title": "We Sit Where?",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 2,
+    "title": "I, You, Mom, Together",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 3,
+    "title": "Meal service on the plane",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 4,
+    "title": "Asking to use the airplane washroom",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 5,
+    "title": "Arriving at the airport",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 6,
+    "title": "A welcome in the arrivals hall",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 7,
+    "title": "Looking at the city",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 8,
+    "title": "The new apartment and the table",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 9,
+    "title": "Dinner and clean-up",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 10,
+    "title": "Colours, beds and saying goodbye",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 11,
+    "title": "Choosing School Supplies",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 12,
+    "title": "Buying Groceries and Paying",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 13,
+    "title": "Getting Ready for Tomorrow",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 14,
+    "title": "Thinking About Home and Making Friends",
+    "existing": false
+  },
+  {
+    "unit": 1,
+    "lesson": 15,
+    "title": "Which School Door?",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 1,
+    "title": "Are You Ahmed?",
+    "existing": true
+  },
+  {
+    "unit": 2,
+    "lesson": 2,
+    "title": "Getting ready for class",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 3,
+    "title": "Finding a desk and meeting Kyle and Amara",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 4,
+    "title": "The school song",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 5,
+    "title": "Taking attendance",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 6,
+    "title": "Going to the office",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 7,
+    "title": "Finding the washroom",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 8,
+    "title": "Meeting the secretary and principal",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 9,
+    "title": "Meeting the English teacher",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 10,
+    "title": "Starting in the English room",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 11,
+    "title": "Counting and going out for break",
+    "existing": false
+  },
+  {
+    "unit": 2,
+    "lesson": 12,
+    "title": "Finding friends at recess",
+    "existing": false
+  }
+]

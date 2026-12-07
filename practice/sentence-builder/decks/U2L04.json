@@ -1,0 +1,115 @@
+{
+  "unit": 2,
+  "lesson": 4,
+  "scene": "The school song",
+  "items": [
+    {
+      "id": "U2L04-SB01",
+      "alt": "Ahmed gets up from his chair.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/156.webp",
+      "pieces": [
+        {
+          "text": "Stand"
+        },
+        {
+          "text": "up."
+        }
+      ],
+      "model": {
+        "text": "Stand up.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/157.mp3"
+      }
+    },
+    {
+      "id": "U2L04-SB02",
+      "alt": "Ahmed lowers himself into his chair.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/160.webp",
+      "pieces": [
+        {
+          "text": "Sit"
+        },
+        {
+          "text": "down."
+        }
+      ],
+      "model": {
+        "text": "Sit down.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/161.mp3"
+      }
+    },
+    {
+      "id": "U2L04-SB03",
+      "alt": "The class sings the school song together.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/170.webp",
+      "pieces": [
+        {
+          "text": "Sing"
+        },
+        {
+          "text": "together."
+        }
+      ],
+      "model": {
+        "text": "Sing together.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/170.mp3"
+      }
+    },
+    {
+      "id": "U2L04-SB04",
+      "alt": "Ahmed has an open book.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/185.webp",
+      "pieces": [
+        {
+          "text": "Read"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "book."
+        }
+      ],
+      "model": {
+        "text": "Read a book.",
+        "audio": "/practice/sentence-builder/assets/185.mp3"
+      }
+    },
+    {
+      "id": "U2L04-SB05",
+      "alt": "Kyle plays a piano.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/191.webp",
+      "pieces": [
+        {
+          "text": "Play"
+        },
+        {
+          "text": "music."
+        }
+      ],
+      "model": {
+        "text": "Play music.",
+        "audio": "/practice/sentence-builder/assets/191.mp3"
+      }
+    },
+    {
+      "id": "U2L04-SB06",
+      "alt": "A pencil draws shapes on a page.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/189.webp",
+      "pieces": [
+        {
+          "text": "Draw"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "picture."
+        }
+      ],
+      "model": {
+        "text": "Draw a picture.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/189.mp3"
+      }
+    }
+  ]
+}

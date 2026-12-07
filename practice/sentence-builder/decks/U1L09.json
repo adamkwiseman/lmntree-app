@@ -1,0 +1,157 @@
+{
+  "unit": 1,
+  "lesson": 9,
+  "scene": "Dinner and clean-up",
+  "items": [
+    {
+      "id": "U1L09-SB01",
+      "alt": "Rice and noodles are the two choices.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10917.webp",
+      "pieces": [
+        {
+          "text": "Rice",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10901.mp3"
+        },
+        {
+          "text": "or"
+        },
+        {
+          "text": "noodles?",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10902.mp3"
+        }
+      ],
+      "model": {
+        "text": "Rice or noodles?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10917.mp3"
+      }
+    },
+    {
+      "id": "U1L09-SB02",
+      "alt": "The family asks about how the meal tastes.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10918.webp",
+      "pieces": [
+        {
+          "text": "Do"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "like"
+        },
+        {
+          "text": "it?"
+        }
+      ],
+      "model": {
+        "text": "Do you like it?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10918.mp3"
+      }
+    },
+    {
+      "id": "U1L09-SB03",
+      "alt": "Ahmed is asked about using chopsticks.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10920.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "use"
+        },
+        {
+          "text": "chopsticks?"
+        }
+      ],
+      "model": {
+        "text": "Can you use chopsticks?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10920.mp3"
+      }
+    },
+    {
+      "id": "U1L09-SB04",
+      "alt": "Ahmed says he can use chopsticks.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10921.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "can"
+        },
+        {
+          "text": "use"
+        },
+        {
+          "text": "chopsticks."
+        }
+      ],
+      "model": {
+        "text": "I can use chopsticks.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10921.mp3"
+      }
+    },
+    {
+      "id": "U1L09-SB05",
+      "alt": "Something needs to go into the garbage.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10923.webp",
+      "pieces": [
+        {
+          "text": "Put"
+        },
+        {
+          "text": "it"
+        },
+        {
+          "text": "in"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "garbage.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10908.mp3"
+        }
+      ],
+      "model": {
+        "text": "Put it in the garbage.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10923.mp3"
+      }
+    },
+    {
+      "id": "U1L09-SB06",
+      "alt": "The family eats before cleaning up.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10925.webp",
+      "pieces": [
+        {
+          "text": "First"
+        },
+        {
+          "text": "we"
+        },
+        {
+          "text": "eat;"
+        },
+        {
+          "text": "then"
+        },
+        {
+          "text": "we"
+        },
+        {
+          "text": "clean"
+        },
+        {
+          "text": "up."
+        }
+      ],
+      "model": {
+        "text": "First we eat; then we clean up.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10925.mp3"
+      }
+    }
+  ]
+}

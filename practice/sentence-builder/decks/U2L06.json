@@ -1,0 +1,150 @@
+{
+  "unit": 2,
+  "lesson": 6,
+  "scene": "Going to the office",
+  "items": [
+    {
+      "id": "U2L06-SB01",
+      "alt": "The students walk together in the hallway.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/280.webp",
+      "pieces": [
+        {
+          "text": "Go"
+        },
+        {
+          "text": "together.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/279.mp3"
+        }
+      ],
+      "model": {
+        "text": "Go together.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/280.mp3"
+      }
+    },
+    {
+      "id": "U2L06-SB02",
+      "alt": "Kyle leads Ahmed and Amara.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/320.webp",
+      "pieces": [
+        {
+          "text": "Follow"
+        },
+        {
+          "text": "me."
+        }
+      ],
+      "model": {
+        "text": "Follow me.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/320.mp3"
+      }
+    },
+    {
+      "id": "U2L06-SB03",
+      "alt": "Ahmed shows that he hasn’t understood.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/291.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "don’t"
+        },
+        {
+          "text": "understand."
+        }
+      ],
+      "model": {
+        "text": "I don’t understand.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/291.mp3"
+      }
+    },
+    {
+      "id": "U2L06-SB04",
+      "alt": "Ahmed asks to hear the words one more time.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/294.webp",
+      "pieces": [
+        {
+          "text": "Please"
+        },
+        {
+          "text": "say"
+        },
+        {
+          "text": "it"
+        },
+        {
+          "text": "again.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/293.mp3"
+        }
+      ],
+      "model": {
+        "text": "Please say it again.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/294.mp3"
+      }
+    },
+    {
+      "id": "U2L06-SB05",
+      "alt": "Ahmed asks about the washroom.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/272.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "go"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "washroom?",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/270.mp3"
+        }
+      ],
+      "model": {
+        "text": "Can I go to the washroom?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/272.mp3"
+      }
+    },
+    {
+      "id": "U2L06-SB06",
+      "alt": "The students take a sheet of paper toward the office.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/309.webp",
+      "pieces": [
+        {
+          "text": "We’re"
+        },
+        {
+          "text": "taking"
+        },
+        {
+          "text": "this"
+        },
+        {
+          "text": "paper",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/302.mp3"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "office.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/275.mp3"
+        }
+      ],
+      "model": {
+        "text": "We’re taking this paper to the office.",
+        "audio": "/practice/sentence-builder/assets/309.mp3"
+      }
+    }
+  ]
+}

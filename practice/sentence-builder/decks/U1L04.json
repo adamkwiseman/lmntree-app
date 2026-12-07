@@ -1,0 +1,136 @@
+{
+  "unit": 1,
+  "lesson": 4,
+  "scene": "Asking to use the airplane washroom",
+  "items": [
+    {
+      "id": "U1L04-SB01",
+      "alt": "A person waits to use the airplane washroom.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10425.webp",
+      "pieces": [
+        {
+          "text": "Please"
+        },
+        {
+          "text": "wait."
+        }
+      ],
+      "model": {
+        "text": "Please wait.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10425.mp3"
+      }
+    },
+    {
+      "id": "U1L04-SB02",
+      "alt": "Hands are washed at the small airplane sink.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10417.webp",
+      "pieces": [
+        {
+          "text": "Wash"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "hands."
+        }
+      ],
+      "model": {
+        "text": "Wash your hands.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10417.mp3"
+      }
+    },
+    {
+      "id": "U1L04-SB03",
+      "alt": "The washroom is toward the back of the airplane.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10424.webp",
+      "pieces": [
+        {
+          "text": "It’s"
+        },
+        {
+          "text": "at"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "back."
+        }
+      ],
+      "model": {
+        "text": "It’s at the back.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10424.mp3"
+      }
+    },
+    {
+      "id": "U1L04-SB04",
+      "alt": "Ahmed gets permission to leave his seat.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10413.webp",
+      "pieces": [
+        {
+          "text": "Yes,"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "can."
+        }
+      ],
+      "model": {
+        "text": "Yes, you can.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10413.mp3"
+      }
+    },
+    {
+      "id": "U1L04-SB05",
+      "alt": "Ahmed needs to locate the washroom.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10424.webp",
+      "pieces": [
+        {
+          "text": "Where’s"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "washroom?"
+        }
+      ],
+      "model": {
+        "text": "Where’s the washroom?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10423.mp3"
+      }
+    },
+    {
+      "id": "U1L04-SB06",
+      "alt": "Ahmed asks for permission to go to the washroom.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10413.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "go"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "washroom?"
+        }
+      ],
+      "model": {
+        "text": "Can I go to the washroom?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10415.mp3"
+      }
+    }
+  ]
+}

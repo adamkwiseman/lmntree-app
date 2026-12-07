@@ -1,0 +1,133 @@
+{
+  "unit": 2,
+  "lesson": 5,
+  "scene": "Taking attendance",
+  "items": [
+    {
+      "id": "U2L05-SB01",
+      "alt": "Ms. Jackson gestures for the class to listen.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/207.webp",
+      "pieces": [
+        {
+          "text": "Listen,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/206.mp3"
+        },
+        {
+          "text": "please."
+        }
+      ],
+      "model": {
+        "text": "Listen, please.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/207.mp3"
+      }
+    },
+    {
+      "id": "U2L05-SB02",
+      "alt": "A walking arrow points back toward the teacher.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/255.webp",
+      "pieces": [
+        {
+          "text": "Come",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
+        },
+        {
+          "text": "back."
+        }
+      ],
+      "model": {
+        "text": "Come back.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/255.mp3"
+      }
+    },
+    {
+      "id": "U2L05-SB03",
+      "alt": "Ms. Jackson holds out a sheet of paper.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/229.webp",
+      "pieces": [
+        {
+          "text": "Take"
+        },
+        {
+          "text": "this"
+        },
+        {
+          "text": "paper.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/226.mp3"
+        }
+      ],
+      "model": {
+        "text": "Take this paper.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/229.mp3"
+      }
+    },
+    {
+      "id": "U2L05-SB04",
+      "alt": "Ahmed responds to the attendance call.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/218.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "here,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
+        },
+        {
+          "text": "Ms."
+        },
+        {
+          "text": "Jackson."
+        }
+      ],
+      "model": {
+        "text": "I’m here, Ms. Jackson.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/218.mp3"
+      }
+    },
+    {
+      "id": "U2L05-SB05",
+      "alt": "The teacher shows a washroom in her speech bubble.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/251.webp",
+      "pieces": [
+        {
+          "text": "Show",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/244.mp3"
+        },
+        {
+          "text": "him"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "washroom.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/247.mp3"
+        }
+      ],
+      "model": {
+        "text": "Show him the washroom.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/251.mp3"
+      }
+    },
+    {
+      "id": "U2L05-SB06",
+      "alt": "Ahmed shows he understands the teacher.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/260.webp",
+      "pieces": [
+        {
+          "text": "Yes,"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "understand."
+        }
+      ],
+      "model": {
+        "text": "Yes, I understand.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/260.mp3"
+      }
+    }
+  ]
+}

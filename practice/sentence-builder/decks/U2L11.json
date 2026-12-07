@@ -1,0 +1,137 @@
+{
+  "unit": 2,
+  "lesson": 11,
+  "scene": "Counting and going out for break",
+  "items": [
+    {
+      "id": "U2L11-SB01",
+      "alt": "A student heads outside for break.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/614.webp",
+      "pieces": [
+        {
+          "text": "Go"
+        },
+        {
+          "text": "outside."
+        }
+      ],
+      "model": {
+        "text": "Go outside.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/614.mp3"
+      }
+    },
+    {
+      "id": "U2L11-SB02",
+      "alt": "A student heads back into the school.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/625.webp",
+      "pieces": [
+        {
+          "text": "Come"
+        },
+        {
+          "text": "back"
+        },
+        {
+          "text": "inside."
+        }
+      ],
+      "model": {
+        "text": "Come back inside.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/625.mp3"
+      }
+    },
+    {
+      "id": "U2L11-SB03",
+      "alt": "The picture shows objects that can be counted.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/599.webp",
+      "pieces": [
+        {
+          "text": "How"
+        },
+        {
+          "text": "many?"
+        }
+      ],
+      "model": {
+        "text": "How many?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/599.mp3"
+      }
+    },
+    {
+      "id": "U2L11-SB04",
+      "alt": "A teacher gives spoken counting practice.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/594.webp",
+      "pieces": [
+        {
+          "text": "Repeat",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/606.mp3"
+        },
+        {
+          "text": "after"
+        },
+        {
+          "text": "me."
+        }
+      ],
+      "model": {
+        "text": "Repeat after me.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/607.mp3"
+      }
+    },
+    {
+      "id": "U2L11-SB05",
+      "alt": "The two groups make five in all.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/605.webp",
+      "pieces": [
+        {
+          "text": "Two",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/574.mp3"
+        },
+        {
+          "text": "plus",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/601.mp3"
+        },
+        {
+          "text": "three",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/575.mp3"
+        },
+        {
+          "text": "equals",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/603.mp3"
+        },
+        {
+          "text": "five.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/577.mp3"
+        }
+      ],
+      "model": {
+        "text": "Two plus three equals five.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/605.mp3"
+      }
+    },
+    {
+      "id": "U2L11-SB06",
+      "alt": "The students have twenty minutes for break.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/621.webp",
+      "pieces": [
+        {
+          "text": "Play",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/619.mp3"
+        },
+        {
+          "text": "for"
+        },
+        {
+          "text": "twenty"
+        },
+        {
+          "text": "minutes."
+        }
+      ],
+      "model": {
+        "text": "Play for twenty minutes.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/621.mp3"
+      }
+    }
+  ]
+}

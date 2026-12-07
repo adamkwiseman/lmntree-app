@@ -1,0 +1,148 @@
+{
+  "unit": 1,
+  "lesson": 2,
+  "scene": "I, You, Mom, Together",
+  "items": [
+    {
+      "id": "U1L02-SB01",
+      "alt": "The family on the airplane, with the airport as the topic.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92001.webp",
+      "pieces": [
+        {
+          "text": "The"
+        },
+        {
+          "text": "airport."
+        }
+      ],
+      "model": {
+        "text": "The airport.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92001.mp3"
+      }
+    },
+    {
+      "id": "U1L02-SB02",
+      "alt": "The family sits together on the plane.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92006.webp",
+      "pieces": [
+        {
+          "text": "We"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "together."
+        }
+      ],
+      "model": {
+        "text": "We are together.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92006.mp3"
+      }
+    },
+    {
+      "id": "U1L02-SB03",
+      "alt": "Yasmin talks about her feelings.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92005.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "sad"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "nervous."
+        }
+      ],
+      "model": {
+        "text": "I’m sad and nervous.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92005.mp3"
+      }
+    },
+    {
+      "id": "U1L02-SB04",
+      "alt": "Ahmed looks down through the plane window.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92004.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "see"
+        },
+        {
+          "text": "our"
+        },
+        {
+          "text": "house!"
+        },
+        {
+          "text": "Look!"
+        }
+      ],
+      "model": {
+        "text": "I see our house! Look!",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92004.mp3"
+      }
+    },
+    {
+      "id": "U1L02-SB05",
+      "alt": "Ahmed notices that the plane is going up.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92003.webp",
+      "pieces": [
+        {
+          "text": "Look,"
+        },
+        {
+          "text": "Mom."
+        },
+        {
+          "text": "We’re"
+        },
+        {
+          "text": "going"
+        },
+        {
+          "text": "up!"
+        }
+      ],
+      "model": {
+        "text": "Look, Mom. We’re going up!",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92003.mp3"
+      }
+    },
+    {
+      "id": "U1L02-SB06",
+      "alt": "The flight attendant gives a safety instruction.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92002.webp",
+      "pieces": [
+        {
+          "text": "Please"
+        },
+        {
+          "text": "put"
+        },
+        {
+          "text": "on"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "seat"
+        },
+        {
+          "text": "belts."
+        }
+      ],
+      "model": {
+        "text": "Please put on your seat belts.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92002.mp3"
+      }
+    }
+  ]
+}

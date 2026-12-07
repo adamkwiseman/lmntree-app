@@ -1,0 +1,148 @@
+{
+  "unit": 1,
+  "lesson": 15,
+  "scene": "Which School Door?",
+  "items": [
+    {
+      "id": "U1L15-SB01",
+      "alt": "The family is getting ready for school.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11510.webp",
+      "pieces": [
+        {
+          "text": "Ready"
+        },
+        {
+          "text": "for"
+        },
+        {
+          "text": "school?"
+        }
+      ],
+      "model": {
+        "text": "Ready for school?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11510.mp3"
+      }
+    },
+    {
+      "id": "U1L15-SB02",
+      "alt": "The group is about to walk.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11512.webp",
+      "pieces": [
+        {
+          "text": "Let’s"
+        },
+        {
+          "text": "walk."
+        }
+      ],
+      "model": {
+        "text": "Let’s walk.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11512.mp3"
+      }
+    },
+    {
+      "id": "U1L15-SB03",
+      "alt": "Sarah asks Yasmin to wait here.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11514.webp",
+      "pieces": [
+        {
+          "text": "Please"
+        },
+        {
+          "text": "wait"
+        },
+        {
+          "text": "here."
+        }
+      ],
+      "model": {
+        "text": "Please wait here.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11514.mp3"
+      }
+    },
+    {
+      "id": "U1L15-SB04",
+      "alt": "An adult shows which school door to enter.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11513.webp",
+      "pieces": [
+        {
+          "text": "You"
+        },
+        {
+          "text": "go"
+        },
+        {
+          "text": "in"
+        },
+        {
+          "text": "this"
+        },
+        {
+          "text": "door."
+        }
+      ],
+      "model": {
+        "text": "You go in this door.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11513.mp3"
+      }
+    },
+    {
+      "id": "U1L15-SB05",
+      "alt": "A person asks where the school entrance is.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11520.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "show"
+        },
+        {
+          "text": "me"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "entrance?"
+        }
+      ],
+      "model": {
+        "text": "Can you show me the entrance?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11527.mp3"
+      }
+    },
+    {
+      "id": "U1L15-SB06",
+      "alt": "An adult offers to show the way.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11528.webp",
+      "pieces": [
+        {
+          "text": "Come"
+        },
+        {
+          "text": "with"
+        },
+        {
+          "text": "me."
+        },
+        {
+          "text": "I’ll"
+        },
+        {
+          "text": "show"
+        },
+        {
+          "text": "you."
+        }
+      ],
+      "model": {
+        "text": "Come with me. I’ll show you.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11528.mp3"
+      }
+    }
+  ]
+}

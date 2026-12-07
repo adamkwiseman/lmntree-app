@@ -1,0 +1,147 @@
+{
+  "unit": 1,
+  "lesson": 6,
+  "scene": "A welcome in the arrivals hall",
+  "items": [
+    {
+      "id": "U1L06-SB01",
+      "alt": "Ahmed introduces his mother to Sarah.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10616.webp",
+      "pieces": [
+        {
+          "text": "This"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "mother."
+        }
+      ],
+      "model": {
+        "text": "This is my mother.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10616.mp3"
+      }
+    },
+    {
+      "id": "U1L06-SB02",
+      "alt": "Ahmed says he is hungry.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10618.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "hungry.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10606.mp3"
+        }
+      ],
+      "model": {
+        "text": "I’m hungry.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10618.mp3"
+      }
+    },
+    {
+      "id": "U1L06-SB03",
+      "alt": "Ahmed needs to hear something one more time.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10624.webp",
+      "pieces": [
+        {
+          "text": "Please"
+        },
+        {
+          "text": "say"
+        },
+        {
+          "text": "it"
+        },
+        {
+          "text": "again."
+        }
+      ],
+      "model": {
+        "text": "Please say it again.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10624.mp3"
+      }
+    },
+    {
+      "id": "U1L06-SB04",
+      "alt": "Sarah leads the family toward the car.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10625.webp",
+      "pieces": [
+        {
+          "text": "Let’s"
+        },
+        {
+          "text": "go"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "car."
+        }
+      ],
+      "model": {
+        "text": "Let’s go to the car.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10625.mp3"
+      }
+    },
+    {
+      "id": "U1L06-SB05",
+      "alt": "Sarah asks about being tired after the flight.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10612.webp",
+      "pieces": [
+        {
+          "text": "Are"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "tired?",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10605.mp3"
+        }
+      ],
+      "model": {
+        "text": "Are you tired?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10620.mp3"
+      }
+    },
+    {
+      "id": "U1L06-SB06",
+      "alt": "Sarah welcomes the family before they go to the car.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10630.webp",
+      "pieces": [
+        {
+          "text": "First"
+        },
+        {
+          "text": "Sarah says"
+        },
+        {
+          "text": "welcome."
+        },
+        {
+          "text": "Then"
+        },
+        {
+          "text": "we go"
+        },
+        {
+          "text": "to the car."
+        }
+      ],
+      "model": {
+        "text": "First Sarah says welcome. Then we go to the car.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10630.mp3"
+      }
+    }
+  ]
+}

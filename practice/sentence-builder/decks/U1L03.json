@@ -1,0 +1,141 @@
+{
+  "unit": 1,
+  "lesson": 3,
+  "scene": "Meal service on the plane",
+  "items": [
+    {
+      "id": "U1L03-SB01",
+      "alt": "Ahmed chooses chicken during meal service.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10308.webp",
+      "pieces": [
+        {
+          "text": "Chicken,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10301.mp3"
+        },
+        {
+          "text": "please."
+        }
+      ],
+      "model": {
+        "text": "Chicken, please.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10308.mp3"
+      }
+    },
+    {
+      "id": "U1L03-SB02",
+      "alt": "Yasmin asks for a cookie.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10316.webp",
+      "pieces": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "cookie,"
+        },
+        {
+          "text": "please."
+        }
+      ],
+      "model": {
+        "text": "A cookie, please.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10316.mp3"
+      }
+    },
+    {
+      "id": "U1L03-SB03",
+      "alt": "A polite way to decline an offer.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10319.webp",
+      "pieces": [
+        {
+          "text": "No,"
+        },
+        {
+          "text": "thank"
+        },
+        {
+          "text": "you."
+        }
+      ],
+      "model": {
+        "text": "No, thank you.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10319.mp3"
+      }
+    },
+    {
+      "id": "U1L03-SB04",
+      "alt": "The attendant offers something to drink.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10314.webp",
+      "pieces": [
+        {
+          "text": "Something"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "drink?"
+        }
+      ],
+      "model": {
+        "text": "Something to drink?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10314.mp3"
+      }
+    },
+    {
+      "id": "U1L03-SB05",
+      "alt": "The attendant offers something to eat.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10308.webp",
+      "pieces": [
+        {
+          "text": "Something"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "eat?"
+        }
+      ],
+      "model": {
+        "text": "Something to eat?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10313.mp3"
+      }
+    },
+    {
+      "id": "U1L03-SB06",
+      "alt": "The family asks for two cups of water.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10330.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "we"
+        },
+        {
+          "text": "have"
+        },
+        {
+          "text": "two"
+        },
+        {
+          "text": "cups"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "water,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10303.mp3"
+        },
+        {
+          "text": "please?"
+        }
+      ],
+      "model": {
+        "text": "Can we have two cups of water, please?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10330.mp3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "unit": 1,
+  "lesson": 7,
+  "scene": "Looking at the city",
+  "items": [
+    {
+      "id": "U1L07-SB01",
+      "alt": "The family arrives at the apartment.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10726.webp",
+      "pieces": [
+        {
+          "text": "We’re"
+        },
+        {
+          "text": "here!"
+        }
+      ],
+      "model": {
+        "text": "We’re here!",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10726.mp3"
+      }
+    },
+    {
+      "id": "U1L07-SB02",
+      "alt": "The family sees the city through the car window.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10711.webp",
+      "pieces": [
+        {
+          "text": "Look"
+        },
+        {
+          "text": "at"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "city.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10701.mp3"
+        }
+      ],
+      "model": {
+        "text": "Look at the city.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10711.mp3"
+      }
+    },
+    {
+      "id": "U1L07-SB03",
+      "alt": "Ahmed spots a house on the drive.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10714.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "see"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "house."
+        }
+      ],
+      "model": {
+        "text": "I see a house.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10714.mp3"
+      }
+    },
+    {
+      "id": "U1L07-SB04",
+      "alt": "The colour is orange rather than red.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10721.webp",
+      "pieces": [
+        {
+          "text": "It’s"
+        },
+        {
+          "text": "orange,"
+        },
+        {
+          "text": "not"
+        },
+        {
+          "text": "red.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10704.mp3"
+        }
+      ],
+      "model": {
+        "text": "It’s orange, not red.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10721.mp3"
+      }
+    },
+    {
+      "id": "U1L07-SB05",
+      "alt": "Ahmed asks Sarah to point out the store.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10722.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "show"
+        },
+        {
+          "text": "me"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "store?",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10703.mp3"
+        }
+      ],
+      "model": {
+        "text": "Can you show me the store?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10722.mp3"
+      }
+    },
+    {
+      "id": "U1L07-SB06",
+      "alt": "The road comes before the house in the description.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/10725.webp",
+      "pieces": [
+        {
+          "text": "First"
+        },
+        {
+          "text": "I see"
+        },
+        {
+          "text": "a road;"
+        },
+        {
+          "text": "then"
+        },
+        {
+          "text": "I see"
+        },
+        {
+          "text": "a house."
+        }
+      ],
+      "model": {
+        "text": "First I see a road; then I see a house.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/10725.mp3"
+      }
+    }
+  ]
+}

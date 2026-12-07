@@ -1,0 +1,156 @@
+{
+  "unit": 1,
+  "lesson": 14,
+  "scene": "Thinking About Home and Making Friends",
+  "items": [
+    {
+      "id": "U1L14-SB01",
+      "alt": "Yasmin feels excited.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11420.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "excited."
+        }
+      ],
+      "model": {
+        "text": "I’m excited.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11420.mp3"
+      }
+    },
+    {
+      "id": "U1L14-SB02",
+      "alt": "Yasmin feels nervous.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11419.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "feel"
+        },
+        {
+          "text": "nervous.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11416.mp3"
+        }
+      ],
+      "model": {
+        "text": "I feel nervous.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11419.mp3"
+      }
+    },
+    {
+      "id": "U1L14-SB03",
+      "alt": "Ahmed or Yasmin thinks about home.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11410.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "think"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "home.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11401.mp3"
+        }
+      ],
+      "model": {
+        "text": "I think about home.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11410.mp3"
+      }
+    },
+    {
+      "id": "U1L14-SB04",
+      "alt": "The character thinks about friends.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11409.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "think"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "friends.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11402.mp3"
+        }
+      ],
+      "model": {
+        "text": "I think about my friends.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11409.mp3"
+      }
+    },
+    {
+      "id": "U1L14-SB05",
+      "alt": "The family talks about making new friends.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11412.webp",
+      "pieces": [
+        {
+          "text": "You"
+        },
+        {
+          "text": "can"
+        },
+        {
+          "text": "make"
+        },
+        {
+          "text": "new"
+        },
+        {
+          "text": "friends.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11402.mp3"
+        }
+      ],
+      "model": {
+        "text": "You can make new friends.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11412.mp3"
+      }
+    },
+    {
+      "id": "U1L14-SB06",
+      "alt": "Yasmin has two feelings about school.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11427.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "excited"
+        },
+        {
+          "text": "about school,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "nervous,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11416.mp3"
+        },
+        {
+          "text": "too."
+        }
+      ],
+      "model": {
+        "text": "I’m excited about school, but I’m nervous, too.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11427.mp3"
+      }
+    }
+  ]
+}

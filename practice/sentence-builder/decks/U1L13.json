@@ -1,0 +1,160 @@
+{
+  "unit": 1,
+  "lesson": 13,
+  "scene": "Getting Ready for Tomorrow",
+  "items": [
+    {
+      "id": "U1L13-SB01",
+      "alt": "The bedtime routine includes washing your face.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11312.webp",
+      "pieces": [
+        {
+          "text": "Wash"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "face."
+        }
+      ],
+      "model": {
+        "text": "Wash your face.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11312.mp3"
+      }
+    },
+    {
+      "id": "U1L13-SB02",
+      "alt": "The bedtime routine includes brushing teeth.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11313.webp",
+      "pieces": [
+        {
+          "text": "Brush"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "teeth.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11305.mp3"
+        }
+      ],
+      "model": {
+        "text": "Brush your teeth.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11313.mp3"
+      }
+    },
+    {
+      "id": "U1L13-SB03",
+      "alt": "Yasmin is ready to go to bed.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11322.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "ready"
+        },
+        {
+          "text": "for"
+        },
+        {
+          "text": "bed."
+        }
+      ],
+      "model": {
+        "text": "I’m ready for bed.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11322.mp3"
+      }
+    },
+    {
+      "id": "U1L13-SB04",
+      "alt": "The fruit needs to go into the fridge.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11318.webp",
+      "pieces": [
+        {
+          "text": "Put"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "fruit",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11303.mp3"
+        },
+        {
+          "text": "in"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "fridge."
+        }
+      ],
+      "model": {
+        "text": "Put the fruit in the fridge.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11318.mp3"
+      }
+    },
+    {
+      "id": "U1L13-SB05",
+      "alt": "The fridge door needs to be shut.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11320.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "close"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "fridge,"
+        },
+        {
+          "text": "please?"
+        }
+      ],
+      "model": {
+        "text": "Can you close the fridge, please?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11320.mp3"
+      }
+    },
+    {
+      "id": "U1L13-SB06",
+      "alt": "Yasmin describes brushing her teeth before bed.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11331.webp",
+      "pieces": [
+        {
+          "text": "Before"
+        },
+        {
+          "text": "bed,"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "brush"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "teeth.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11305.mp3"
+        }
+      ],
+      "model": {
+        "text": "Before bed, I brush my teeth.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11331.mp3"
+      }
+    }
+  ]
+}

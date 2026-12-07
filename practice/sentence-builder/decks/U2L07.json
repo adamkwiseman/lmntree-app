@@ -1,0 +1,138 @@
+{
+  "unit": 2,
+  "lesson": 7,
+  "scene": "Finding the washroom",
+  "items": [
+    {
+      "id": "U2L07-SB01",
+      "alt": "A person is directed into the washroom.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/354.webp",
+      "pieces": [
+        {
+          "text": "Go"
+        },
+        {
+          "text": "in."
+        }
+      ],
+      "model": {
+        "text": "Go in.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/354.mp3"
+      }
+    },
+    {
+      "id": "U2L07-SB02",
+      "alt": "Hands are washed at a sink.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/368.webp",
+      "pieces": [
+        {
+          "text": "Wash"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "hands.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/366.mp3"
+        }
+      ],
+      "model": {
+        "text": "Wash your hands.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/368.mp3"
+      }
+    },
+    {
+      "id": "U2L07-SB03",
+      "alt": "A student dries their hands.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/370.webp",
+      "pieces": [
+        {
+          "text": "Dry"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "hands.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/366.mp3"
+        }
+      ],
+      "model": {
+        "text": "Dry your hands.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/370.mp3"
+      }
+    },
+    {
+      "id": "U2L07-SB04",
+      "alt": "Ahmed is shown the school washroom.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/347.webp",
+      "pieces": [
+        {
+          "text": "The"
+        },
+        {
+          "text": "washroom"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "here."
+        }
+      ],
+      "model": {
+        "text": "The washroom is here.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/347.mp3"
+      }
+    },
+    {
+      "id": "U2L07-SB05",
+      "alt": "A student asks whether they can enter.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/356.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "go"
+        },
+        {
+          "text": "in?"
+        }
+      ],
+      "model": {
+        "text": "Can I go in?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/356.mp3"
+      }
+    },
+    {
+      "id": "U2L07-SB06",
+      "alt": "The student is asked to return to the classroom.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/391.webp",
+      "pieces": [
+        {
+          "text": "Please"
+        },
+        {
+          "text": "come"
+        },
+        {
+          "text": "back"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "class."
+        }
+      ],
+      "model": {
+        "text": "Please come back to class.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/391.mp3"
+      }
+    }
+  ]
+}

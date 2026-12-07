@@ -1,0 +1,158 @@
+{
+  "unit": 1,
+  "lesson": 12,
+  "scene": "Buying Groceries and Paying",
+  "items": [
+    {
+      "id": "U1L12-SB01",
+      "alt": "The shopper wants fruit.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11212.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "fruit."
+        }
+      ],
+      "model": {
+        "text": "I want fruit.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11212.mp3"
+      }
+    },
+    {
+      "id": "U1L12-SB02",
+      "alt": "Count the apples shown.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11220.webp",
+      "pieces": [
+        {
+          "text": "How"
+        },
+        {
+          "text": "many"
+        },
+        {
+          "text": "apples?"
+        }
+      ],
+      "model": {
+        "text": "How many apples?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11220.mp3"
+      }
+    },
+    {
+      "id": "U1L12-SB03",
+      "alt": "The shopper asks what the bread costs.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11221.webp",
+      "pieces": [
+        {
+          "text": "How"
+        },
+        {
+          "text": "much"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "bread?",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11202.mp3"
+        }
+      ],
+      "model": {
+        "text": "How much is the bread?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11221.mp3"
+      }
+    },
+    {
+      "id": "U1L12-SB04",
+      "alt": "The apple goes into a grocery basket.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11227.webp",
+      "pieces": [
+        {
+          "text": "Put"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "apple"
+        },
+        {
+          "text": "in"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "basket."
+        }
+      ],
+      "model": {
+        "text": "Put the apple in the basket.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11227.mp3"
+      }
+    },
+    {
+      "id": "U1L12-SB05",
+      "alt": "The shopper asks to pay by card.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11228.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "pay"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "card?"
+        }
+      ],
+      "model": {
+        "text": "Can I pay by card?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11228.mp3"
+      }
+    },
+    {
+      "id": "U1L12-SB06",
+      "alt": "The shopper asks for two bananas.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11224.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "have"
+        },
+        {
+          "text": "two"
+        },
+        {
+          "text": "bananas,"
+        },
+        {
+          "text": "please?"
+        }
+      ],
+      "model": {
+        "text": "Can I have two bananas, please?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11224.mp3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "unit": 2,
+  "lesson": 10,
+  "scene": "Starting in the English room",
+  "items": [
+    {
+      "id": "U2L10-SB01",
+      "alt": "Mr. Glover welcomes Ahmed into the English room.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/514.webp",
+      "pieces": [
+        {
+          "text": "Come"
+        },
+        {
+          "text": "in."
+        }
+      ],
+      "model": {
+        "text": "Come in.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/514.mp3"
+      }
+    },
+    {
+      "id": "U2L10-SB02",
+      "alt": "Ahmed says he is ready to begin.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/519.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "ready."
+        }
+      ],
+      "model": {
+        "text": "I’m ready.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/519.mp3"
+      }
+    },
+    {
+      "id": "U2L10-SB03",
+      "alt": "A pencil draws a line.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/537.webp",
+      "pieces": [
+        {
+          "text": "Draw"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "line.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/535.mp3"
+        }
+      ],
+      "model": {
+        "text": "Draw a line.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/537.mp3"
+      }
+    },
+    {
+      "id": "U2L10-SB04",
+      "alt": "A red ball is shown.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/555.webp",
+      "pieces": [
+        {
+          "text": "It’s"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "red"
+        },
+        {
+          "text": "ball."
+        }
+      ],
+      "model": {
+        "text": "It’s a red ball.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/555.mp3"
+      }
+    },
+    {
+      "id": "U2L10-SB05",
+      "alt": "Two people greet each other in the English room.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/524.webp",
+      "pieces": [
+        {
+          "text": "How"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "today?"
+        }
+      ],
+      "model": {
+        "text": "How are you today?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/524.mp3"
+      }
+    },
+    {
+      "id": "U2L10-SB06",
+      "alt": "A student speaks about drinking water.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/563.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "drink",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/562.mp3"
+        },
+        {
+          "text": "water,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/561.mp3"
+        },
+        {
+          "text": "please?"
+        }
+      ],
+      "model": {
+        "text": "Can I drink water, please?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/564.mp3"
+      }
+    }
+  ]
+}

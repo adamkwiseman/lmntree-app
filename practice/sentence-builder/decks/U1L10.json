@@ -1,0 +1,145 @@
+{
+  "unit": 1,
+  "lesson": 10,
+  "scene": "Colours, beds and saying goodbye",
+  "items": [
+    {
+      "id": "U1L10-SB01",
+      "alt": "Look at the red cup.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11026.webp",
+      "pieces": [
+        {
+          "text": "The"
+        },
+        {
+          "text": "cup"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "red."
+        }
+      ],
+      "model": {
+        "text": "The cup is red.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11026.mp3"
+      }
+    },
+    {
+      "id": "U1L10-SB02",
+      "alt": "The cup being pointed out is white.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11027.webp",
+      "pieces": [
+        {
+          "text": "This"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "white."
+        }
+      ],
+      "model": {
+        "text": "This one is white.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11027.mp3"
+      }
+    },
+    {
+      "id": "U1L10-SB03",
+      "alt": "The cup being pointed out is black.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11028.webp",
+      "pieces": [
+        {
+          "text": "This"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "black."
+        }
+      ],
+      "model": {
+        "text": "This one is black.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11028.mp3"
+      }
+    },
+    {
+      "id": "U1L10-SB04",
+      "alt": "The object shown is yellow.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11020.webp",
+      "pieces": [
+        {
+          "text": "It’s"
+        },
+        {
+          "text": "yellow."
+        }
+      ],
+      "model": {
+        "text": "It’s yellow.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11020.mp3"
+      }
+    },
+    {
+      "id": "U1L10-SB05",
+      "alt": "A brown item is chosen politely.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11036.webp",
+      "pieces": [
+        {
+          "text": "The"
+        },
+        {
+          "text": "brown"
+        },
+        {
+          "text": "one,"
+        },
+        {
+          "text": "please."
+        }
+      ],
+      "model": {
+        "text": "The brown one, please.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11036.mp3"
+      }
+    },
+    {
+      "id": "U1L10-SB06",
+      "alt": "The family needs meat and fruit for tomorrow.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/11034.webp",
+      "pieces": [
+        {
+          "text": "We"
+        },
+        {
+          "text": "need"
+        },
+        {
+          "text": "meat"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "fruit"
+        },
+        {
+          "text": "tomorrow."
+        }
+      ],
+      "model": {
+        "text": "We need meat and fruit tomorrow.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/11034.mp3"
+      }
+    }
+  ]
+}

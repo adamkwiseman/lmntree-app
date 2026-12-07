@@ -1,0 +1,130 @@
+{
+  "unit": 2,
+  "lesson": 8,
+  "scene": "Meeting the secretary and principal",
+  "items": [
+    {
+      "id": "U2L08-SB01",
+      "alt": "The principal invites the student into the office.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/425.webp",
+      "pieces": [
+        {
+          "text": "Come"
+        },
+        {
+          "text": "in."
+        }
+      ],
+      "model": {
+        "text": "Come in.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/425.mp3"
+      }
+    },
+    {
+      "id": "U2L08-SB02",
+      "alt": "Ahmed is introduced in the office.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/404.webp",
+      "pieces": [
+        {
+          "text": "This"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "Ahmed."
+        }
+      ],
+      "model": {
+        "text": "This is Ahmed.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/404.mp3"
+      }
+    },
+    {
+      "id": "U2L08-SB03",
+      "alt": "Ms. Lee introduces herself.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/426.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "Ms."
+        },
+        {
+          "text": "Lee."
+        }
+      ],
+      "model": {
+        "text": "I’m Ms. Lee.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/426.mp3"
+      }
+    },
+    {
+      "id": "U2L08-SB04",
+      "alt": "Ms. Lee tells Ahmed her role.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/428.webp",
+      "pieces": [
+        {
+          "text": "I’m"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "principal."
+        }
+      ],
+      "model": {
+        "text": "I’m the principal.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/428.mp3"
+      }
+    },
+    {
+      "id": "U2L08-SB05",
+      "alt": "Ahmed asks for help at the office.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/415.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "help"
+        },
+        {
+          "text": "me?"
+        }
+      ],
+      "model": {
+        "text": "Can you help me?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/415.mp3"
+      }
+    },
+    {
+      "id": "U2L08-SB06",
+      "alt": "An adult tells Ahmed that they can help.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/416.webp",
+      "pieces": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "can"
+        },
+        {
+          "text": "help"
+        },
+        {
+          "text": "you."
+        }
+      ],
+      "model": {
+        "text": "I can help you.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/416.mp3"
+      }
+    }
+  ]
+}

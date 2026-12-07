@@ -1,0 +1,155 @@
+{
+  "unit": 2,
+  "lesson": 2,
+  "scene": "Getting ready for class",
+  "items": [
+    {
+      "id": "U2L02-SB01",
+      "alt": "Ahmed unzips his backpack.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20612.webp",
+      "pieces": [
+        {
+          "text": "Open"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "backpack.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20603.mp3"
+        }
+      ],
+      "model": {
+        "text": "Open your backpack.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20612.mp3"
+      }
+    },
+    {
+      "id": "U2L02-SB02",
+      "alt": "Ahmed lifts his lunch container from his backpack.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20613.webp",
+      "pieces": [
+        {
+          "text": "Take"
+        },
+        {
+          "text": "out"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "lunch.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20606.mp3"
+        }
+      ],
+      "model": {
+        "text": "Take out your lunch.",
+        "audio": "/practice/sentence-builder/assets/20613.mp3"
+      }
+    },
+    {
+      "id": "U2L02-SB03",
+      "alt": "Lunch goes into the numbered bin.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20614.webp",
+      "pieces": [
+        {
+          "text": "Put"
+        },
+        {
+          "text": "it"
+        },
+        {
+          "text": "in"
+        },
+        {
+          "text": "here."
+        }
+      ],
+      "model": {
+        "text": "Put it in here.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20614.mp3"
+      }
+    },
+    {
+      "id": "U2L02-SB04",
+      "alt": "Ahmed puts on his school shoes.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20619.webp",
+      "pieces": [
+        {
+          "text": "Change"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "shoes."
+        }
+      ],
+      "model": {
+        "text": "Change your shoes.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20619.mp3"
+      }
+    },
+    {
+      "id": "U2L02-SB05",
+      "alt": "Ahmed lifts the backpack to the hallway hook.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20615.webp",
+      "pieces": [
+        {
+          "text": "Put"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "backpack",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20603.mp3"
+        },
+        {
+          "text": "on"
+        },
+        {
+          "text": "this"
+        },
+        {
+          "text": "hook.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20601.mp3"
+        }
+      ],
+      "model": {
+        "text": "Put your backpack on this hook.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20615.mp3"
+      }
+    },
+    {
+      "id": "U2L02-SB06",
+      "alt": "Ahmed asks if he can take his water bottle.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/20624.webp",
+      "pieces": [
+        {
+          "text": "Can"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "take"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "water"
+        },
+        {
+          "text": "bottle?"
+        }
+      ],
+      "model": {
+        "text": "Can I take my water bottle?",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/20624.mp3"
+      }
+    }
+  ]
+}

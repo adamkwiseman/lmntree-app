@@ -1,0 +1,137 @@
+{
+  "unit": 1,
+  "lesson": 1,
+  "scene": "We Sit Where?",
+  "items": [
+    {
+      "id": "U1L01-SB01",
+      "alt": "The flight attendant lifts a bag into the overhead bin.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91004.webp",
+      "pieces": [
+        {
+          "text": "Up"
+        },
+        {
+          "text": "here,"
+        },
+        {
+          "text": "please."
+        }
+      ],
+      "model": {
+        "text": "Up here, please.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91004.mp3"
+      }
+    },
+    {
+      "id": "U1L01-SB02",
+      "alt": "A polite response to help on the airplane.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91005.webp",
+      "pieces": [
+        {
+          "text": "Thank"
+        },
+        {
+          "text": "you."
+        }
+      ],
+      "model": {
+        "text": "Thank you.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91005.mp3"
+      }
+    },
+    {
+      "id": "U1L01-SB03",
+      "alt": "Ahmed’s juice on the airplane.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/38.webp",
+      "pieces": [
+        {
+          "text": "My"
+        },
+        {
+          "text": "juice."
+        }
+      ],
+      "model": {
+        "text": "My juice.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/38.mp3"
+      }
+    },
+    {
+      "id": "U1L01-SB04",
+      "alt": "Ahmed identifies his airplane seat.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91003.webp",
+      "pieces": [
+        {
+          "text": "This"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "my"
+        },
+        {
+          "text": "seat."
+        }
+      ],
+      "model": {
+        "text": "This is my seat.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91003.mp3"
+      }
+    },
+    {
+      "id": "U1L01-SB05",
+      "alt": "Ahmed shows Yasmin where she will sit.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91007.webp",
+      "pieces": [
+        {
+          "text": "That"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "your"
+        },
+        {
+          "text": "seat,"
+        },
+        {
+          "text": "Yasmin."
+        }
+      ],
+      "model": {
+        "text": "That is your seat, Yasmin.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91007.mp3"
+      }
+    },
+    {
+      "id": "U1L01-SB06",
+      "alt": "The flight attendant confirms the seat letter.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91002.webp",
+      "pieces": [
+        {
+          "text": "Yes."
+        },
+        {
+          "text": "Here."
+        },
+        {
+          "text": "This"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "K.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/19.mp3"
+        }
+      ],
+      "model": {
+        "text": "Yes. Here. This is K.",
+        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91002.mp3"
+      }
+    }
+  ]
+}
