@@ -9,16 +9,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11121.webp",
       "pieces": [
         {
-          "text": "The"
+          "text": "The",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "pink"
+          "text": "pink",
+          "audio": "/practice/sentence-builder/assets/tile-voice/pink.mp3"
         },
         {
-          "text": "one,"
+          "text": "one,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/573.mp3"
         },
         {
-          "text": "please."
+          "text": "please.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {
@@ -41,25 +45,32 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11124.webp",
       "pieces": [
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "need"
+          "text": "need",
+          "audio": "/practice/sentence-builder/assets/tile-voice/need.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "pencil"
+          "text": "pencil",
+          "audio": "/practice/sentence-builder/assets/tile-voice/pencil.mp3"
         },
         {
-          "text": "and"
+          "text": "and",
+          "audio": "/practice/sentence-builder/assets/tile-voice/and.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "sharpener."
+          "text": "sharpener.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/sharpener.mp3"
         }
       ],
       "model": {
@@ -82,19 +93,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11126.webp",
       "pieces": [
         {
-          "text": "Do"
+          "text": "Do",
+          "audio": "/practice/sentence-builder/assets/tile-voice/do.mp3"
         },
         {
-          "text": "you"
+          "text": "you",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "have"
+          "text": "have",
+          "audio": "/practice/sentence-builder/assets/tile-voice/have.mp3"
         },
         {
-          "text": "any"
+          "text": "any",
+          "audio": "/practice/sentence-builder/assets/tile-voice/any.mp3"
         },
         {
-          "text": "markers?"
+          "text": "markers?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/markers.mp3"
         }
       ],
       "model": {
@@ -117,25 +133,32 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11129.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "see"
+          "text": "see",
+          "audio": "/practice/sentence-builder/assets/tile-voice/see.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "blue"
+          "text": "blue",
+          "audio": "/practice/sentence-builder/assets/tile-voice/blue.mp3"
         },
         {
-          "text": "backpack,"
+          "text": "backpack,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20603.mp3"
         },
         {
-          "text": "please?"
+          "text": "please?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {
@@ -158,28 +181,36 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11109.webp",
       "pieces": [
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "need"
+          "text": "need",
+          "audio": "/practice/sentence-builder/assets/tile-voice/need.mp3"
         },
         {
-          "text": "an"
+          "text": "an",
+          "audio": "/practice/sentence-builder/assets/tile-voice/an.mp3"
         },
         {
-          "text": "eraser"
+          "text": "eraser",
+          "audio": "/practice/sentence-builder/assets/tile-voice/eraser.mp3"
         },
         {
-          "text": "and"
+          "text": "and",
+          "audio": "/practice/sentence-builder/assets/tile-voice/and.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "pencil"
+          "text": "pencil",
+          "audio": "/practice/sentence-builder/assets/tile-voice/pencil.mp3"
         },
         {
-          "text": "case."
+          "text": "case.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/case.mp3"
         }
       ],
       "model": {
@@ -202,22 +233,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11132.webp",
       "pieces": [
         {
-          "text": "First"
+          "text": "First",
+          "audio": "/practice/sentence-builder/assets/tile-voice/first.mp3"
         },
         {
-          "text": "choose"
+          "text": "choose",
+          "audio": "/practice/sentence-builder/assets/tile-voice/choose.mp3"
         },
         {
-          "text": "a backpack."
+          "text": "a backpack.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11107.mp3"
         },
         {
-          "text": "Then"
+          "text": "Then",
+          "audio": "/practice/sentence-builder/assets/tile-voice/then.mp3"
         },
         {
-          "text": "find"
+          "text": "find",
+          "audio": "/practice/sentence-builder/assets/tile-voice/find.mp3"
         },
         {
-          "text": "two school supplies."
+          "text": "two school supplies.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/two-school-supplies.mp3"
         }
       ],
       "model": {

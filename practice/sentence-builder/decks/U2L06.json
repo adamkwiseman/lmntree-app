@@ -9,7 +9,8 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/280.webp",
       "pieces": [
         {
-          "text": "Go"
+          "text": "Go",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
         },
         {
           "text": "together.",
@@ -27,10 +28,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/320.webp",
       "pieces": [
         {
-          "text": "Follow"
+          "text": "Follow",
+          "audio": "/practice/sentence-builder/assets/tile-voice/follow.mp3"
         },
         {
-          "text": "me."
+          "text": "me.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
         }
       ],
       "model": {
@@ -44,13 +47,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/291.webp",
       "pieces": [
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "don’t"
+          "text": "don’t",
+          "audio": "/practice/sentence-builder/assets/tile-voice/don-t.mp3"
         },
         {
-          "text": "understand."
+          "text": "understand.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/understand.mp3"
         }
       ],
       "model": {
@@ -64,13 +70,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/294.webp",
       "pieces": [
         {
-          "text": "Please"
+          "text": "Please",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         },
         {
-          "text": "say"
+          "text": "say",
+          "audio": "/practice/sentence-builder/assets/tile-voice/say.mp3"
         },
         {
-          "text": "it"
+          "text": "it",
+          "audio": "/practice/sentence-builder/assets/tile-voice/it.mp3"
         },
         {
           "text": "again.",
@@ -88,19 +97,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/272.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "go"
+          "text": "go",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
         },
         {
-          "text": "to"
+          "text": "to",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
           "text": "washroom?",
@@ -118,23 +132,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/309.webp",
       "pieces": [
         {
-          "text": "We’re"
+          "text": "We’re",
+          "audio": "/practice/sentence-builder/assets/tile-voice/we-re.mp3"
         },
         {
-          "text": "taking"
+          "text": "taking",
+          "audio": "/practice/sentence-builder/assets/tile-voice/taking.mp3"
         },
         {
-          "text": "this"
+          "text": "this",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
         },
         {
           "text": "paper",
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/302.mp3"
         },
         {
-          "text": "to"
+          "text": "to",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
           "text": "office.",

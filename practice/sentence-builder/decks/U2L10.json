@@ -9,10 +9,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/514.webp",
       "pieces": [
         {
-          "text": "Come"
+          "text": "Come",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
         },
         {
-          "text": "in."
+          "text": "in.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
         }
       ],
       "model": {
@@ -26,10 +28,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/519.webp",
       "pieces": [
         {
-          "text": "I’m"
+          "text": "I’m",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
         },
         {
-          "text": "ready."
+          "text": "ready.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/ready.mp3"
         }
       ],
       "model": {
@@ -43,10 +47,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/537.webp",
       "pieces": [
         {
-          "text": "Draw"
+          "text": "Draw",
+          "audio": "/practice/sentence-builder/assets/tile-voice/draw.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
           "text": "line.",
@@ -64,16 +70,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/555.webp",
       "pieces": [
         {
-          "text": "It’s"
+          "text": "It’s",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-it-s.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "red"
+          "text": "red",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10704.mp3"
         },
         {
-          "text": "ball."
+          "text": "ball.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/ball.mp3"
         }
       ],
       "model": {
@@ -87,16 +97,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/524.webp",
       "pieces": [
         {
-          "text": "How"
+          "text": "How",
+          "audio": "/practice/sentence-builder/assets/tile-voice/how.mp3"
         },
         {
-          "text": "are"
+          "text": "are",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-are.mp3"
         },
         {
-          "text": "you"
+          "text": "you",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "today?"
+          "text": "today?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/today.mp3"
         }
       ],
       "model": {
@@ -110,10 +124,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/563.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
           "text": "drink",
@@ -124,7 +140,8 @@
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/561.mp3"
         },
         {
-          "text": "please?"
+          "text": "please?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {

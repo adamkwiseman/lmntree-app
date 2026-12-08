@@ -9,10 +9,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/614.webp",
       "pieces": [
         {
-          "text": "Go"
+          "text": "Go",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
         },
         {
-          "text": "outside."
+          "text": "outside.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/outside.mp3"
         }
       ],
       "model": {
@@ -26,13 +28,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/625.webp",
       "pieces": [
         {
-          "text": "Come"
+          "text": "Come",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
         },
         {
-          "text": "back"
+          "text": "back",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-back.mp3"
         },
         {
-          "text": "inside."
+          "text": "inside.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/inside.mp3"
         }
       ],
       "model": {
@@ -46,10 +51,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/599.webp",
       "pieces": [
         {
-          "text": "How"
+          "text": "How",
+          "audio": "/practice/sentence-builder/assets/tile-voice/how.mp3"
         },
         {
-          "text": "many?"
+          "text": "many?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/many.mp3"
         }
       ],
       "model": {
@@ -67,10 +74,12 @@
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/606.mp3"
         },
         {
-          "text": "after"
+          "text": "after",
+          "audio": "/practice/sentence-builder/assets/tile-voice/after.mp3"
         },
         {
-          "text": "me."
+          "text": "me.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
         }
       ],
       "model": {
@@ -127,13 +136,16 @@
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/619.mp3"
         },
         {
-          "text": "for"
+          "text": "for",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-for.mp3"
         },
         {
-          "text": "twenty"
+          "text": "twenty",
+          "audio": "/practice/sentence-builder/assets/tile-voice/twenty.mp3"
         },
         {
-          "text": "minutes."
+          "text": "minutes.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/minutes.mp3"
         }
       ],
       "model": {

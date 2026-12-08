@@ -9,10 +9,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/475.webp",
       "pieces": [
         {
-          "text": "Don’t"
+          "text": "Don’t",
+          "audio": "/practice/sentence-builder/assets/tile-voice/don-t.mp3"
         },
         {
-          "text": "worry."
+          "text": "worry.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/worry.mp3"
         }
       ],
       "model": {
@@ -26,13 +28,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/484.webp",
       "pieces": [
         {
-          "text": "Come"
+          "text": "Come",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
         },
         {
-          "text": "with"
+          "text": "with",
+          "audio": "/practice/sentence-builder/assets/tile-voice/with.mp3"
         },
         {
-          "text": "me."
+          "text": "me.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
         }
       ],
       "model": {
@@ -46,13 +51,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/459.webp",
       "pieces": [
         {
-          "text": "Kyle"
+          "text": "Kyle",
+          "audio": "/practice/sentence-builder/assets/tile-voice/kyle.mp3"
         },
         {
-          "text": "is"
+          "text": "is",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
         },
         {
-          "text": "here."
+          "text": "here.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
         }
       ],
       "model": {
@@ -66,16 +74,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/456.webp",
       "pieces": [
         {
-          "text": "I’m"
+          "text": "I’m",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
         },
         {
-          "text": "looking"
+          "text": "looking",
+          "audio": "/practice/sentence-builder/assets/tile-voice/looking.mp3"
         },
         {
-          "text": "for"
+          "text": "for",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-for.mp3"
         },
         {
-          "text": "Kyle."
+          "text": "Kyle.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/kyle.mp3"
         }
       ],
       "model": {
@@ -89,16 +101,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/499.webp",
       "pieces": [
         {
-          "text": "Please"
+          "text": "Please",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         },
         {
-          "text": "say"
+          "text": "say",
+          "audio": "/practice/sentence-builder/assets/tile-voice/say.mp3"
         },
         {
-          "text": "it"
+          "text": "it",
+          "audio": "/practice/sentence-builder/assets/tile-voice/it.mp3"
         },
         {
-          "text": "again."
+          "text": "again.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/293.mp3"
         }
       ],
       "model": {
@@ -112,22 +128,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/490.webp",
       "pieces": [
         {
-          "text": "I’ll"
+          "text": "I’ll",
+          "audio": "/practice/sentence-builder/assets/tile-voice/i-ll.mp3"
         },
         {
-          "text": "show"
+          "text": "show",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/244.mp3"
         },
         {
-          "text": "you"
+          "text": "you",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "English"
+          "text": "English",
+          "audio": "/practice/sentence-builder/assets/tile-voice/english.mp3"
         },
         {
-          "text": "room."
+          "text": "room.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/room.mp3"
         }
       ],
       "model": {

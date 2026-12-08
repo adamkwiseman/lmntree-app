@@ -9,16 +9,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11026.webp",
       "pieces": [
         {
-          "text": "The"
+          "text": "The",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "cup"
+          "text": "cup",
+          "audio": "/practice/sentence-builder/assets/tile-voice/cup.mp3"
         },
         {
-          "text": "is"
+          "text": "is",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
         },
         {
-          "text": "red."
+          "text": "red.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10704.mp3"
         }
       ],
       "model": {
@@ -41,16 +45,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11027.webp",
       "pieces": [
         {
-          "text": "This"
+          "text": "This",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
         },
         {
-          "text": "one"
+          "text": "one",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/573.mp3"
         },
         {
-          "text": "is"
+          "text": "is",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
         },
         {
-          "text": "white."
+          "text": "white.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/white.mp3"
         }
       ],
       "model": {
@@ -73,16 +81,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11028.webp",
       "pieces": [
         {
-          "text": "This"
+          "text": "This",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
         },
         {
-          "text": "one"
+          "text": "one",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/573.mp3"
         },
         {
-          "text": "is"
+          "text": "is",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
         },
         {
-          "text": "black."
+          "text": "black.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/black.mp3"
         }
       ],
       "model": {
@@ -105,10 +117,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11020.webp",
       "pieces": [
         {
-          "text": "It’s"
+          "text": "It’s",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-it-s.mp3"
         },
         {
-          "text": "yellow."
+          "text": "yellow.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/yellow.mp3"
         }
       ],
       "model": {
@@ -131,16 +145,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11036.webp",
       "pieces": [
         {
-          "text": "The"
+          "text": "The",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "brown"
+          "text": "brown",
+          "audio": "/practice/sentence-builder/assets/tile-voice/brown.mp3"
         },
         {
-          "text": "one,"
+          "text": "one,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/573.mp3"
         },
         {
-          "text": "please."
+          "text": "please.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {
@@ -163,22 +181,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11034.webp",
       "pieces": [
         {
-          "text": "We"
+          "text": "We",
+          "audio": "/practice/sentence-builder/assets/tile-voice/we.mp3"
         },
         {
-          "text": "need"
+          "text": "need",
+          "audio": "/practice/sentence-builder/assets/tile-voice/need.mp3"
         },
         {
-          "text": "meat"
+          "text": "meat",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10903.mp3"
         },
         {
-          "text": "and"
+          "text": "and",
+          "audio": "/practice/sentence-builder/assets/tile-voice/and.mp3"
         },
         {
-          "text": "fruit"
+          "text": "fruit",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11303.mp3"
         },
         {
-          "text": "tomorrow."
+          "text": "tomorrow.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/tomorrow.mp3"
         }
       ],
       "model": {

@@ -9,13 +9,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11212.webp",
       "pieces": [
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "want"
+          "text": "want",
+          "audio": "/practice/sentence-builder/assets/tile-voice/want.mp3"
         },
         {
-          "text": "fruit."
+          "text": "fruit.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11303.mp3"
         }
       ],
       "model": {
@@ -38,13 +41,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11220.webp",
       "pieces": [
         {
-          "text": "How"
+          "text": "How",
+          "audio": "/practice/sentence-builder/assets/tile-voice/how.mp3"
         },
         {
-          "text": "many"
+          "text": "many",
+          "audio": "/practice/sentence-builder/assets/tile-voice/many.mp3"
         },
         {
-          "text": "apples?"
+          "text": "apples?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/apples.mp3"
         }
       ],
       "model": {
@@ -67,16 +73,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11221.webp",
       "pieces": [
         {
-          "text": "How"
+          "text": "How",
+          "audio": "/practice/sentence-builder/assets/tile-voice/how.mp3"
         },
         {
-          "text": "much"
+          "text": "much",
+          "audio": "/practice/sentence-builder/assets/tile-voice/much.mp3"
         },
         {
-          "text": "is"
+          "text": "is",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
           "text": "bread?",
@@ -103,22 +113,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11227.webp",
       "pieces": [
         {
-          "text": "Put"
+          "text": "Put",
+          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "apple"
+          "text": "apple",
+          "audio": "/practice/sentence-builder/assets/tile-voice/apple.mp3"
         },
         {
-          "text": "in"
+          "text": "in",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "basket."
+          "text": "basket.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/basket.mp3"
         }
       ],
       "model": {
@@ -141,19 +157,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11228.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "pay"
+          "text": "pay",
+          "audio": "/practice/sentence-builder/assets/tile-voice/pay.mp3"
         },
         {
-          "text": "by"
+          "text": "by",
+          "audio": "/practice/sentence-builder/assets/tile-voice/by.mp3"
         },
         {
-          "text": "card?"
+          "text": "card?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/card.mp3"
         }
       ],
       "model": {
@@ -176,22 +197,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11224.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "have"
+          "text": "have",
+          "audio": "/practice/sentence-builder/assets/tile-voice/have.mp3"
         },
         {
-          "text": "two"
+          "text": "two",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/574.mp3"
         },
         {
-          "text": "bananas,"
+          "text": "bananas,",
+          "audio": "/practice/sentence-builder/assets/tile-voice/bananas.mp3"
         },
         {
-          "text": "please?"
+          "text": "please?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {

@@ -13,7 +13,8 @@
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/10901.mp3"
         },
         {
-          "text": "or"
+          "text": "or",
+          "audio": "/practice/sentence-builder/assets/tile-voice/or.mp3"
         },
         {
           "text": "noodles?",
@@ -40,16 +41,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10918.webp",
       "pieces": [
         {
-          "text": "Do"
+          "text": "Do",
+          "audio": "/practice/sentence-builder/assets/tile-voice/do.mp3"
         },
         {
-          "text": "you"
+          "text": "you",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "like"
+          "text": "like",
+          "audio": "/practice/sentence-builder/assets/tile-voice/like.mp3"
         },
         {
-          "text": "it?"
+          "text": "it?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/it.mp3"
         }
       ],
       "model": {
@@ -72,16 +77,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10920.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "you"
+          "text": "you",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "use"
+          "text": "use",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/363.mp3"
         },
         {
-          "text": "chopsticks?"
+          "text": "chopsticks?",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10812.mp3"
         }
       ],
       "model": {
@@ -104,16 +113,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10921.webp",
       "pieces": [
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "can"
+          "text": "can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "use"
+          "text": "use",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/363.mp3"
         },
         {
-          "text": "chopsticks."
+          "text": "chopsticks.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10812.mp3"
         }
       ],
       "model": {
@@ -136,16 +149,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10923.webp",
       "pieces": [
         {
-          "text": "Put"
+          "text": "Put",
+          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
         },
         {
-          "text": "it"
+          "text": "it",
+          "audio": "/practice/sentence-builder/assets/tile-voice/it.mp3"
         },
         {
-          "text": "in"
+          "text": "in",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
           "text": "garbage.",
@@ -172,25 +189,32 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10925.webp",
       "pieces": [
         {
-          "text": "First"
+          "text": "First",
+          "audio": "/practice/sentence-builder/assets/tile-voice/first.mp3"
         },
         {
-          "text": "we"
+          "text": "we",
+          "audio": "/practice/sentence-builder/assets/tile-voice/we.mp3"
         },
         {
-          "text": "eat;"
+          "text": "eat;",
+          "audio": "/practice/sentence-builder/assets/tile-voice/eat.mp3"
         },
         {
-          "text": "then"
+          "text": "then",
+          "audio": "/practice/sentence-builder/assets/tile-voice/then.mp3"
         },
         {
-          "text": "we"
+          "text": "we",
+          "audio": "/practice/sentence-builder/assets/tile-voice/we.mp3"
         },
         {
-          "text": "clean"
+          "text": "clean",
+          "audio": "/practice/sentence-builder/assets/tile-voice/clean.mp3"
         },
         {
-          "text": "up."
+          "text": "up.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-up.mp3"
         }
       ],
       "model": {

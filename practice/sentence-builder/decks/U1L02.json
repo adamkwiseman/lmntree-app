@@ -9,10 +9,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/92001.webp",
       "pieces": [
         {
-          "text": "The"
+          "text": "The",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "airport."
+          "text": "airport.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/airport.mp3"
         }
       ],
       "model": {
@@ -26,13 +28,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/92006.webp",
       "pieces": [
         {
-          "text": "We"
+          "text": "We",
+          "audio": "/practice/sentence-builder/assets/tile-voice/we.mp3"
         },
         {
-          "text": "are"
+          "text": "are",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-are.mp3"
         },
         {
-          "text": "together."
+          "text": "together.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/279.mp3"
         }
       ],
       "model": {
@@ -46,16 +51,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/92005.webp",
       "pieces": [
         {
-          "text": "I’m"
+          "text": "I’m",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
         },
         {
-          "text": "sad"
+          "text": "sad",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/661.mp3"
         },
         {
-          "text": "and"
+          "text": "and",
+          "audio": "/practice/sentence-builder/assets/tile-voice/and.mp3"
         },
         {
-          "text": "nervous."
+          "text": "nervous.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11416.mp3"
         }
       ],
       "model": {
@@ -69,19 +78,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/92004.webp",
       "pieces": [
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "see"
+          "text": "see",
+          "audio": "/practice/sentence-builder/assets/tile-voice/see.mp3"
         },
         {
-          "text": "our"
+          "text": "our",
+          "audio": "/practice/sentence-builder/assets/tile-voice/our.mp3"
         },
         {
-          "text": "house!"
+          "text": "house!",
+          "audio": "/practice/sentence-builder/assets/tile-voice/house.mp3"
         },
         {
-          "text": "Look!"
+          "text": "Look!",
+          "audio": "/practice/sentence-builder/assets/tile-voice/look.mp3"
         }
       ],
       "model": {
@@ -95,19 +109,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/92003.webp",
       "pieces": [
         {
-          "text": "Look,"
+          "text": "Look,",
+          "audio": "/practice/sentence-builder/assets/tile-voice/look.mp3"
         },
         {
-          "text": "Mom."
+          "text": "Mom.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/mom.mp3"
         },
         {
-          "text": "We’re"
+          "text": "We’re",
+          "audio": "/practice/sentence-builder/assets/tile-voice/we-re.mp3"
         },
         {
-          "text": "going"
+          "text": "going",
+          "audio": "/practice/sentence-builder/assets/tile-voice/going.mp3"
         },
         {
-          "text": "up!"
+          "text": "up!",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-up.mp3"
         }
       ],
       "model": {
@@ -121,22 +140,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/92002.webp",
       "pieces": [
         {
-          "text": "Please"
+          "text": "Please",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         },
         {
-          "text": "put"
+          "text": "put",
+          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
         },
         {
-          "text": "on"
+          "text": "on",
+          "audio": "/practice/sentence-builder/assets/tile-voice/on.mp3"
         },
         {
-          "text": "your"
+          "text": "your",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
         },
         {
-          "text": "seat"
+          "text": "seat",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/515.mp3"
         },
         {
-          "text": "belts."
+          "text": "belts.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/belts.mp3"
         }
       ],
       "model": {

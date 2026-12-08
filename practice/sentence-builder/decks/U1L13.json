@@ -9,13 +9,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11312.webp",
       "pieces": [
         {
-          "text": "Wash"
+          "text": "Wash",
+          "audio": "/practice/sentence-builder/assets/tile-voice/wash.mp3"
         },
         {
-          "text": "your"
+          "text": "your",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
         },
         {
-          "text": "face."
+          "text": "face.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/face.mp3"
         }
       ],
       "model": {
@@ -38,10 +41,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11313.webp",
       "pieces": [
         {
-          "text": "Brush"
+          "text": "Brush",
+          "audio": "/practice/sentence-builder/assets/tile-voice/brush.mp3"
         },
         {
-          "text": "your"
+          "text": "your",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
         },
         {
           "text": "teeth.",
@@ -68,16 +73,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11322.webp",
       "pieces": [
         {
-          "text": "I’m"
+          "text": "I’m",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
         },
         {
-          "text": "ready"
+          "text": "ready",
+          "audio": "/practice/sentence-builder/assets/tile-voice/ready.mp3"
         },
         {
-          "text": "for"
+          "text": "for",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-for.mp3"
         },
         {
-          "text": "bed."
+          "text": "bed.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11005.mp3"
         }
       ],
       "model": {
@@ -100,23 +109,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11318.webp",
       "pieces": [
         {
-          "text": "Put"
+          "text": "Put",
+          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
           "text": "fruit",
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/11303.mp3"
         },
         {
-          "text": "in"
+          "text": "in",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "fridge."
+          "text": "fridge.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/fridge.mp3"
         }
       ],
       "model": {
@@ -139,22 +153,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11320.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "you"
+          "text": "you",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "close"
+          "text": "close",
+          "audio": "/practice/sentence-builder/assets/tile-voice/close.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "fridge,"
+          "text": "fridge,",
+          "audio": "/practice/sentence-builder/assets/tile-voice/fridge.mp3"
         },
         {
-          "text": "please?"
+          "text": "please?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {
@@ -177,19 +197,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11331.webp",
       "pieces": [
         {
-          "text": "Before"
+          "text": "Before",
+          "audio": "/practice/sentence-builder/assets/tile-voice/before.mp3"
         },
         {
-          "text": "bed,"
+          "text": "bed,",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11005.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "brush"
+          "text": "brush",
+          "audio": "/practice/sentence-builder/assets/tile-voice/brush.mp3"
         },
         {
-          "text": "my"
+          "text": "my",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-my.mp3"
         },
         {
           "text": "teeth.",

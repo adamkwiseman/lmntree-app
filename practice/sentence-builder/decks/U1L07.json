@@ -9,10 +9,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10726.webp",
       "pieces": [
         {
-          "text": "We’re"
+          "text": "We’re",
+          "audio": "/practice/sentence-builder/assets/tile-voice/we-re.mp3"
         },
         {
-          "text": "here!"
+          "text": "here!",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
         }
       ],
       "model": {
@@ -35,13 +37,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10711.webp",
       "pieces": [
         {
-          "text": "Look"
+          "text": "Look",
+          "audio": "/practice/sentence-builder/assets/tile-voice/look.mp3"
         },
         {
-          "text": "at"
+          "text": "at",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-at.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
           "text": "city.",
@@ -68,16 +73,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10714.webp",
       "pieces": [
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "see"
+          "text": "see",
+          "audio": "/practice/sentence-builder/assets/tile-voice/see.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "house."
+          "text": "house.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/house.mp3"
         }
       ],
       "model": {
@@ -100,13 +109,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10721.webp",
       "pieces": [
         {
-          "text": "It’s"
+          "text": "It’s",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-it-s.mp3"
         },
         {
-          "text": "orange,"
+          "text": "orange,",
+          "audio": "/practice/sentence-builder/assets/tile-voice/orange.mp3"
         },
         {
-          "text": "not"
+          "text": "not",
+          "audio": "/practice/sentence-builder/assets/tile-voice/not.mp3"
         },
         {
           "text": "red.",
@@ -133,19 +145,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10722.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "you"
+          "text": "you",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "show"
+          "text": "show",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/244.mp3"
         },
         {
-          "text": "me"
+          "text": "me",
+          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
           "text": "store?",
@@ -172,22 +189,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10725.webp",
       "pieces": [
         {
-          "text": "First"
+          "text": "First",
+          "audio": "/practice/sentence-builder/assets/tile-voice/first.mp3"
         },
         {
-          "text": "I see"
+          "text": "I see",
+          "audio": "/practice/sentence-builder/assets/tile-voice/i-see.mp3"
         },
         {
-          "text": "a road;"
+          "text": "a road;",
+          "audio": "/practice/sentence-builder/assets/tile-voice/a-road.mp3"
         },
         {
-          "text": "then"
+          "text": "then",
+          "audio": "/practice/sentence-builder/assets/tile-voice/then.mp3"
         },
         {
-          "text": "I see"
+          "text": "I see",
+          "audio": "/practice/sentence-builder/assets/tile-voice/i-see.mp3"
         },
         {
-          "text": "a house."
+          "text": "a house.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/a-house.mp3"
         }
       ],
       "model": {

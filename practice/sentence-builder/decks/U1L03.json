@@ -13,7 +13,8 @@
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/10301.mp3"
         },
         {
-          "text": "please."
+          "text": "please.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {
@@ -36,13 +37,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10316.webp",
       "pieces": [
         {
-          "text": "A"
+          "text": "A",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "cookie,"
+          "text": "cookie,",
+          "audio": "/practice/sentence-builder/assets/tile-voice/cookie.mp3"
         },
         {
-          "text": "please."
+          "text": "please.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {
@@ -65,13 +69,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10319.webp",
       "pieces": [
         {
-          "text": "No,"
+          "text": "No,",
+          "audio": "/practice/sentence-builder/assets/tile-voice/no.mp3"
         },
         {
-          "text": "thank"
+          "text": "thank",
+          "audio": "/practice/sentence-builder/assets/tile-voice/thank.mp3"
         },
         {
-          "text": "you."
+          "text": "you.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         }
       ],
       "model": {
@@ -94,13 +101,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10314.webp",
       "pieces": [
         {
-          "text": "Something"
+          "text": "Something",
+          "audio": "/practice/sentence-builder/assets/tile-voice/something.mp3"
         },
         {
-          "text": "to"
+          "text": "to",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
         },
         {
-          "text": "drink?"
+          "text": "drink?",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/562.mp3"
         }
       ],
       "model": {
@@ -123,13 +133,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10308.webp",
       "pieces": [
         {
-          "text": "Something"
+          "text": "Something",
+          "audio": "/practice/sentence-builder/assets/tile-voice/something.mp3"
         },
         {
-          "text": "to"
+          "text": "to",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
         },
         {
-          "text": "eat?"
+          "text": "eat?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/eat.mp3"
         }
       ],
       "model": {
@@ -152,29 +165,36 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10330.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "we"
+          "text": "we",
+          "audio": "/practice/sentence-builder/assets/tile-voice/we.mp3"
         },
         {
-          "text": "have"
+          "text": "have",
+          "audio": "/practice/sentence-builder/assets/tile-voice/have.mp3"
         },
         {
-          "text": "two"
+          "text": "two",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/574.mp3"
         },
         {
-          "text": "cups"
+          "text": "cups",
+          "audio": "/practice/sentence-builder/assets/tile-voice/cups.mp3"
         },
         {
-          "text": "of"
+          "text": "of",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-of.mp3"
         },
         {
           "text": "water,",
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/10303.mp3"
         },
         {
-          "text": "please?"
+          "text": "please?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {

@@ -9,13 +9,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11510.webp",
       "pieces": [
         {
-          "text": "Ready"
+          "text": "Ready",
+          "audio": "/practice/sentence-builder/assets/tile-voice/ready.mp3"
         },
         {
-          "text": "for"
+          "text": "for",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-for.mp3"
         },
         {
-          "text": "school?"
+          "text": "school?",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/174.mp3"
         }
       ],
       "model": {
@@ -38,10 +41,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11512.webp",
       "pieces": [
         {
-          "text": "Let’s"
+          "text": "Let’s",
+          "audio": "/practice/sentence-builder/assets/tile-voice/let-s.mp3"
         },
         {
-          "text": "walk."
+          "text": "walk.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/walk.mp3"
         }
       ],
       "model": {
@@ -64,13 +69,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11514.webp",
       "pieces": [
         {
-          "text": "Please"
+          "text": "Please",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         },
         {
-          "text": "wait"
+          "text": "wait",
+          "audio": "/practice/sentence-builder/assets/tile-voice/wait.mp3"
         },
         {
-          "text": "here."
+          "text": "here.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
         }
       ],
       "model": {
@@ -93,19 +101,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11513.webp",
       "pieces": [
         {
-          "text": "You"
+          "text": "You",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "go"
+          "text": "go",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
         },
         {
-          "text": "in"
+          "text": "in",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
         },
         {
-          "text": "this"
+          "text": "this",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
         },
         {
-          "text": "door."
+          "text": "door.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-door.mp3"
         }
       ],
       "model": {
@@ -128,22 +141,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11520.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "you"
+          "text": "you",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         },
         {
-          "text": "show"
+          "text": "show",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/244.mp3"
         },
         {
-          "text": "me"
+          "text": "me",
+          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "entrance?"
+          "text": "entrance?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/entrance.mp3"
         }
       ],
       "model": {
@@ -166,22 +185,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/11528.webp",
       "pieces": [
         {
-          "text": "Come"
+          "text": "Come",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
         },
         {
-          "text": "with"
+          "text": "with",
+          "audio": "/practice/sentence-builder/assets/tile-voice/with.mp3"
         },
         {
-          "text": "me."
+          "text": "me.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
         },
         {
-          "text": "I’ll"
+          "text": "I’ll",
+          "audio": "/practice/sentence-builder/assets/tile-voice/i-ll.mp3"
         },
         {
-          "text": "show"
+          "text": "show",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/244.mp3"
         },
         {
-          "text": "you."
+          "text": "you.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
         }
       ],
       "model": {

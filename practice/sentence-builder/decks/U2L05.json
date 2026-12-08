@@ -13,7 +13,8 @@
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/206.mp3"
         },
         {
-          "text": "please."
+          "text": "please.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {
@@ -31,7 +32,8 @@
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
         },
         {
-          "text": "back."
+          "text": "back.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-back.mp3"
         }
       ],
       "model": {
@@ -45,10 +47,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/229.webp",
       "pieces": [
         {
-          "text": "Take"
+          "text": "Take",
+          "audio": "/practice/sentence-builder/assets/tile-voice/take.mp3"
         },
         {
-          "text": "this"
+          "text": "this",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
         },
         {
           "text": "paper.",
@@ -66,17 +70,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/218.webp",
       "pieces": [
         {
-          "text": "I’m"
+          "text": "I’m",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
         },
         {
           "text": "here,",
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
         },
         {
-          "text": "Ms."
+          "text": "Ms.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/ms.mp3"
         },
         {
-          "text": "Jackson."
+          "text": "Jackson.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/jackson.mp3"
         }
       ],
       "model": {
@@ -94,10 +101,12 @@
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/244.mp3"
         },
         {
-          "text": "him"
+          "text": "him",
+          "audio": "/practice/sentence-builder/assets/tile-voice/him.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
           "text": "washroom.",
@@ -115,13 +124,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/260.webp",
       "pieces": [
         {
-          "text": "Yes,"
+          "text": "Yes,",
+          "audio": "/practice/sentence-builder/assets/tile-voice/yes.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "understand."
+          "text": "understand.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/understand.mp3"
         }
       ],
       "model": {

@@ -9,10 +9,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/156.webp",
       "pieces": [
         {
-          "text": "Stand"
+          "text": "Stand",
+          "audio": "/practice/sentence-builder/assets/tile-voice/stand.mp3"
         },
         {
-          "text": "up."
+          "text": "up.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-up.mp3"
         }
       ],
       "model": {
@@ -26,10 +28,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/160.webp",
       "pieces": [
         {
-          "text": "Sit"
+          "text": "Sit",
+          "audio": "/practice/sentence-builder/assets/tile-voice/sit.mp3"
         },
         {
-          "text": "down."
+          "text": "down.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/down.mp3"
         }
       ],
       "model": {
@@ -43,10 +47,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/170.webp",
       "pieces": [
         {
-          "text": "Sing"
+          "text": "Sing",
+          "audio": "/practice/sentence-builder/assets/tile-voice/sing.mp3"
         },
         {
-          "text": "together."
+          "text": "together.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/279.mp3"
         }
       ],
       "model": {
@@ -60,13 +66,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/185.webp",
       "pieces": [
         {
-          "text": "Read"
+          "text": "Read",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/540.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "book."
+          "text": "book.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/book.mp3"
         }
       ],
       "model": {
@@ -80,10 +89,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/191.webp",
       "pieces": [
         {
-          "text": "Play"
+          "text": "Play",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/619.mp3"
         },
         {
-          "text": "music."
+          "text": "music.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/music.mp3"
         }
       ],
       "model": {
@@ -97,13 +108,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/189.webp",
       "pieces": [
         {
-          "text": "Draw"
+          "text": "Draw",
+          "audio": "/practice/sentence-builder/assets/tile-voice/draw.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "picture."
+          "text": "picture.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/picture.mp3"
         }
       ],
       "model": {

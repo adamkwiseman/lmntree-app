@@ -9,13 +9,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10821.webp",
       "pieces": [
         {
-          "text": "Open"
+          "text": "Open",
+          "audio": "/practice/sentence-builder/assets/tile-voice/open.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "door."
+          "text": "door.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-door.mp3"
         }
       ],
       "model": {
@@ -38,13 +41,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10814.webp",
       "pieces": [
         {
-          "text": "How"
+          "text": "How",
+          "audio": "/practice/sentence-builder/assets/tile-voice/how.mp3"
         },
         {
-          "text": "many"
+          "text": "many",
+          "audio": "/practice/sentence-builder/assets/tile-voice/many.mp3"
         },
         {
-          "text": "plates?"
+          "text": "plates?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/plates.mp3"
         }
       ],
       "model": {
@@ -67,22 +73,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10822.webp",
       "pieces": [
         {
-          "text": "Put"
+          "text": "Put",
+          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "plate"
+          "text": "plate",
+          "audio": "/practice/sentence-builder/assets/tile-voice/plate.mp3"
         },
         {
-          "text": "on"
+          "text": "on",
+          "audio": "/practice/sentence-builder/assets/tile-voice/on.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "table."
+          "text": "table.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/table.mp3"
         }
       ],
       "model": {
@@ -105,16 +117,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10824.webp",
       "pieces": [
         {
-          "text": "There"
+          "text": "There",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/343.mp3"
         },
         {
-          "text": "are"
+          "text": "are",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-are.mp3"
         },
         {
-          "text": "four"
+          "text": "four",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/576.mp3"
         },
         {
-          "text": "forks."
+          "text": "forks.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/forks.mp3"
         }
       ],
       "model": {
@@ -137,22 +153,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10809.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "have"
+          "text": "have",
+          "audio": "/practice/sentence-builder/assets/tile-voice/have.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "spoon,"
+          "text": "spoon,",
+          "audio": "/practice/sentence-builder/assets/tile-voice/spoon.mp3"
         },
         {
-          "text": "please?"
+          "text": "please?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
         }
       ],
       "model": {
@@ -175,25 +197,32 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/10828.webp",
       "pieces": [
         {
-          "text": "Put"
+          "text": "Put",
+          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
         },
         {
-          "text": "a"
+          "text": "a",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
         },
         {
-          "text": "spoon"
+          "text": "spoon",
+          "audio": "/practice/sentence-builder/assets/tile-voice/spoon.mp3"
         },
         {
-          "text": "next"
+          "text": "next",
+          "audio": "/practice/sentence-builder/assets/tile-voice/next.mp3"
         },
         {
-          "text": "to"
+          "text": "to",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
         },
         {
-          "text": "the"
+          "text": "the",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
         },
         {
-          "text": "plate."
+          "text": "plate.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/plate.mp3"
         }
       ],
       "model": {

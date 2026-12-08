@@ -391,8 +391,8 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       if(!node){stopBank();return;}
       const p=getPiece(Number(node.dataset.key));
       if(!p){stopBank();return;}
-      // Installed recordings already match their exact tile; use speech for uncovered words.
-      play(source(p.audio,"audio"),p.text,ok=>{
+      // Do not replace a recorded word with the device's synthesised voice.
+      play(source(p.audio,"audio"),"",ok=>{
         if(bankRead!==run)return;
         run.lit?.classList.remove("sb-word-speaking");run.lit=null;
         if(!ok){stopBank();tip.hidden=false;return;}

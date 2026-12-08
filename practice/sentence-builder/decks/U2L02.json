@@ -9,10 +9,12 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/20612.webp",
       "pieces": [
         {
-          "text": "Open"
+          "text": "Open",
+          "audio": "/practice/sentence-builder/assets/tile-voice/open.mp3"
         },
         {
-          "text": "your"
+          "text": "your",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
         },
         {
           "text": "backpack.",
@@ -30,13 +32,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/20613.webp",
       "pieces": [
         {
-          "text": "Take"
+          "text": "Take",
+          "audio": "/practice/sentence-builder/assets/tile-voice/take.mp3"
         },
         {
-          "text": "out"
+          "text": "out",
+          "audio": "/practice/sentence-builder/assets/tile-voice/out.mp3"
         },
         {
-          "text": "your"
+          "text": "your",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
         },
         {
           "text": "lunch.",
@@ -54,16 +59,20 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/20614.webp",
       "pieces": [
         {
-          "text": "Put"
+          "text": "Put",
+          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
         },
         {
-          "text": "it"
+          "text": "it",
+          "audio": "/practice/sentence-builder/assets/tile-voice/it.mp3"
         },
         {
-          "text": "in"
+          "text": "in",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
         },
         {
-          "text": "here."
+          "text": "here.",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
         }
       ],
       "model": {
@@ -77,13 +86,16 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/20619.webp",
       "pieces": [
         {
-          "text": "Change"
+          "text": "Change",
+          "audio": "/practice/sentence-builder/assets/tile-voice/change.mp3"
         },
         {
-          "text": "your"
+          "text": "your",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
         },
         {
-          "text": "shoes."
+          "text": "shoes.",
+          "audio": "/practice/sentence-builder/assets/tile-voice/shoes.mp3"
         }
       ],
       "model": {
@@ -97,20 +109,24 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/20615.webp",
       "pieces": [
         {
-          "text": "Put"
+          "text": "Put",
+          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
         },
         {
-          "text": "your"
+          "text": "your",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
         },
         {
           "text": "backpack",
           "audio": "/show-what-you-know/lesson-assessments/assets/audio/20603.mp3"
         },
         {
-          "text": "on"
+          "text": "on",
+          "audio": "/practice/sentence-builder/assets/tile-voice/on.mp3"
         },
         {
-          "text": "this"
+          "text": "this",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
         },
         {
           "text": "hook.",
@@ -128,22 +144,28 @@
       "image": "/show-what-you-know/lesson-assessments/assets/img/20624.webp",
       "pieces": [
         {
-          "text": "Can"
+          "text": "Can",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
         },
         {
-          "text": "I"
+          "text": "I",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
         },
         {
-          "text": "take"
+          "text": "take",
+          "audio": "/practice/sentence-builder/assets/tile-voice/take.mp3"
         },
         {
-          "text": "my"
+          "text": "my",
+          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-my.mp3"
         },
         {
-          "text": "water"
+          "text": "water",
+          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10303.mp3"
         },
         {
-          "text": "bottle?"
+          "text": "bottle?",
+          "audio": "/practice/sentence-builder/assets/tile-voice/bottle.mp3"
         }
       ],
       "model": {
