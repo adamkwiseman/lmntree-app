@@ -90,6 +90,10 @@
 
   #loginPanel button.link { background:none; border:none; color:#2f6fed; cursor:pointer; font:inherit; font-size:13px; margin-top:8px; }
 
+  #loginPanel {max-height:81vh;overflow:auto;}
+  #codeLoginForm button.go {background:#13684b;}
+  #loginPanel .code-divider {border:0;border-top:1px solid #dce3eb;margin:12px 0;}
+  @media(max-width:680px){#loginPanel{right:3%;width:min(310px,94%);}}
   #loginPanel .st { min-height:18px; margin-top:8px; font-size:13px; color:#c0392b; }
 
   #pointsBox { position:absolute; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:800; color:#2b3a52; pointer-events:none; font-size:2.4vw; }
@@ -269,7 +273,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
         <div id="loginForm">
 
-          <h3>Log in</h3><p class="hint">Try Ahmed / 1234</p>
+          <h3>LMN Demo / existing sign-in</h3><p class="hint">Try Ahmed / 1234</p>
 
           <input id="nameInput" type="text" placeholder="Your name" />
 
@@ -277,7 +281,14 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
           <button class="go" onclick="doLogin()">Enter</button>
 
-          <div class="st" id="loginStatus"></div>
+          <div class="st" id="loginStatus" role="status"></div>
+          <hr class="code-divider" />
+          <form id="codeLoginForm">
+            <h3>Student code</h3>
+            <input id="studentCodeInput" type="password" aria-label="Student code" placeholder="Enter your student code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required />
+            <button class="go" type="submit">Sign in with code</button>
+            <div class="st" id="codeLoginStatus" role="status"></div>
+          </form>
 
         </div>
 
@@ -786,10 +797,79 @@ ui('loading','');return api;
     const HUB={video:{left:1.1,top:7.3,width:51.7,height:52.4,n:'VIDEO'},listen:{left:53.8,top:33.7,width:45.3,height:18.2,n:'LISTEN & SPEAK'},read:{left:53.8,top:53.5,width:45.3,height:18.6,n:'READ & WRITE'},games:{left:53.8,top:74,width:45.3,height:18,n:'PRACTICE GAMES'}};
 
     let savingCompletion=false;
+    const codeSessionKey='lmn.code-signin.v1';
+    let codeSession='', codeSteps={}, codeLoginTicket=0;
+    function restoreStoredCode(){
+      try{return sessionStorage.getItem(codeSessionKey)||'';}catch{return '';}
+    }
+    function putStoredCode(token){
+      try{if(token)sessionStorage.setItem(codeSessionKey,token);else sessionStorage.removeItem(codeSessionKey);}catch{}
+    }
+    async function codeCall(action,proof,lesson=null,step=null){
+      if(!db)throw Error('network');
+      const {data,error}=await db.rpc('lmn_student_code_v1',{p_action:action,p_proof:proof,p_lesson:lesson,p_step:step});
+      if(error||!data||typeof data!=='object')throw Error('network');
+      if(data.error)throw Error(data.error);
+      return data;
+    }
+    function takeCodeSteps(data){
+      codeSteps=data.steps||{};
+      doneLessons=Object.keys(codeSteps).filter(id=>codeSteps[id].done);
+    }
+    async function openCodeSession(proof,restore=false){
+      const ticket=++codeLoginTicket;
+      const status=document.getElementById('codeLoginStatus');
+      const button=document.querySelector('#codeLoginForm button');
+      button.disabled=true;
+      if(!restore)status.textContent='Checking your code…';
+      try{
+        const data=await codeCall(restore?'state':'login',proof);
+        if(ticket!==codeLoginTicket||currentStudent)return;
+        codeSession=restore?proof:data.session;
+        if(!/^[a-f0-9]{64}$/.test(codeSession||''))throw Error('network');
+        putStoredCode(codeSession);
+        takeCodeSteps(data);
+        currentStudent={mode:'code',display_name:'Student'};
+        document.getElementById('studentCodeInput').value='';
+        document.getElementById('loginPanel').classList.add('hidden');
+        renderPicker();
+        if(lmnDeep)await openLinkedDestination();else if(!restore)toast('Pick a unit.');
+      }catch(error){
+        if(ticket!==codeLoginTicket)return;
+        if(restore){if(error.message==='expired')putStoredCode('');return;}
+        status.textContent=error.message==='invalid'?'That code did not match. Try again.':error.message==='busy'?'Please wait a minute and try again.':'Could not sign in. Try again.';
+      }finally{
+        if(ticket===codeLoginTicket)button.disabled=false;
+      }
+    }
+    document.getElementById('codeLoginForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      if(currentStudent)return;
+      const proof=document.getElementById('studentCodeInput').value;
+      if(proof)void openCodeSession(proof);
+    });
+    async function saveCodeStep(name){
+      const proof=codeSession,id=String(currentLesson.id);
+      try{
+        const data=await codeCall('finish',proof,Number(id),name);
+        if(proof!==codeSession)return false;
+        const already=doneLessons.includes(id);
+        takeCodeSteps(data);
+        renderUnit();
+        if(!already&&doneLessons.includes(id))toast('Lesson complete! ✓');
+        return true;
+      }catch(error){
+        if(proof!==codeSession)return false;
+        if(error.message==='expired'){void logout();openLoginPanel();}
+        toast('Could not save progress. Try this step again.');
+        return false;
+      }
+    }
 
     function activityKey(){return 'lmn.activities.v1.'+(LMN_PREVIEW?'preview':currentStudent?.id||'guest')+'.'+currentLesson.id;}
 
     function activities(){
+      if(currentStudent?.mode==='code')return codeSteps[String(currentLesson.id)]||{};
 
       if(!LMN_PREVIEW&&doneLessons.includes(String(currentLesson.id)))return {video:true,speak:true};
 
@@ -797,12 +877,13 @@ ui('loading','');return api;
 
     }
 
-    function setActivity(name){const value=activities();value[name]=true;try{localStorage.setItem(activityKey(),JSON.stringify(value));}catch{}}
+    function setActivity(name){if(currentStudent?.mode==='code')return saveCodeStep(name);const value=activities();value[name]=true;try{localStorage.setItem(activityKey(),JSON.stringify(value));}catch{}}
 
     async function saveLessonCompletion(){
 
       const status=activities(),lid=String(currentLesson.id);
 
+      if(currentStudent?.mode==='code')return;
       if((currentLesson.video_url&&!status.video)||!status.speak||LMN_PREVIEW||!currentStudent||!db||savingCompletion||doneLessons.includes(lid))return;
 
       savingCompletion=true;
@@ -844,7 +925,7 @@ ui('loading','');return api;
 
         const box=document.createElement('div');box.id='hubVideo';box.style.cssText=pxs(HUB.video);const video=document.createElement('video');video.src=currentLesson.video_url;video.poster=videoPoster(video.src);video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label','Main lesson video');
 
-        video.onplay=()=>stopOtherAudio(video);video.onended=async()=>{setActivity('video');await saveLessonCompletion();buildHub();};box.append(video);stage.append(box);
+        video.onplay=()=>stopOtherAudio(video);video.onended=async()=>{const lesson=currentLesson;if(await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();};box.append(video);stage.append(box);
 
       }else{const missing=document.createElement('div');missing.className='hub-no-video';missing.style.cssText=pxs(HUB.video);missing.textContent='Start with Listen & Speak';stage.append(missing);}
 
@@ -1070,15 +1151,20 @@ ui('loading','');return api;
 
       if(sIdx<currentCards.length-1){ sIdx++; showSlide(); }
 
-      else { markLessonComplete(); showCard("hubScreen"); buildHub(); }
+      else { void finishStudyAndReturn(); }
 
     }
 
+    async function finishStudyAndReturn(){
+      const lesson=currentLesson;
+      if(await markLessonComplete()===false||!lesson||currentLesson!==lesson)return;
+      showCard('hubScreen');buildHub();
+    }
     async function markLessonComplete(){
 
       if(!currentLesson)return;
 
-      setActivity('speak');
+      if(await setActivity('speak')===false)return false;
 
       await saveLessonCompletion();
 
@@ -1261,6 +1347,7 @@ function toggleTranslate(){
 
       if(!data||!data.length){ status.textContent="We couldn't find that name and PIN. Try again."; return; }
 
+      ++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.querySelector('#codeLoginForm button').disabled=false;
       currentStudent=data[0]; status.textContent="";
 
       await loadProgress(); renderPicker();
@@ -1274,13 +1361,16 @@ function toggleTranslate(){
 
     async function loadProgress(){ doneLessons=[]; const { data, error } = await db.from("progress").select("lesson_id").eq("student_id",currentStudent.id).eq("status","completed"); if(error){ console.error(error); return; } doneLessons=(data||[]).map(r=>String(r.lesson_id)); }
 
-    function logout(){ currentStudent=null; currentUnit=null; currentLesson=null; lessonsByNumber={}; doneLessons=[]; showCard("pickerScreen"); document.getElementById("nameInput").value=""; document.getElementById("pinInput").value=""; renderPicker(); document.getElementById("loginPanel").classList.add("hidden"); toast("Logged out"); }
+    async function logout(){ const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
+      if(proof)void codeCall('logout',proof).catch(()=>{});
+      currentStudent=null; currentUnit=null; currentLesson=null; lessonsByNumber={}; doneLessons=[]; showCard("pickerScreen"); document.getElementById("nameInput").value=""; document.getElementById("pinInput").value=""; renderPicker(); document.getElementById("loginPanel").classList.add("hidden"); toast("Logged out"); }
 
 
 
     async function finishLessonAndReturn(){
 
-      await markLessonComplete();
+      const lesson=currentLesson;
+      if(await markLessonComplete()===false||currentLesson!==lesson)return;
 
       if(LMN_PREVIEW){buildHub();showCard('hubScreen');}
 
@@ -1295,7 +1385,11 @@ function toggleTranslate(){
 
 
     renderPicker();
-    if(lmnDeep&&!LMN_PREVIEW)openLoginPanel();
+    if(!LMN_PREVIEW){
+      if(lmnDeep)openLoginPanel();
+      const saved=restoreStoredCode();
+      if(/^[a-f0-9]{64}$/.test(saved))void openCodeSession(saved,true);
+    }
 
     if(LMN_PREVIEW){
 
