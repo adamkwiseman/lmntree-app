@@ -1,11 +1,12 @@
 /* Shared by the original and lesson-based Sentence Builders. */
-window.sentenceBuilderVideoButton=function(doc,stopPracticeAudio,autoStart=false){
+window.sentenceBuilderVideoButton=function(doc,stopPracticeAudio){
   const el=(tag,cls,text)=>{const e=doc.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
-  const replay=el("button","sp-button sp-quiet sb-video-button");
+  const replay=el("button","sp-button sb-video-button");
   replay.type="button";replay.setAttribute("aria-haspopup","dialog");
   replay.setAttribute("aria-label","Watch the Sentence Builder video");
-  replay.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.2 16 12l-6 3.8z" fill="currentColor"/></svg><span>Watch demo</span>';
-  function open(intro){
+  replay.title="Watch the Sentence Builder video";
+  replay.innerHTML='<span aria-hidden="true">?</span>';
+  function open(){
     if(doc.querySelector(".sb-video-dialog"))return;
     const dialog=el("dialog","sb-video-dialog"),header=el("header","sb-video-header");
     const title=el("h2","","How to build a sentence");
@@ -34,7 +35,7 @@ window.sentenceBuilderVideoButton=function(doc,stopPracticeAudio,autoStart=false
     close.onclick=()=>{if(dialog.open&&typeof dialog.close==="function")dialog.close();else finish();};
     dialog.addEventListener("close",finish,{once:true});
     dialog.addEventListener("click",ev=>{if(ev.target===dialog)close.click();});
-    if(intro)video.addEventListener("ended",()=>close.click(),{once:true});
+    video.addEventListener("ended",()=>close.click(),{once:true});
     video.addEventListener("error",()=>{if(!disposed){failed.hidden=false;sound.hidden=true;}});
     video.addEventListener("volumechange",()=>{if(!video.muted&&!video.paused)sound.hidden=true;});
     sound.onclick=()=>{
@@ -47,12 +48,11 @@ window.sentenceBuilderVideoButton=function(doc,stopPracticeAudio,autoStart=false
     else {dialog.setAttribute("open","");dialog.addEventListener("keydown",ev=>{if(ev.key==="Escape")finish();});}
     close.focus({preventScroll:true});
     video.play().catch(err=>{
-      if(disposed||!dialog.open||!intro||err?.name!=="NotAllowedError")return;
+      if(disposed||!dialog.open||err?.name!=="NotAllowedError")return;
       video.muted=true;sound.hidden=false;
       video.play().catch(()=>{});
     });
   }
-  replay.addEventListener("click",()=>open(false));
-  if(autoStart)window.requestAnimationFrame(()=>{if(replay.isConnected)open(true);});
+  replay.addEventListener("click",open);
   return replay;
 };

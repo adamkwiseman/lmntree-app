@@ -73,8 +73,13 @@ body:has(.sb-modern),body:has(.sb-library){background:#d8eae6;color:#142d3f}
 .sb-nav a:focus-visible{outline:3px solid #1a5162;outline-offset:4px}
 
 /* The video takes two thirds of a wide screen, with a more usable width on phones. */
-.sb-modern .sb-video-button{display:inline-flex;align-items:center;gap:6px;min-height:44px}
-.sb-video-button svg{flex:none}
+.sb-modern .sp-button.sb-video-button{
+  display:inline-grid;place-items:center;flex:none;inline-size:60px;min-inline-size:60px;block-size:60px;
+  padding:0;border:2px solid #134c68;border-radius:50%;background:#20658c;color:white;
+  box-shadow:0 3px 0 #134c68;font:850 38px/1 system-ui,sans-serif;cursor:pointer
+}
+.sb-modern .sp-button.sb-video-button:hover{background:#174f70}
+.sb-modern .sp-button.sb-video-button:focus-visible{outline:3px solid #153a55;outline-offset:4px}
 .sb-video-dialog{width:min(67vw,1080px);max-width:calc(100% - 20px);max-height:calc(100dvh - 20px);background:#fffaf0;color:#152e40;border:1px solid #74978e;border-radius:20px;padding:clamp(10px,2vw,20px);box-shadow:0 16px 48px #082b2c50;font:16px/1.35 system-ui,sans-serif}
 .sb-video-dialog::backdrop{background:#102d36b8}
 .sb-video-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -83,7 +88,7 @@ body:has(.sb-modern),body:has(.sb-library){background:#d8eae6;color:#142d3f}
 .sb-video-close:focus-visible{outline:3px solid #0a6380;outline-offset:3px}
 .sb-demo-video{display:block;width:100%;aspect-ratio:16/9;max-height:67dvh;object-fit:contain;background:#13353d;border-radius:10px}
 .sb-video-error{color:#702d10}
-@media(max-width:720px){.sb-video-dialog{width:94vw;border-radius:14px}.sb-modern .sb-video-button{font-size:.75rem}}
+@media(max-width:720px){.sb-video-dialog{width:94vw;border-radius:14px}}
 
 /* Original LMN speech-tree mark, framed and faded in the page, not baked into the art. */
 body:has(.sb-modern){background:#fff2c9;isolation:isolate}

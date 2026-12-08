@@ -412,7 +412,6 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" focusable="false">'+marks[kind]+'</svg>';
     b.prepend(icon);if(label)b.setAttribute("aria-label",label);return b;
   }
-  let demoSeen=false,videoSeen=false;
   function buildDemo(){
     const group=el("div","sb-demo"), graphic=el("div","sb-demo-graphic");let end=null;
     graphic.setAttribute("role","img");graphic.setAttribute("aria-label","Example: move one word tile from the word bank into the sentence tray.");
@@ -420,7 +419,6 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     const replay=visualButton(button("Show me",run,"demo","quiet sb-demo-button"),"replay","Replay how to move a word");
     function run(){clearTimeout(end);graphic.hidden=false;graphic.classList.remove("sb-demo-playing");void graphic.offsetWidth;graphic.classList.add("sb-demo-playing");end=win.setTimeout(()=>{graphic.classList.remove("sb-demo-playing");graphic.hidden=true},2900);}
     graphic.hidden=true;group.append(replay,graphic);
-    if(!demoSeen){demoSeen=true;run();}
     return group;
   }
   function illustration(){
@@ -727,7 +725,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const hear=visualButton(button("Listen",()=>play(modelSrc(item),modelLine(item)),"hint-model","primary sb-listen"),"listen","Listen to the model sentence");
       picture.append(illustration(),hear);
       const controls=el("div","sb-prompt-tools");controls.append(buildDemo());
-      if(typeof win.sentenceBuilderVideoButton==="function"){controls.prepend(win.sentenceBuilderVideoButton(doc,silence,!videoSeen));videoSeen=true;}
+      if(typeof win.sentenceBuilderVideoButton==="function"){controls.prepend(win.sentenceBuilderVideoButton(doc,silence));}
       const directions=instructionClip("audio");
       if(directions&&!project?.instructions?.text&&!project?.instructions?.video){
         const row=el("div","sp-instruction-pair");row.append(howToButton(directions,"build-instructions","Hear build instructions"));instructionTranslate(project?.instructions?.buildTranscript,row);controls.append(row);
