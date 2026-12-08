@@ -5,6 +5,7 @@ const qp=new URLSearchParams(location.search);
 const params={unit:Number(qp.get('unit')),lesson:Number(qp.get('lesson'))};
 const qUnit=/^[12]$/.test(qp.get('unit')||'')&&/^\d{1,2}$/.test(qp.get('lesson')||'');
 const langConfig=window.NorthlineSiteTranslation;
+const spokenPilot=window.LmnSpokenPilot;
 const gameBase='../unit-2/lesson-1/orbit-cup/games/orbit.html?v=arrow-keys';
 const sections=['Listen and choose','Look and choose','English in context'];
 const directions=['Listen to the English. Choose the picture that matches.','Look at each picture. Choose the English that matches.','Listen or read. Choose the best answer for each situation.'];
@@ -40,10 +41,10 @@ function stopAudio(){audioTurn++;audio.pause();audio.removeAttribute('src');audi
 function set(page,focus=true){stopAudio();message.hidden=true;main.replaceChildren(page);if(focus)main.querySelector('h1,h2')?.focus({preventScroll:true});scrollTo(0,0);}
 function heading(n,txt){return h(n,{tabindex:-1},txt);}
 if(langConfig?.langs&&langConfig?.endpoint){
- for(const {code,label} of langConfig.langs)select.append(new Option(label,code));
+ for(const {code,label} of spokenPilot?.extend(langConfig.langs)||langConfig.langs)select.append(new Option(label,code));
  let stored='';try{stored=localStorage.getItem('lmnLang')||'';}catch{}
  const pref=qp.get('lmnLang')||stored;
- select.value=langConfig.langs.find(x=>x.code.toLowerCase()===pref.toLowerCase())?.code||'';
+ select.value=(spokenPilot?.extend(langConfig.langs)||langConfig.langs).find(x=>x.code.toLowerCase()===pref.toLowerCase())?.code||'';
  select.addEventListener('change',()=>{try{localStorage.setItem('lmnLang',select.value);}catch{}stopAudio();message.hidden=true;});
  document.querySelector('#langLabel').hidden=false;
 }
@@ -51,9 +52,18 @@ function translation(text){
  if(!langConfig?.endpoint)return null;
  return button('🌐 Translate prompt',async()=>{
   const lang=select.value;if(!lang){select.focus();return;}
-  stopAudio();const controller=new AbortController();currentAbort=controller;const t=setTimeout(()=>controller.abort(),8000);
+  stopAudio();const controller=new AbortController();currentAbort=controller;const t=setTimeout(()=>controller.abort(),spokenPilot?.use(lang)?17000:8000);
   message.textContent='Loading translation…';message.hidden=false;
   try{
+   if(spokenPilot?.use(lang)){
+     const result=await spokenPilot.resolve(text,lang);
+     if(currentAbort!==controller||controller.signal.aborted)return;
+     message.lang=spokenPilot.locale(lang);
+     message.dir='auto';
+     message.textContent=result.text?[result.text,result.notice].filter(Boolean).join(' · '):result.notice;
+     if(result.path){currentAbort=null;say(result.path,()=>{message.textContent=(result.text||'')+' · Audio could not play.';});}
+     return;
+   }
    async function call(action,value){
     const r=await fetch(langConfig.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,text:value,lang}),credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!r.ok)throw Error();return r.json();
    }

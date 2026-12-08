@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const data=window.NorthlineTranslations;
-const {langs,aliases,endpoint}=window.NorthlineSiteTranslation;
+const {langs:standardLanguages,aliases,endpoint}=window.NorthlineSiteTranslation;
+const spokenPilot=window.LmnSpokenPilot, langs=spokenPilot?.extend(standardLanguages)||standardLanguages;
 const normalized=x=>String(x||'').trim().toLowerCase().replaceAll('_','-');
 const toCode=input=>{
  const raw=normalized(input),alias=Object.hasOwn(aliases,raw)?aliases[raw]:raw;
@@ -53,6 +54,7 @@ async function request(action,text,lang,signal){
 async function resolve(key,code){
  const fixed=data[key]?.[code]||'', english=sourceText(key), pack=fixed?'translation-audio/'+code+'/'+key+'.mp3':'';
  if(!english||!code)return {path:'',text:'',notice:''};
+ if(spokenPilot?.use(code))return spokenPilot.resolve(english,code);
  if(navigator.onLine===false)return {path:pack,text:fixed,notice:pack?'':'Connect to the internet to hear this language.'};
  const id=code+':'+key;
  if(cache.has(id))return cache.get(id);

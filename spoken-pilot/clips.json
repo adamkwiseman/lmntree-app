@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "prompts": [
+    {
+      "id": "sb-build",
+      "english": "Tap a word to hear it. Drag the words to build your sentence. You can listen to what you've built at any time.",
+      "clips": {}
+    },
+    {
+      "id": "assessment-listen",
+      "english": "Listen to the English. Choose the picture that matches.",
+      "clips": {}
+    },
+    {
+      "id": "assessment-look",
+      "english": "Look at each picture. Choose the English that matches.",
+      "clips": {}
+    },
+    {
+      "id": "assessment-context",
+      "english": "Listen or read. Choose the best answer for each situation.",
+      "clips": {}
+    },
+    {
+      "id": "u2l02-q09",
+      "english": "Where is Ahmed’s backpack?",
+      "clips": {}
+    },
+    {
+      "id": "u2l02-q11",
+      "english": "Does Khaleed have a water bottle?",
+      "clips": {}
+    }
+  ]
+}
