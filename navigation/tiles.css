@@ -1,0 +1,18 @@
+/* Compact, consistent destinations. This strip takes space rather than covering play controls. */
+.lmn-nav{box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:4px max(8px,env(safe-area-inset-right)) 4px 8px;min-height:60px;background:#0b2036;color:#fff;border-bottom:1px solid #41627f;font:700 11px/1.12 system-ui,sans-serif}
+.lmn-nav[hidden]{display:none!important}
+.lmn-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:72px;min-height:50px;box-sizing:border-box;text-align:center;background:#173852;color:#fff;border:1px solid #58788d;border-radius:7px;text-decoration:none;overflow:hidden}
+.lmn-nav a img{display:block;width:66px;height:34px;object-fit:cover;border-radius:3px}
+.lmn-nav a span{padding:1px 2px 2px;white-space:nowrap}
+.lmn-nav a:hover{background:#255373;border-color:#ffdf85}
+.lmn-nav a:focus-visible{outline:3px solid #ffdf85;outline-offset:1px}
+html[data-lmn-shell] body:has(#lessonNav:not([hidden])) .screen.artfull {min-height:calc(100dvh - 60px)}
+html[data-lmn-shell] body:has(#lessonNav:not([hidden])) .stage{width:min(100vw,calc((100dvh - 60px) * 1.7778))}
+#activityScreen{height:calc(100dvh - 60px);min-height:0}
+#activityFrame{display:block;width:100%;height:100%;border:0;background:#102b4b}
+.lmn-embedded .sb-nav > a:first-child,.lmn-standalone .sb-nav > a:first-child,
+.lmn-embedded header > a.brand,.lmn-standalone header > a.brand,
+.lmn-embedded .cover-top > a[aria-label="LMN Tree home"],.lmn-standalone .cover-top > a[aria-label="LMN Tree home"]{display:none}
+@media(max-width:390px){.lmn-nav{gap:5px}.lmn-nav a{width:66px}.lmn-nav a img{width:60px}}
+/* The old Lessons text is part of the painted header, not a DOM label. */
+#hubStage::before{content:"";position:absolute;pointer-events:none;left:21.1%;top:0;width:17.4%;height:6.4%;background:linear-gradient(90deg,#0a2350,#0c2240 82%,#0c2240 94%,transparent)}
