@@ -318,6 +318,8 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script src="layout.js"></script>
+  <script src="spoken-pilot/provider-config.js?v=20261208a"></script>
+  <script src="spoken-pilot/widget.js?v=20261208-study"></script>
   <script src="u2-phone-crops.js"></script>
 
 <script>
@@ -1210,13 +1212,23 @@ function toggleTranslate(){
 
       const lang=document.getElementById('langSel').value,text=document.getElementById('transOut').textContent;
 
-      if(!lang||!text)return;
+      if(!lang||!text||curS()?.skip_translate)return;
 
       if(curAudio&&!curAudio.paused){stopOtherAudio();return;}
 
       stopOtherAudio();practicePlayer?.pause();const request=mediaRequest,revision=slideRevision;
 
       try{
+        // Study Cards keep their normal Google text translation. Only a tap on
+        // the speaker can request synthesized Somali audio for this fixed card.
+        const current=()=>request===mediaRequest&&revision===slideRevision&&lang===currentLang&&xlateShown;
+        if(lang==='so'){
+          const provider=window.LmnSpokenPilot;
+          const result=provider?.use('so')?await provider.resolve(curS().phrase,'so',{allowTextFallback:false}):null;
+          if(!current())return;
+          if(!result?.path){toast('Somali audio is unavailable. You can still read the translation.');return;}
+          curAudio=new Audio(result.path);await curAudio.play();return;
+        }
 
         const r=await fetch(FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'speak',text,lang})});
 

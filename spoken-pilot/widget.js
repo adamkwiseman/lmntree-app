@@ -30,7 +30,7 @@
     return loading;
   };
   const requests=new Map();
-  async function liveSomali(text){
+  async function liveSomali(text,allowTextFallback){
     try{
       const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(clean(text)));
       const id=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -47,6 +47,7 @@
       }
       return await requests.get(id);
     }catch{
+      if(!allowTextFallback)return {path:'',text:'',notice:'Ubax audio is unavailable.'};
       try{
         const f=await fetch('https://us-central1-eco-groove-475802-i4.cloudfunctions.net/lmn-translate',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500),body:JSON.stringify({action:'translate',text,lang:'so'})});
         const d=await f.json();
@@ -55,9 +56,9 @@
       return {path:'',text:'',notice:'Somali translation is temporarily unavailable.'};
     }
   }
-  async function resolve(text,language){
+  async function resolve(text,language,{allowTextFallback=true}={}){
     if(!use(language)||typeof text!=='string'||text.length>1000||!clean(text))return empty;
-    if(language==='so'&&live)return liveSomali(text);
+    if(language==='so'&&live)return liveSomali(text,allowTextFallback);
     try{
       const data=await manifest();
       if(data?.version!==1||!Array.isArray(data.prompts))return empty;
