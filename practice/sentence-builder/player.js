@@ -39,8 +39,11 @@ function mountSentencePlayer(root,project){
   const bg="";
   if(bg){const img=el("img","sp-bg");img.alt="";img.src=bg;img.setAttribute("aria-hidden","true");img.addEventListener("error",()=>img.remove(),{once:true});wrap.append(img);}
   const stage=el("div","sp-stage"), head=el("header","sp-header"), stepper=el("div","sp-steps"), page=el("section","sp-page"), live=el("p","sp-live"), footer=el("footer","sp-footer");
-  const title=el("h2","sp-title",project?.title||"Sentence Builder");
-  head.append(el("span","sp-kicker",project?.label||"LMN TREE / SENTENCE LAB"),title,stepper);live.setAttribute("role","status");live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
+  const title=el("h2","sp-title","Sentence Builder"),titleRow=el("div","sb-title-row");
+  const help=win.sentenceBuilderVideoButton?.(doc,()=>silence());
+  if(help)titleRow.append(help);
+  titleRow.append(title);
+  head.append(el("span","sp-kicker",project?.label||"LMN TREE / SENTENCE LAB"),titleRow,stepper);live.setAttribute("role","status");live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
   stage.append(head,page,live,footer);wrap.append(stage);root.replaceChildren(wrap);
 
   let phase="build",queue=[],item=null,bank=[],built=[],completed=new Set(),attempts=0,hint=-1;
@@ -69,15 +72,23 @@ function mountSentencePlayer(root,project){
   }
   function titleFor(text){const h=el("h3","sp-section-title",text);h.dataset.sp="section-title";h.tabIndex=-1;return h;}
 
-  let cueFinish=null;
-  function silence(){
+  let cueFinish=null,bankRead=null,bankObserver=null,bankTimer=null,bankAudio=null;
+  function stopBank(){
+    bankObserver?.disconnect();bankObserver=null;
+    clearTimeout(bankTimer);bankTimer=null;
+    bankRead?.lit?.classList.remove("sb-word-speaking");
+    if(bankRead?.control)bankRead.control.setAttribute("aria-pressed","false");
+    bankRead=null;
+  }
+  function silence(keepBank=false){
+    if(keepBank!==true)stopBank();
     cueGeneration++;
     if(audio){const a=audio;audio=null;a.pause();}
     if(utterance){utterance=null;win.speechSynthesis?.cancel();}
     const cancel=cueFinish;cueFinish=null;cancel?.(false,true);
   }
-  function play(src,text="",done=()=>{},rate=.9,maxWait=45000){
-    silence();const id=cueGeneration;let settled=false,timer=null,registered;
+  function play(src,text="",done=()=>{},rate=.9,maxWait=45000,options={}){
+    silence(options.bank);const id=cueGeneration;let settled=false,timer=null,registered;
     const finish=(ok,cancelled=false)=>{
       if(settled)return;settled=true;clearTimeout(timer);
       if(cueFinish===registered)cueFinish=null;
@@ -90,6 +101,7 @@ function mountSentencePlayer(root,project){
       if(!isCurrent())return;
       if(text&&win.speechSynthesis&&win.SpeechSynthesisUtterance)try{
         const u=new win.SpeechSynthesisUtterance(text);u.lang="en-CA";u.rate=rate;utterance=u;
+        u.onstart=()=>{if(isCurrent()&&utterance===u)options.started?.();};
         u.onend=()=>{if(utterance===u){utterance=null;finish(true);}};
         u.onerror=()=>{if(utterance===u){utterance=null;finish(false);}};
         clearTimeout(timer);timer=setTimeout(()=>{if(utterance===u){utterance=null;win.speechSynthesis.cancel();finish(false);}},Math.min(45000,3500+text.length*135));
@@ -99,7 +111,9 @@ function mountSentencePlayer(root,project){
     };
     if(!src){speech();return;}
     try{
-      const a=audio=new win.Audio(src);
+      const a=audio=options.bank?(bankAudio||=new win.Audio()):new win.Audio(src);
+      if(options.bank){a.src=src;a.preload="auto";}
+      a.onplaying=()=>{if(isCurrent()&&audio===a)options.started?.();};
       a.onended=()=>{if(audio===a){audio=null;finish(true);}};
       const failed=()=>{if(audio===a){audio=null;a.pause();if(text)speech();else finish(false);}};
       a.onerror=failed;timer=setTimeout(failed,maxWait);Promise.resolve(a.play()).catch(failed);
@@ -363,6 +377,46 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   }
   const getPiece=id=>item.pieces.find(p=>p.key===id);
   function speaker(p){if(recording)return;const src=source(p.audio,"audio");if(!src)return play("",p.text);play(src,"",ok=>{if(!ok)status("This tile recording could not play. Tap it again.","error");else status("");});}
+  function hearBank(shelf,control,tip){
+    if(disposed||phase!=="build"||!shelf?.isConnected)return;
+    if(bankRead?.control===control){silence();return;}
+    silence();
+    const words=Array.from(shelf.querySelectorAll(".sp-word[data-key]"));
+    if(!words.length)return;
+    const run={control,lit:null};
+    bankRead=run;control.setAttribute("aria-pressed","true");tip.hidden=true;
+    const next=i=>{
+      if(bankRead!==run||!shelf.isConnected||phase!=="build")return;
+      const node=words[i];
+      if(!node){stopBank();return;}
+      const p=getPiece(Number(node.dataset.key));
+      if(!p){stopBank();return;}
+      // Installed recordings already match their exact tile; use speech for uncovered words.
+      play(source(p.audio,"audio"),p.text,ok=>{
+        if(bankRead!==run)return;
+        run.lit?.classList.remove("sb-word-speaking");run.lit=null;
+        if(!ok){stopBank();tip.hidden=false;return;}
+        bankTimer=setTimeout(()=>next(i+1),160);
+      },.9,5500,{bank:true,started:()=>{
+        if(bankRead!==run)return;
+        run.lit=node;node.classList.add("sb-word-speaking");
+      }});
+    };
+    next(0);
+  }
+  function cueVisibleBank(){
+    const shelf=wrap.querySelector(".sp-bank"),control=seek("hear-bank"),tip=wrap.querySelector(".sb-bank-tip");
+    if(!shelf||!control||!tip)return;
+    const run=()=>hearBank(shelf,control,tip);
+    if(win.IntersectionObserver){
+      const observer=new win.IntersectionObserver(entries=>{
+        if(bankObserver===observer&&entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.3)){
+          observer.disconnect();bankObserver=null;run();
+        }
+      },{threshold:.3});
+      bankObserver=observer;observer.observe(shelf);
+    }else bankTimer=setTimeout(run,200);
+  }
   function hearBuilt(){
     if(!built.length)return;
     const current=built.map(getPiece);
@@ -534,7 +588,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     item=by.get(queue.shift());phase="build";attempts=0;hint=-1;built=[];resultText="";showModelText=false;
     bank=shuffled(item.pieces.map(p=>p.key));
     if(bank.length>1&&bank.every((k,i)=>getPiece(k).text===item.pieces[i].text))bank.push(bank.shift());
-    status("");render();focus("section-title");
+    status("");render();focus("section-title");cueVisibleBank();
   }
   function reset(){
     clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;silence();clearRecorder();
@@ -585,6 +639,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     });
     node.addEventListener("pointerdown",e=>{
       if(!e.isPrimary||e.button!==0)return;
+      if(bankRead||bankObserver||bankTimer)silence();
       clearDrag();suppressClick=false;
       tileDrag={node,pointer:e.pointerId,x:e.clientX,y:e.clientY,started:false,ghost:null,listeners:new win.AbortController()};
       const options={capture:true,signal:tileDrag.listeners.signal};
@@ -707,6 +762,8 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     stage.append(burstOverlay);
   }
   function render(flash=false){
+    if(bankRead||bankObserver||bankTimer)silence();
+    if(help)help.disabled=Boolean(recording)||celebrating||phase==="leaving";
     burstOverlay?.remove();burstOverlay=null;page.classList.remove("sp-leaving");wrap.dataset.phase=phase;
     clearDrag();stepper.replaceChildren();page.replaceChildren();footer.replaceChildren();
     const count=el("span","sp-step",completed.size+" of "+items.length+" sentences complete");count.setAttribute("aria-current","step");stepper.append(count);
@@ -722,10 +779,8 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(phase==="build"){
       const label=titleFor("Build the sentence");label.classList.add("sb-sr");page.append(label);
       const layout=el("div","sb-layout"),picture=el("div","sb-prompt-pane"),actions=el("div","sb-action-pane");
-      const hear=visualButton(button("Listen",()=>play(modelSrc(item),modelLine(item)),"hint-model","primary sb-listen"),"listen","Listen to the model sentence");
-      picture.append(illustration(),hear);
+      picture.append(illustration());
       const controls=el("div","sb-prompt-tools");controls.append(buildDemo());
-      if(typeof win.sentenceBuilderVideoButton==="function"){controls.prepend(win.sentenceBuilderVideoButton(doc,silence));}
       const directions=instructionClip("audio");
       if(directions&&!project?.instructions?.text&&!project?.instructions?.video){
         const row=el("div","sp-instruction-pair");row.append(howToButton(directions,"build-instructions","Hear build instructions"));instructionTranslate(project?.instructions?.buildTranscript,row);controls.append(row);
@@ -762,7 +817,14 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       tapMode.title="Optional: tap a tile to place or remove it instead of hearing it. Dragging still works.";
       heading.append(el("h4","sp-shelf-label","Your sentence"),tapMode);assembly.append(read);
       visualButton(tapMode,"move");
-      actions.append(heading,assembly,el("h4","sp-shelf-label","Word bank"),shelf);
+      const bankHeading=el("div","sb-bank-heading");
+      const tip=el("span","sb-bank-tip","Tap the speaker to hear the tiles.");
+      tip.hidden=true;tip.setAttribute("role","status");
+      const sound=visualButton(button("",()=>hearBank(shelf,sound,tip),"hear-bank","sb-bank-audio"),"listen","Play the scrambled word tiles");
+      sound.title="Play or stop the scrambled word tiles";sound.setAttribute("aria-pressed","false");
+      sound.disabled=!bank.some(k=>!built.includes(k));
+      bankHeading.append(el("h4","sp-shelf-label","Word bank"),sound,tip);
+      actions.append(heading,assembly,bankHeading,shelf);
       const verify=visualButton(button("Check",check,"check","check"),"check","Check sentence");verify.disabled=built.length!==item.pieces.length;
       actions.append(verify);return;
     }

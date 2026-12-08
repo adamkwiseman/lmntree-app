@@ -15,7 +15,7 @@ const existing='/practice/unit-2/lesson-1/build-a-sentence.html';
 const href=row=>row.existing?localLink(existing):localLink('./',{unit:row.unit,lesson:row.lesson});
 const json=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Practice unavailable');return r.json();};
 function showLibrary(catalog){
- const panel=node('section',null,'sb-library');panel.append(node('h1','Sentence Builder'),node('p','Listen to a model. Put the words in order. Then say your sentence.'));
+ const panel=node('section',null,'sb-library');panel.append(node('h1','Sentence Builder'),node('p','Hear the scrambled words. Put them in order. Then say your sentence.'));
  for(const unit of [1,2]){
   const list=node('ul');
   for(const row of catalog.filter(x=>x.unit===unit)){

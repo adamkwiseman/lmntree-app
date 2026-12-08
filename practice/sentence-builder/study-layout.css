@@ -113,3 +113,18 @@ body:has(.sb-modern)::before,.sb-modern .sp-header::before{
 .sb-video-sound{display:block;margin:9px auto 0;padding:7px 16px;min-height:44px;border-radius:12px;border:1px solid #0b514b;background:#0e625b;color:white;font:750 1rem system-ui;cursor:pointer}
 .sb-video-sound[hidden]{display:none}
 .sb-video-sound:focus-visible{outline:3px solid #154f64;outline-offset:3px}
+
+/* Keep video help by the activity title; highlight only the tile being spoken. */
+.sb-modern .sb-title-row{display:flex;align-items:center;justify-content:center;gap:clamp(9px,2vw,17px);margin:.25rem 0 .5rem}
+.sb-modern .sb-title-row .sp-title{margin:0}
+.sb-modern .sb-bank-heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:.45rem 0 .15rem}
+.sb-modern .sb-bank-heading .sp-shelf-label{margin:0}
+.sb-modern .sp-button.sb-bank-audio{display:inline-grid;place-items:center;padding:0;width:44px;min-width:44px;height:44px;min-height:44px;border:2px solid #2a6576;border-radius:50%;background:#e0f3f7;color:#16495d}
+.sb-modern .sp-button.sb-bank-audio:hover,.sb-modern .sp-button.sb-bank-audio[aria-pressed=true]{background:#24667c;color:white}
+.sb-modern .sb-bank-tip{font-size:.8rem;color:#184452}
+.sb-modern .sb-bank-tip[hidden]{display:none}
+.sb-modern.sp-player .sp-bank .sp-word.sb-word-speaking{
+  position:relative;z-index:2;background:#fff134!important;color:#151a2c!important;border-color:#282014;
+  outline:3px solid #8b4200;outline-offset:0;box-shadow:0 0 0 5px #ffd92188;
+}
+@media(forced-colors:active){.sb-modern.sp-player .sp-bank .sp-word.sb-word-speaking{outline:4px solid Highlight}}
