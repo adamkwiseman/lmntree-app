@@ -319,7 +319,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
   <script src="layout.js"></script>
   <script src="spoken-pilot/provider-config.js?v=20261208a"></script>
-  <script src="spoken-pilot/widget.js?v=20261208-study"></script>
+  <script src="spoken-pilot/widget.js?v=rohingya-beta1"></script>
   <script src="u2-phone-crops.js"></script>
 
 <script>
@@ -618,6 +618,10 @@ ui('loading','');return api;
     /* session / live data */
 
     let currentStudent=null, doneLessons=[];
+    function setRohingyaTrial(enabled){
+      try{if(enabled)sessionStorage.setItem('lmn.rhg-beta.v1','yes');else sessionStorage.removeItem('lmn.rhg-beta.v1');}catch{}
+    }
+    setRohingyaTrial(false);
 
     let currentUnit=null, lessonsByNumber={}, currentLesson=null, currentCards=[];
 
@@ -832,6 +836,7 @@ ui('loading','');return api;
         putStoredCode(codeSession);
         takeCodeSteps(data);
         currentStudent={mode:'code',display_name:'Student'};
+        setRohingyaTrial(true);
         document.getElementById('studentCodeInput').value='';
         document.getElementById('loginPanel').classList.add('hidden');
         renderPicker();
@@ -1018,7 +1023,7 @@ ui('loading','');return api;
 
       h+='<div class="ovl" id="phraseBox" style="'+pxs(CARD.phrase)+'"></div>';
 
-      h+='<div class="ovl" id="transPanel" style="'+pxs(CARD.trans)+'"><div class="en" id="enPhrase"></div><select id="langSel" aria-label="Translation language" onchange="doTranslate()">'+LANGS+'</select><div class="trow"><div class="out" id="transOut"></div><button class="listen" id="listenBtn" style="display:none" onclick="doListen()">\uD83D\uDD0A Listen</button></div></div>';
+      h+='<div class="ovl" id="transPanel" style="'+pxs(CARD.trans)+'"><div class="en" id="enPhrase"></div><select id="langSel" aria-label="Translation language" onchange="doTranslate()">'+LANGS+(window.LmnSpokenPilot?.use("rhg")?'<option value="rhg">Rohingya (Beta)</option>':"")+'</select><div class="trow"><div class="out" id="transOut"></div><button class="listen" id="listenBtn" style="display:none" onclick="doListen()">\uD83D\uDD0A Listen</button></div></div>';
 
       h+='<button id="xlateBtn" data-n="'+CARD.xlate.n+'" style="left:'+CARD.xlate.left+'%; top:'+CARD.xlate.top+'%; width:'+CARD.xlate.width+'%;" aria-label="Translate" title="Translate" onclick="toggleTranslate()"><svg viewBox="249 353 117 116" aria-hidden="true" focusable="false" style="display:block;width:100%;height:100%"><defs><clipPath id="translationGlobeClip"><circle cx="306.5" cy="408.5" r="52.5"/><path d="M278 437 L269 460 Q269 465 276 462 L302 452 Z"/></clipPath></defs><image href="study-card-original.png" x="0" y="0" width="1672" height="941" clip-path="url(#translationGlobeClip)"/></svg></button>';
 
@@ -1204,6 +1209,13 @@ function toggleTranslate(){
 
       out.textContent="Translating\u2026"; lb.style.display="none";
 
+      if(lang==='rhg'){
+        const result=await window.LmnSpokenPilot?.resolve(curS().phrase,lang,{audio:false});
+        if(request!==translationRequest||forIdx!==slideRevision||lang!==currentLang||!xlateShown)return;
+        out.textContent=result?.text||result?.notice||'Rohingya is unavailable. Use English.';
+        out.dir='auto';lb.style.display=result?.text?'':'none';
+        return;
+      }
       try{ const r=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"translate",text:curS().phrase,lang:lang})}); const d=await r.json(); if(request!==translationRequest||forIdx!==slideRevision||lang!==currentLang) return; if(d.translation){ out.textContent=d.translation; lb.style.display="inline-block"; } else out.textContent="No translation."; }catch(e){ if(request===translationRequest&&forIdx===slideRevision&&lang===currentLang) out.textContent="Translation unavailable."; }
 
     }
@@ -1222,6 +1234,12 @@ function toggleTranslate(){
         // Study Cards keep their normal Google text translation. Only a tap on
         // the speaker can request synthesized Somali audio for this fixed card.
         const current=()=>request===mediaRequest&&revision===slideRevision&&lang===currentLang&&xlateShown;
+        if(lang==='rhg'){
+          const result=await window.LmnSpokenPilot?.resolve(curS().phrase,'rhg');
+          if(!current())return;
+          if(!result?.path){toast(result?.notice||'Rohingya audio unavailable. Use English.');return;}
+          curAudio=new Audio(result.path);await curAudio.play();return;
+        }
         if(lang==='so'){
           const provider=window.LmnSpokenPilot;
           const result=provider?.use('so')?await provider.resolve(curS().phrase,'so',{allowTextFallback:false}):null;
@@ -1361,6 +1379,7 @@ function toggleTranslate(){
 
       ++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.querySelector('#codeLoginForm button').disabled=false;
       currentStudent=data[0]; status.textContent="";
+      setRohingyaTrial(String(currentStudent.display_name||"").trim().toLowerCase()==="lmn demo");
 
       await loadProgress(); renderPicker();
 
@@ -1373,7 +1392,7 @@ function toggleTranslate(){
 
     async function loadProgress(){ doneLessons=[]; const { data, error } = await db.from("progress").select("lesson_id").eq("student_id",currentStudent.id).eq("status","completed"); if(error){ console.error(error); return; } doneLessons=(data||[]).map(r=>String(r.lesson_id)); }
 
-    async function logout(){ const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
+    async function logout(){ setRohingyaTrial(false);const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
       if(proof)void codeCall('logout',proof).catch(()=>{});
       currentStudent=null; currentUnit=null; currentLesson=null; lessonsByNumber={}; doneLessons=[]; showCard("pickerScreen"); document.getElementById("nameInput").value=""; document.getElementById("pinInput").value=""; renderPicker(); document.getElementById("loginPanel").classList.add("hidden"); toast("Logged out"); }
 

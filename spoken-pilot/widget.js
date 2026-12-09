@@ -18,8 +18,43 @@
       if((url.protocol==='https:'&&hostOK||local)&&!url.username&&!url.password&&url.pathname==='/v1/somali'&&!url.search&&!url.hash)live=url.href;
     }
   }catch{}
-  const use=lang=>(lang==='so'&&Boolean(live))||(enabled&&Object.hasOwn(known,lang));
-  const extend=rows=>enabled&&!rows.some(row=>row.code==='ar-levant')?[...rows,{code:'ar-levant',label}]:rows;
+  const rhgLive='https://lmn-rohingya-learning-trial-219218061539.northamerica-northeast1.run.app/v1/lesson';
+  const rhgLabel='Rohingya (Beta)';
+  const rhgEligible=()=>{
+    try { return location.origin==='https://app.lmntree-english.com' && sessionStorage.getItem('lmn.rhg-beta.v1')==='yes'; }
+    catch { return false; }
+  };
+  const rhgCache=new Map();
+  async function rhgResolve(text,wantAudio){
+    try{
+      const plain=clean(text.normalize('NFC'));
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(plain));
+      const id=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+      const key=id+(wantAudio?':audio':':text');
+      if(!rhgCache.has(key)){
+        if(rhgCache.size>=24)rhgCache.delete(rhgCache.keys().next().value);
+        rhgCache.set(key,fetch(rhgLive,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,audio:wantAudio}),signal:AbortSignal.timeout(wantAudio?40000:25000)})
+          .then(async r=>{
+            if(r.status===404)return {path:'',text:'',notice:'Rohingya is not available for this line yet. Use English.'};
+            if(r.status===429)return {path:'',text:'',notice:'Rohingya Beta is busy. Try later or use English.'};
+            if(!r.ok)throw Error();
+            const p=await r.json();
+            if(p.beta!==true||typeof p.translation!=='string'||!p.translation.trim()||p.translation.length>420)throw Error();
+            let path='';
+            if(wantAudio&&p.format==='audio/wav'&&typeof p.audio==='string'&&p.audio.length<=1600000&&p.audio.startsWith('UklGR')&&/^[a-zA-Z0-9+/]+={0,2}$/.test(p.audio))path='data:audio/wav;base64,'+p.audio;
+            return {path,text:p.translation,notice:wantAudio&&!path?'Rohingya audio is unavailable. The written translation is Beta.':'Beta translation. Check against the English.'};
+          }).then(result=>{if(!result.text||wantAudio&&!result.path)rhgCache.delete(key);return result;})
+          .catch(e=>{rhgCache.delete(key);throw e;}));
+      }
+      return await rhgCache.get(key);
+    }catch{return {path:'',text:'',notice:'Rohingya Beta is temporarily unavailable. Use the English text.'};}
+  }
+  const use=lang=>(lang==='rhg'&&rhgEligible())||(lang==='so'&&Boolean(live))||(enabled&&Object.hasOwn(known,lang));
+  const extend=rows=>{
+    if(rhgEligible()&&!rows.some(row=>row.code==='rhg'))rows=[...rows,{code:'rhg',label:rhgLabel}];
+    if(enabled&&!rows.some(row=>row.code==='ar-levant'))rows=[...rows,{code:'ar-levant',label}];
+    return rows;
+  };
   const clean=t=>typeof t==='string'?t.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim():'';
   const empty={path:'',text:'',notice:'Spoken pilot audio is not ready for this line.'};
   let loading;
@@ -56,8 +91,9 @@
       return {path:'',text:'',notice:'Somali translation is temporarily unavailable.'};
     }
   }
-  async function resolve(text,language,{allowTextFallback=true}={}){
+  async function resolve(text,language,{allowTextFallback=true, audio=true}={}){
     if(!use(language)||typeof text!=='string'||text.length>1000||!clean(text))return empty;
+    if(language==='rhg')return rhgResolve(text,audio);
     if(language==='so'&&live)return liveSomali(text,allowTextFallback);
     try{
       const data=await manifest();
