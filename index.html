@@ -273,7 +273,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
         <div id="loginForm">
 
-          <h3>LMN Demo / existing sign-in</h3><p class="hint">Try Ahmed / 1234</p>
+          <h3>LMN Demo / existing sign-in</h3><p class="hint">Use your shared LMN Demo name and PIN.</p>
 
           <input id="nameInput" type="text" placeholder="Your name" />
 
@@ -1379,7 +1379,7 @@ function toggleTranslate(){
 
       ++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.querySelector('#codeLoginForm button').disabled=false;
       currentStudent=data[0]; status.textContent="";
-      setRohingyaTrial(["lmn demo"].includes(String(currentStudent.display_name||"").trim().toLowerCase())||(String(currentStudent.display_name||"").trim().toLowerCase()==="ahmed"&&pin==="1234"));
+      setRohingyaTrial(String(currentStudent.display_name||"").trim().toLowerCase()==="lmn demo");
 
       await loadProgress(); renderPicker();
 
