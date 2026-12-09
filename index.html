@@ -56,6 +56,19 @@
 
   .screen.artfull { display:flex; align-items:center; justify-content:center; background:#000; }
 
+  #unitScreen { flex-direction:column; }
+  #unitScreen:has(#unitPrivateTools:not(.hidden)) .stage {
+    width:min(100vw, calc(max(180px, 100vh - 66px) * 1.7778));
+  }
+  #unitPrivateTools { padding:8px 12px 12px; text-align:center; }
+  #unitPrivateTools a {
+    display:inline-flex; align-items:center; min-height:44px; padding:8px 14px;
+    border:1px solid #a2c5c2; border-radius:10px; background:#173b43;
+    color:#fff; font:600 .875rem/1.3 system-ui,sans-serif; text-underline-offset:3px;
+  }
+  #unitPrivateTools a:hover { background:#245864; }
+  #unitPrivateTools a:focus-visible { outline:3px solid #ffe389; outline-offset:3px; }
+
   .hidden { display:none !important; }
 
   .stage { position:relative; aspect-ratio:16/9; width:min(100vw, calc(100vh * 1.7778)); background-size:100% 100%; background-position:center; background-repeat:no-repeat; }
@@ -306,7 +319,13 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
   </div>
 
-  <div class="screen artfull hidden" id="unitScreen"><div class="stage" id="unitStage"></div></div>
+  <div class="screen artfull hidden" id="unitScreen">
+  <div class="stage" id="unitStage"></div>
+  <div class="hidden" id="unitPrivateTools">
+    <a href="/?private-demo=rohingya" target="_blank" rel="noopener"
+       aria-label="Rohingya Translator, owner sign-in, opens in a new tab">Rohingya Translator (owner sign-in)</a>
+  </div>
+</div>
 
   <div class="screen artfull hidden" id="hubScreen"><div class="stage" id="hubStage"></div></div>
 
@@ -775,6 +794,11 @@ ui('loading','');return api;
       html+='<div id="pointsBox" data-n="POINTS" style="'+pxs(p)+'">\u2B50 '+DEMO_POINTS+'</div>';
 
       document.getElementById("unitStage").innerHTML=html;
+      // The shared Demo can show the shortcut; only owner authentication unlocks its destination.
+      const showPrivateLink = !LMN_PREVIEW && [1,2].includes(Number(currentUnit?.unit_number))
+        && String(currentStudent?.display_name || "").trim().toLowerCase()==="lmn demo"
+        && currentStudent?.mode!=="code";
+      document.getElementById("unitPrivateTools").classList.toggle("hidden", !showPrivateLink);
 
     }
 
