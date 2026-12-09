@@ -271,6 +271,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
 <link rel="stylesheet" href="./navigation/tiles.css?v=1">
 <script src="./navigation/tiles.js?v=1"></script>
+<script src="/private-demo/demo-signin.js?v=1"></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -322,8 +323,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
   <div class="screen artfull hidden" id="unitScreen">
   <div class="stage" id="unitStage"></div>
   <div class="hidden" id="unitPrivateTools">
-    <a href="/?private-demo=rohingya" target="_blank" rel="noopener"
-       aria-label="Rohingya Translator, owner sign-in, opens in a new tab">Rohingya Translator (owner sign-in)</a>
+    <a href="/?private-demo=rohingya">Rohingya Translator</a>
   </div>
 </div>
 
@@ -859,6 +859,7 @@ ui('loading','');return api;
         if(!/^[a-f0-9]{64}$/.test(codeSession||''))throw Error('network');
         putStoredCode(codeSession);
         takeCodeSteps(data);
+        window.LMNRohingyaSharedDemo?.clear();
         currentStudent={mode:'code',display_name:'Student'};
         setRohingyaTrial(true);
         document.getElementById('studentCodeInput').value='';
@@ -1393,6 +1394,7 @@ function toggleTranslate(){
 
       const name=document.getElementById("nameInput").value.trim(), pin=document.getElementById("pinInput").value.trim(), status=document.getElementById("loginStatus");
 
+      window.LMNRohingyaSharedDemo?.clear();
       status.textContent="Checking\u2026";
 
       const { data, error } = await db.from("students").select("id, display_name").ilike("display_name",name).eq("pin",pin);
@@ -1403,7 +1405,10 @@ function toggleTranslate(){
 
       ++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.querySelector('#codeLoginForm button').disabled=false;
       currentStudent=data[0]; status.textContent="";
-      setRohingyaTrial(String(currentStudent.display_name||"").trim().toLowerCase()==="lmn demo");
+      const isLmnDemo=String(currentStudent.display_name||"").trim().toLowerCase()==="lmn demo";
+      setRohingyaTrial(isLmnDemo);
+      if(isLmnDemo)void window.LMNRohingyaSharedDemo?.authorize(pin).catch(()=>{});
+      document.getElementById("pinInput").value="";
 
       await loadProgress(); renderPicker();
 
@@ -1416,7 +1421,7 @@ function toggleTranslate(){
 
     async function loadProgress(){ doneLessons=[]; const { data, error } = await db.from("progress").select("lesson_id").eq("student_id",currentStudent.id).eq("status","completed"); if(error){ console.error(error); return; } doneLessons=(data||[]).map(r=>String(r.lesson_id)); }
 
-    async function logout(){ setRohingyaTrial(false);const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
+    async function logout(){ window.LMNRohingyaSharedDemo?.clear();setRohingyaTrial(false);const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
       if(proof)void codeCall('logout',proof).catch(()=>{});
       currentStudent=null; currentUnit=null; currentLesson=null; lessonsByNumber={}; doneLessons=[]; showCard("pickerScreen"); document.getElementById("nameInput").value=""; document.getElementById("pinInput").value=""; renderPicker(); document.getElementById("loginPanel").classList.add("hidden"); toast("Logged out"); }
 
@@ -1454,7 +1459,7 @@ function toggleTranslate(){
           const css = document.createElement('link');
           css.rel = 'stylesheet'; css.href = '/private-demo/rohingya.css';
           document.head.append(css);
-          const page = await fetch('/private-demo/rohingya.html', {redirect:'error'});
+          const page = await fetch('/private-demo/rohingya.html?v=2', {redirect:'error'});
           if (!page.ok) throw Error();
           notHome.innerHTML = await page.text();
           window.LMNPrivateDemoConfig = Object.freeze({
@@ -1467,7 +1472,7 @@ function toggleTranslate(){
             document.head.append(script);
           });
           if(new URLSearchParams(location.search).get('recovery')!=='1'){
-            await load('/private-demo/private-demo.js');
+            await load('/private-demo/private-demo.js?v=2');
             await load('/private-demo/teacher.js');
           }
           await load('/private-demo/recover.js?v=2');
