@@ -23,7 +23,7 @@
   };
   const make=()=>setup.createIsolatedClient({auth:{flowType:'pkce',storageKey:key,storage,persistSession:true,autoRefreshToken:false,detectSessionInUrl:false}});
   const url=new URL(location.href), code=url.searchParams.get('code');
-  const callback=url.searchParams.get('recovery')==='1', callbackError=url.searchParams.has('error');
+  const callback=url.searchParams.get('recovery')==='1', callbackError=url.searchParams.has('error')||new URLSearchParams(url.hash.slice(1)).has('error');
   const back=new URL('/?private-demo=rohingya',location.origin);
   const redirect=new URL(back); redirect.searchParams.set('recovery','1');
   const req=$('ownerRecoveryRequest'), set=$('ownerRecoverySet'), login=$('privateDemoLogin');
@@ -35,6 +35,11 @@
     };
     req.onsubmit=async e=>{
       e.preventDefault();
+      const current=storage.getItem(verifierKey), currentUntil=localStorage.getItem(expiresKey);
+      if(current && Number(currentUntil)-Date.now()>ttl-120000){
+        msg.textContent='A reset was just requested. Open the most recent email in this browser before requesting another.';
+        return;
+      }
       const button=req.querySelector('button'); button.disabled=true;
       try{
         const c=make(), address=$('ownerRecoveryEmail').value.trim();
@@ -42,7 +47,14 @@
         $('ownerRecoveryEmail').value='';
         if(error)throw Error();
         msg.textContent='If the email is eligible, a reset link will arrive. Open it in this same browser.';
-      }catch{msg.textContent='Could not request a reset right now. Please wait a minute and try again.';}
+      }catch{
+        // The SDK replaces the previous verifier before requesting a new email.
+        // If the request was rejected, restore the last accepted request.
+        if(current&&Number(currentUntil)>Date.now()){
+          localStorage.setItem(verifierKey,current);localStorage.setItem(expiresKey,currentUntil);
+        }
+        msg.textContent='No new link could be sent. If you already received one, use it in this browser.';
+      }
       finally{button.disabled=false;}
     };
     return;
@@ -55,6 +67,10 @@
   if(!code||callbackError||!/^[A-Za-z0-9_-]{20,100}$/.test(code)){rejected();return;}
   void(async()=>{
     try{
+      if(!storage.getItem(verifierKey)){
+        msg.textContent='This browser does not have the reset request. Open the link in the same browser and profile where you requested it.';
+        return;
+      }
       const c=make(), exchanged=await c.auth.exchangeCodeForSession(code);
       storage.removeItem(verifierKey);
       if(exchanged.error)throw Error();
