@@ -1396,6 +1396,41 @@ function toggleTranslate(){
 
 
 
+    if(new URLSearchParams(location.search).get("private-demo")==="rohingya" && !LMN_PREVIEW){
+      void (async () => {
+        const notHome = document.createElement('div');
+        notHome.id = 'lmnPrivateRohingya';
+        notHome.setAttribute('role','main');
+        notHome.textContent = 'Opening Private Demo…';
+        for (const e of Array.from(document.body.children)) {
+          if (e.tagName !== 'SCRIPT') { e.inert = true; e.hidden = true; }
+        }
+        document.body.append(notHome);
+        document.title = 'Private Demo · LMN Tree';
+        try {
+          const css = document.createElement('link');
+          css.rel = 'stylesheet'; css.href = '/private-demo/rohingya.css';
+          document.head.append(css);
+          const page = await fetch('/private-demo/rohingya.html', {redirect:'error'});
+          if (!page.ok) throw Error();
+          notHome.innerHTML = await page.text();
+          window.LMNPrivateDemoConfig = Object.freeze({
+            speechOrigin: 'https://lmn-rohingya-private-demo-ow3pies2la-nn.a.run.app',
+            createIsolatedClient: options => supabase.createClient(SUPABASE_URL, SUPABASE_KEY, options)
+          });
+          const load = src => new Promise((ok, fail) => {
+            const script = document.createElement('script');
+            script.src = src; script.onload = ok; script.onerror = fail;
+            document.head.append(script);
+          });
+          await load('/private-demo/private-demo.js');
+          await load('/private-demo/teacher.js');
+        } catch {
+          const back = document.createElement('a'); back.href = '/'; back.textContent = 'Back to LMN Tree';
+          notHome.replaceChildren('Private Demo is unavailable. ', back);
+        }
+      })();
+    } else {
     renderPicker();
     if(!LMN_PREVIEW){
       if(lmnDeep)openLoginPanel();
@@ -1421,6 +1456,7 @@ function toggleTranslate(){
 
     }
 
+    }
   </script>
 
 </body>
