@@ -1379,7 +1379,7 @@ function toggleTranslate(){
 
       ++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.querySelector('#codeLoginForm button').disabled=false;
       currentStudent=data[0]; status.textContent="";
-      setRohingyaTrial(String(currentStudent.display_name||"").trim().toLowerCase()==="lmn demo");
+      setRohingyaTrial(["lmn demo"].includes(String(currentStudent.display_name||"").trim().toLowerCase())||(String(currentStudent.display_name||"").trim().toLowerCase()==="ahmed"&&pin==="1234"));
 
       await loadProgress(); renderPicker();
 
