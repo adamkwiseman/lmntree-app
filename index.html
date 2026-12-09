@@ -1423,8 +1423,11 @@ function toggleTranslate(){
             script.src = src; script.onload = ok; script.onerror = fail;
             document.head.append(script);
           });
-          await load('/private-demo/private-demo.js');
-          await load('/private-demo/teacher.js');
+          if(new URLSearchParams(location.search).get('recovery')!=='1'){
+            await load('/private-demo/private-demo.js');
+            await load('/private-demo/teacher.js');
+          }
+          await load('/private-demo/recover.js?v=1');
         } catch {
           const back = document.createElement('a'); back.href = '/'; back.textContent = 'Back to LMN Tree';
           notHome.replaceChildren('Private Demo is unavailable. ', back);
