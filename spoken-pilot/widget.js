@@ -114,12 +114,14 @@
        /^(so|rhg|ar-levant)$/i.test(lang)||signal?.aborted)return '';
     const id=lang+'\n'+text;
     if(standardSpeechCache.has(id))return standardSpeechCache.get(id);
+    const controller=new AbortController();
+    const cancel=()=>controller.abort();
+    const timer=setTimeout(cancel,8500);
+    signal?.addEventListener('abort',cancel,{once:true});
     try{
-      const cap=AbortSignal.timeout(8500);
-      const deadline=signal?AbortSignal.any([signal,cap]):cap;
       const response=await fetch('https://us-central1-eco-groove-475802-i4.cloudfunctions.net/lmn-translate',{
         method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',
-        body:JSON.stringify({action:'speak',text,lang}),signal:deadline
+        body:JSON.stringify({action:'speak',text,lang}),signal:controller.signal
       });
       if(!response.ok)return '';
       const {audio}=await response.json();
@@ -129,6 +131,7 @@
       standardSpeechCache.set(id,path);
       return path;
     }catch{return '';}
+    finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
   }
   window.LmnSpokenPilot=Object.freeze({use,extend,resolve,standardAudio,locale:lang=>known[lang]||lang});
 })();
