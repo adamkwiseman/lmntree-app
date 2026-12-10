@@ -530,51 +530,75 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     const close=button("\u00d7",closePanel,"close-translation","quiet sp-translate-close");
     close.setAttribute("aria-label","Close translation");
     const bar=el("div","sp-translate-bar");bar.append(select,close);panel.append(bar,audioHint,written);
-    const synth=win.speechSynthesis;
-    try{synth?.getVoices?.()}catch{}
-    function display(value,lang,ticket,generation){
-      if(ticket!==speechTicket||!panel.isConnected||panel.hidden||generation!==cueGeneration)return;
-      out.lang=lang;out.textContent=value;written.hidden=false;
-      const norm=x=>String(x||"").toLowerCase().replaceAll("_","-");
-      const target=norm(lang),specific={"zh-cn":/^zh-(cn|sg|hans)(-|$)/,"zh-tw":/^zh-(tw|hk|mo|hant)(-|$)/,"yue":/^yue(-|$)/,"prs":/^(prs(-|$)|fa-af(-|$))/,"pa-arab":/^pa-(pk|arab)(-|$)/,"pa":/^pa($|-(in|guru)(-|$))/};
-      const voices=(synth?.getVoices?.()||[]).filter(v=>(win.navigator.onLine!==false||v.localService)&&(specific[target]?specific[target].test(norm(v.lang)):norm(v.lang)===target||(!target.includes("-")&&norm(v.lang).startsWith(target+"-"))));
-      voices.sort((a,b)=>Number(b.localService)-Number(a.localService)||Number(norm(b.lang)===target)-Number(norm(a.lang)===target));
-      function fallback(){audioHint.textContent="No audio voice available. Read the translation below.";written.open=true;}
-      if(!voices.length||!win.SpeechSynthesisUtterance){fallback();return;}
+    const hear=button("Hear translation",hearTranslation,"hear-translated-line","quiet sp-translate-hear");
+    hear.hidden=true;
+    panel.append(hear);
+    let readyTranslation="";
+    const valid=(ticket)=>!disposed&&ticket===speechTicket&&panel.isConnected&&!panel.hidden;
+    function showText(value,lang,ticket,notice=""){
+      if(!valid(ticket))return;
+      const box=doc.createElement("textarea");
+      const plain=value.replace(/&(?:#\d{1,8}|#x[0-9a-f]{1,8}|[a-z][a-z0-9]{1,31});/gi,m=>{box.innerHTML=m;return box.value;}).trim();
+      readyTranslation=plain;
+      out.lang=spokenPilot?.locale(lang)||lang;out.textContent=plain;
+      written.hidden=!plain;written.open=Boolean(plain);
+      audioHint.textContent=notice;
+      hear.hidden=!plain;
+    }
+    async function hearTranslation(){
+      const lang=select.value,value=readyTranslation,ticket=speechTicket;
+      if(!value||!valid(ticket))return;
+      active?.abort();silence();
+      const generation=cueGeneration,ctl=new AbortController();active=ctl;
+      hear.disabled=true;audioHint.textContent="Loading audio…";
+      let path="",notice="";
       try{
-        const line=new win.SpeechSynthesisUtterance(value);line.voice=voices[0];line.lang=voices[0].lang;line.rate=.9;utterance=line;
-        function failed(){if(utterance===line){utterance=null;fallback();}}
-        line.onend=()=>{if(utterance===line)utterance=null;};
-        line.onerror=failed;
-        synth.speak(line);
-      }catch{utterance=null;fallback();}
+        if(spokenPilot?.use(lang)){
+          const result=await spokenPilot.resolve(text,lang,{allowTextFallback:false});
+          path=result.path;notice=result.notice;
+        }else{
+          path=await spokenPilot?.standardAudio(value,lang,{signal:ctl.signal})||"";
+        }
+      }catch{}finally{
+        if(active===ctl){active=null;if(valid(ticket))hear.disabled=false;}
+      }
+      if(!valid(ticket)||ctl.signal.aborted)return;
+      if(generation!==cueGeneration){audioHint.textContent="";return;}
+      if(!path){
+        audioHint.textContent=notice||"Audio unavailable for this language. Read the translation above.";
+        return;
+      }
+      audioHint.textContent=notice;
+      play(path,"",(ok,canceled)=>{
+        if(!valid(ticket))return;
+        if(ok===false&&!canceled)audioHint.textContent="Audio could not play. Try pressing Hear translation again.";
+      });
     }
     async function show(){
       active?.abort();active=null;silence();
-      const generation=cueGeneration,ticket=++speechTicket,lang=select.value;
+      const ticket=++speechTicket,lang=select.value;
+      readyTranslation="";hear.hidden=true;hear.disabled=false;
       out.textContent="";written.hidden=true;written.open=false;audioHint.textContent="";
-      if(!lang){audioHint.textContent="Choose a language to listen.";return;}
-      if(spokenPilot?.use(lang)){
-        const result=await spokenPilot.resolve(text,lang);
-        if(disposed||ticket!==speechTicket||!panel.isConnected||panel.hidden||generation!==cueGeneration)return;
-        out.lang=spokenPilot.locale(lang);out.textContent=result.text;written.hidden=!result.text;written.open=!!result.text;
-        audioHint.textContent=result.notice;
-        if(result.path){const expected=cueGeneration+1;play(result.path,"",(ok,stopped)=>{
-          if(!ok&&!stopped&&expected===cueGeneration&&ticket===speechTicket&&!panel.hidden)audioHint.textContent="Audio couldn't play. Read the translation below.";
-        });}
+      if(!lang){audioHint.textContent="Choose a language to translate.";return;}
+      if(spokenPilot?.use(lang)&&lang!=="so"){
+        audioHint.textContent="Translating…";
+        const result=await spokenPilot.resolve(text,lang,{audio:false});
+        if(!valid(ticket))return;
+        showText(result.text,lang,ticket,result.notice);
         return;
       }
       const index=known.indexOf(text),fixed=index<0?"":saved[lang]?.[index],key=lang+"\n"+text;
-      if(lang==="en"||fixed||translationCache.has(key)){display(fixed||translationCache.get(key)||text,lang,ticket,generation);return;}
-      audioHint.textContent="Translating...";
+      if(lang==="en"||fixed||translationCache.has(key)){showText(fixed||translationCache.get(key)||text,lang,ticket);return;}
+      audioHint.textContent="Translating…";
       const ctl=new AbortController();active=ctl;const timeout=win.setTimeout(()=>ctl.abort(),8000);
       try{
         const response=await win.fetch("https://us-central1-eco-groove-475802-i4.cloudfunctions.net/lmn-translate",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",referrerPolicy:"no-referrer",body:JSON.stringify({action:"translate",text,lang}),signal:ctl.signal});
         if(!response.ok)throw Error("Translation unavailable");
-        const data=await response.json();const result=typeof data.translation==="string"?data.translation.trim():"";if(!result)throw Error("Translation unavailable");
-        if(active===ctl&&ticket===speechTicket&&panel.isConnected&&!panel.hidden){translationCache.set(key,result);audioHint.textContent="";display(result,lang,ticket,generation);}
-      }catch{if(active===ctl&&ticket===speechTicket&&!panel.hidden){audioHint.textContent="Translation unavailable. Try again when you're online.";}}
-      finally{win.clearTimeout(timeout);}
+        const data=await response.json();const value=typeof data.translation==="string"?data.translation.trim():"";
+        if(!value)throw Error("Translation unavailable");
+        if(active===ctl&&valid(ticket)){translationCache.set(key,value);showText(value,lang,ticket);}
+      }catch{if(active===ctl&&valid(ticket))audioHint.textContent="Translation unavailable. Try again when you are online.";}
+      finally{win.clearTimeout(timeout);if(active===ctl)active=null;}
     }
     function toggle(){
       if(panel.hidden){panel.hidden=false;b.setAttribute("aria-expanded","true");select.value=inherited();}
@@ -582,7 +606,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     }
     function closePanel(){active?.abort();active=null;speechTicket++;silence();panel.hidden=true;b.setAttribute("aria-expanded","false");b.focus();}
     panel.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel();});
-    select.addEventListener("change",()=>{pickedInstructionLanguage=select.value;show();});
+    select.addEventListener("change",()=>{pickedInstructionLanguage=select.value;if(select.value)try{win.localStorage.setItem("lmnLang",select.value);}catch{}show();});
 
   }
   function guide(){

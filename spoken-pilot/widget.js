@@ -105,5 +105,30 @@
       return {path,text:clip.text.trim(),notice:path?'':'Audio is not ready. You can read the translation.'};
     }catch{return empty;}
   }
-  window.LmnSpokenPilot=Object.freeze({use,extend,resolve,locale:lang=>known[lang]||lang});
+  // Same hosted speech endpoint used by Study Cards. No device voice required.
+  // Cache only successful audio for fixed lesson text, never users' recordings.
+  const standardSpeechCache=new Map();
+  async function standardAudio(text,lang,{signal}={}){
+    if(typeof text!=='string'||!text.trim()||text.length>1500||
+       typeof lang!=='string'||!/^[a-z]{2,8}(?:-[a-z0-9]{2,8})*$/i.test(lang)||
+       /^(so|rhg|ar-levant)$/i.test(lang)||signal?.aborted)return '';
+    const id=lang+'\n'+text;
+    if(standardSpeechCache.has(id))return standardSpeechCache.get(id);
+    try{
+      const cap=AbortSignal.timeout(8500);
+      const deadline=signal?AbortSignal.any([signal,cap]):cap;
+      const response=await fetch('https://us-central1-eco-groove-475802-i4.cloudfunctions.net/lmn-translate',{
+        method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',
+        body:JSON.stringify({action:'speak',text,lang}),signal:deadline
+      });
+      if(!response.ok)return '';
+      const {audio}=await response.json();
+      if(signal?.aborted||typeof audio!=='string'||audio.length<40||audio.length>500000||!/^[A-Za-z0-9+/]+={0,2}$/.test(audio))return '';
+      const path='data:audio/mpeg;base64,'+audio;
+      if(standardSpeechCache.size>=16)standardSpeechCache.delete(standardSpeechCache.keys().next().value);
+      standardSpeechCache.set(id,path);
+      return path;
+    }catch{return '';}
+  }
+  window.LmnSpokenPilot=Object.freeze({use,extend,resolve,standardAudio,locale:lang=>known[lang]||lang});
 })();
