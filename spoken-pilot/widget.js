@@ -71,7 +71,7 @@
       const configured=window.LmnTigrinyaStudyEndpoint;
       if(typeof configured!=='string'||location.origin!=='https://app.lmntree-english.com')return {path:'',text:'',notice:tiUnavailable};
       const endpoint=new URL(configured);
-      if(endpoint.protocol!=='https:'||!/^lmn-tigrinya-study-cards-[a-z0-9-]+\.run\.app$/.test(endpoint.hostname)||
+      if(endpoint.protocol!=='https:'||endpoint.hostname!=='lmn-tigrinya-study-cards-219218061539.northamerica-northeast1.run.app'||
          endpoint.pathname!=='/v1/study-card'||endpoint.username||endpoint.password||endpoint.port||endpoint.search||endpoint.hash)throw Error();
       if(typeof text!=='string'||text.length>250||!clean(text))throw Error();
       const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(clean(text.normalize('NFC'))));
