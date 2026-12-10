@@ -529,10 +529,14 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     written.append(el("summary","","Read translation"),out);written.hidden=true;
     const close=button("\u00d7",closePanel,"close-translation","quiet sp-translate-close");
     close.setAttribute("aria-label","Close translation");
-    const bar=el("div","sp-translate-bar");bar.append(select,close);panel.append(bar,audioHint,written);
-    const hear=button("Hear translation",hearTranslation,"hear-translated-line","quiet sp-translate-hear");
+    const bar=el("div","sp-translate-bar");panel.append(bar,audioHint,written);
+    const hear=button("",hearTranslation,"hear-translated-line","quiet sp-translate-hear");
+    hear.setAttribute("aria-label","Play translation");
+    hear.innerHTML='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg>';
+    hear.style.cssText="flex:none;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;vertical-align:middle";
     hear.hidden=true;
-    panel.append(hear);
+    select.style.minWidth="0";
+    bar.append(select,hear,close);
     let readyTranslation="";
     const valid=(ticket)=>!disposed&&ticket===speechTicket&&panel.isConnected&&!panel.hidden;
     function showText(value,lang,ticket,notice=""){
@@ -543,7 +547,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       out.lang=spokenPilot?.locale(lang)||lang;out.textContent=plain;
       written.hidden=!plain;written.open=Boolean(plain);
       audioHint.textContent=notice;
-      hear.hidden=!plain;
+      hear.disabled=!plain;
     }
     async function hearTranslation(){
       const lang=select.value,value=readyTranslation,ticket=speechTicket;
@@ -571,13 +575,13 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       audioHint.textContent=notice;
       play(path,"",(ok,canceled)=>{
         if(!valid(ticket))return;
-        if(ok===false&&!canceled)audioHint.textContent="Audio could not play. Try pressing Hear translation again.";
+        if(ok===false&&!canceled)audioHint.textContent="Audio could not play. Tap the triangle to try again.";
       });
     }
     async function show(){
       active?.abort();active=null;silence();
       const ticket=++speechTicket,lang=select.value;
-      readyTranslation="";hear.hidden=true;hear.disabled=false;
+      readyTranslation="";hear.hidden=!lang;hear.disabled=true;
       out.textContent="";written.hidden=true;written.open=false;audioHint.textContent="";
       if(!lang){audioHint.textContent="Choose a language to translate.";return;}
       if(spokenPilot?.use(lang)&&lang!=="so"){

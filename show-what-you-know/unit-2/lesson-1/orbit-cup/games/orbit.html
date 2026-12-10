@@ -45,8 +45,8 @@ canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}c
 <div class="kit-legend" aria-label="Team kits"><span class="home-score">Home · Ice Blue</span><span class="away-score">Away · Solar Red</span></div><section class="how" id="howtoplay" aria-label="How to play" hidden>
   <div class="howbar"><h2>How to play</h2><div class="helpTools">
    <button id="englishHelp" type="button" aria-label="Listen to the uploaded instructions" hidden>▶ Listen</button>
-   <button id="translateHelp" type="button" title="Listen in your language" aria-label="Listen in your language"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19a8 8 0 1 1 1-15.5M3.8 11h8M11.8 3.2a12 12 0 0 0 0 15.5M15 10.5h2l2.5-2.3v10.6L17 16.5h-2zM22 11.5a3 3 0 0 1 0 4"/></svg></button>
    <select id="orbitLanguage" aria-label="Instruction language"><option value="">Choose language</option></select>
+   <button id="translateHelp" type="button" hidden aria-label="Play translation"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg></button>
   </div></div>
   <ol class="steps"><li><b>Move</b><span>Use the <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> arrow keys. Or tap the field.</span></li><li><b>Sprint</b><span>Hold <kbd>D</kbd> while moving.</span></li><li><b>Pass</b><span><kbd>A</kbd> or tap Pass.</span></li><li><b>Intercept</b><span>Get close and release sprint. Press <kbd>W</kbd> or tap Intercept.</span></li><li><b>Shoot</b><span>Hold and release <kbd>S</kbd>, or tap Shoot.</span></li><li><b>Switch player</b><span>When your team doesn’t have the ball, press <kbd>I</kbd> or tap Switch player.</span></li></ol>
   <details><summary>Other keyboard shortcuts</summary><p><kbd>J</kbd> or <kbd>X</kbd> passes, <kbd>L</kbd> or <kbd>Space</kbd> shoots, <kbd>Left Shift</kbd> or <kbd>/</kbd> sprints, <kbd>K</kbd> or <kbd>Right Shift</kbd> intercepts, and <kbd>C</kbd> also switches players. Use <kbd>Q</kbd>/<kbd>E</kbd> to aim left/right, and <kbd>Esc</kbd> to pause.</p></details>
@@ -85,7 +85,8 @@ const roster=[{"name":"Ahmed","num":"07","color":"#8df8ef","hue":0},{"name":"Tos
  const queryLang=w=>{try{return new URLSearchParams(w.location.search).get('lmnLang')}catch{return ''}};
  const savedLang=w=>{try{return w.localStorage.getItem('lmnLang')}catch{return ''}};
  for(const l of helpLanguages)langSelect.add(new Option(l.label,l.code));
- langSelect.value=languageCode(queryLang(window))||languageCode(queryLang(window.parent))||languageCode(savedLang(window))||languageCode(savedLang(window.parent))||languageCode(navigator.language)||'en';
+ langSelect.value=languageCode(queryLang(window))||languageCode(queryLang(window.parent))||languageCode(savedLang(window))||languageCode(savedLang(window.parent))||'';
+ $('#translateHelp').hidden=!langSelect.value;
  function helpStatus(msg,translation='',code=''){const p=$('#helpMessage');p.textContent=msg;const q=$('#translatedText');q.textContent=translation;q.lang=code;q.hidden=!translation;}
  function stopHelp(){helpToken++;audioRequest?.abort();audioRequest=null;helpAudio.pause();window.speechSynthesis?.cancel();$('#translateHelp').removeAttribute('aria-busy');}
  function decodeTranslation(s){const box=document.createElement('textarea');return typeof s==='string'?s.replace(/&(?:#\d{1,8}|#x[0-9a-f]{1,8}|[a-z][a-z0-9]{1,31});/gi,t=>{box.innerHTML=t;return box.value}).trim():'';}
@@ -140,7 +141,7 @@ const roster=[{"name":"Ahmed","num":"07","color":"#8df8ef","hue":0},{"name":"Tos
   helpAudio.play().catch(()=>{if(token===helpToken)helpStatus('Could not play this recording.')});
  }
  $('#translateHelp').onclick=playTranslation;
- langSelect.onchange=()=>{stopHelp();try{if(langSelect.value)localStorage.setItem('lmnLang',langSelect.value)}catch{}helpStatus('');};
+ langSelect.onchange=()=>{stopHelp();$('#translateHelp').hidden=!langSelect.value;try{if(langSelect.value)localStorage.setItem('lmnLang',langSelect.value)}catch{}helpStatus('');};
  $('#englishHelp').onclick=playNarration;
  $('#narrationInput').onchange=e=>{
   const file=e.target.files?.[0];if(!file)return;

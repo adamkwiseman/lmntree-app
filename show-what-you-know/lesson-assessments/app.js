@@ -45,12 +45,12 @@ if(langConfig?.langs&&langConfig?.endpoint){
  let stored='';try{stored=localStorage.getItem('lmnLang')||'';}catch{}
  const pref=qp.get('lmnLang')||stored;
  select.value=(spokenPilot?.extend(langConfig.langs)||langConfig.langs).find(x=>x.code.toLowerCase()===pref.toLowerCase())?.code||'';
- select.addEventListener('change',()=>{try{localStorage.setItem('lmnLang',select.value);}catch{}stopAudio();message.hidden=true;});
+ select.addEventListener('change',()=>{try{localStorage.setItem('lmnLang',select.value);}catch{}stopAudio();message.hidden=true;main.querySelectorAll("[data-translation-play]").forEach(b=>b.hidden=!select.value);});
  document.querySelector('#langLabel').hidden=false;
 }
 function translation(text){
  if(!langConfig?.endpoint)return null;
- return button('🌐 Translate prompt',async()=>{
+ const playButton=button('',async()=>{
   const lang=select.value;if(!lang){select.focus();return;}
   stopAudio();const controller=new AbortController();currentAbort=controller;const t=setTimeout(()=>controller.abort(),spokenPilot?.use(lang)?17000:8000);
   message.textContent='Loading translation…';message.hidden=false;
@@ -76,7 +76,10 @@ function translation(text){
    const voice=(await call('speak',display)).audio;
    if(currentAbort===controller&&typeof voice==='string'&&voice.length<3000000&&/^[A-Za-z0-9+/=]+$/.test(voice)){currentAbort=null;say('data:audio/mpeg;base64,'+voice);}
   }catch(e){if(currentAbort===controller&&message.textContent==='Loading translation…')message.textContent='Translation unavailable. Continue in English.';}finally{clearTimeout(t);if(currentAbort===controller)currentAbort=null;}
- },'secondary');
+ },'secondary',{'aria-label':'Play translation','data-translation-play':'',style:'width:44px;min-width:44px;min-height:44px;padding:0'});
+ playButton.innerHTML='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg>';
+ playButton.hidden=!select.value;
+ return playButton;
 }
 function asset(kind,id){return id==null?null:bank.assets[String(id)]?.[kind];}
 function pickList(q){let out=q.choices.map((x,i)=>({...x,correct:i===q.answer,i}));for(let j=out.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[out[j],out[k]]=[out[k],out[j]];}return out;}

@@ -12,11 +12,11 @@ const saved=(w,key)=>{try{return w&&w.localStorage.getItem(key);}catch{return ''
 const select=document.querySelector('#translationLanguage');
 select.add(new Option('Choose language',''));
 for(const {code,label} of langs)select.add(new Option(label,code));
-select.value=toCode(query(window))||toCode(query(window.parent))||toCode(saved(window,'lmnLang'))||toCode(saved(window.parent,'lmnLang'))||toCode(saved(window,'northlineTranslationLang'))||toCode(navigator.language)||'';
+select.value=toCode(query(window))||toCode(query(window.parent))||toCode(saved(window,'lmnLang'))||toCode(saved(window.parent,'lmnLang'))||toCode(saved(window,'northlineTranslationLang'))||'';
 const label='Listen to audio translation';
-const globe='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19a8 8 0 1 1 1-15.5M3.8 11h8M11.8 3.2a12 12 0 0 0 0 15.5M15 10.5h2l2.5-2.3v10.6L17 16.5h-2zM22 11.5a3 3 0 0 1 0 4"/></svg>';
+const playIcon='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg>';
 const orbitKeys={ORINTRO:'INTRO-01',ORLEG1:'LEG-01',ORLEG2:'LEG-02','OR2W-LEG3':'LEG-03',ORBONUS:'LEG-04',ORFINISH:'FINISH'};
-const markup=(key)=>(data[key]||orbitKeys[key]||window.OrbitGuide?.lines[key]||window.OrbitGuide?.cues[key])?'<button type="button" data-nr-translation="'+key+'" class="translationPlay" title="'+label+'" aria-label="'+label+'">'+globe+'</button>':'';
+const markup=(key)=>(data[key]||orbitKeys[key]||window.OrbitGuide?.lines[key]||window.OrbitGuide?.cues[key])?'<button type="button" data-nr-translation="'+key+'" class="translationPlay" aria-label="'+label+'"'+(select.value?'':' hidden style="display:none"')+'>'+playIcon+'</button>':'';
 let button=null, pending=null;
 const cache=new Map();
 function sourceText(key){
@@ -83,5 +83,5 @@ function show(value,code){
 }
 function start(el){clear();const box=document.querySelector('#translationFallback');if(box)box.hidden=true;button=el;el.setAttribute('aria-busy','true');}
 function stop(el){if(button===el){el.removeAttribute('aria-busy');button=null;}}
-const onChange=fn=>select.addEventListener('change',()=>{try{localStorage.setItem('northlineTranslationLang',select.value);if(select.value)localStorage.setItem('lmnLang',select.value);}catch{}fn();});
+const onChange=fn=>select.addEventListener('change',()=>{document.querySelectorAll('[data-nr-translation]').forEach(b=>{b.hidden=!select.value;b.style.display=select.value?'':'none';});try{localStorage.setItem('northlineTranslationLang',select.value);if(select.value)localStorage.setItem('lmnLang',select.value);}catch{}fn();});
 window.NorthlineTranslate=Object.freeze({markup,start,stop,clear,show,onChange,resolve,isBusy:()=>Boolean(button),pick:()=>select.focus(),code:()=>select.value});})();
