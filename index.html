@@ -338,7 +338,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
   <script src="layout.js"></script>
   <script src="spoken-pilot/provider-config.js?v=20261208a"></script>
-  <script src="spoken-pilot/widget.js?v=rohingya-beta1"></script>
+  <script src="spoken-pilot/widget.js?v=tigrinya-beta1"></script>
   <script src="u2-phone-crops.js"></script>
 
 <script>
@@ -1234,10 +1234,10 @@ function toggleTranslate(){
 
       out.textContent="Translating\u2026"; lb.style.display="none";
 
-      if(lang==='rhg'){
+      if(lang==='rhg'||lang==='ti'){
         const result=await window.LmnSpokenPilot?.resolve(curS().phrase,lang,{audio:false});
         if(request!==translationRequest||forIdx!==slideRevision||lang!==currentLang||!xlateShown)return;
-        out.textContent=result?.text||result?.notice||'Rohingya is unavailable. Use English.';
+        out.textContent=result?.text||result?.notice||'Translation is unavailable. Use English.';
         out.dir='auto';lb.style.display=result?.text?'':'none';
         return;
       }
@@ -1259,10 +1259,13 @@ function toggleTranslate(){
         // Study Cards keep their normal Google text translation. Only a tap on
         // the speaker can request synthesized Somali audio for this fixed card.
         const current=()=>request===mediaRequest&&revision===slideRevision&&lang===currentLang&&xlateShown;
-        if(lang==='rhg'){
-          const result=await window.LmnSpokenPilot?.resolve(curS().phrase,'rhg');
+        if(lang==='rhg'||lang==='ti'){
+          const result=lang==='ti'
+            ?await window.LmnSpokenPilot?.tigrinyaCard(curS().phrase)
+            :await window.LmnSpokenPilot?.resolve(curS().phrase,lang);
           if(!current())return;
-          if(!result?.path){toast(result?.notice||'Rohingya audio unavailable. Use English.');return;}
+          if(!result?.path){toast(result?.notice||'Translation audio unavailable. Use English.');return;}
+          if(lang==='ti'&&result.text)document.getElementById('transOut').textContent=result.text;
           curAudio=new Audio(result.path);await curAudio.play();return;
         }
         if(lang==='so'){

@@ -49,13 +49,82 @@
       return await rhgCache.get(key);
     }catch{return {path:'',text:'',notice:'Rohingya Beta is temporarily unavailable. Use the English text.'};}
   }
-  const use=lang=>(lang==='rhg'&&rhgEligible())||(lang==='so'&&Boolean(live))||(enabled&&Object.hasOwn(known,lang));
+  const use=lang=>lang==='ti'||(lang==='rhg'&&rhgEligible())||(lang==='so'&&Boolean(live))||(enabled&&Object.hasOwn(known,lang));
   const extend=rows=>{
     if(rhgEligible()&&!rows.some(row=>row.code==='rhg'))rows=[...rows,{code:'rhg',label:rhgLabel}];
     if(enabled&&!rows.some(row=>row.code==='ar-levant'))rows=[...rows,{code:'ar-levant',label}];
     return rows;
   };
   const clean=t=>typeof t==='string'?t.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim():'';
+  // Exact fixed lesson prompts. No text is sent to Gemini at runtime.
+  const tiClips=new Map([
+    ["Tap a word to hear it. Drag the words to build your sentence. You can listen to what you've built at any time.", ["ሓንቲ ቃል ጠውቕ እሞ ክትሰምዓ። ሓረግካ ንምህናጽ ነቶም ቃላት ስሓቦም። ኣብ ዝኾነ እዋን ዝሃነጽካዮ ክትሰምዕ ትኽእል ኢኻ።", "sentence-builder-327b53695131.mp3"]],
+    ["Match the words to the picture.", ["ቃላት ምስቲ ስእሊ ኣዛምዶ።", "match-schoolyard-6925b4c53672.mp3"]],
+    ["Listen to the English. Choose the picture that matches.", ["እንግሊዝኛ ስምዑ። ዝሰማማዕ ስእሊ ምረጹ።", "assessment-listen-f19cab7ef976.mp3"]]
+  ]);
+  const tiUnavailable="Tigrinya audio isn’t available for this line yet.";
+  const tiCardCache=new Map();
+  async function tigrinyaCard(text){
+    const local=tiClips.get(clean(text));
+    if(local)return tiResolve(text,true,false);
+    try{
+      const configured=window.LmnTigrinyaStudyEndpoint;
+      if(typeof configured!=='string'||location.origin!=='https://app.lmntree-english.com')return {path:'',text:'',notice:tiUnavailable};
+      const endpoint=new URL(configured);
+      if(endpoint.protocol!=='https:'||!/^lmn-tigrinya-study-cards-[a-z0-9-]+\.run\.app$/.test(endpoint.hostname)||
+         endpoint.pathname!=='/v1/study-card'||endpoint.username||endpoint.password||endpoint.port||endpoint.search||endpoint.hash)throw Error();
+      if(typeof text!=='string'||text.length>250||!clean(text))throw Error();
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(clean(text.normalize('NFC'))));
+      const id=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+      if(!tiCardCache.has(id)){
+        if(tiCardCache.size>=12)tiCardCache.delete(tiCardCache.keys().next().value);
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),27500);
+        const request=fetch(endpoint.href,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+          headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),signal:controller.signal})
+          .then(async response=>{
+            if(response.status===429)return {path:'',text:'',notice:'Tigrinya audio has reached its trial limit for now. You can still read the translation.'};
+            if(response.status===404)return {path:'',text:'',notice:tiUnavailable};
+            if(!response.ok)throw Error();
+            const p=await response.json();
+            if(p.beta!==true||p.format!=='audio/wav'||typeof p.text!=='string'||!p.text.trim()||p.text.length>420||
+               typeof p.audio!=='string'||p.audio.length>1820000||!/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(p.audio))throw Error();
+            return {path:'data:audio/wav;base64,'+p.audio,text:p.text,notice:'Tigrinya audio is Beta.'};
+          }).then(result=>{if(!result.path&&tiCardCache.get(id)===request)tiCardCache.delete(id);return result;})
+          .catch(error=>{if(tiCardCache.get(id)===request)tiCardCache.delete(id);throw error;})
+          .finally(()=>clearTimeout(timeout));
+        tiCardCache.set(id,request);
+      }
+      return await tiCardCache.get(id);
+    }catch{return {path:'',text:'',notice:'Tigrinya audio is temporarily unavailable. You can still read the translation.'};}
+  }
+  const tiTextCache=new Map();
+  async function tiResolve(text,wantAudio,allowTextFallback){
+    const english=clean(text);
+    const clip=tiClips.get(english);
+    if(clip)return {path:wantAudio?new URL('audio/ti/'+clip[1],folder).href:'',text:clip[0],notice:'Beta audio. Check against the English.'};
+    if(wantAudio&&!allowTextFallback)return {path:'',text:'',notice:tiUnavailable};
+    if(!tiTextCache.has(english)){
+      if(tiTextCache.size>=24)tiTextCache.delete(tiTextCache.keys().next().value);
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),5500);
+      const request=fetch('https://us-central1-eco-groove-475802-i4.cloudfunctions.net/lmn-translate',{
+        method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',
+        body:JSON.stringify({action:'translate',text:english,lang:'ti'}),signal:controller.signal
+      }).then(async response=>{
+        if(!response.ok)throw Error();
+        const {translation}=await response.json();
+        if(typeof translation!=='string'||!translation.trim()||translation.length>1500)throw Error();
+        return translation.trim();
+      }).catch(()=>{
+        if(tiTextCache.get(english)===request)tiTextCache.delete(english);
+        return '';
+      }).finally(()=>clearTimeout(timeout));
+      tiTextCache.set(english,request);
+    }
+    const translated=await tiTextCache.get(english);
+    return {path:'',text:translated,notice:translated?tiUnavailable:'Tigrinya translation is unavailable. Use English.'};
+  }
   const empty={path:'',text:'',notice:'Spoken pilot audio is not ready for this line.'};
   let loading;
   const manifest=()=>{
@@ -93,6 +162,7 @@
   }
   async function resolve(text,language,{allowTextFallback=true, audio=true}={}){
     if(!use(language)||typeof text!=='string'||text.length>1000||!clean(text))return empty;
+    if(language==='ti')return tiResolve(text,audio,allowTextFallback);
     if(language==='rhg')return rhgResolve(text,audio);
     if(language==='so'&&live)return liveSomali(text,allowTextFallback);
     try{
@@ -111,7 +181,7 @@
   async function standardAudio(text,lang,{signal}={}){
     if(typeof text!=='string'||!text.trim()||text.length>1500||
        typeof lang!=='string'||!/^[a-z]{2,8}(?:-[a-z0-9]{2,8})*$/i.test(lang)||
-       /^(so|rhg|ar-levant)$/i.test(lang)||signal?.aborted)return '';
+       /^(so|rhg|ti|ar-levant)$/i.test(lang)||signal?.aborted)return '';
     const id=lang+'\n'+text;
     if(standardSpeechCache.has(id))return standardSpeechCache.get(id);
     const controller=new AbortController();
@@ -133,5 +203,5 @@
     }catch{return '';}
     finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
   }
-  window.LmnSpokenPilot=Object.freeze({use,extend,resolve,standardAudio,locale:lang=>known[lang]||lang});
+  window.LmnSpokenPilot=Object.freeze({use,extend,resolve,tigrinyaCard,standardAudio,locale:lang=>known[lang]||lang});
 })();
