@@ -10,11 +10,11 @@
       "pieces": [
         {
           "text": "Go",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/cb5c4ea4a88d-b02cdc07e37d.mp3"
         },
         {
           "text": "in.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/14761b83c95e-c9fefa6f81e7.mp3"
         }
       ],
       "model": {
@@ -29,15 +29,15 @@
       "pieces": [
         {
           "text": "Wash",
-          "audio": "/practice/sentence-builder/assets/tile-voice/wash.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/57da006ad59f-81811e930c14.mp3"
         },
         {
           "text": "your",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8d07e339b18d-7d294b2a0d39.mp3"
         },
         {
           "text": "hands.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/366.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a9e738aed4a3-879a6133911d.mp3"
         }
       ],
       "model": {
@@ -52,15 +52,15 @@
       "pieces": [
         {
           "text": "Dry",
-          "audio": "/practice/sentence-builder/assets/tile-voice/dry.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7a0f68a6f2d4-93edd8eac4d4.mp3"
         },
         {
           "text": "your",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8d07e339b18d-7d294b2a0d39.mp3"
         },
         {
           "text": "hands.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/366.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a9e738aed4a3-879a6133911d.mp3"
         }
       ],
       "model": {
@@ -75,19 +75,19 @@
       "pieces": [
         {
           "text": "The",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/c3982918c467-661209770027.mp3"
         },
         {
           "text": "washroom",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/247.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/0aad21ca3873-9e6ec2c7ca2d.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/64a6f5502418-1f936b1b6d78.mp3"
         },
         {
           "text": "here.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/0f6938e982df-602800951344.mp3"
         }
       ],
       "model": {
@@ -102,19 +102,19 @@
       "pieces": [
         {
           "text": "Can",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ec5621d38051-a83fcb629d22.mp3"
         },
         {
           "text": "I",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b4f1812ad535-d9409339115c.mp3"
         },
         {
           "text": "go",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/63b9cb50d71e-8f1def9b6dc7.mp3"
         },
         {
           "text": "in?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8390bfbc8a74-fa662ec6a9c7.mp3"
         }
       ],
       "model": {
@@ -129,23 +129,23 @@
       "pieces": [
         {
           "text": "Please",
-          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a1536f2c08b5-5e9999a68a15.mp3"
         },
         {
           "text": "come",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/80db58dc5633-27c8c1261e02.mp3"
         },
         {
           "text": "back",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-back.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/49c6ce0158d1-a8e7bf03a670.mp3"
         },
         {
           "text": "to",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/06719debe4c5-05c6eb044ba8.mp3"
         },
         {
           "text": "class.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-class.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/c87b7c1b01a6-911cf278c793.mp3"
         }
       ],
       "model": {

@@ -10,7 +10,7 @@
       "pieces": [
         {
           "text": "Ready",
-          "audio": "/practice/sentence-builder/assets/tile-voice/ready.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/01f0247c1d3c-f7f365417a6c.mp3"
         },
         {
           "text": "for",
@@ -18,7 +18,7 @@
         },
         {
           "text": "school?",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/174.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/322f565746e0-e92ad76c82cb.mp3"
         }
       ],
       "model": {
@@ -42,11 +42,11 @@
       "pieces": [
         {
           "text": "Let’s",
-          "audio": "/practice/sentence-builder/assets/tile-voice/let-s.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/232f320c64ed-877903fb1d91.mp3"
         },
         {
           "text": "walk.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/walk.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/daa8610feeef-0e8d4789d5ee.mp3"
         }
       ],
       "model": {
@@ -70,15 +70,15 @@
       "pieces": [
         {
           "text": "Please",
-          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/52a830eeb680-d0d2ab12f7c5.mp3"
         },
         {
           "text": "wait",
-          "audio": "/practice/sentence-builder/assets/tile-voice/wait.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/4db15501b570-b20e6a50d4db.mp3"
         },
         {
           "text": "here.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/4d3a19a31e1a-8c3c219337ca.mp3"
         }
       ],
       "model": {
@@ -102,23 +102,23 @@
       "pieces": [
         {
           "text": "You",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/458c8cc2cec4-f0c3371d40fe.mp3"
         },
         {
           "text": "go",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/1f433c99e8fa-a409be6b4317.mp3"
         },
         {
           "text": "in",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/6263e18db961-8869d72adbb6.mp3"
         },
         {
           "text": "this",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/e19615ffd509-cae53210c931.mp3"
         },
         {
           "text": "door.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-door.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/cbb24950fd80-6080f977cd86.mp3"
         }
       ],
       "model": {
@@ -142,27 +142,27 @@
       "pieces": [
         {
           "text": "Can",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/f31c814f6976-950ab72a9460.mp3"
         },
         {
           "text": "you",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8e50640ad5db-1aaa15df62b2.mp3"
         },
         {
           "text": "show",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/244.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/5e139a3f847e-00223a9b991a.mp3"
         },
         {
           "text": "me",
-          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/c2bcbe8d4e2a-2a444b1c2430.mp3"
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/063d92553eb7-62c1f9957681.mp3"
         },
         {
           "text": "entrance?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/entrance.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/f1e2d0cd3f0e-878de73957bc.mp3"
         }
       ],
       "model": {
@@ -186,7 +186,7 @@
       "pieces": [
         {
           "text": "Come",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/579eec103b4c-5e41d56e12ad.mp3"
         },
         {
           "text": "with",
@@ -194,7 +194,7 @@
         },
         {
           "text": "me.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/79477276d1af-8e2cbc96a27a.mp3"
         },
         {
           "text": "I’ll",
@@ -202,11 +202,11 @@
         },
         {
           "text": "show",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/244.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/31c55811dd02-8eb7ce51d083.mp3"
         },
         {
           "text": "you.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b24e726b037c-b7193860ab37.mp3"
         }
       ],
       "model": {

@@ -10,7 +10,7 @@
       "pieces": [
         {
           "text": "Open",
-          "audio": "/practice/sentence-builder/assets/tile-voice/open.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/41f552c7b76d-596c4e4f9cb0.mp3"
         },
         {
           "text": "your",
@@ -18,7 +18,7 @@
         },
         {
           "text": "backpack.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20603.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/75035be4cb81-fcd12a75dafa.mp3"
         }
       ],
       "model": {
@@ -33,11 +33,11 @@
       "pieces": [
         {
           "text": "Take",
-          "audio": "/practice/sentence-builder/assets/tile-voice/take.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/eae74e3463b8-35e256ed4ebc.mp3"
         },
         {
           "text": "out",
-          "audio": "/practice/sentence-builder/assets/tile-voice/out.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/f606826c9299-f61e6ef29406.mp3"
         },
         {
           "text": "your",
@@ -45,7 +45,7 @@
         },
         {
           "text": "lunch.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20606.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a8693789e2f5-aa023c91bcd4.mp3"
         }
       ],
       "model": {
@@ -60,7 +60,7 @@
       "pieces": [
         {
           "text": "Put",
-          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/e7edcf9cf918-a56430d20f71.mp3"
         },
         {
           "text": "it",
@@ -68,11 +68,11 @@
         },
         {
           "text": "in",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-in.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/d7c2a57c1880-25888908ac15.mp3"
         },
         {
           "text": "here.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/78d0cac67380-43e1b07a061d.mp3"
         }
       ],
       "model": {
@@ -87,7 +87,7 @@
       "pieces": [
         {
           "text": "Change",
-          "audio": "/practice/sentence-builder/assets/tile-voice/change.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/d8528d41e5e2-96f23bd3e5e2.mp3"
         },
         {
           "text": "your",
@@ -95,7 +95,7 @@
         },
         {
           "text": "shoes.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/shoes.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/268243a6e255-1990836ce49e.mp3"
         }
       ],
       "model": {
@@ -110,7 +110,7 @@
       "pieces": [
         {
           "text": "Put",
-          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/e7edcf9cf918-a56430d20f71.mp3"
         },
         {
           "text": "your",
@@ -118,19 +118,19 @@
         },
         {
           "text": "backpack",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20603.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/75035be4cb81-fcd12a75dafa.mp3"
         },
         {
           "text": "on",
-          "audio": "/practice/sentence-builder/assets/tile-voice/on.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/db733f5d4d78-fac710a88237.mp3"
         },
         {
           "text": "this",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/85c2f4e64787-876a57b998a6.mp3"
         },
         {
           "text": "hook.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/20601.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7ed0b477af2c-35ddfa3ceaec.mp3"
         }
       ],
       "model": {
@@ -145,27 +145,27 @@
       "pieces": [
         {
           "text": "Can",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ec5621d38051-a83fcb629d22.mp3"
         },
         {
           "text": "I",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b4f1812ad535-d9409339115c.mp3"
         },
         {
           "text": "take",
-          "audio": "/practice/sentence-builder/assets/tile-voice/take.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/52b7b9758fe3-ded055b045da.mp3"
         },
         {
           "text": "my",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-my.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e92547e7c7a-6f1a1cf1f212.mp3"
         },
         {
           "text": "water",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10303.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/eeca131347ab-cebf5f919994.mp3"
         },
         {
           "text": "bottle?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/bottle.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7c5323fabce5-fb7955ec81a2.mp3"
         }
       ],
       "model": {

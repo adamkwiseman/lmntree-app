@@ -10,11 +10,11 @@
       "pieces": [
         {
           "text": "I’m",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ccb5519dedb4-19fd289bec39.mp3"
         },
         {
           "text": "excited.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/excited.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/884b23d5377b-2d4407074624.mp3"
         }
       ],
       "model": {
@@ -42,11 +42,11 @@
         },
         {
           "text": "feel",
-          "audio": "/practice/sentence-builder/assets/tile-voice/feel.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/0a73e4733cde-2640374c1698.mp3"
         },
         {
           "text": "nervous.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11416.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b508a9acf68c-ec46a2316a31.mp3"
         }
       ],
       "model": {
@@ -74,15 +74,15 @@
         },
         {
           "text": "think",
-          "audio": "/practice/sentence-builder/assets/tile-voice/think.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ae69f7f3bef0-f12ebdc62b04.mp3"
         },
         {
           "text": "about",
-          "audio": "/practice/sentence-builder/assets/tile-voice/about.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/17597f5cd893-229155d66645.mp3"
         },
         {
           "text": "home.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11401.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/5e259fa8c7f0-311b34aee82c.mp3"
         }
       ],
       "model": {
@@ -110,11 +110,11 @@
         },
         {
           "text": "think",
-          "audio": "/practice/sentence-builder/assets/tile-voice/think.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ae69f7f3bef0-f12ebdc62b04.mp3"
         },
         {
           "text": "about",
-          "audio": "/practice/sentence-builder/assets/tile-voice/about.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/17597f5cd893-229155d66645.mp3"
         },
         {
           "text": "my",
@@ -122,7 +122,7 @@
         },
         {
           "text": "friends.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11402.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/c0e28e182ec6-9a18faf68de3.mp3"
         }
       ],
       "model": {
@@ -146,23 +146,23 @@
       "pieces": [
         {
           "text": "You",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/3f1df3ae87a9-214297128d6c.mp3"
         },
         {
           "text": "can",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ec5621d38051-a83fcb629d22.mp3"
         },
         {
           "text": "make",
-          "audio": "/practice/sentence-builder/assets/tile-voice/make.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/942eba69d9ea-f61d7ea481be.mp3"
         },
         {
           "text": "new",
-          "audio": "/practice/sentence-builder/assets/tile-voice/new.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/056fcd0743ba-d1f1c3296cee.mp3"
         },
         {
           "text": "friends.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11402.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/5485d4cfe3f3-8a0c7ee34f23.mp3"
         }
       ],
       "model": {
@@ -186,31 +186,31 @@
       "pieces": [
         {
           "text": "I’m",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ccb5519dedb4-19fd289bec39.mp3"
         },
         {
           "text": "excited",
-          "audio": "/practice/sentence-builder/assets/tile-voice/excited.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/884b23d5377b-2d4407074624.mp3"
         },
         {
           "text": "about school,",
-          "audio": "/practice/sentence-builder/assets/tile-voice/about-school.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/17f3dd4c37df-0a09eb3585d5.mp3"
         },
         {
           "text": "but",
-          "audio": "/practice/sentence-builder/assets/tile-voice/but.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/12778fdd0fd8-9e7453a1dc39.mp3"
         },
         {
           "text": "I’m",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ccb5519dedb4-19fd289bec39.mp3"
         },
         {
           "text": "nervous,",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/11416.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b508a9acf68c-ec46a2316a31.mp3"
         },
         {
           "text": "too.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/too.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/46fccd3a5ed7-ddb3c634da50.mp3"
         }
       ],
       "model": {

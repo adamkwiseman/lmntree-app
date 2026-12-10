@@ -10,15 +10,15 @@
       "pieces": [
         {
           "text": "Your",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/dab77e10a457-09b115a4166e.mp3"
         },
         {
           "text": "passport,",
-          "audio": "/practice/sentence-builder/assets/tile-voice/passport.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/4adeba687fee-e16f7cb0a99b.mp3"
         },
         {
           "text": "please.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/d3b83c41a4e7-9a000f95789a.mp3"
         }
       ],
       "model": {
@@ -42,7 +42,7 @@
       "pieces": [
         {
           "text": "I’m",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/81050a7c77ad-450ff89217b2.mp3"
         },
         {
           "text": "at",
@@ -50,11 +50,11 @@
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2f18d4aee9d5-6f46e3065a61.mp3"
         },
         {
           "text": "airport.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/airport.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/1d197b31f593-2c852e50747c.mp3"
         }
       ],
       "model": {
@@ -78,19 +78,19 @@
       "pieces": [
         {
           "text": "This",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2f2035a74e91-8ecf274c6f0c.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b669a30d6516-ac7f0bebc7b7.mp3"
         },
         {
           "text": "my",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-my.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e92547e7c7a-6f1a1cf1f212.mp3"
         },
         {
           "text": "sister.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10505.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/41e3e395776e-a788a751d61c.mp3"
         }
       ],
       "model": {
@@ -114,15 +114,15 @@
       "pieces": [
         {
           "text": "Where",
-          "audio": "/practice/sentence-builder/assets/tile-voice/where.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/640bf3745dbc-e0d882746e7b.mp3"
         },
         {
           "text": "are",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-are.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/42769a0ebdbb-b6b272055102.mp3"
         },
         {
           "text": "you?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ed1ee8bc1a11-fe42a7086370.mp3"
         }
       ],
       "model": {
@@ -146,27 +146,27 @@
       "pieces": [
         {
           "text": "The",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2f18d4aee9d5-6f46e3065a61.mp3"
         },
         {
           "text": "officer",
-          "audio": "/practice/sentence-builder/assets/tile-voice/officer.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/744e5ad9fb06-290eb70e03ac.mp3"
         },
         {
           "text": "asks",
-          "audio": "/practice/sentence-builder/assets/tile-voice/asks.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/34a678094c6a-86bd2039c541.mp3"
         },
         {
           "text": "for",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-for.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/3a46c9cbfaf1-4ba63de5f5b7.mp3"
         },
         {
           "text": "my",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-my.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e92547e7c7a-6f1a1cf1f212.mp3"
         },
         {
           "text": "passport.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/passport.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2fbae0415fd4-1c099db2063a.mp3"
         }
       ],
       "model": {
@@ -190,27 +190,27 @@
       "pieces": [
         {
           "text": "First",
-          "audio": "/practice/sentence-builder/assets/tile-voice/first.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e9bb2a0ac71-618b06885e6d.mp3"
         },
         {
           "text": "we give",
-          "audio": "/practice/sentence-builder/assets/tile-voice/we-give.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/5bf5ed7e73af-18f12f1bcb16.mp3"
         },
         {
           "text": "our passport.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/our-passport.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/90e783bf1cec-fc97e957c5b4.mp3"
         },
         {
           "text": "Then,",
-          "audio": "/practice/sentence-builder/assets/tile-voice/then.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/250dd07a2cbd-44c6453f76ae.mp3"
         },
         {
           "text": "we",
-          "audio": "/practice/sentence-builder/assets/tile-voice/we.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/33894611bea5-32f46068ad41.mp3"
         },
         {
           "text": "go out.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/go-out.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/3ebf14528af2-49f9d77de905.mp3"
         }
       ],
       "model": {

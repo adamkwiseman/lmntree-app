@@ -10,11 +10,11 @@
       "pieces": [
         {
           "text": "Go",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/cb5c4ea4a88d-b02cdc07e37d.mp3"
         },
         {
           "text": "outside.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/outside.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/9133a0b52428-bde543a48b69.mp3"
         }
       ],
       "model": {
@@ -29,15 +29,15 @@
       "pieces": [
         {
           "text": "Come",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/254.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/80db58dc5633-27c8c1261e02.mp3"
         },
         {
           "text": "back",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-back.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/49c6ce0158d1-a8e7bf03a670.mp3"
         },
         {
           "text": "inside.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/inside.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/be353eed851b-f8e9ab67f0fa.mp3"
         }
       ],
       "model": {
@@ -52,11 +52,11 @@
       "pieces": [
         {
           "text": "How",
-          "audio": "/practice/sentence-builder/assets/tile-voice/how.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a264079853db-85e48f113800.mp3"
         },
         {
           "text": "many?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/many.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/d19fe55a6aec-cbb20848469f.mp3"
         }
       ],
       "model": {
@@ -71,15 +71,15 @@
       "pieces": [
         {
           "text": "Repeat",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/606.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/d7515bf622e4-2fd1cde49602.mp3"
         },
         {
           "text": "after",
-          "audio": "/practice/sentence-builder/assets/tile-voice/after.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/dc5a841ef684-9e7d39f32765.mp3"
         },
         {
           "text": "me.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8290006c9d4d-176ffcf03c1f.mp3"
         }
       ],
       "model": {
@@ -94,23 +94,23 @@
       "pieces": [
         {
           "text": "Two",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/574.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/9ffe1630409f-cadec9372c68.mp3"
         },
         {
           "text": "plus",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/601.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/77a3e56dcf56-6e729e4ab4a0.mp3"
         },
         {
           "text": "three",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/575.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/5880045ba728-15b64c5be619.mp3"
         },
         {
           "text": "equals",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/603.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/bda2a7bf6189-91fff1cfaed1.mp3"
         },
         {
           "text": "five.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/577.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/278fee950ecf-c4c4aded4b16.mp3"
         }
       ],
       "model": {
@@ -133,19 +133,19 @@
       "pieces": [
         {
           "text": "Play",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/619.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2a047b965409-11b7a57270ad.mp3"
         },
         {
           "text": "for",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-for.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/584611f54f2b-f612b7dd766d.mp3"
         },
         {
           "text": "twenty",
-          "audio": "/practice/sentence-builder/assets/tile-voice/twenty.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8ea6f443bf9b-4ecc4d26d731.mp3"
         },
         {
           "text": "minutes.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/minutes.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/57bffcd58760-4d9b1fabcfac.mp3"
         }
       ],
       "model": {

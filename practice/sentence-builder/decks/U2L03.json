@@ -10,19 +10,19 @@
       "pieces": [
         {
           "text": "Can",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ec5621d38051-a83fcb629d22.mp3"
         },
         {
           "text": "I",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b4f1812ad535-d9409339115c.mp3"
         },
         {
           "text": "sit",
-          "audio": "/practice/sentence-builder/assets/tile-voice/sit.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/db6d53d6dc0b-e1dccb8c5692.mp3"
         },
         {
           "text": "down?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/down.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/9f05085ba70d-65fde3d78984.mp3"
         }
       ],
       "model": {
@@ -37,19 +37,19 @@
       "pieces": [
         {
           "text": "Nice",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-nice.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2f94a58fb5a4-a7d7098713ae.mp3"
         },
         {
           "text": "to",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7a8dbd9de91c-a5e8aee91435.mp3"
         },
         {
           "text": "meet",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-meet.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/775660d81c4b-914526f5e11d.mp3"
         },
         {
           "text": "you.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/3f1df3ae87a9-214297128d6c.mp3"
         }
       ],
       "model": {
@@ -68,7 +68,7 @@
         },
         {
           "text": "like",
-          "audio": "/practice/sentence-builder/assets/tile-voice/like.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/1e531a86df7c-bfbdb81bfa24.mp3"
         },
         {
           "text": "your",
@@ -76,7 +76,7 @@
         },
         {
           "text": "shoes.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/shoes.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b4125e88e071-8de8d5de48db.mp3"
         }
       ],
       "model": {
@@ -91,7 +91,7 @@
       "pieces": [
         {
           "text": "Where",
-          "audio": "/practice/sentence-builder/assets/tile-voice/where.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/c665db90a391-e54fa143ec76.mp3"
         },
         {
           "text": "are",
@@ -99,11 +99,11 @@
         },
         {
           "text": "you",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e9a0c0a45be-ef68cc7bcbbc.mp3"
         },
         {
           "text": "from?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/from.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/37d66bfe049c-a86a79a5163f.mp3"
         }
       ],
       "model": {
@@ -118,23 +118,23 @@
       "pieces": [
         {
           "text": "What",
-          "audio": "/practice/sentence-builder/assets/tile-voice/what.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/16ea4eea9a71-a7197e06a099.mp3"
         },
         {
           "text": "language",
-          "audio": "/practice/sentence-builder/assets/tile-voice/language.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/65e243090a5c-6569286d4ad3.mp3"
         },
         {
           "text": "do",
-          "audio": "/practice/sentence-builder/assets/tile-voice/do.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/17a6ba751b1c-f77be012af43.mp3"
         },
         {
           "text": "you",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e9a0c0a45be-ef68cc7bcbbc.mp3"
         },
         {
           "text": "speak?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/speak.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/09e04c7aa9b5-4422a2dba0b2.mp3"
         }
       ],
       "model": {
@@ -149,31 +149,31 @@
       "pieces": [
         {
           "text": "Can",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ec5621d38051-a83fcb629d22.mp3"
         },
         {
           "text": "you",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/3f1df3ae87a9-214297128d6c.mp3"
         },
         {
           "text": "help",
-          "audio": "/practice/sentence-builder/assets/tile-voice/help.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/1bf9c8cc4bca-7e5562219727.mp3"
         },
         {
           "text": "me",
-          "audio": "/practice/sentence-builder/assets/tile-voice/me.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/df4481f3ed02-f742375fd0f3.mp3"
         },
         {
           "text": "to",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7a8dbd9de91c-a5e8aee91435.mp3"
         },
         {
           "text": "learn",
-          "audio": "/practice/sentence-builder/assets/tile-voice/learn.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/d362a20fab08-3e60d2226f6b.mp3"
         },
         {
           "text": "English?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/english.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/e97f78a03ad0-da6175559dd1.mp3"
         }
       ],
       "model": {

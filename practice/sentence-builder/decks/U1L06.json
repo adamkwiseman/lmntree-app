@@ -10,19 +10,19 @@
       "pieces": [
         {
           "text": "This",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2f2035a74e91-8ecf274c6f0c.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b669a30d6516-ac7f0bebc7b7.mp3"
         },
         {
           "text": "my",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-my.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e92547e7c7a-6f1a1cf1f212.mp3"
         },
         {
           "text": "mother.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/mother.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/db309a9718a5-ffce846e56a2.mp3"
         }
       ],
       "model": {
@@ -46,11 +46,11 @@
       "pieces": [
         {
           "text": "I’m",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i-m.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/81050a7c77ad-450ff89217b2.mp3"
         },
         {
           "text": "hungry.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10606.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/02b7b744cb6d-ab04f6ac8b0b.mp3"
         }
       ],
       "model": {
@@ -74,19 +74,19 @@
       "pieces": [
         {
           "text": "Please",
-          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7655d6fc66d5-c63468ccf7b2.mp3"
         },
         {
           "text": "say",
-          "audio": "/practice/sentence-builder/assets/tile-voice/say.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/570ee3bf8023-4cb81c053dac.mp3"
         },
         {
           "text": "it",
-          "audio": "/practice/sentence-builder/assets/tile-voice/it.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ea763485ca35-bfd172e301d4.mp3"
         },
         {
           "text": "again.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/293.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/eb9980449454-969227369f9f.mp3"
         }
       ],
       "model": {
@@ -110,23 +110,23 @@
       "pieces": [
         {
           "text": "Let’s",
-          "audio": "/practice/sentence-builder/assets/tile-voice/let-s.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/232f320c64ed-877903fb1d91.mp3"
         },
         {
           "text": "go",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/1f433c99e8fa-a409be6b4317.mp3"
         },
         {
           "text": "to",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/c646ba4c2f77-409975480838.mp3"
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a35e4a39b75b-23f50c80a16d.mp3"
         },
         {
           "text": "car.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/car.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/09a07ee6e4b4-25a7c3ed2839.mp3"
         }
       ],
       "model": {
@@ -150,15 +150,15 @@
       "pieces": [
         {
           "text": "Are",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-are.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/42769a0ebdbb-b6b272055102.mp3"
         },
         {
           "text": "you",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/458c8cc2cec4-f0c3371d40fe.mp3"
         },
         {
           "text": "tired?",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10605.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7353eec3c908-7927bc0c3911.mp3"
         }
       ],
       "model": {
@@ -182,27 +182,27 @@
       "pieces": [
         {
           "text": "First",
-          "audio": "/practice/sentence-builder/assets/tile-voice/first.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e9bb2a0ac71-618b06885e6d.mp3"
         },
         {
           "text": "Sarah says",
-          "audio": "/practice/sentence-builder/assets/tile-voice/sarah-says.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8ee0af1c1849-c56c0f406346.mp3"
         },
         {
           "text": "welcome.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/welcome.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2035017e8942-486336a4e8c9.mp3"
         },
         {
           "text": "Then",
-          "audio": "/practice/sentence-builder/assets/tile-voice/then.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/250dd07a2cbd-44c6453f76ae.mp3"
         },
         {
           "text": "we go",
-          "audio": "/practice/sentence-builder/assets/tile-voice/we-go.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/75d29a0f94a3-890e5eb966e7.mp3"
         },
         {
           "text": "to the car.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/to-the-car.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/74ffe780d3b9-79a2049f1185.mp3"
         }
       ],
       "model": {

@@ -10,11 +10,11 @@
       "pieces": [
         {
           "text": "Stand",
-          "audio": "/practice/sentence-builder/assets/tile-voice/stand.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2fac6e974e71-00f132065fdd.mp3"
         },
         {
           "text": "up.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-up.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7babbb23d7c2-4e9fcdd7f52f.mp3"
         }
       ],
       "model": {
@@ -29,11 +29,11 @@
       "pieces": [
         {
           "text": "Sit",
-          "audio": "/practice/sentence-builder/assets/tile-voice/sit.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/9f70723199a9-4cffbaf33654.mp3"
         },
         {
           "text": "down.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/down.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/481c203d021f-3f064a0e819e.mp3"
         }
       ],
       "model": {
@@ -48,11 +48,11 @@
       "pieces": [
         {
           "text": "Sing",
-          "audio": "/practice/sentence-builder/assets/tile-voice/sing.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/28d4f75c377d-44057cd896b6.mp3"
         },
         {
           "text": "together.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/279.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/d03d6fe03835-c6a6841d9a90.mp3"
         }
       ],
       "model": {
@@ -67,7 +67,7 @@
       "pieces": [
         {
           "text": "Read",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/540.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/721546894a19-8e111ce03a5f.mp3"
         },
         {
           "text": "a",
@@ -75,7 +75,7 @@
         },
         {
           "text": "book.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/book.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/9f7f0cdea84d-4a0461498578.mp3"
         }
       ],
       "model": {
@@ -90,11 +90,11 @@
       "pieces": [
         {
           "text": "Play",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/619.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2a047b965409-11b7a57270ad.mp3"
         },
         {
           "text": "music.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/music.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/4024fb2b2a6a-ab846dafeec3.mp3"
         }
       ],
       "model": {
@@ -109,7 +109,7 @@
       "pieces": [
         {
           "text": "Draw",
-          "audio": "/practice/sentence-builder/assets/tile-voice/draw.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/42d5e6cd0abf-3dbe1e7d94ef.mp3"
         },
         {
           "text": "a",
@@ -117,7 +117,7 @@
         },
         {
           "text": "picture.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/picture.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/702d19cb55a3-4bdb926d0dd7.mp3"
         }
       ],
       "model": {

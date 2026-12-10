@@ -34,7 +34,7 @@ async function start(){
  if(!lesson)throw Error();
  if(lesson.existing){location.replace(href(lesson));return;}
  const key='U'+u+'L'+String(lesson.lesson).padStart(2,'0');
- const [deck,settings]=await Promise.all([json('./decks/'+key+'.json?v=natural-tiles'),json('./settings.json?v=record-demo')]);
+ const [deck,settings]=await Promise.all([json('./decks/'+key+'.json?v=recast-english-1'),json('./settings.json?v=record-demo')]);
  if(deck.unit!==lesson.unit||deck.lesson!==lesson.lesson||!Array.isArray(deck.items)||deck.items.length!==6)throw Error();
  const label='UNIT '+lesson.unit+' · LESSON '+lesson.lesson;
  current.textContent=lesson.title;document.title=lesson.title+' · Sentence Builder | LMN Tree';

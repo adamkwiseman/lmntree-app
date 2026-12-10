@@ -10,11 +10,11 @@
       "pieces": [
         {
           "text": "Please",
-          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b1c35dc6dbfa-d771a4181917.mp3"
         },
         {
           "text": "wait.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/wait.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a018e3854775-bada48eeeec0.mp3"
         }
       ],
       "model": {
@@ -38,15 +38,15 @@
       "pieces": [
         {
           "text": "Wash",
-          "audio": "/practice/sentence-builder/assets/tile-voice/wash.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/57da006ad59f-81811e930c14.mp3"
         },
         {
           "text": "your",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8d07e339b18d-7d294b2a0d39.mp3"
         },
         {
           "text": "hands.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/366.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a9e738aed4a3-879a6133911d.mp3"
         }
       ],
       "model": {
@@ -70,19 +70,19 @@
       "pieces": [
         {
           "text": "It’s",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-it-s.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/d7e06e66b3bc-4ae40039f79a.mp3"
         },
         {
           "text": "at",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-at.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/49ed5f6c4ddc-5a39f37433ba.mp3"
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/cd8778bb98c9-33e3c30fe6c6.mp3"
         },
         {
           "text": "back.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-back.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/5d821ba88e68-afcf9feb1468.mp3"
         }
       ],
       "model": {
@@ -106,11 +106,11 @@
       "pieces": [
         {
           "text": "Yes,",
-          "audio": "/practice/sentence-builder/assets/tile-voice/yes.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/e2c619b01b0e-7f6120312986.mp3"
         },
         {
           "text": "you",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2070e2b6d0c5-547b7eae0db6.mp3"
         },
         {
           "text": "can.",
@@ -138,15 +138,15 @@
       "pieces": [
         {
           "text": "Where’s",
-          "audio": "/practice/sentence-builder/assets/tile-voice/where-s.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/3fadb3ad4413-93138fff46bc.mp3"
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2f18d4aee9d5-6f46e3065a61.mp3"
         },
         {
           "text": "washroom?",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/247.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8cd37f54ec26-175323493e51.mp3"
         }
       ],
       "model": {
@@ -170,27 +170,27 @@
       "pieces": [
         {
           "text": "Can",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ec5621d38051-a83fcb629d22.mp3"
         },
         {
           "text": "I",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b4f1812ad535-d9409339115c.mp3"
         },
         {
           "text": "go",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-go.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/63b9cb50d71e-8f1def9b6dc7.mp3"
         },
         {
           "text": "to",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-to.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7a8dbd9de91c-a5e8aee91435.mp3"
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2f18d4aee9d5-6f46e3065a61.mp3"
         },
         {
           "text": "washroom?",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/247.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8cd37f54ec26-175323493e51.mp3"
         }
       ],
       "model": {

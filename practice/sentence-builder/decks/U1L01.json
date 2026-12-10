@@ -10,15 +10,15 @@
       "pieces": [
         {
           "text": "Up",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-up.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/e9542f0d6038-5e048d099c7b.mp3"
         },
         {
           "text": "here,",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/f178a1080cb7-446ae575e413.mp3"
         },
         {
           "text": "please.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/0a61ebe6e008-be763a582f6a.mp3"
         }
       ],
       "model": {
@@ -37,7 +37,7 @@
         },
         {
           "text": "you.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-you.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2070e2b6d0c5-547b7eae0db6.mp3"
         }
       ],
       "model": {
@@ -52,11 +52,11 @@
       "pieces": [
         {
           "text": "My",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-my.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e92547e7c7a-6f1a1cf1f212.mp3"
         },
         {
           "text": "juice.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/10304.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/92f6eff35789-ed00481ebed3.mp3"
         }
       ],
       "model": {
@@ -71,19 +71,19 @@
       "pieces": [
         {
           "text": "This",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2f2035a74e91-8ecf274c6f0c.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b669a30d6516-ac7f0bebc7b7.mp3"
         },
         {
           "text": "my",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-my.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2e92547e7c7a-6f1a1cf1f212.mp3"
         },
         {
           "text": "seat.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/515.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/2cbf1aa05735-fc2dca3536a6.mp3"
         }
       ],
       "model": {
@@ -98,19 +98,19 @@
       "pieces": [
         {
           "text": "That",
-          "audio": "/practice/sentence-builder/assets/tile-voice/that.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/672f6a15db9a-c8c8aa0b498f.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/0fc4ce154564-10f761a456a9.mp3"
         },
         {
           "text": "your",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-your.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/6df558080497-7a676c07abb1.mp3"
         },
         {
           "text": "seat,",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/515.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/9a973f7a196d-95acb8f947d3.mp3"
         },
         {
           "text": "Yasmin.",
@@ -129,19 +129,19 @@
       "pieces": [
         {
           "text": "Yes.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/yes.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/e727b0e80049-f7cd70f249b7.mp3"
         },
         {
           "text": "Here.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/214.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/f178a1080cb7-446ae575e413.mp3"
         },
         {
           "text": "This",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-this.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b189854d94dd-8a0cf493d7b2.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-is.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/0fc4ce154564-10f761a456a9.mp3"
         },
         {
           "text": "K.",

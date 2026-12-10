@@ -10,15 +10,15 @@
       "pieces": [
         {
           "text": "Open",
-          "audio": "/practice/sentence-builder/assets/tile-voice/open.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/f829c14b03e1-027485e3ba35.mp3"
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a35e4a39b75b-23f50c80a16d.mp3"
         },
         {
           "text": "door.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-door.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/cbb24950fd80-6080f977cd86.mp3"
         }
       ],
       "model": {
@@ -42,15 +42,15 @@
       "pieces": [
         {
           "text": "How",
-          "audio": "/practice/sentence-builder/assets/tile-voice/how.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/246ceec490d1-c015c524c45f.mp3"
         },
         {
           "text": "many",
-          "audio": "/practice/sentence-builder/assets/tile-voice/many.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/4a6a6cdaa945-2c5d4cc7f4fb.mp3"
         },
         {
           "text": "plates?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/plates.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/c88d1e33bb5f-e0b548654df9.mp3"
         }
       ],
       "model": {
@@ -74,11 +74,11 @@
       "pieces": [
         {
           "text": "Put",
-          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/30d8ee4156b1-5c97a8c1d00f.mp3"
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a35e4a39b75b-23f50c80a16d.mp3"
         },
         {
           "text": "plate",
@@ -86,15 +86,15 @@
         },
         {
           "text": "on",
-          "audio": "/practice/sentence-builder/assets/tile-voice/on.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/708f9f747861-cdf78fab340a.mp3"
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/a35e4a39b75b-23f50c80a16d.mp3"
         },
         {
           "text": "table.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/table.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/7be06d094e00-02f924054063.mp3"
         }
       ],
       "model": {
@@ -118,19 +118,19 @@
       "pieces": [
         {
           "text": "There",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/343.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/050ee9bf125d-a7fd7511adec.mp3"
         },
         {
           "text": "are",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-are.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/f1679bca2ee4-17dee5dff6d0.mp3"
         },
         {
           "text": "four",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/576.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/53f82aa8bbc8-d957b49c6104.mp3"
         },
         {
           "text": "forks.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/forks.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8260c978a695-ada1c55e711f.mp3"
         }
       ],
       "model": {
@@ -154,27 +154,27 @@
       "pieces": [
         {
           "text": "Can",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-can.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/ec5621d38051-a83fcb629d22.mp3"
         },
         {
           "text": "I",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-i.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/b4f1812ad535-d9409339115c.mp3"
         },
         {
           "text": "have",
-          "audio": "/practice/sentence-builder/assets/tile-voice/have.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/6646014f1100-88bd53af5467.mp3"
         },
         {
           "text": "a",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/bea20e95cb55-713ea6399af1.mp3"
         },
         {
           "text": "spoon,",
-          "audio": "/practice/sentence-builder/assets/tile-voice/spoon.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/12d690ea810e-eef4070f1eda.mp3"
         },
         {
           "text": "please?",
-          "audio": "/practice/sentence-builder/assets/tile-voice/please.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/3f14eee79188-aa9b827cf170.mp3"
         }
       ],
       "model": {
@@ -198,19 +198,19 @@
       "pieces": [
         {
           "text": "Put",
-          "audio": "/practice/sentence-builder/assets/tile-voice/put.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/8fe5693634a0-237949e9af2d.mp3"
         },
         {
           "text": "a",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-a.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/82185348df21-29f8f2991e88.mp3"
         },
         {
           "text": "spoon",
-          "audio": "/practice/sentence-builder/assets/tile-voice/spoon.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/361f9035c075-d4ad5558b412.mp3"
         },
         {
           "text": "next",
-          "audio": "/practice/sentence-builder/assets/tile-voice/next.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/578b0c89d729-3914ef7d11e9.mp3"
         },
         {
           "text": "to",
@@ -218,11 +218,11 @@
         },
         {
           "text": "the",
-          "audio": "/practice/sentence-builder/assets/tile-voice/reuse-the.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/84df6cfddb66-5fe003f66ba0.mp3"
         },
         {
           "text": "plate.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/plate.mp3"
+          "audio": "/practice/sentence-builder/assets/recast-english/9787eb17b2ef-0e9eb1eebc31.mp3"
         }
       ],
       "model": {
