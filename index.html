@@ -324,6 +324,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
   <div class="stage" id="unitStage"></div>
   <div class="hidden" id="unitPrivateTools">
     <a href="/?private-demo=rohingya">Rohingya Translator</a>
+    <a href="/?private-demo=tigrinya">Tigrinya Translator</a>
   </div>
 </div>
 
@@ -1447,7 +1448,9 @@ function toggleTranslate(){
 
 
 
-    if(new URLSearchParams(location.search).get("private-demo")==="rohingya" && !LMN_PREVIEW){
+    const privateTranslator = new URLSearchParams(location.search).get("private-demo");
+    if(["rohingya","tigrinya"].includes(privateTranslator) && !LMN_PREVIEW){
+      const isTigrinya = privateTranslator === "tigrinya";
       void (async () => {
         const notHome = document.createElement('div');
         notHome.id = 'lmnPrivateRohingya';
@@ -1457,12 +1460,12 @@ function toggleTranslate(){
           if (e.tagName !== 'SCRIPT') { e.inert = true; e.hidden = true; }
         }
         document.body.append(notHome);
-        document.title = 'Private Demo · LMN Tree';
+        document.title = isTigrinya ? 'Tigrinya Translator · LMN Tree' : 'Private Demo · LMN Tree';
         try {
           const css = document.createElement('link');
           css.rel = 'stylesheet'; css.href = '/private-demo/rohingya.css';
           document.head.append(css);
-          const page = await fetch('/private-demo/rohingya.html?v=2', {redirect:'error'});
+          const page = await fetch(isTigrinya ? '/private-demo/tigrinya.html?v=1' : '/private-demo/rohingya.html?v=2', {redirect:'error'});
           if (!page.ok) throw Error();
           notHome.innerHTML = await page.text();
           window.LMNPrivateDemoConfig = Object.freeze({
@@ -1476,7 +1479,7 @@ function toggleTranslate(){
           });
           if(new URLSearchParams(location.search).get('recovery')!=='1'){
             await load('/private-demo/private-demo.js?v=2');
-            await load('/private-demo/teacher.js');
+            await load(isTigrinya ? '/private-demo/tigrinya.js?v=1' : '/private-demo/teacher.js');
           }
           await load('/private-demo/recover.js?v=2');
         } catch {

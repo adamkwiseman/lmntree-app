@@ -1,0 +1,21 @@
+
+<header>🌳 LMN TREE ENGLISH</header>
+<main><p><a href="/">← Back to the splash page</a></p><h1>English → Tigrinya</h1><p>Type a short English sentence to see it in Tigrinya.</p>
+<section id="gate"><p role="status" id="gateText">Use your shared LMN Demo PIN or LMN owner sign-in.</p>
+<form id="sharedTranslatorLogin" hidden action="" method="post">
+<label for="sharedTranslatorPin">Shared LMN Demo PIN</label>
+<input id="sharedTranslatorPin" type="password" autocomplete="off" maxlength="80" required>
+<button type="submit">Open with Demo PIN</button>
+<p role="status" id="sharedTranslatorStatus"></p>
+</form><form id="privateDemoLogin" hidden action="" method="post"><label for="privateDemoEmail">Owner sign-in email</label><input id="privateDemoEmail" type="email" autocomplete="username" required><label for="privateDemoPass">Password</label><input id="privateDemoPass" type="password" autocomplete="current-password" required><button type="submit">Open Private Demo</button><p role="status" id="privateDemoStatus"></p></form>
+<button id="ownerRecoveryOpen" type="button" hidden>Forgot password?</button>
+<div id="ownerRecovery" hidden>
+<h2>Reset your Private Demo password</h2>
+<p id="ownerRecoveryStatus" role="status"></p>
+<form id="ownerRecoveryRequest" hidden><label for="ownerRecoveryEmail">Owner email</label><input id="ownerRecoveryEmail" type="email" required autocomplete="username"><button type="submit">Send reset link</button></form>
+<form id="ownerRecoverySet" hidden><label for="ownerNewPassword">New password</label><input id="ownerNewPassword" minlength="12" type="password" required autocomplete="new-password"><label for="ownerConfirmPassword">Confirm password</label><input id="ownerConfirmPassword" minlength="12" type="password" required autocomplete="new-password"><button type="submit">Save new password</button></form>
+<p><a href="/?private-demo=tigrinya">Back to Private Demo sign-in</a></p>
+</div></section>
+<section id="form" hidden><p><button type="button" id="privateDemoLogout">Sign out of the translator</button></p>
+<form id="translateForm"><label for="english">English text</label><textarea id="english" maxlength="280" required aria-describedby="warning" autocomplete="off" placeholder="For example: Please open your notebook."></textarea><p id="warning">This sends your sentence to the LMN Tree translation service. Do not enter student names, schoolwork, or other personal information.</p><button id="go" type="submit">Translate</button></form><p role="status" id="status"></p><output id="result" for="english" lang="ti" aria-label="Tigrinya translation"></output></section>
+</main>
