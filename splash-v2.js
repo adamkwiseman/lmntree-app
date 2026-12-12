@@ -6,7 +6,7 @@
   'use strict';
   const imagePath='splash-master.webp';
   const stage=document.getElementById('pickerStage');
-  if(!stage || typeof renderPicker!=='function')return;
+  if(!stage || typeof renderPicker!=='function' || LMN_PREVIEW || new URLSearchParams(location.search).has('private-demo'))return;
   let ready=false, lastStudent=null, animation=0, lastLevel=1, requestId=0;
   const languages=[['so','Soomaali'],['en','English'],['ar','العربية'],['es','Español'],['fr','Français'],['ti','ትግርኛ'],['fa','فارسی'],['ur','اردو'],['pt','Português'],['zh-CN','中文']];
   const colors=['#1428c9','#f1198b','#f04405','#ff7011','#ffa500','#e8c600','#008b47','#03a3d4','#0578e9','#3515ae'];
@@ -55,7 +55,7 @@
       if(p<1){animation=requestAnimationFrame(frame);}
       else{drawWheel(level);hit.disabled=false;hit.setAttribute('aria-label','Open Level '+level);
         let flashes=0;const pulse=()=>{
-          if(!stage.isConnected || !currentStudent || flashes>=4)return;
+          if(!stage.isConnected || !currentStudent || canvas!==stage.querySelector('.lmn-splash-wheel') || flashes>=4)return;
           drawWheel(flashes%2===0?0:level);flashes++;
           setTimeout(pulse,210);
         };setTimeout(pulse,290);
@@ -72,7 +72,7 @@
       db.from('units').select('id,unit_number').order('unit_number'),
       db.from('lessons').select('id,unit_id,lesson_number')
     ]);
-    if(ur.error||lr.error||!Array.isArray(ur.data)||!Array.isArray(lr.data))return 1;
+    if(ur.error||lr.error||!Array.isArray(ur.data)||!Array.isArray(lr.data))throw Error('Progress unavailable');
     const units=ur.data.filter(u=>Number(u.unit_number)>=1&&Number(u.unit_number)<=10).sort((a,b)=>a.unit_number-b.unit_number);
     const done=new Set((doneLessons||[]).map(String));
     const populated=units.filter(u=>lr.data.some(l=>String(l.unit_id)===String(u.id)));
@@ -100,15 +100,16 @@
     area.querySelector('.lmn-splash-heading').textContent='Welcome back!';
     area.querySelector('.lmn-splash-level-text').textContent='Finding your level…';
     canvas.style.display='block';drawWheel(0);
-    const level=await deriveLevel(who);
+    let level;try{level=await deriveLevel(who);}catch{if(id!==requestId)return;area.querySelector('.lmn-splash-level-text').textContent='Could not load your level. Try again.';area.querySelector('[data-splash=enter]').disabled=true;stage.querySelector('.lmn-splash-wheel-hit').disabled=true;return;}
     if(id!==requestId||who!==currentStudent)return;
-    lastLevel=level;
+    lastLevel=level;area.querySelector('[data-splash=enter]').disabled=false;
     area.querySelector('.lmn-splash-level-text').textContent='Your current level: '+level;
     if(lastStudent!==who){lastStudent=who;animateWheel(level);}else{drawWheel(level);
       stage.querySelector('.lmn-splash-wheel-hit').disabled=false;}
   }
   function build(){
     if(!ready)return;
+    stage.querySelector('#lmnSplashV2')?.remove();
     stage.classList.add('lmn-splash-v2');
     stage.style.backgroundImage='url("'+imagePath+'")';
     for(const zone of stage.querySelectorAll(':scope > .zone'))zone.style.pointerEvents='none';
@@ -167,7 +168,7 @@
     if(!code){status('Enter your student code.');el.focus();return;}
     if(currentStudent){status('You are already signed in.');return;}
     el.value=''; // The server will verify the code; never store it in page markup.
-    try{await openCodeSession(code);}catch{status('Unable to sign in. Please try again.');}
+    try{await openCodeSession(code);if(!currentStudent){status(document.getElementById('codeLoginStatus').textContent||'Unable to sign in. Please try again.');el.value=code;}}catch{status('Unable to sign in. Please try again.');}
   }
   const previousRender=renderPicker;
   renderPicker=function(){previousRender();build();};
