@@ -1,6 +1,7 @@
 (function expose(root){
   'use strict';
   const LIMIT=12, prefix='/unit2-picker/';
+  const previewCatalog=Object.freeze({"1":{"title":"Are You Ahmed?"},"2":{"title":"Getting ready for class"},"3":{"title":"Finding a desk and meeting Kyle and Amara"},"4":{"title":"The School Song"},"5":{"title":"Attendance and an errand to the office"},"6":{"title":"Why are we going to the office?"},"7":{"title":"Finding the washroom"},"8":{"title":"Meeting the secretary and principal"},"9":{"title":"Meeting the English teacher"},"10":{"title":"English conversation, letters, and sounds"},"11":{"title":"Counting and getting ready for break"},"12":{"title":"Looking for friends at break"}});
   function choose(lessons,stateFor){
     const entries=Array.from({length:LIMIT},(_,i)=>({number:i+1,lesson:lessons[i+1],state:stateFor(i)})).filter(x=>x.lesson);
     const result=entries.find(x=>x.state==='available')||[...entries].reverse().find(x=>x.state==='done')||entries[0];
@@ -11,13 +12,16 @@
   const clean=(v)=>typeof v==='string'?v.trim():'';
   function mount(stage, config){
     if(!stage||!config.lessons||!Object.keys(config.lessons).length)return false;
-    const {entries,featured,neighbors,done}=choose(config.lessons,config.stateFor);
+    const real=Object.keys(config.lessons);
+    const state=(i)=>config.preview&&!real.includes(String(i+1))?'locked':config.stateFor(i);
+    const catalog=config.preview?{...previewCatalog,...config.lessons}:config.lessons;
+    const {entries,featured,neighbors,done}=choose(catalog,state);
     if(!featured)return false;
     const node=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!=null)el.textContent=content;return el;};
     const btn=(label,cls,click)=>{const b=node('button',cls,label);b.type='button';b.addEventListener('click',click);return b;};
     const actionable=(entry)=>entry.state==='done'||entry.state==='available';
     const entryTitle=(entry)=>clean(entry.lesson.title)||('Lesson '+entry.number);
-    const enter=(entry)=>{if(actionable(entry)&&config.stateFor(entry.number-1)!=='locked')config.openLesson(entry.number-1);};
+    const enter=(entry)=>{if(actionable(entry)&&state(entry.number-1)!=='locked')config.openLesson(entry.number-1);};
     const board=node('section','u2p-board');board.setAttribute('aria-labelledby','u2p-title');
     const top=node('header','u2p-top');
     const brand=node('img','u2p-brand');brand.src=prefix+'brand.webp';brand.alt='LMN Tree · Grow in English';brand.width=360;brand.height=70;
@@ -36,7 +40,7 @@
     top.append(brand,nav,language);
     const titleRow=node('div','u2p-title-row');
     const heading=node('h1','','Level 2 · At school');heading.id='u2p-title';heading.tabIndex=-1;
-    titleRow.append(heading,node('p','', featured.state==='available'?'Continue your story.':featured.state==='done'?'Review your lessons.':'Choose a lesson when it unlocks.'));
+    titleRow.append(heading,node('p','', config.preview?'Explore preview · Part 1 only':featured.state==='available'?'Continue your story.':featured.state==='done'?'Review your lessons.':'Choose a lesson when it unlocks.'));
     function poster(entry,isFeatured){
       const item=node('article','u2p-poster'+(isFeatured?' u2p-featured':'')+(entry.state==='locked'?' u2p-locked':''));
       const label=node('h2','','Part '+entry.number+' · '+entryTitle(entry));
@@ -69,7 +73,8 @@
       const link=btn('Part '+entry.number+' · '+entryTitle(entry)+symbol,'u2p-row',()=>enter(entry));link.disabled=!actionable(entry);li.append(link);all.append(li);
     }
     const meter=node('progress');meter.max=entries.length;meter.value=done;meter.setAttribute('aria-label','Level 2 lesson progress');
-    progress.append(node('strong','','Level 2'),node('span','','Part '+featured.number),node('span','',done+' of '+entries.length+' lessons complete'),meter,
+    progress.append(node('strong','','Level 2'),node('span','','Part '+featured.number),(config.preview?node('span','','Sign in to save your progress'):node('span','',done+' of '+entries.length+' lessons complete')),
+      ...(config.preview?[]:[meter]),
       btn('Classic picker','u2p-classic',config.classic));
     board.append(top,titleRow,cards,strip,all,progress);
     stage.replaceChildren(board);

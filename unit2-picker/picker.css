@@ -45,3 +45,6 @@
  .u2p-featured h2{font-size:21px}.u2p-all{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:390px){.u2p-brand{width:min(100%,230px)}.u2p-title-row{align-items:flex-start;flex-direction:column;gap:3px}.u2p-all{grid-template-columns:1fr}.u2p-part{padding-inline:8px}}
+
+#unitStage .u2p-show-board{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;border-radius:8px;border:1px solid #88abec;background:#eff5ff;color:#0d3473;font:700 .88rem system-ui,sans-serif;padding:0 12px;min-height:44px;cursor:pointer}
+#unitStage .u2p-show-board:focus-visible{outline:3px solid #0b47c9;outline-offset:3px}
