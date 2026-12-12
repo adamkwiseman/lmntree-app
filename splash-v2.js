@@ -8,6 +8,7 @@
   const stage=document.getElementById('pickerStage');
   if(!stage || typeof renderPicker!=='function' || LMN_PREVIEW || new URLSearchParams(location.search).has('private-demo'))return;
   let ready=false, lastStudent=null, animation=0, lastLevel=1, requestId=0;
+  const isDemo=person=>person?.mode!=='code' && String(person?.display_name||'').trim().toLowerCase()==='lmn demo';
   const languages=[['so','Soomaali'],['en','English'],['ar','العربية'],['es','Español'],['fr','Français'],['ti','ትግርኛ'],['fa','فارسی'],['ur','اردو'],['pt','Português'],['zh-CN','中文']];
   const colors=['#1428c9','#f1198b','#f04405','#ff7011','#ffa500','#e8c600','#008b47','#03a3d4','#0578e9','#3515ae'];
   const percent=(x,y,w,h)=>'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;';
@@ -88,6 +89,14 @@
     const area=stage.querySelector('.lmn-splash-signed');
     const canvas=stage.querySelector('.lmn-splash-wheel');
     if(!area||!canvas)return;
+    const wheelHit=stage.querySelector('.lmn-splash-wheel-hit');
+    const choices=area.querySelector('.lmn-splash-demo');
+    const enter=area.querySelector('[data-splash=enter]');
+    const isDemoUser=isDemo(who);
+    choices.hidden=!isDemoUser;
+    enter.hidden=isDemoUser;
+    area.toggleAttribute('data-demo',isDemoUser);
+    wheelHit.hidden=isDemoUser;
     if(!who){
       lastStudent=null;lastLevel=1;cancelAnimationFrame(animation);
       canvas.style.display='none';
@@ -97,6 +106,15 @@
     }
     stage.querySelector('.lmn-splash-guest').classList.add('lmn-splash-hidden');
     area.classList.remove('lmn-splash-hidden');
+    if(isDemoUser){
+      lastStudent=null;
+      cancelAnimationFrame(animation);
+      canvas.style.display='block';
+      drawWheel(0);
+      area.querySelector('.lmn-splash-heading').textContent='Welcome, LMN Demo!';
+      area.querySelector('.lmn-splash-level-text').textContent='Choose a unit.';
+      return;
+    }
     area.querySelector('.lmn-splash-heading').textContent='Welcome back!';
     area.querySelector('.lmn-splash-level-text').textContent='Finding your level…';
     canvas.style.display='block';drawWheel(0);
@@ -133,7 +151,7 @@
       '</div>'+
       '<canvas class="lmn-splash-wheel" width="368" height="368" aria-label="Level wheel"></canvas>'+
       '<button type="button" class="lmn-splash-wheel-hit" aria-label="Open your current level" hidden></button>'+
-      '<section class="lmn-splash-signed lmn-splash-hidden" aria-label="Signed in"><h2 class="lmn-splash-heading">Welcome back!</h2><p class="lmn-splash-level-text">Finding your level…</p><button type="button" class="lmn-splash-primary" data-splash="enter">Open my level ▶</button><button type="button" class="lmn-splash-secondary" data-splash="logout">Sign out</button></section>'+
+      '<section class="lmn-splash-signed lmn-splash-hidden" aria-label="Signed in"><h2 class="lmn-splash-heading">Welcome back!</h2><p class="lmn-splash-level-text">Finding your level…</p><button type="button" class="lmn-splash-primary" data-splash="enter">Open my level ▶</button><div class="lmn-splash-demo" hidden><button type="button" class="lmn-splash-primary" data-splash="demo-unit-1">Unit 1</button><button type="button" class="lmn-splash-primary" data-splash="demo-unit-2">Unit 2</button></div><button type="button" class="lmn-splash-secondary" data-splash="logout">Sign out</button></section>'+
       '<div class="lmn-splash-status lmn-splash-hidden" role="status" aria-live="polite"></div>';
     stage.appendChild(panel);
     const wheelHit=panel.querySelector('.lmn-splash-wheel-hit');wheelHit.hidden=false;
@@ -149,7 +167,9 @@
       if(action==='speaker'){
         if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Welcome to LMN Tree. Grow in English!');u.rate=.85;speechSynthesis.speak(u);}return;
       }
-      if(action==='enter')return pickUnit(lastLevel);
+      if(isDemo(currentStudent)&&action==='demo-unit-1')return pickUnit(1);
+      if(isDemo(currentStudent)&&action==='demo-unit-2')return pickUnit(2);
+      if(action==='enter'&&!isDemo(currentStudent))return pickUnit(lastLevel);
       if(action==='logout')return logout();
     });
     panel.querySelector('#lmnSplashCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void login();}});
@@ -159,7 +179,7 @@
       if(typeof currentLang!=='undefined')currentLang=choice;
       status('Language preference saved.');
     });
-    wheelHit.addEventListener('click',()=>{if(currentStudent)void pickUnit(lastLevel);else panel.querySelector('#lmnSplashCode').focus();});
+    wheelHit.addEventListener('click',()=>{if(isDemo(currentStudent))return;if(currentStudent)void pickUnit(lastLevel);else panel.querySelector('#lmnSplashCode').focus();});
     void updateSignedIn();
   }
   async function login(){
