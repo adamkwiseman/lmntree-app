@@ -1,0 +1,24 @@
+
+/* Approved December splash — isolated to the unit picker only. The background is a
+   separate, lossless-to-source asset; these are functional overlays, not redraws. */
+#pickerStage.lmn-splash-v2{isolation:isolate}
+#pickerStage.lmn-splash-v2 .lmn-splash-layer{position:absolute;inset:0;z-index:4;pointer-events:none;color:#071d62;font-family:Andika,system-ui,sans-serif}
+#pickerStage.lmn-splash-v2 .lmn-splash-hotspot{position:absolute;border:0;padding:0;background:transparent;border-radius:12px;pointer-events:auto;cursor:pointer}
+#pickerStage.lmn-splash-v2 .lmn-splash-hotspot:focus-visible,
+#pickerStage.lmn-splash-v2 .lmn-splash-code:focus-visible,
+#pickerStage.lmn-splash-v2 .lmn-splash-language:focus-visible{outline:3px solid #ffe02b;outline-offset:2px}
+#pickerStage.lmn-splash-v2 .lmn-splash-code{position:absolute;left:66.2%;top:62.5%;width:28%;height:7.3%;padding:0 1.2%;border:1px solid transparent;border-radius:8px;background:rgba(255,255,255,.035);font:600 clamp(11px,1.65vw,24px) Andika,system-ui,sans-serif;color:#092361;pointer-events:auto}
+#pickerStage.lmn-splash-v2 .lmn-splash-language{position:absolute;left:80.8%;top:4.7%;width:13.5%;height:6%;border:0;border-radius:12px;background:rgba(249,252,255,.97);font:700 clamp(10px,1.25vw,19px) Andika,system-ui,sans-serif;color:#061e67;padding:0 .3%;pointer-events:auto}
+#pickerStage.lmn-splash-v2 .lmn-splash-wheel{position:absolute;left:25.2%;top:52.8%;width:17.8%;aspect-ratio:1;pointer-events:none;display:none;filter:drop-shadow(0 2px 4px #0006)}
+#pickerStage.lmn-splash-v2 .lmn-splash-wheel-hit{position:absolute;left:25.2%;top:52.8%;width:17.8%;aspect-ratio:1;border:0;border-radius:50%;background:transparent;pointer-events:auto;cursor:pointer}
+#pickerStage.lmn-splash-v2 .lmn-splash-wheel-hit:focus-visible{outline:3px solid #ffe02b;outline-offset:2px}
+#pickerStage.lmn-splash-v2 .lmn-splash-signed{position:absolute;left:64.3%;top:22.9%;width:31.35%;height:70.8%;border-radius:12px;background:rgba(242,248,255,.91);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);box-shadow:0 2px 16px #0004;pointer-events:auto;padding:3.2% 2.2%;text-align:center}
+#pickerStage.lmn-splash-v2 .lmn-splash-signed h2{font:700 clamp(20px,2.7vw,40px) Andika,system-ui,sans-serif;margin:4% 0 9%;color:#071b63}
+#pickerStage.lmn-splash-v2 .lmn-splash-signed p{font-size:clamp(12px,1.65vw,26px);margin:2% 0 7%}
+#pickerStage.lmn-splash-v2 .lmn-splash-signed button{border-radius:8px;min-height:42px;padding:2% 5%;font:700 clamp(12px,1.45vw,23px) Andika,system-ui,sans-serif;cursor:pointer}
+#pickerStage.lmn-splash-v2 .lmn-splash-primary{display:block;width:100%;background:#064cb1;color:white;border:2px solid #f8fbff;margin-top:7%}
+#pickerStage.lmn-splash-v2 .lmn-splash-secondary{background:#f9fcff;color:#092365;border:1px solid #acc2df;margin-top:7%}
+#pickerStage.lmn-splash-v2 .lmn-splash-status{position:absolute;left:65.6%;bottom:2.5%;width:28%;min-height:34px;padding:.55% 1.1%;border-radius:8px;background:#f9fdffed;color:#102863;text-align:center;font:700 clamp(11px,1.05vw,17px) Andika,system-ui,sans-serif;box-shadow:0 2px 8px #0004;pointer-events:none}
+#pickerStage.lmn-splash-v2 #loginPanel{z-index:20}
+#pickerStage.lmn-splash-v2 .lmn-splash-hidden{display:none!important}
+@media(max-width:680px){#pickerStage.lmn-splash-v2 .lmn-splash-language{font-size:9px}#pickerStage.lmn-splash-v2 .lmn-splash-code{font-size:10px}#pickerStage.lmn-splash-v2 .lmn-splash-signed button{min-height:22px}}
