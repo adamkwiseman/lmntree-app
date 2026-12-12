@@ -1,0 +1,81 @@
+(function expose(root){
+  'use strict';
+  const LIMIT=12, prefix='/unit2-picker/';
+  function choose(lessons,stateFor){
+    const entries=Array.from({length:LIMIT},(_,i)=>({number:i+1,lesson:lessons[i+1],state:stateFor(i)})).filter(x=>x.lesson);
+    const result=entries.find(x=>x.state==='available')||[...entries].reverse().find(x=>x.state==='done')||entries[0];
+    const idx=entries.indexOf(result);
+    return {entries, featured:result, neighbors:idx<0?[]:idx>0?[entries[idx-1],entries[idx+1]].filter(Boolean):entries.slice(1,3),
+      done:entries.filter(x=>x.state==='done').length};
+  }
+  const clean=(v)=>typeof v==='string'?v.trim():'';
+  function mount(stage, config){
+    if(!stage||!config.lessons||!Object.keys(config.lessons).length)return false;
+    const {entries,featured,neighbors,done}=choose(config.lessons,config.stateFor);
+    if(!featured)return false;
+    const node=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!=null)el.textContent=content;return el;};
+    const btn=(label,cls,click)=>{const b=node('button',cls,label);b.type='button';b.addEventListener('click',click);return b;};
+    const actionable=(entry)=>entry.state==='done'||entry.state==='available';
+    const entryTitle=(entry)=>clean(entry.lesson.title)||('Lesson '+entry.number);
+    const enter=(entry)=>{if(actionable(entry)&&config.stateFor(entry.number-1)!=='locked')config.openLesson(entry.number-1);};
+    const board=node('section','u2p-board');board.setAttribute('aria-labelledby','u2p-title');
+    const top=node('header','u2p-top');
+    const brand=node('img','u2p-brand');brand.src=prefix+'brand.webp';brand.alt='LMN Tree · Grow in English';brand.width=360;brand.height=70;
+    const nav=node('nav','u2p-nav');nav.setAttribute('aria-label','Level 2');
+    const progress=node('footer','u2p-progress');progress.tabIndex=-1;
+    const home=btn('⌂ Home','u2p-tab',config.home);
+    const learn=btn('▤ Learn','u2p-tab u2p-active',()=>heading.focus());learn.setAttribute('aria-current','page');
+    nav.append(home,learn,btn('▥ Progress','u2p-tab',()=>{progress.focus();progress.scrollIntoView({block:'nearest'});}));
+    const language=node('label','u2p-language');language.append(node('span','','🌐 Language'));
+    const select=node('select');select.setAttribute('aria-label','Study Card translation language');
+    select.innerHTML=config.languageOptions;
+    if(select.options[0])select.options[0].textContent='Choose language';
+    if([...select.options].some(o=>o.value===config.language))select.value=config.language;
+    select.addEventListener('change',()=>config.setLanguage(select.value));
+    language.append(select);
+    top.append(brand,nav,language);
+    const titleRow=node('div','u2p-title-row');
+    const heading=node('h1','','Level 2 · At school');heading.id='u2p-title';heading.tabIndex=-1;
+    titleRow.append(heading,node('p','', featured.state==='available'?'Continue your story.':featured.state==='done'?'Review your lessons.':'Choose a lesson when it unlocks.'));
+    function poster(entry,isFeatured){
+      const item=node('article','u2p-poster'+(isFeatured?' u2p-featured':'')+(entry.state==='locked'?' u2p-locked':''));
+      const label=node('h2','','Part '+entry.number+' · '+entryTitle(entry));
+      const frame=node('div','u2p-picture');
+      const img=node('img');img.src=prefix+'part-'+entry.number+'.webp';img.alt='';img.decoding='async';
+      img.addEventListener('error',()=>img.remove(),{once:true});frame.append(img);
+      const call=btn(entry.state==='locked'?'🔒 Later':entry.state==='done'?'✓ Review':isFeatured?'Continue ▶︎':'Open ▶︎','u2p-open',()=>enter(entry));
+      call.disabled=!actionable(entry);call.setAttribute('aria-label',call.textContent+' · Part '+entry.number+' · '+entryTitle(entry));
+      if(entry.state==='done')item.classList.add('u2p-done');
+      item.append(label,frame,call);
+      return item;
+    }
+    const cards=node('div','u2p-cards');
+    cards.append(poster(featured,true));
+    const before=neighbors.find(x=>x.number<featured.number);
+    if(before){const p=poster(before,false);p.classList.add('u2p-left');cards.append(p);}
+    const after=neighbors.filter(x=>x.number>featured.number);
+    for(const [i,x] of after.entries()){const p=poster(x,false);p.classList.add(before||i===0?'u2p-right':'u2p-left');cards.append(p);}
+    const strip=node('nav','u2p-strip');strip.setAttribute('aria-label','Parts');
+    const all=node('ul','u2p-all');all.id='u2p-all';all.hidden=true;
+    const toggle=btn('All parts','u2p-part u2p-toggle',()=>{all.hidden=!all.hidden;toggle.setAttribute('aria-expanded',String(!all.hidden));});
+    toggle.setAttribute('aria-controls',all.id);toggle.setAttribute('aria-expanded','false');strip.append(toggle);
+    for(const entry of entries){
+      const symbol=entry.state==='done'?' ✓':entry.state==='locked'?' 🔒':'';
+      const p=btn(entry.number+symbol,'u2p-part',()=>enter(entry));p.disabled=!actionable(entry);
+      p.setAttribute('aria-label','Part '+entry.number+' · '+entryTitle(entry)+(entry.state==='locked'?' · Locked':entry.state==='done'?' · Done':''));
+      if(entry.number===featured.number)p.setAttribute('aria-current','step');
+      strip.append(p);
+      const li=node('li',entry.state==='locked'?'u2p-locked-row':'');
+      const link=btn('Part '+entry.number+' · '+entryTitle(entry)+symbol,'u2p-row',()=>enter(entry));link.disabled=!actionable(entry);li.append(link);all.append(li);
+    }
+    const meter=node('progress');meter.max=entries.length;meter.value=done;meter.setAttribute('aria-label','Level 2 lesson progress');
+    progress.append(node('strong','','Level 2'),node('span','','Part '+featured.number),node('span','',done+' of '+entries.length+' lessons complete'),meter,
+      btn('Classic picker','u2p-classic',config.classic));
+    board.append(top,titleRow,cards,strip,all,progress);
+    stage.replaceChildren(board);
+    stage.classList.add('u2p-stage');
+    return true;
+  }
+  const api={choose,mount};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LMNUnit2Picker=Object.freeze(api);
+})(typeof window==='undefined'?globalThis:window);

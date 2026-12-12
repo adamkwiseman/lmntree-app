@@ -1,0 +1,86 @@
+[
+  {
+    "part": 1,
+    "title": "Are You Ahmed?",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/v1791842678/isr9ogaenshk6jfrtlsf.mp4",
+    "frame_second": 17,
+    "frame": "part-1.webp"
+  },
+  {
+    "part": 2,
+    "title": "Getting ready for class",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/unit_2_lesson_2_aobq23.mp4",
+    "frame_second": 6,
+    "frame": "part-2.webp"
+  },
+  {
+    "part": 3,
+    "title": "Finding a desk and meeting Kyle and Amara",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/U2_L03_main_delivery_crf20_artnoq.mp4",
+    "frame_second": 17,
+    "frame": "part-3.webp"
+  },
+  {
+    "part": 4,
+    "title": "The School Song",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/unit_2_lesson_4_prft9p.mp4",
+    "frame_second": 17,
+    "frame": "part-4.webp"
+  },
+  {
+    "part": 5,
+    "title": "Attendance and an errand to the office",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/unit_2_lesson_5_h5c4tx.mp4",
+    "frame_second": 17,
+    "frame": "part-5.webp"
+  },
+  {
+    "part": 6,
+    "title": "Why are we going to the office?",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/U2_L06_main_delivery_crf20_p3k8y2.mp4",
+    "frame_second": 55,
+    "frame": "part-6.webp"
+  },
+  {
+    "part": 7,
+    "title": "Finding the washroom",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/unit_2_lesson_7_i11cin.mp4",
+    "frame_second": 35,
+    "frame": "part-7.webp"
+  },
+  {
+    "part": 8,
+    "title": "Meeting the secretary and principal",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/U2_L08_main_delivery_crf20_dtykki.mp4",
+    "frame_second": 17,
+    "frame": "part-8.webp"
+  },
+  {
+    "part": 9,
+    "title": "Meeting the English teacher",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/unit_2_lesson_9_ce2dw8.mp4",
+    "frame_second": 17,
+    "frame": "part-9.webp"
+  },
+  {
+    "part": 10,
+    "title": "English conversation, letters, and sounds",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/U2_L10_main_delivery_720p_2500k_sakbuo.mp4",
+    "frame_second": 100,
+    "frame": "part-10.webp"
+  },
+  {
+    "part": 11,
+    "title": "Counting and getting ready for break",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/U2_L11_main_delivery_5000k_wrizqg.mp4",
+    "frame_second": 65,
+    "frame": "part-11.webp"
+  },
+  {
+    "part": 12,
+    "title": "Looking for friends at break",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/unit_2_lesson_12_bzcww9.mp4",
+    "frame_second": 6,
+    "frame": "part-12.webp"
+  }
+]
