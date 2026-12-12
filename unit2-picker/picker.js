@@ -15,7 +15,7 @@
     const real=Object.keys(config.lessons);
     const state=(i)=>config.preview&&!real.includes(String(i+1))?'locked':config.stateFor(i);
     const catalog=config.preview?{...previewCatalog,...config.lessons}:config.lessons;
-    const {entries,featured,neighbors,done}=choose(catalog,state);
+    const {entries,featured,done}=choose(catalog,state);
     if(!featured)return false;
     const node=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!=null)el.textContent=content;return el;};
     const btn=(label,cls,click)=>{const b=node('button',cls,label);b.type='button';b.addEventListener('click',click);return b;};
@@ -45,7 +45,7 @@
       const item=node('article','u2p-poster'+(isFeatured?' u2p-featured':'')+(entry.state==='locked'?' u2p-locked':''));
       const label=node('h2','','Part '+entry.number+' · '+entryTitle(entry));
       const frame=node('div','u2p-picture');
-      const img=node('img');img.src=prefix+'part-'+entry.number+'.webp';img.alt='';img.decoding='async';
+      const img=node('img');img.src=prefix+'part-'+entry.number+'.webp';img.alt='';img.decoding='async';img.loading=isFeatured?'eager':'lazy';
       img.addEventListener('error',()=>img.remove(),{once:true});frame.append(img);
       const call=btn(entry.state==='locked'?'🔒 Later':entry.state==='done'?'✓ Review':isFeatured?'Continue ▶︎':'Open ▶︎','u2p-open',()=>enter(entry));
       call.disabled=!actionable(entry);call.setAttribute('aria-label',call.textContent+' · Part '+entry.number+' · '+entryTitle(entry));
@@ -53,12 +53,60 @@
       item.append(label,frame,call);
       return item;
     }
+    const carousel=node('div','u2p-carousel');
     const cards=node('div','u2p-cards');
-    cards.append(poster(featured,true));
-    const before=neighbors.find(x=>x.number<featured.number);
-    if(before){const p=poster(before,false);p.classList.add('u2p-left');cards.append(p);}
-    const after=neighbors.filter(x=>x.number>featured.number);
-    for(const [i,x] of after.entries()){const p=poster(x,false);p.classList.add(before||i===0?'u2p-right':'u2p-left');cards.append(p);}
+    cards.id='u2p-lesson-previews';
+    cards.tabIndex=0;cards.setAttribute('role','region');cards.setAttribute('aria-label','Scrollable lesson previews');
+    cards.setAttribute('aria-describedby','u2p-carousel-hint');
+    const posters=entries.map(entry=>{
+      const card=poster(entry,entry.number===featured.number);
+      card.dataset.part=String(entry.number);cards.append(card);return card;
+    });
+    const controls=node('div','u2p-controls');
+    const hint=node('span','u2p-hint','Swipe or use the arrows.');hint.id='u2p-carousel-hint';
+    const position=node('span','u2p-position');position.setAttribute('aria-live','polite');
+    const previous=btn('‹','u2p-arrow',()=>moveTo(intent-1,true));previous.setAttribute('aria-label','Previous lesson preview');
+    const next=btn('›','u2p-arrow',()=>moveTo(intent+1,true));next.setAttribute('aria-label','Next lesson preview');
+    for(const b of [previous,next])b.setAttribute('aria-controls',cards.id);
+    const initial=entries.indexOf(featured);
+    let active=-1,intent=initial,target=null,frame=0;
+    function mark(n){
+      if(active===n)return;
+      if(active>=0)posters[active].classList.remove('u2p-centered');
+      active=n;posters[n].classList.add('u2p-centered');
+      position.textContent='Part '+entries[n].number+' of '+entries.length;
+    }
+    function setArrows(n){previous.disabled=n===0;next.disabled=n===posters.length-1;}
+    function targetX(card){return Math.max(0,Math.min(cards.scrollWidth-cards.clientWidth,card.offsetLeft-(cards.clientWidth-card.offsetWidth)/2));}
+    function moveTo(index,smooth){
+      const n=Math.min(posters.length-1,Math.max(0,index)), left=targetX(posters[n]);
+      intent=n;setArrows(n);
+      const animate=smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&Math.abs(cards.scrollLeft-left)>2;
+      target=animate?n:null;
+      cards.scrollTo({left,behavior:animate?'smooth':'auto'});
+      if(!animate)mark(n);
+    }
+    function measure(){
+      frame=0;
+      const middle=cards.scrollLeft+cards.clientWidth/2;
+      let closest=0,best=Infinity;
+      posters.forEach((card,i)=>{const distance=Math.abs(card.offsetLeft+card.offsetWidth/2-middle);if(distance<best){best=distance;closest=i;}});
+      mark(closest);
+      if(target!==null&&Math.abs(cards.scrollLeft-targetX(posters[target]))<3)target=null;
+      if(target===null){intent=closest;setArrows(closest);}
+    }
+    const interrupt=()=>{target=null;};
+    cards.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(measure);},{passive:true});
+    cards.addEventListener('pointerdown',interrupt,{passive:true});
+    cards.addEventListener('wheel',interrupt,{passive:true});
+    cards.addEventListener('keydown',e=>{
+      if(e.target!==cards||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      moveTo(e.key==='Home'?0:e.key==='End'?posters.length-1:intent+(e.key==='ArrowRight'?1:-1),true);
+    });
+    controls.append(hint,previous,position,next);
+    carousel.append(controls,cards);
+    mark(initial);setArrows(initial);
     const strip=node('nav','u2p-strip');strip.setAttribute('aria-label','Parts');
     const all=node('ul','u2p-all');all.id='u2p-all';all.hidden=true;
     const toggle=btn('All parts','u2p-part u2p-toggle',()=>{all.hidden=!all.hidden;toggle.setAttribute('aria-expanded',String(!all.hidden));});
@@ -76,9 +124,10 @@
     progress.append(node('strong','','Level 2'),node('span','','Part '+featured.number),(config.preview?node('span','','Sign in to save your progress'):node('span','',done+' of '+entries.length+' lessons complete')),
       ...(config.preview?[]:[meter]),
       btn('Classic picker','u2p-classic',config.classic));
-    board.append(top,titleRow,cards,strip,all,progress);
+    board.append(top,titleRow,carousel,strip,all,progress);
     stage.replaceChildren(board);
     stage.classList.add('u2p-stage');
+    requestAnimationFrame(()=>{if(cards.isConnected)moveTo(initial,false);});
     return true;
   }
   const api={choose,mount};
