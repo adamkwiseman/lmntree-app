@@ -45,7 +45,7 @@
       const item=node('article','u2p-poster'+(isFeatured?' u2p-featured':'')+(entry.state==='locked'?' u2p-locked':''));
       const label=node('h2','','Part '+entry.number+' · '+entryTitle(entry));
       const frame=node('div','u2p-picture');
-      const img=node('img');img.src=prefix+'part-'+entry.number+'.webp';img.alt='';img.decoding='async';img.loading=isFeatured?'eager':'lazy';
+      const img=node('img');img.src=prefix+'part-'+entry.number+'.webp'+(entry.number===1?'?v=26s':'');img.alt='';img.decoding='async';img.loading=isFeatured?'eager':'lazy';
       img.addEventListener('error',()=>img.remove(),{once:true});frame.append(img);
       const call=btn(entry.state==='locked'?'🔒 Later':entry.state==='done'?'✓ Review':isFeatured?'Continue ▶︎':'Open ▶︎','u2p-open',()=>enter(entry));
       call.disabled=!actionable(entry);call.setAttribute('aria-label',call.textContent+' · Part '+entry.number+' · '+entryTitle(entry));
