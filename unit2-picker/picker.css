@@ -70,3 +70,15 @@
 #unitStage .u2p-show-board{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;border-radius:8px;border:1px solid #88abec;background:#eff5ff;color:#0d3473;font:700 .88rem system-ui,sans-serif;padding:0 12px;min-height:44px;cursor:pointer}
 #unitStage .u2p-show-board:focus-visible{outline:3px solid #0b47c9;outline-offset:3px}
 .u2p-controls .u2p-hint,.u2p-controls .u2p-position{border-radius:8px;background:#fff5df;padding:5px 8px}
+
+/* Shared uninterrupted glass behind the logo, navigation, and language control. */
+.u2p-board .u2p-top{
+  background-color:#edf2f8;
+  background-image:linear-gradient(105deg,#fff9ed16,#edf4ff1f),url('/unit2-picker/banner-glass.webp');
+  background-size:100% 100%;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+@container (max-width:690px){
+  .u2p-board .u2p-top{background-size:cover}
+}
