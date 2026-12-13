@@ -793,6 +793,11 @@ ui('loading','');return api;
             languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
             setLanguage(value){currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
             async translateGuide(text,lang,signal){
+              // Saved Salma audio covers only the two Somali picker directions.
+              if(lang==='so' && (boardLevel===1||boardLevel===2) && text===('Level '+boardLevel+'. Pick a lesson to continue.')){
+                const levelName=boardLevel===1?'koowaad':'labaad';
+                return {text:'Heerka '+levelName+'. Dooro cashar si aad u sii wadato.',path:'/unit2-picker/guide-audio/level-'+boardLevel+'-so-salma.mp3'};
+              }
               // Keep voices and language eligibility the same as the lesson tools.
               const provider=window.LmnSpokenPilot;
               if(lang==='ti'||lang==='rhg'||(lang==='so'&&provider?.use('so')))
