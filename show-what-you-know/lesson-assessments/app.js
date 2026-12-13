@@ -88,7 +88,11 @@ function resetAll(){stopAudio();pendingDirections=null;queue=[];section=1;attemp
 function meter(){const fill=h('b');fill.style.width=100*seen.size/bank.items.length+'%';return h('div',{class:'progress','aria-hidden':'true'},fill);}
 function cover(){
  mode='cover';
- set(h('section',{class:'cover'},h('div',{class:'eyebrow'},'TEST EDITION · UNIT '+bank.unit+' / LESSON '+bank.lesson),heading('h1',bank.title),h('p',{},bank.items.length+' questions. Three short sections.'),h('p',{},'Score 80% in Section 1 to unlock a soccer break. Soccer doesn’t change your English score.'),h('p',{class:'sub'},'Questions play automatically. Tap Listen to hear a question again. No microphone or account is needed.'),h('div',{class:'actions'},button('Start assessment',()=>{running=true;startSection(1);},'primary'),translation('Answer the English questions. When you pass the first section, you can play a short soccer match.'))));
+ const playEntry=bank.unit===2&&bank.lesson===3&&qp.get('entry')==='play';
+ set(h('section',{class:'cover'},...(playEntry?[
+  heading('h2','Play Orbit Cup'),
+  h('p',{},'Finish Section 1 of Show What You Know with at least 80% to unlock the game.')
+ ]:[]),h('div',{class:'eyebrow'},'TEST EDITION · UNIT '+bank.unit+' / LESSON '+bank.lesson),heading('h1',bank.title),h('p',{},bank.items.length+' questions. Three short sections.'),h('p',{},'Score 80% in Section 1 to unlock a soccer break. Soccer doesn’t change your English score.'),h('p',{class:'sub'},'Questions play automatically. Tap Listen to hear a question again. No microphone or account is needed.'),h('div',{class:'actions'},button('Start assessment',()=>{running=true;startSection(1);},'primary'),translation('Answer the English questions. When you pass the first section, you can play a short soccer match.'))));
 }
 function startSection(s){section=s;pendingDirections=directions[s-1];queue=bank.items.filter(x=>x.section===s).slice();first=true;next();}
 function next(){

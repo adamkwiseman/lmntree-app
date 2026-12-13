@@ -1,0 +1,27 @@
+#hubScreen:has(.lmc-stage):not(.hidden){align-items:flex-start;background:#171d2b}
+body:has(#hubScreen:not(.hidden) .lmc-stage) #lessonNav{display:none}
+#hubStage.lmc-stage{width:min(100%,1510px);aspect-ratio:auto;background:none}
+.lmc-board{color:#111b43;font-family:'Lexend Deca','Trebuchet MS',system-ui,sans-serif;min-height:min(100vh,800px);padding:clamp(9px,1.5vw,23px);border:clamp(9px,1.6vw,23px) solid #aeb6bd;border-image:url('/unit2-picker/metal-frame.webp') 32 stretch;background:#b76b34 url('/unit2-picker/cork-grain.webp') repeat}
+.lmc-header{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1vw,18px);flex-wrap:wrap;margin-bottom:12px;padding:9px 14px;border:2px solid #fff9;border-radius:14px;background:#fff3df url('/unit2-picker/banner-glass.webp') center/cover;box-shadow:0 3px 6px #41203938}
+.lmc-brand{width:min(300px,65vw);height:auto}.lmc-nav,.lmc-guidance{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.lmc-nav [aria-current]{box-shadow:inset 0 -4px #1689ed}
+.lmc-heading h1{margin:0;font-size:clamp(1.1rem,2.35vw,2rem);max-width:100%}.lmc-language{font-weight:750}
+.lmc-button,.lmc-language select,.lmc-start{font:inherit;min-height:44px;color:#111b43;border:1px solid #647293;border-radius:9px;background:#f8faff;padding:.48rem .74rem;font-weight:760}.lmc-button:not(:disabled),.lmc-start,.lmc-big-play{cursor:pointer}
+.lmc-board button:focus-visible,.lmc-board select:focus-visible,.lmc-board video:focus-visible,.lmc-footer:focus{outline:4px solid #006bff;outline-offset:2px}
+.lmc-translation{margin:0 0 12px;border-radius:9px;padding:8px 12px;background:#fff5de;font-weight:650}
+.lmc-comic{display:grid;grid-template-columns:1.04fr 1fr;grid-template-rows:repeat(3,minmax(108px,1fr)) minmax(100px,auto);gap:9px;padding:9px;background:#fff;border-radius:8px;box-shadow:0 4px 10px #31160566}
+.lmc-panel{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:flex-end;align-items:center;min-width:0;min-height:98px;padding:9px 12px;border:4px solid #101526;background:radial-gradient(circle at center,#fff9 1px,#53b5ef 1.8px,#0060c9 3.2px) 0 0/8px 8px;color:#101526}
+.lmc-art{position:absolute;z-index:0;inset:0 45% 0 0;background-repeat:no-repeat;background-size:cover;background-position:center;mask-image:linear-gradient(90deg,#000 79%,transparent 100%);pointer-events:none}
+.lmc-listen .lmc-art{background-image:url('/comic-lesson/listen.webp')}.lmc-practice .lmc-art{background-image:url('/comic-lesson/practice.webp')}.lmc-play .lmc-art{background-image:url('/comic-lesson/play.webp')}
+.lmc-title{width:fit-content;margin:0 0 5px;padding:4px 11px;border:3px solid #101526;box-shadow:3px 4px #101526;background:#ffd62e;color:#101526;font-size:clamp(.98rem,2.05vw,1.8rem);line-height:1.12;font-style:italic;font-weight:950}
+.lmc-labels{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.lmc-tile-note{font-weight:800;font-size:.78rem;margin:4px 0;color:#0b1636;background:#ffffffde;border-radius:4px;padding:1px 5px}
+.lmc-watch{grid-row:1/4;min-height:350px;align-items:flex-end;justify-content:stretch;background:#092d65}
+.lmc-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.lmc-big-play{display:grid;place-content:center;position:absolute;inset:0;margin:auto;width:65px;height:65px;border:3px solid white;border-radius:100%;color:#fff;background:#142123bf;font-size:1.8rem}
+.lmc-video-caption{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:3px solid #fff;background:#06358f;color:#fff;z-index:1}
+.lmc-video-caption h2{margin:0}.lmc-start{background:transparent;color:white;border-color:#edf6ffc4}.lmc-video{position:absolute;inset:0;background:black}.lmc-video video{width:100%;height:100%;object-fit:contain}
+.lmc-show{grid-column:1/-1}.lmc-show .lmc-labels{width:100%;flex-direction:row;justify-content:space-between;align-items:center}.lmc-show .lmc-art{inset:0 15% 0 38%;background-image:url('/comic-lesson/show.webp');mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.lmc-footer{margin:12px 0 0;font-weight:800}.lmc-footer progress{accent-color:#1689ed;max-width:35%;height:15px}
+@media(max-width:710px){.lmc-comic{display:flex;flex-direction:column;padding:6px}.lmc-panel{min-height:105px}.lmc-watch{min-height:min(58vw,315px)}.lmc-board{min-height:0}.lmc-header{justify-content:flex-start}.lmc-title{font-size:clamp(.9rem,4.3vw,1.48rem)}}
+
+.lmc-locked{filter:grayscale(1);opacity:.77}.lmc-locked .lmc-button,.lmc-nav .lmc-button:disabled{background:#e8e9ee;color:#343849;border-color:#85899a}.lmc-locked .lmc-title{box-shadow:2px 3px #101526}
