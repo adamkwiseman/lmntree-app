@@ -136,7 +136,6 @@ function mount(stage,c){
  const poster=make('div','lmc-comic');
  const watch=make('section','lmc-panel lmc-watch');watch.setAttribute('aria-labelledby','lmc-watch-title');
  if(!c.video)watch.classList.add('lmc-watch-unavailable');
- if(c.watched)watch.classList.add('lmc-watch-complete');
  const still=make('img','lmc-watch-poster');
  still.alt='';still.decoding='async';
  if(c.poster&&c.video)still.src=c.poster;
@@ -144,10 +143,10 @@ function mount(stage,c){
  const start=button('▶︎',openVideo,'lmc-big-play');start.setAttribute('aria-label',c.watched?'Completed. Replay lesson video':'Start Watch');
  const watchCaption=make('div','lmc-video-caption');
  const watchTitle=make('h2','lmc-title','1 · Watch');watchTitle.id='lmc-watch-title';
- const watchButton=button(c.watchFirst?'Start ▶︎':'Replay ▶︎',openVideo,'lmc-start');watchButton.setAttribute('aria-label',c.watched?'Completed. Replay lesson video':'Start lesson video');
+ const watchButton=button(c.watched?'Replay ▶︎':'Start ▶︎',openVideo,'lmc-start');watchButton.setAttribute('aria-label',c.watched?'Completed. Replay lesson video':'Start lesson video');
  start.disabled=watchButton.disabled=!c.video;
  watchCaption.append(watchTitle,watchButton);watch.append(still,start,watchCaption);
- if(c.watched||!c.video){const lock=make('span','lmc-watch-lock','🔒');lock.setAttribute('aria-hidden','true');watch.append(lock);}
+ if(!c.video){const lock=make('span','lmc-watch-lock','🔒');lock.setAttribute('aria-hidden','true');watch.append(lock);}
  if(!c.video)watch.append(make('p','lmc-missing-video','Video not available'));
  function openVideo(){
   cancelTranslation();
@@ -201,6 +200,7 @@ function mount(stage,c){
  }
  poster.append(watch);
  function tile(key,label,actionText,handler,disabled=false,note='',done=false){
+   if(done&&!disabled)actionText='Review ▶︎';
   const pane=make('section','lmc-panel lmc-'+key);
   const art=make('div','lmc-art');art.setAttribute('aria-hidden','true');
   const details=make('div','lmc-labels');
