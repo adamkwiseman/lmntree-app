@@ -41,7 +41,7 @@ async function start(){
  all.href=localLink('./');all.hidden=false;
  // Keep the existing language choice available to the translated directions.
  if(lang&&!params.get('lmnLang'))try{localStorage.setItem('lmnLang',lang);}catch{}
- mountSentencePlayer(root,{...settings,...deck,label});
+ mountSentencePlayer(root,{...settings,...deck,label,corkboard:true});
 }
 start().catch(()=>{
  const section=node('section',null,'sb-library'),back=node('a','Choose a lesson');

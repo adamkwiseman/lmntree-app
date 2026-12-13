@@ -1,6 +1,11 @@
 /* Local student runtime for Sentence Builder. */
 function mountSentencePlayer(root,project){
   const doc=root.ownerDocument, win=doc.defaultView, t=project?.theme||{}, feedback=project?.feedback||{};
+  const cork=project?.corkboard===true;
+  const buildDirections="The words are not in order. Move them around to make a sentence.";
+  const directionTranslations={so:"Erayadu si sax ah uma kala horreeyaan. Isku hagaaji si aad jumlad u samayso.",es:"Las palabras no están en orden. Muévelas para formar una oración.",fr:"Les mots ne sont pas dans le bon ordre. Déplace-les pour former une phrase."};
+  const globeSvg='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>';
+  const speakerSvg='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>';
   const raw=Array.isArray(project?.items)?project.items:[];
   const items=raw.slice(0,80).map((x,i)=>({...x,key:i,pieces:(x?.pieces||[]).map((p,j)=>({text:String(p?.text||"").trim(),audio:p?.audio,key:j})).filter(p=>p.text)})).filter(x=>x.pieces.length);
   const by=new Map(items.map(x=>[x.key,x]));
@@ -9,7 +14,7 @@ function mountSentencePlayer(root,project){
   const colour=(v,def)=>typeof v==="string"&&/^#[0-9A-F]{6}$/i.test(v)?v:def;
   const source=(v,kind)=>typeof v==="string"&&(/^(?:https:|blob:)/i.test(v)||/^\/(?:practice|show-what-you-know)\/[A-Za-z0-9_./-]+\.(?:webp|jpe?g|png|mp3|wav)$/i.test(v)||new RegExp("^data:"+kind+"/","i").test(v))?v:"";
   const wrap=el("div","sp-player");
-  wrap.dataset.look="desk";wrap.classList.add("sb-modern");
+  wrap.dataset.look="desk";wrap.classList.add("sb-modern");if(cork)wrap.classList.add("sb-corkboard");
   const css=(key,value)=>wrap.style.setProperty("--sp-"+key,value);
   const colours={background:"#151d37",panel:"#243455",text:"#ffffff",accent:"#ffac59",accentText:"#15213b",tile:"#f1fbff",tileText:"#14213b",stageColor:"#101a31",frameColor:"#101a31",success:"#92f2cd",placedTile:"#e5fdf0",errorColor:"#ffb4ad",checkColor:t.accent||"#ffac59",checkText:t.accentText||"#15213b",trayBorder:"#101a39"};
   for(const [k,v] of Object.entries(colours))css(k,colour(t[k],v));
@@ -41,10 +46,19 @@ function mountSentencePlayer(root,project){
   const stage=el("div","sp-stage"), head=el("header","sp-header"), stepper=el("div","sp-steps"), page=el("section","sp-page"), live=el("p","sp-live"), footer=el("footer","sp-footer");
   const title=el("h2","sp-title","Sentence Builder"),titleRow=el("div","sb-title-row");
   const help=win.sentenceBuilderVideoButton?.(doc,()=>silence());
-  if(help)titleRow.append(help);
-  titleRow.append(title);
-  head.append(el("span","sp-kicker",project?.label||"LMN TREE / SENTENCE LAB"),titleRow,stepper);live.setAttribute("role","status");live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
-  stage.append(head,page,live,footer);wrap.append(stage);root.replaceChildren(wrap);
+  const headerGlobe=el("div","sb-cork-directions-globe"),headerSpeaker=el("div","sb-cork-speaker");
+  const directionBlock=el("div","sb-cork-direction-block"),directionLine=el("p","sb-cork-direction");
+  const headerTranslation=el("div","sb-cork-header-translation");
+  const kicker=el("span","sp-kicker",(project?.label||"LMN TREE / SENTENCE LAB").replace(/^UNIT (\d+) · LESSON (\d+)$/,"LEVEL $1 · PART $2"));
+  if(cork){
+    titleRow.append(kicker,title);head.append(headerSpeaker,titleRow,headerGlobe);
+    directionLine.append(el("strong","","Directions"),doc.createTextNode(" "+buildDirections));directionBlock.append(directionLine,headerTranslation);
+    stage.append(head,directionBlock,page,live,footer,stepper);
+  }else{
+    if(help)titleRow.append(help);titleRow.append(title);head.append(kicker,titleRow,stepper);stage.append(head,page,live,footer);
+  }
+  live.setAttribute("role","status");live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
+  wrap.append(stage);root.replaceChildren(wrap);
 
   let phase="build",queue=[],item=null,bank=[],built=[],completed=new Set(),attempts=0,hint=-1;
   let audio=null,utterance=null,cueGeneration=0,slideTimer=null,tileDrag=null,resultText="",burstOverlay=null,showModelText=false,openedInstructions=false;
@@ -476,7 +490,8 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     return group;
   }
   function illustration(){
-    const holder=el("div","sp-picture"),asset=source(item.displayImage,"image")||source(item.image,"image"),original=source(item.image,"image");
+    const corrected=cork&&item.id==="U2L03-SB01"&&phase==="build";
+    const holder=el("div","sp-picture"),asset=corrected?"/practice/sentence-builder/assets/ahmed-seated-u2l03.webp":source(item.displayImage,"image")||source(item.image,"image"),original=source(item.image,"image");
     const missing=()=>{holder.classList.add("sp-picture-empty");holder.replaceChildren(el("span","sp-missing","Picture unavailable"));};
     if(asset){
       const img=el("img");img.alt=String(item.alt||"Sentence scene");img.draggable=false;
@@ -486,7 +501,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         img.style.width=100*w/cw+"%";img.style.height=100*h/ch+"%";
         img.style.left=-100*l/cw+"%";img.style.top=-100*t/ch+"%";
       };
-      const box=item.displayBox,valid=Array.isArray(box)&&box.length===6&&box.every(Number.isFinite)&&box[2]>=0&&box[3]>=0&&box[4]<=box[0]&&box[5]<=box[1]&&box[4]>box[2]&&box[5]>box[3];
+      const box=corrected?[382,680,0,0,382,304]:item.displayBox,valid=Array.isArray(box)&&box.length===6&&box.every(Number.isFinite)&&box[2]>=0&&box[3]>=0&&box[4]<=box[0]&&box[5]<=box[1]&&box[4]>box[2]&&box[5]>box[3];
       if(valid)frame(box);
       let failedOver=false;
       img.addEventListener("load",()=>{if(!valid||failedOver)frame([img.naturalWidth,img.naturalHeight,0,0,img.naturalWidth,img.naturalHeight]);});
@@ -499,19 +514,29 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   const instructionClip=kind=>onFirstSentence()?source(project?.instructions?.[kind],"audio"):"";
 
   const translationCache=new Map();
-  let pickedInstructionLanguage="";
+  let pickedInstructionLanguage="",closeCorkTranslation=null;
+  let translationCounter=0;
+  const translationPrefix="sb-translation-"+Math.random().toString(36).slice(2)+"-";
   function howToButton(spoken,hook,label){const b=button("",()=>play(spoken),hook,"quiet sp-how-to");b.setAttribute("aria-label",label);b.title=label;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.8h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3.4v-3.4H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><path d="M9.5 8.4a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2.8-1.2 1.5"/><circle cx="12" cy="14.4" r=".8" fill="currentColor" stroke="none"/></svg>';return b;}
-  function instructionTranslate(text,host){
+  function instructionTranslate(text,host,options={}){
+    const mode=options.kind||"",meaning=mode==="sentence",modern=Boolean(mode);
+    const label=meaning?"Translate sentence":modern?"Translate directions":"Listen to translated instructions";
     text=String(text||"").trim();if(!text)return;
     const cell=el("div","sp-translate-cell");
-    const b=button("",toggle,"translate-instructions","quiet sp-translate-mini");
-    b.setAttribute("aria-label","Listen to translated instructions");b.title="Listen to translated instructions";b.setAttribute("aria-expanded","false");
+    const b=button("",toggle,meaning?"translate-sentence":"translate-instructions","quiet sp-translate-mini");
+    b.setAttribute("aria-label",label);b.title=label;b.setAttribute("aria-expanded","false");
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19a8 8 0 1 1 1-15.5M3.8 11h8M11.8 3.2a12 12 0 0 0 0 15.5M15 10.5h2l2.5-2.3v10.6L17 16.5h-2zM22 11.5a3 3 0 0 1 0 4"/></svg>';
+    if(modern){b.innerHTML=globeSvg;b.classList.add("sb-cork-globe",meaning?"sb-cork-meaning-icon":"sb-cork-instruction-icon");}
     const panel=el("div","sp-translate-panel");panel.hidden=true;
-    const select=el("select","");select.setAttribute("aria-label","Instruction translation language");
+    if(modern){panel.classList.add("sb-cork-translation");panel.id=translationPrefix+(++translationCounter);b.setAttribute("aria-controls",panel.id);}
+    const select=el("select","");select.setAttribute("aria-label",meaning?"Sentence translation language":"Instruction translation language");
     const out=el("p","");out.setAttribute("role","status");out.dir="auto";
     const langs=[{"code":"ab","label":"Abkhaz"},{"code":"ace","label":"Acehnese"},{"code":"ach","label":"Acholi"},{"code":"af","label":"Afrikaans"},{"code":"ak","label":"Twi (Akan)"},{"code":"alz","label":"Alur"},{"code":"am","label":"Amharic"},{"code":"ar","label":"Arabic"},{"code":"as","label":"Assamese"},{"code":"awa","label":"Awadhi"},{"code":"ay","label":"Aymara"},{"code":"az","label":"Azerbaijani"},{"code":"ba","label":"Bashkir"},{"code":"ban","label":"Balinese"},{"code":"bbc","label":"Batak Toba"},{"code":"be","label":"Belarusian"},{"code":"bem","label":"Bemba"},{"code":"bew","label":"Betawi"},{"code":"bg","label":"Bulgarian"},{"code":"bho","label":"Bhojpuri"},{"code":"bik","label":"Bikol"},{"code":"bm","label":"Bambara"},{"code":"bn","label":"Bengali"},{"code":"br","label":"Breton"},{"code":"bs","label":"Bosnian"},{"code":"bts","label":"Batak Simalungun"},{"code":"btx","label":"Batak Karo"},{"code":"bua","label":"Buryat"},{"code":"ca","label":"Catalan"},{"code":"ceb","label":"Cebuano"},{"code":"cgg","label":"Kiga"},{"code":"chm","label":"Meadow Mari"},{"code":"ckb","label":"Kurdish (Sorani)"},{"code":"cnh","label":"Hakha Chin"},{"code":"co","label":"Corsican"},{"code":"crh","label":"Crimean Tatar"},{"code":"crs","label":"Seychellois Creole"},{"code":"cs","label":"Czech"},{"code":"cv","label":"Chuvash"},{"code":"cy","label":"Welsh"},{"code":"da","label":"Danish"},{"code":"prs","label":"Dari","offlineOnly":true},{"code":"de","label":"German"},{"code":"din","label":"Dinka"},{"code":"doi","label":"Dogri"},{"code":"dov","label":"Dombe"},{"code":"dv","label":"Divehi"},{"code":"dz","label":"Dzongkha"},{"code":"ee","label":"Ewe"},{"code":"el","label":"Greek"},{"code":"en","label":"English"},{"code":"eo","label":"Esperanto"},{"code":"es","label":"Spanish"},{"code":"et","label":"Estonian"},{"code":"eu","label":"Basque"},{"code":"fa","label":"Persian"},{"code":"ff","label":"Fulfulde"},{"code":"fi","label":"Finnish"},{"code":"fj","label":"Fijian"},{"code":"fr","label":"French"},{"code":"fy","label":"Frisian"},{"code":"ga","label":"Irish"},{"code":"gaa","label":"Ga"},{"code":"gd","label":"Scots Gaelic"},{"code":"gl","label":"Galician"},{"code":"gn","label":"Guarani"},{"code":"gom","label":"Konkani"},{"code":"gu","label":"Gujarati"},{"code":"ha","label":"Hausa"},{"code":"haw","label":"Hawaiian"},{"code":"he","label":"Hebrew"},{"code":"hi","label":"Hindi"},{"code":"hil","label":"Hiligaynon"},{"code":"hmn","label":"Hmong"},{"code":"hr","label":"Croatian"},{"code":"hrx","label":"Hunsrik"},{"code":"ht","label":"Haitian Creole"},{"code":"hu","label":"Hungarian"},{"code":"hy","label":"Armenian"},{"code":"id","label":"Indonesian"},{"code":"ig","label":"Igbo"},{"code":"ilo","label":"Iloko"},{"code":"is","label":"Icelandic"},{"code":"it","label":"Italian"},{"code":"ja","label":"Japanese"},{"code":"jv","label":"Javanese"},{"code":"ka","label":"Georgian"},{"code":"kk","label":"Kazakh"},{"code":"km","label":"Khmer"},{"code":"kn","label":"Kannada"},{"code":"ko","label":"Korean"},{"code":"kri","label":"Krio"},{"code":"ktu","label":"Kituba"},{"code":"ku","label":"Kurdish (Kurmanji)"},{"code":"ky","label":"Kyrgyz"},{"code":"la","label":"Latin"},{"code":"lb","label":"Luxembourgish"},{"code":"lg","label":"Ganda (Luganda)"},{"code":"li","label":"Limburgan"},{"code":"lij","label":"Ligurian"},{"code":"lmo","label":"Lombard"},{"code":"ln","label":"Lingala"},{"code":"lo","label":"Lao"},{"code":"lt","label":"Lithuanian"},{"code":"ltg","label":"Latgalian"},{"code":"luo","label":"Luo"},{"code":"lus","label":"Mizo"},{"code":"lv","label":"Latvian"},{"code":"mai","label":"Maithili"},{"code":"mak","label":"Makassar"},{"code":"mg","label":"Malagasy"},{"code":"mi","label":"Maori"},{"code":"min","label":"Minang"},{"code":"mk","label":"Macedonian"},{"code":"ml","label":"Malayalam"},{"code":"mn","label":"Mongolian"},{"code":"mni-Mtei","label":"Meiteilon (Manipuri)"},{"code":"mr","label":"Marathi"},{"code":"ms","label":"Malay"},{"code":"ms-Arab","label":"Malay (Jawi)"},{"code":"mt","label":"Maltese"},{"code":"my","label":"Myanmar (Burmese)"},{"code":"ne","label":"Nepali"},{"code":"new","label":"Nepalbhasa (Newari)"},{"code":"nl","label":"Dutch"},{"code":"no","label":"Norwegian"},{"code":"nr","label":"Ndebele (South)"},{"code":"nso","label":"Northern Sotho (Sepedi)"},{"code":"nus","label":"Nuer"},{"code":"ny","label":"Chichewa (Nyanja)"},{"code":"oc","label":"Occitan"},{"code":"om","label":"Oromo"},{"code":"or","label":"Odia (Oriya)"},{"code":"pa","label":"Punjabi"},{"code":"pa-Arab","label":"Punjabi (Shahmukhi)"},{"code":"pag","label":"Pangasinan"},{"code":"pam","label":"Kapampangan"},{"code":"pap","label":"Papiamento"},{"code":"pl","label":"Polish"},{"code":"ps","label":"Pashto"},{"code":"pt","label":"Portuguese"},{"code":"pt-BR","label":"Portuguese (Brazil)"},{"code":"pt-PT","label":"Portuguese (Portugal)"},{"code":"qu","label":"Quechua"},{"code":"rn","label":"Rundi"},{"code":"ro","label":"Romanian"},{"code":"rom","label":"Romani"},{"code":"ru","label":"Russian"},{"code":"rw","label":"Kinyarwanda"},{"code":"sa","label":"Sanskrit"},{"code":"scn","label":"Sicilian"},{"code":"sd","label":"Sindhi"},{"code":"sg","label":"Sango"},{"code":"shn","label":"Shan"},{"code":"si","label":"Sinhala (Sinhalese)"},{"code":"sk","label":"Slovak"},{"code":"sl","label":"Slovenian"},{"code":"sm","label":"Samoan"},{"code":"sn","label":"Shona"},{"code":"so","label":"Somali"},{"code":"sq","label":"Albanian"},{"code":"sr","label":"Serbian"},{"code":"ss","label":"Swati"},{"code":"st","label":"Sesotho"},{"code":"su","label":"Sundanese"},{"code":"sv","label":"Swedish"},{"code":"sw","label":"Swahili"},{"code":"szl","label":"Silesian"},{"code":"ta","label":"Tamil"},{"code":"te","label":"Telugu"},{"code":"tet","label":"Tetum"},{"code":"tg","label":"Tajik"},{"code":"th","label":"Thai"},{"code":"ti","label":"Tigrinya"},{"code":"tk","label":"Turkmen"},{"code":"tl","label":"Filipino (Tagalog)"},{"code":"tn","label":"Tswana"},{"code":"tr","label":"Turkish"},{"code":"ts","label":"Tsonga"},{"code":"tt","label":"Tatar"},{"code":"ug","label":"Uyghur"},{"code":"uk","label":"Ukrainian"},{"code":"ur","label":"Urdu"},{"code":"uz","label":"Uzbek"},{"code":"vi","label":"Vietnamese"},{"code":"xh","label":"Xhosa"},{"code":"yi","label":"Yiddish"},{"code":"yo","label":"Yoruba"},{"code":"yua","label":"Yucatec Maya"},{"code":"yue","label":"Cantonese"},{"code":"zh-CN","label":"Chinese (Simplified)"},{"code":"zh-TW","label":"Chinese (Traditional)"},{"code":"zu","label":"Zulu"}],aliases={zh:"zh-cn","zh-hans":"zh-cn","zh-hant":"zh-tw","fa-af":"prs","pa-pk":"pa-arab",fil:"tl",iw:"he",in:"id"};
     const spokenPilot=win.LmnSpokenPilot;
+    if(modern&&Array.isArray(win.LMNSentenceLanguages)){
+      langs.splice(0,langs.length,...win.LMNSentenceLanguages.filter(x=>!meaning||x.code!=="en"));
+      delete aliases["fa-af"];
+    }else if(meaning){const en=langs.findIndex(x=>x.code==="en");if(en>=0)langs.splice(en,1);}
     if(spokenPilot?.use('ar-levant'))langs.push({code:'ar-levant',label:'Levantine Arabic (spoken)'});
     if(spokenPilot?.use('rhg'))langs.push({code:'rhg',label:'Rohingya (Beta)'});
     const code=v=>{v=String(v||"").trim().toLowerCase().replaceAll("_","-");const a=aliases[v]||v;return langs.find(x=>x.code.toLowerCase()===a)?.code||langs.find(x=>x.code.toLowerCase()===a.split("-")[0])?.code||"";};
@@ -520,7 +545,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     const inherited=()=>pickedInstructionLanguage||code(query(win))||code(query(win.parent))||code(stored(win))||code(stored(win.parent))||"";
     select.append(el("option","","Choose a language"));select.options[0].value="";
     for(const l of langs){const o=el("option","",l.label);o.value=l.code;select.append(o);}
-    cell.append(b,panel);host.append(cell);
+    cell.append(b);(options.panelHost||cell).append(panel);host.append(cell);
     const known=["Tap a word to hear it. Drag the words to build your sentence. You can listen to what you've built at any time.","Your turn! Tap the GREEN box, listen, and you say it!"],saved={"fr":["Touche un mot pour l\u2019entendre. Fais glisser les mots pour construire ta phrase. Tu peux \u00e9couter ta phrase \u00e0 tout moment.","\u00c0 toi ! Touche la case VERTE, \u00e9coute, puis dis la phrase !"],"es":["Toca una palabra para escucharla. Arrastra las palabras para formar tu oraci\u00f3n. Puedes escuchar lo que has formado en cualquier momento.","\u00a1Tu turno! Toca el recuadro VERDE, escucha y di la frase."],"ar":["\u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0643\u0644\u0645\u0629 \u0644\u062a\u0633\u0645\u0639\u0647\u0627. \u0627\u0633\u062d\u0628 \u0627\u0644\u0643\u0644\u0645\u0627\u062a \u0644\u062a\u0643\u0648\u0651\u0646 \u062c\u0645\u0644\u062a\u0643. \u064a\u0645\u0643\u0646\u0643 \u0633\u0645\u0627\u0639 \u0645\u0627 \u0643\u0648\u0651\u0646\u062a\u0647 \u0641\u064a \u0623\u064a \u0648\u0642\u062a.","\u062d\u0627\u0646 \u062f\u0648\u0631\u0643! \u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0627\u0644\u0645\u0631\u0628\u0639 \u0627\u0644\u0623\u062e\u0636\u0631\u060c \u0648\u0627\u0633\u062a\u0645\u0639\u060c \u062b\u0645 \u0642\u0644 \u0627\u0644\u062c\u0645\u0644\u0629!"],"uk":["\u0422\u043e\u0440\u043a\u043d\u0438\u0441\u044f \u0441\u043b\u043e\u0432\u0430, \u0449\u043e\u0431 \u043f\u043e\u0447\u0443\u0442\u0438 \u0439\u043e\u0433\u043e. \u041f\u0435\u0440\u0435\u0442\u044f\u0433\u0443\u0439 \u0441\u043b\u043e\u0432\u0430, \u0449\u043e\u0431 \u0441\u043a\u043b\u0430\u0441\u0442\u0438 \u0440\u0435\u0447\u0435\u043d\u043d\u044f. \u041c\u043e\u0436\u0435\u0448 \u043f\u043e\u0441\u043b\u0443\u0445\u0430\u0442\u0438 \u0441\u0432\u043e\u0454 \u0440\u0435\u0447\u0435\u043d\u043d\u044f \u0431\u0443\u0434\u044c-\u043a\u043e\u043b\u0438.","\u0422\u0432\u043e\u044f \u0447\u0435\u0440\u0433\u0430! \u0422\u043e\u0440\u043a\u043d\u0438\u0441\u044f \u0417\u0415\u041b\u0415\u041d\u041e\u0413\u041e \u043f\u043e\u043b\u044f, \u043f\u043e\u0441\u043b\u0443\u0445\u0430\u0439 \u0456 \u0441\u043a\u0430\u0436\u0438 \u0440\u0435\u0447\u0435\u043d\u043d\u044f!"],"zh-cn":["\u70b9\u4e00\u4e0b\u5355\u8bcd\uff0c\u542c\u5b83\u7684\u8bfb\u97f3\u3002\u62d6\u52a8\u5355\u8bcd\u6765\u7ec4\u6210\u53e5\u5b50\u3002\u4f60\u968f\u65f6\u90fd\u53ef\u4ee5\u542c\u81ea\u5df1\u7ec4\u6210\u7684\u53e5\u5b50\u3002","\u8f6e\u5230\u4f60\u4e86\uff01\u70b9\u51fb\u7eff\u8272\u65b9\u6846\uff0c\u542c\u4e00\u542c\uff0c\u7136\u540e\u8bf4\u51fa\u8fd9\u53e5\u8bdd\uff01"],"ko":["\ub2e8\uc5b4\ub97c \ub20c\ub7ec \uc18c\ub9ac\ub97c \ub4e4\uc5b4\uc694. \ub2e8\uc5b4\ub97c \ub04c\uc5b4\uc11c \ubb38\uc7a5\uc744 \ub9cc\ub4e4\uc5b4\uc694. \ub9cc\ub4e0 \ubb38\uc7a5\uc740 \uc5b8\uc81c\ub4e0 \ub2e4\uc2dc \ub4e4\uc744 \uc218 \uc788\uc5b4\uc694.","\ub124 \ucc28\ub840\uc608\uc694! \ucd08\ub85d\uc0c9 \uce78\uc744 \ub20c\ub7ec \ub4e3\uace0, \ub530\ub77c \ub9d0\ud574\uc694!"]};
 
     let active=null, speechTicket=0;
@@ -543,6 +568,9 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       if(!valid(ticket))return;
       const box=doc.createElement("textarea");
       const plain=value.replace(/&(?:#\d{1,8}|#x[0-9a-f]{1,8}|[a-z][a-z0-9]{1,31});/gi,m=>{box.innerHTML=m;return box.value;}).trim();
+      if(meaning&&plain.toLocaleLowerCase("en")===text.toLocaleLowerCase("en")){
+        readyTranslation="";written.hidden=true;hear.disabled=true;audioHint.textContent="Translation unavailable for this sentence.";return;
+      }
       readyTranslation=plain;
       out.lang=spokenPilot?.locale(lang)||lang;out.textContent=plain;
       written.hidden=!plain;written.open=Boolean(plain);
@@ -551,7 +579,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     }
     async function hearTranslation(){
       const lang=select.value,value=readyTranslation,ticket=speechTicket;
-      if(!value||!valid(ticket))return;
+      if(!value||!valid(ticket)||(meaning&&lang==="en"))return;
       active?.abort();silence();
       const generation=cueGeneration,ctl=new AbortController();active=ctl;
       hear.disabled=true;audioHint.textContent="Loading audio…";
@@ -583,15 +611,16 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const ticket=++speechTicket,lang=select.value;
       readyTranslation="";hear.hidden=!lang;hear.disabled=true;
       out.textContent="";written.hidden=true;written.open=false;audioHint.textContent="";
-      if(!lang){audioHint.textContent="Choose a language to translate.";return;}
+      if(!lang||(meaning&&lang==="en")){audioHint.textContent="Choose a language to translate.";return;}
       if(spokenPilot?.use(lang)&&lang!=="so"){
         audioHint.textContent="Translating…";
-        const result=await spokenPilot.resolve(text,lang,{audio:false});
-        if(!valid(ticket))return;
-        showText(result.text,lang,ticket,result.notice);
+        try{
+          const result=await spokenPilot.resolve(text,lang,{audio:false});
+          if(valid(ticket))showText(result?.text||"",lang,ticket,result?.notice||"");
+        }catch{if(valid(ticket))audioHint.textContent="Translation unavailable. Try again.";}
         return;
       }
-      const index=known.indexOf(text),fixed=index<0?"":saved[lang]?.[index],key=lang+"\n"+text;
+      const index=known.indexOf(text),fixed=mode==="directions"&&directionTranslations[lang]|| (index<0?"":saved[lang]?.[index]),key=lang+"\n"+text;
       if(lang==="en"||fixed||translationCache.has(key)){showText(fixed||translationCache.get(key)||text,lang,ticket);return;}
       audioHint.textContent="Translating…";
       const ctl=new AbortController();active=ctl;const timeout=win.setTimeout(()=>ctl.abort(),8000);
@@ -605,10 +634,17 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       finally{win.clearTimeout(timeout);if(active===ctl)active=null;}
     }
     function toggle(){
-      if(panel.hidden){panel.hidden=false;b.setAttribute("aria-expanded","true");select.value=inherited();}
+      if(modern&&!panel.hidden){closePanel();return;}
+      if(panel.hidden){
+        if(modern){closeCorkTranslation?.(false,true);closeCorkTranslation=closePanel;}
+        panel.hidden=false;b.setAttribute("aria-expanded","true");select.value=inherited();
+      }
       show();if(!select.value)select.focus();
     }
-    function closePanel(){active?.abort();active=null;speechTicket++;silence();panel.hidden=true;b.setAttribute("aria-expanded","false");b.focus();}
+    function closePanel(restore=true,stop=true){
+      active?.abort();active=null;speechTicket++;if(stop)silence();panel.hidden=true;b.setAttribute("aria-expanded","false");
+      if(closeCorkTranslation===closePanel)closeCorkTranslation=null;if(restore)b.focus();
+    }
     panel.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel();});
     select.addEventListener("change",()=>{pickedInstructionLanguage=select.value;if(select.value)try{win.localStorage.setItem("lmnLang",select.value);}catch{}show();});
 
@@ -770,7 +806,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       return;
     }
     phase="reveal";queue.push(item.key);
-    resultText=feedbackPhrase(false,()=>{if(phase==="reveal")hearModel();});
+    resultText=feedbackPhrase(false,()=>{if(!cork&&phase==="reveal")hearModel();});
     status(resultText+" Here is the sentence. It will come back after the other cards.","error");render();focus("section-title");
   }
   function nextSuccess(){
@@ -804,31 +840,48 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   }
   function render(flash=false){
     if(bankRead||bankObserver||bankTimer)silence();
+    if(cork)closeCorkTranslation?.(false,false);
     if(help)help.disabled=Boolean(recording)||celebrating||phase==="leaving";
     burstOverlay?.remove();burstOverlay=null;page.classList.remove("sp-leaving");wrap.dataset.phase=phase;
     clearDrag();stepper.replaceChildren();page.replaceChildren();footer.replaceChildren();
     const count=el("span","sp-step",completed.size+" of "+items.length+" sentences complete");count.setAttribute("aria-current","step");stepper.append(count);
     const meter=el("span","sb-progress");meter.setAttribute("aria-hidden","true");for(let i=0;i<items.length;i++)meter.append(el("i",i<completed.size?"sb-lit":""));
     stepper.append(meter);
+    if(cork){
+      headerSpeaker.replaceChildren();headerGlobe.replaceChildren();headerTranslation.replaceChildren();
+      directionBlock.hidden=phase!=="build"||!item;
+      if(phase==="build"&&item){
+        const approved=source(project?.instructions?.corkBuildAudio,"audio");
+        const directions=button("",()=>{
+          if(approved)play(approved);
+          else status("Read the directions below, or tap the banner globe for a translation.");
+        },"build-instructions","quiet sb-cork-directions-speaker");
+        directions.setAttribute("aria-label","Hear the directions");
+        directions.title=approved?"Hear the directions":"Directions audio is not ready. Read or translate the directions.";
+        directions.innerHTML=speakerSvg;
+        headerSpeaker.append(directions);
+        instructionTranslate(buildDirections,headerGlobe,{kind:"directions",panelHost:headerTranslation});
+      }
+    }
     const instructions=guide();
     if(instructions&&(phase==="build"||project?.instructions?.text||project?.instructions?.video))page.append(instructions);
     if(!items.length){page.append(titleFor("Add a sentence to get started"));return;}
-    footer.append(button("Start over",reset,"reset","quiet"));
+    footer.append(button("Start over",reset,"reset","quiet"));if(cork&&help&&phase!=="build")footer.append(help);
     if(phase==="done"){
       page.append(titleFor("Sentence practice complete"),el("p","sp-summary","You put all "+items.length+" sentences together."));return;
     }
     if(phase==="build"){
       const label=titleFor("Build the sentence");label.classList.add("sb-sr");page.append(label);
       const layout=el("div","sb-layout"),picture=el("div","sb-prompt-pane"),actions=el("div","sb-action-pane");
-      picture.append(illustration());
-      const controls=el("div","sb-prompt-tools");controls.append(buildDemo());
+      if(cork){const frame=el("div","sb-cork-picture-frame");frame.append(illustration());picture.append(frame);}else picture.append(illustration());
+      const controls=el("div","sb-prompt-tools");controls.append(buildDemo());if(cork&&help)controls.append(help);
       const directions=instructionClip("audio");
-      if(directions&&!project?.instructions?.text&&!project?.instructions?.video){
+      if(!cork&&directions&&!project?.instructions?.text&&!project?.instructions?.video){
         const row=el("div","sp-instruction-pair");row.append(howToButton(directions,"build-instructions","Hear build instructions"));instructionTranslate(project?.instructions?.buildTranscript,row);controls.append(row);
       }
       picture.append(controls);layout.append(picture,actions);page.append(layout);
       const assembly=el("div","sp-build");assembly.setAttribute("aria-label","Your sentence");dropPlace(assembly,built.length);const assemblyWords=el("div","sp-build-words");assembly.append(assemblyWords);
-      if(!built.length){const empty=el("span","sp-drop-empty");empty.setAttribute("aria-hidden","true");assemblyWords.append(empty);}
+      if(!cork&&!built.length){const empty=el("span","sp-drop-empty");empty.setAttribute("aria-hidden","true");assemblyWords.append(empty);}
       function wordTile(key,inSentence,at=-1){
         const p=getPiece(key),bad=inSentence&&at===hint;
         const chip=el("div",inSentence?"sp-placed"+(bad?" sp-misplaced":""):"sp-bank-tile");
@@ -841,6 +894,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         return chip;
       }
       built.forEach((key,i)=>assemblyWords.append(wordTile(key,true,i)));
+      if(cork)for(let j=built.length;j<item.pieces.length;j++){const slot=el("span","sb-cork-slot");slot.setAttribute("aria-hidden","true");assemblyWords.append(slot);}
       const shelf=el("div","sp-bank");dropPlace(shelf,"bank");
       for(const key of bank.filter(k=>!built.includes(k)))shelf.append(wordTile(key,false));
       if(!shelf.childElementCount)shelf.append(el("p","sp-help","All pieces are in your sentence."));
@@ -865,7 +919,13 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       sound.title="Play or stop the scrambled word tiles";sound.setAttribute("aria-pressed","false");
       sound.disabled=!bank.some(k=>!built.includes(k));
       bankHeading.append(el("h4","sp-shelf-label","Word bank"),sound,tip);
-      actions.append(heading,assembly,bankHeading,shelf);
+      if(cork){
+        const bankZone=el("div","sb-cork-bank-zone"),corner=el("div","sb-cork-bank-globe"),meaningPanel=el("div","sb-cork-meaning-panel");
+        bankHeading.querySelector(".sp-shelf-label").textContent="Word cards";
+        bankZone.append(bankHeading,shelf,corner,meaningPanel);
+        instructionTranslate(modelText(),corner,{kind:"sentence",panelHost:meaningPanel});
+        actions.append(bankZone,heading,assembly);
+      }else actions.append(heading,assembly,bankHeading,shelf);
       const verify=visualButton(button("Check",check,"check","check"),"check","Check sentence");verify.disabled=built.length!==item.pieces.length;
       actions.append(verify);return;
     }
@@ -905,7 +965,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       if(flash)burst();
     }
   }
-  const pagehide=()=>{clearDrag();clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;silence();clearRecorder();};
+  const pagehide=()=>{closeCorkTranslation?.(false,false);clearDrag();clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;silence();clearRecorder();};
   const pageshow=e=>{if(e.persisted&&!disposed){if(phase==="leaving")openNext();else render();}};
   win.addEventListener?.("pagehide",pagehide);win.addEventListener?.("pageshow",pageshow);
   reset();
