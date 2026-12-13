@@ -273,10 +273,14 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 <script src="./navigation/tiles.js?v=1"></script>
 <script src="/private-demo/demo-signin.js?v=1"></script>
 <link rel="stylesheet" href="splash-v2.css?v=wheel-align-1">
-<link rel="stylesheet" href="/unit2-picker/picker.css?v=7">
-<script src="/unit2-picker/picker.js?v=8"></script>
-<link rel="stylesheet" href="/comic-lesson/pilot.css?v=6">
-<script src="/comic-lesson/pilot.js?v=7"></script>
+<link rel="stylesheet" href="/unit2-picker/picker.css?v=unfinished1">
+<script src="/unit2-picker/picker.js?v=unfinished1"></script>
+<link rel="stylesheet" href="/comic-lesson/pilot.css?v=unfinished1">
+<style>
+.zone[data-n]:is(.done,.locked){backdrop-filter:grayscale(1);background:#19191933}.zone[data-n]:is(.done,.locked)::after{content:"🔒";filter:grayscale(1);position:absolute;inset:auto 5% auto auto;top:4%;width:1.8em;height:1.8em;display:grid;place-items:center;border:1px solid white;border-radius:7px;background:#263343;color:white;font-size:clamp(12px,2.0vw,24px);text-shadow:none}.zone[data-n].done:hover{background:#fff2}
+.hub-muted{backdrop-filter:grayscale(1);background:#23304729}.activity-badge:is(.done,.locked){filter:grayscale(1)}.hub-video-complete:not(.hub-video-playing) video{filter:grayscale(1)}.classic-panel-lock,.classic-video-lock{position:absolute;top:6%;right:6%;padding:.26em .4em;border-radius:6px;background:#273549;color:#fff;filter:grayscale(1);pointer-events:none;font-size:clamp(11px,1.8vw,24px);z-index:2}.classic-muted-panel{filter:grayscale(1)}.hub-video-playing .classic-video-lock{display:none}
+</style>
+<script src="/comic-lesson/pilot.js?v=unfinished1"></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -602,7 +606,7 @@ ui('loading','');return api;
       if(id!=='unitScreen')window.LMNUnit2Picker?.stopGuide?.();
       if(id!=="slidesScreen"){stopOtherAudio();practicePlayer?.reset();}
       const frame=document.getElementById('activityFrame');
-      if(id!=='activityScreen' && frame.hasAttribute('src')){frame.src='about:blank';frame.removeAttribute('src');}
+      if(id!=='activityScreen'){activeActivity=null;if(frame.hasAttribute('src')){frame.src='about:blank';frame.removeAttribute('src');}}
       document.querySelectorAll("body > .screen").forEach(s=>s.classList.add("hidden"));
       document.getElementById(id).classList.remove("hidden");
       const view={pickerScreen:'units',unitScreen:'lessons',hubScreen:'lesson'}[id];
@@ -617,8 +621,45 @@ ui('loading','');return api;
       if(dest==='lesson'&&currentLesson){buildHub();return showCard('hubScreen');}
     }
 
+    let activeActivity=null;
+    const optionalSteps=['practice','play','assessment'];
+    const optionalStorage=()=>LMN_PREVIEW||currentStudent?.mode==='code'?sessionStorage:localStorage;
+    const optionalPrefix=()=> 'lmn.optional.v1.'+(LMN_PREVIEW?'preview':currentStudent?.mode==='code'?'code':('id-'+String(currentStudent?.id||'guest'))) +'.';
+    function optionalProgress(lesson=currentLesson){
+      if(!lesson)return {};
+      try{
+        const saved=JSON.parse(optionalStorage().getItem(optionalPrefix()+lesson.id)||'{}');
+        return Object.fromEntries(optionalSteps.filter(k=>saved?.[k]===true).map(k=>[k,true]));
+      }catch{return {};}
+    }
+    function clearCodeOptionalProgress(){
+      // The anonymous code session has no learner identifier in the browser. Avoid sharing
+      // optional activity state between two different students signing in to this tab.
+      try{for(let n=sessionStorage.length-1;n>=0;n--){
+        const k=sessionStorage.key(n);if(k?.startsWith('lmn.optional.v1.code.'))sessionStorage.removeItem(k);
+      }}catch{}
+    }
+    window.addEventListener('message',event=>{
+      const launch=activeActivity,frame=document.getElementById('activityFrame');
+      if(!launch||event.origin!==location.origin||event.source!==frame.contentWindow||
+        currentLesson!==launch.lesson||currentStudent!==launch.learner||
+        document.getElementById('activityScreen').classList.contains('hidden')||
+        event.data?.type!=='lmn-activity-completed-v1'||!optionalSteps.includes(event.data.activity))return;
+      let url;try{url=new URL(frame.contentWindow.location.href);}catch{return;}
+      if(url.origin!==location.origin)return;
+      const {unit,part}=launch, kind=event.data.activity, path=url.pathname,legacy=unit===2&&part===1;
+      const route=kind==='practice'?'/practice/sentence-builder':'/show-what-you-know/lesson-assessments';
+      const shared=(path===route+'/'||path===route+'/index.html')&&Number(url.searchParams.get('unit'))===unit&&Number(url.searchParams.get('lesson'))===part;
+      const old=legacy&&(kind==='practice'?path==='/practice/unit-2/lesson-1/build-a-sentence.html':
+        /^\/show-what-you-know\/unit-2\/lesson-1\/orbit-cup\/(?:index\.html)?$/.test(path)||
+        kind==='assessment'&&/^\/show-what-you-know\/unit-2\/lesson-1\/northline-relay\/(?:index\.html)?$/.test(path));
+      if(!shared&&!old)return;
+      const value=optionalProgress();if(value[kind])return;
+      value[kind]=true;try{optionalStorage().setItem(optionalPrefix()+currentLesson.id,JSON.stringify(value));}catch{}
+    });
     function launchActivity(url,label){
       const frame=document.getElementById('activityFrame');
+      activeActivity={lesson:currentLesson,learner:currentStudent,unit:Number(currentUnit?.unit_number??currentUnit?.id),part:Number(currentLesson?.lesson_number)};
       frame.title=label;
       frame.src=url.href;
       showCard('activityScreen');
@@ -826,7 +867,8 @@ ui('loading','');return api;
 
         const l=GRID.startX+col*(GRID.tileW+GRID.gapX), t=GRID.startY+row*(GRID.tileH+GRID.gapY);
 
-        html+='<button class="zone '+st+'" data-n="'+(i+1)+'" style="left:'+l+'%; top:'+t+'%; width:'+GRID.tileW+'%; height:'+GRID.tileH+'%;" onclick="openLesson('+i+')"></button>';
+        const label='Part '+(i+1)+(st==='done'?' · Complete. Review':st==='locked'?' · Locked':' · Open');
+        html+='<button class="zone '+st+'" aria-label="'+label+'" '+(st==='locked'?'disabled ':'')+'data-n="'+(i+1)+'" style="left:'+l+'%; top:'+t+'%; width:'+GRID.tileW+'%; height:'+GRID.tileH+'%;" onclick="openLesson('+i+')"></button>';
 
       }
 
@@ -899,6 +941,7 @@ ui('loading','');return api;
       try{
         const data=await codeCall(restore?'state':'login',proof);
         if(ticket!==codeLoginTicket||currentStudent)return;
+        if(!restore)clearCodeOptionalProgress();
         codeSession=restore?proof:data.session;
         if(!/^[a-f0-9]{64}$/.test(codeSession||''))throw Error('network');
         putStoredCode(codeSession);
@@ -1007,10 +1050,12 @@ ui('loading','');return api;
         if(LMN_PREVIEW)url.searchParams.set('preview','1');
         launchActivity(url,isPractice?'Practice':kind==='play'?'Play · Orbit Cup':'Show What You Know');
       };
+      const extras=optionalProgress(lesson);
       window.LMNComicLesson.mount(stage,{
         level:u,part:l,title:lesson.title?.trim(),preview:LMN_PREVIEW,video:lesson.video_url||'',
         poster:'/unit'+u+'-picker/part-'+l+'.webp'+(u===2&&l===1?'?v=26s':''),
-        watchFirst:hasVideo&&!status.video,spoken:!!status.speak,completed:(hasVideo&&status.video?1:0)+(status.speak?1:0),total:hasVideo?2:1,
+        watchFirst:hasVideo&&!status.video,watched:!!status.video,spoken:!!status.speak,extras,
+        completed:(hasVideo&&status.video?1:0)+(status.speak?1:0)+optionalSteps.filter(k=>extras[k]).length,total:hasVideo?5:4,
         language:currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
         languageChanged(value){stopOtherAudio();currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
         async translate(text,lang,signal){
@@ -1065,7 +1110,7 @@ ui('loading','');return api;
 
       const stage=document.getElementById('hubStage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
 
-      const status=activities(),hasVideo=!!currentLesson.video_url,unlocked=!hasVideo||!!status.video;
+      const status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson.video_url,unlocked=!hasVideo||!!status.video;
       stage.classList.remove('lmc-stage');
       try{if(buildComicLesson(stage,status,hasVideo))return;}catch(error){
         console.warn('Using the classic lesson layout.',error);stage.classList.remove('lmc-stage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
@@ -1074,19 +1119,21 @@ ui('loading','');return api;
       const title=document.createElement('section');title.className='hub-title';const number=document.createElement('h1');number.textContent='Lesson '+currentLesson.lesson_number;const phrase=document.createElement('p');phrase.textContent=currentLesson.title?.trim()||'Your lesson';title.append(number,phrase);stage.append(title);
 
 
-      const available=hasVideo?2:1,completed=(hasVideo&&status.video?1:0)+(status.speak?1:0);const progress=document.createElement('div');progress.className='hub-progress';progress.textContent=completed+' / '+available+' completed';stage.append(progress);
+      const published=publishedComicLesson(Number(currentUnit?.unit_number??currentUnit?.id),Number(currentLesson?.lesson_number));
+      const available=(hasVideo?2:1)+(published?2:0),completed=(hasVideo&&status.video?1:0)+(status.speak?1:0)+(published?Number(!!extra.practice)+Number(!!extra.assessment):0);const progress=document.createElement('div');progress.className='hub-progress';progress.textContent=completed+' / '+available+' completed';stage.append(progress);
 
       if(hasVideo){
 
-        const box=document.createElement('div');box.id='hubVideo';box.style.cssText=pxs(HUB.video);const video=document.createElement('video');video.src=currentLesson.video_url;video.poster=videoPoster(video.src);video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label','Main lesson video');
+        const box=document.createElement('div');box.id='hubVideo';if(status.video)box.classList.add('hub-video-complete');box.style.cssText=pxs(HUB.video);const video=document.createElement('video');video.src=currentLesson.video_url;video.poster=videoPoster(video.src);video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label','Main lesson video');
 
-        video.onplay=()=>stopOtherAudio(video);video.onended=async()=>{const lesson=currentLesson;if(await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();};box.append(video);stage.append(box);
+        video.onplay=()=>{box.classList.add('hub-video-playing');stopOtherAudio(video);};video.onended=async()=>{const lesson=currentLesson;if(await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();};box.append(video);if(status.video){const lock=document.createElement('span');lock.className='classic-video-lock';lock.textContent='🔒';lock.setAttribute('aria-hidden','true');box.append(lock);video.setAttribute('aria-label','Completed lesson video. Replay available');}stage.append(box);
 
-      }else{const missing=document.createElement('div');missing.className='hub-no-video';missing.style.cssText=pxs(HUB.video);missing.textContent='Start with Listen & Speak';stage.append(missing);}
+      }else{const missing=document.createElement('div');missing.className='hub-no-video classic-muted-panel';missing.style.cssText=pxs(HUB.video);missing.textContent='🔒 Video unavailable · Start with Listen & Speak';stage.append(missing);}
 
-      hubButton(stage,'speak',HUB.listen,unlocked?'Listen & Speak':'Listen & Speak — finish the video first',()=>openSlides(),!unlocked);
+      const listenButton=hubButton(stage,'speak',HUB.listen,unlocked?(status.speak?'Listen & Speak · Complete. Review':'Listen & Speak'):'Listen & Speak — finish the video first',()=>openSlides(),!unlocked);
+      if(status.speak||!unlocked)listenButton.classList.add('hub-muted');
 
-      statusBadge(stage,status.speak?'done':unlocked?'ready':'locked',HUB.listen,status.speak?'✓':unlocked?'▶':'🔒');
+      statusBadge(stage,status.speak?'done':unlocked?'ready':'locked',HUB.listen,status.speak?'🔒':unlocked?'▶':'🔒');
 
       if(!unlocked){const hint=document.createElement('span');hint.className='hub-unlock-hint';hint.textContent='Watch the video to unlock';stage.append(hint);}
 
@@ -1096,9 +1143,15 @@ ui('loading','');return api;
       const assessmentReady=Number.isInteger(lessonNumber) && lessonNumber>=1 && (unitNumber===1?lessonNumber<=15:unitNumber===2&&lessonNumber<=12);
       const newPanels=document.getElementById('lessonPanelDesign').content.cloneNode(true);
       newPanels.querySelector('.lesson-panel-play').hidden=!assessmentReady;
+      for(const [selector,key,title] of [['practice','practice','Practice'],['show','assessment','Show What You Know']]){
+        const card=newPanels.querySelector('.lesson-panel-'+selector);
+        if(!card||!assessmentReady||(!pilotActivitiesLocked&&!extra[key]))continue;
+        card.classList.add('classic-muted-panel');card.setAttribute('aria-label',title+(pilotActivitiesLocked?' · Locked':' · Complete'));
+        const lock=document.createElement('span');lock.className='classic-panel-lock';lock.textContent='🔒';lock.setAttribute('aria-hidden','true');card.append(lock);
+      }
       stage.append(newPanels);
       if(assessmentReady){
-        const practiceButton=hubButton(stage,'practice',HUB.read,'Practice It',()=>{
+        const practiceButton=hubButton(stage,'practice',HUB.read,extra.practice?'Practice It · Complete. Review':'Practice It',()=>{
           stopOtherAudio();
           const picker=new URL(originalPractice?'./practice/unit-2/lesson-1/':'./practice/sentence-builder/',location.href);
           if(!originalPractice){picker.searchParams.set('unit',unitNumber);picker.searchParams.set('lesson',lessonNumber);}
@@ -1110,7 +1163,7 @@ ui('loading','');return api;
       }
       if(assessmentReady){
         stage.querySelector('.lesson-panel-show .lesson-panel-copy p').textContent=originalPractice?'Choose a game.':'Try the lesson assessment.';
-        const showButton=hubButton(stage,'show',HUB.games,'Show What You Know',()=>{
+        const showButton=hubButton(stage,'show',HUB.games,extra.assessment?'Show What You Know · Complete. Review':'Show What You Know',()=>{
           stopOtherAudio();
           const picker=new URL(originalPractice?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/',location.href);
           if(!originalPractice){picker.searchParams.set('unit',unitNumber);picker.searchParams.set('lesson',lessonNumber);}
@@ -1531,7 +1584,7 @@ function toggleTranslate(){
 
       if(!data||!data.length){ status.textContent="We couldn't find that name and PIN. Try again."; return; }
 
-      ++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.querySelector('#codeLoginForm button').disabled=false;
+      ++codeLoginTicket;codeSession='';codeSteps={};clearCodeOptionalProgress();putStoredCode('');document.querySelector('#codeLoginForm button').disabled=false;
       currentStudent=data[0]; status.textContent="";
       const isLmnDemo=String(currentStudent.display_name||"").trim().toLowerCase()==="lmn demo";
       setRohingyaTrial(isLmnDemo);
@@ -1549,7 +1602,7 @@ function toggleTranslate(){
 
     async function loadProgress(){ doneLessons=[]; const { data, error } = await db.from("progress").select("lesson_id").eq("student_id",currentStudent.id).eq("status","completed"); if(error){ console.error(error); return; } doneLessons=(data||[]).map(r=>String(r.lesson_id)); }
 
-    async function logout(){ window.LMNRohingyaSharedDemo?.clear();setRohingyaTrial(false);const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
+    async function logout(){ window.LMNRohingyaSharedDemo?.clear();setRohingyaTrial(false);const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};clearCodeOptionalProgress();putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
       if(proof)void codeCall('logout',proof).catch(()=>{});
       currentStudent=null; currentUnit=null; currentLesson=null; lessonsByNumber={}; doneLessons=[]; showCard("pickerScreen"); document.getElementById("nameInput").value=""; document.getElementById("pinInput").value=""; renderPicker(); document.getElementById("loginPanel").classList.add("hidden"); toast("Logged out"); }
 

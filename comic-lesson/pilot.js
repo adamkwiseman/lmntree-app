@@ -136,16 +136,18 @@ function mount(stage,c){
  const poster=make('div','lmc-comic');
  const watch=make('section','lmc-panel lmc-watch');watch.setAttribute('aria-labelledby','lmc-watch-title');
  if(!c.video)watch.classList.add('lmc-watch-unavailable');
+ if(c.watched)watch.classList.add('lmc-watch-complete');
  const still=make('img','lmc-watch-poster');
  still.alt='';still.decoding='async';
  if(c.poster&&c.video)still.src=c.poster;
 
- const start=button('▶︎',openVideo,'lmc-big-play');start.setAttribute('aria-label','Start Watch');
+ const start=button('▶︎',openVideo,'lmc-big-play');start.setAttribute('aria-label',c.watched?'Completed. Replay lesson video':'Start Watch');
  const watchCaption=make('div','lmc-video-caption');
  const watchTitle=make('h2','lmc-title','1 · Watch');watchTitle.id='lmc-watch-title';
- const watchButton=button(c.watchFirst?'Start ▶︎':'Replay ▶︎',openVideo,'lmc-start');watchButton.setAttribute('aria-label','Start lesson video');
+ const watchButton=button(c.watchFirst?'Start ▶︎':'Replay ▶︎',openVideo,'lmc-start');watchButton.setAttribute('aria-label',c.watched?'Completed. Replay lesson video':'Start lesson video');
  start.disabled=watchButton.disabled=!c.video;
  watchCaption.append(watchTitle,watchButton);watch.append(still,start,watchCaption);
+ if(c.watched||!c.video){const lock=make('span','lmc-watch-lock','🔒');lock.setAttribute('aria-hidden','true');watch.append(lock);}
  if(!c.video)watch.append(make('p','lmc-missing-video','Video not available'));
  function openVideo(){
   cancelTranslation();
@@ -198,24 +200,25 @@ function mount(stage,c){
   video.focus();void video.play().catch(()=>{});
  }
  poster.append(watch);
- function tile(key,label,actionText,handler,disabled=false,note=''){
+ function tile(key,label,actionText,handler,disabled=false,note='',done=false){
   const pane=make('section','lmc-panel lmc-'+key);
   const art=make('div','lmc-art');art.setAttribute('aria-hidden','true');
   const details=make('div','lmc-labels');
   const heading=make('h2','lmc-title',label);
   heading.id='lmc-'+key+'-title';pane.setAttribute('aria-labelledby',heading.id);
   const action=button(actionText,handler);
-  action.disabled=disabled;action.setAttribute('aria-label',disabled?label+' — locked until the video ends':label);
-  const status=make('span','lmc-status',disabled?'Locked':actionText);status.setAttribute('aria-hidden','true');
+  action.disabled=disabled;action.setAttribute('aria-label',disabled?label+' — locked until the video ends':done?label+' · Complete. Review':label);
+  const status=make('span','lmc-status',disabled?'🔒 Locked':done?'🔒 Review':actionText);status.setAttribute('aria-hidden','true');
   if(disabled){pane.classList.add('lmc-locked');pane.setAttribute('aria-disabled','true');}
+  if(done&&!disabled)pane.classList.add('lmc-complete');
   if(note){const p=make('p','lmc-tile-note',note);p.id='lmc-'+key+'-note';action.setAttribute('aria-describedby',p.id);details.append(heading,p,action);}else details.append(heading,action);
   pane.append(art,details,status);poster.append(pane);
-  if(disabled){const shade=make('div','lmc-gray lmc-gray-'+key);shade.setAttribute('aria-hidden','true');board.append(shade);}
+  if(disabled||done){const shade=make('div','lmc-gray lmc-gray-'+key);shade.setAttribute('aria-hidden','true');board.append(shade);}
  }
- tile('listen','2 · Listen & Speak',c.watchFirst?'🔒 Watch first':c.spoken?'Review ▶︎':'Start ▶︎',c.listen,c.watchFirst);
- tile('practice','3 · Practice',c.watchFirst?'🔒 Watch first':'Open ▶︎',()=>c.activity('practice'),c.watchFirst);
- tile('play','4 · Play',c.watchFirst?'🔒 Watch first':'Unlock ▶︎',()=>c.activity('play'),c.watchFirst,c.watchFirst?'':'Orbit Cup · 80% in Section 1');
- tile('show','5 · Show What You Know',c.watchFirst?'🔒 Watch first':'Open ▶︎',()=>c.activity('assessment'),c.watchFirst);
+ tile('listen','2 · Listen & Speak',c.watchFirst?'🔒 Watch first':c.spoken?'Review ▶︎':'Start ▶︎',c.listen,c.watchFirst,'',c.spoken);
+ tile('practice','3 · Practice',c.watchFirst?'🔒 Watch first':'Open ▶︎',()=>c.activity('practice'),c.watchFirst,'',c.extras?.practice);
+ tile('play','4 · Play',c.watchFirst?'🔒 Watch first':'Unlock ▶︎',()=>c.activity('play'),c.watchFirst,c.watchFirst?'':'Orbit Cup · 80% in Section 1',c.extras?.play);
+ tile('show','5 · Show What You Know',c.watchFirst?'🔒 Watch first':'Open ▶︎',()=>c.activity('assessment'),c.watchFirst,'',c.extras?.assessment);
  const progress=make('footer','lmc-header lmc-footer');progress.id='lmc-progress';progress.tabIndex=-1;
  const meter=make('progress');meter.max=c.total;meter.value=c.completed;meter.setAttribute('aria-label','Lesson activities completed');
  progress.append(make('span','',c.completed+' / '+c.total+' steps complete'),meter);

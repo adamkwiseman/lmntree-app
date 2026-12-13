@@ -881,7 +881,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     const correct=answer===solution||alternates.includes(natural(built.map(getPiece)));
     if(correct){
       const key=item.key,begin=win.performance.now();
-      completed.add(key);phase="record";celebrating=true;
+      completed.add(key);if(items.length&&completed.size===items.length){if(win.location.protocol!=="file:"&&win.parent!==win)win.parent.postMessage({type:"lmn-activity-completed-v1",activity:"practice"},win.location.origin);}phase="record";celebrating=true;
       resultText=feedbackPhrase(true,()=>{
         celebrationTimer=setTimeout(()=>{
           if(disposed||phase!=="record"||item.key!==key)return;
