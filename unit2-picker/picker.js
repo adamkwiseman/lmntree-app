@@ -13,7 +13,7 @@
   let guidePlayback=null;
   function stopGuide(){
     const previous=guidePlayback;guidePlayback=null;
-    if(previous){previous.audio.pause();previous.button.setAttribute('aria-pressed','false');}
+    if(previous){previous.controller?.abort();previous.audio?.pause();previous.cleanup?.();previous.button.setAttribute('aria-pressed','false');}
   }
   function mount(stage, config){
     stopGuide();
@@ -104,32 +104,59 @@
       }
     });
     listen.setAttribute('aria-pressed','false');
-    let translationRequest=0;
-    const translate=iconButton('translate','Translate the '+levelLabel+' instructions',()=>{
-      guidePanel.hidden=!guidePanel.hidden;
-      translate.setAttribute('aria-expanded',String(!guidePanel.hidden));
-      if(!guidePanel.hidden)void showTranslation(true);else ++translationRequest;
+    const translate=iconButton('translate','Hear the '+levelLabel+' instructions in your language',()=>{
+      if(guidePlayback?.button===translate){stopGuide();return;}
+      guidePanel.hidden=false;
+      translate.setAttribute('aria-expanded','true');
+      void showTranslation();
     });
+    translate.setAttribute('aria-pressed','false');
     translate.setAttribute('aria-expanded','false');
     translate.setAttribute('aria-controls',guidePanel.id);
     const guides=new Map();
-    async function showTranslation(focusLanguage=false){
-      const token=++translationRequest, lang=select.value;
+    async function showTranslation(){
+      stopGuide();voiceNotice.hidden=true;
+      const lang=select.value;
       translated.removeAttribute('lang');
-      if(!lang){translated.textContent='Choose a language above to translate the instructions.';if(focusLanguage)select.focus();return;}
-      if(lang==='en'){translated.textContent=instruction;translated.lang='en';return;}
+      if(!lang){translated.textContent='Choose a language above to hear the instructions.';select.focus();return;}
+      const controller=new AbortController();
+      const playback={button:translate,controller,cleanup(){
+        voiceNotice.hidden=true;
+        if(!translated.hasAttribute('lang'))translated.textContent='Tap the globe to hear the instructions.';
+      }};
+      guidePlayback=playback;
+      translate.setAttribute('aria-pressed','true');
+      const current=()=>guidePlayback===playback&&guidePanel.isConnected&&select.value===lang;
+      const tell=(message)=>{voiceNotice.textContent=message;voiceNotice.hidden=false;};
+      const missing='Audio is unavailable in this language. You can still read the translation.';
       translated.textContent='Translating…';
       try{
-        let result=guides.get(lang);
-        if(!result){
-          result=await config.translateGuide?.(instruction,lang);
-          if(clean(result?.text))guides.set(lang,result);
+        const result=lang==='en'?{text:instruction,path:prefix+'guide-audio/level-'+level+'.mp3'}:
+          guides.get(lang)||await config.translateGuide?.(instruction,lang,controller.signal);
+        if(!current())return;
+        if(!clean(result?.text)){
+          stopGuide();
+          translated.textContent=result?.notice||'Translation unavailable. '+instruction;return;
         }
-        if(token!==translationRequest||!guidePanel.isConnected||guidePanel.hidden)return;
-        if(clean(result?.text)){translated.textContent=result.text;translated.lang=lang;}
-        else translated.textContent=result?.notice||'Translation unavailable. '+instruction;
+        // Keep fallback text visible and retry missing audio on a later click.
+        translated.textContent=result.text;translated.lang=lang;
+        tell('Loading translation audio…');
+        const path=result.path||(await config.speakGuide?.(result.text,lang,controller.signal));
+        if(!current())return;
+        if(!path){stopGuide();tell(result.notice||missing);return;}
+        const audio=new Audio(path);
+        playback.audio=audio;
+        audio.addEventListener('ended',()=>{if(current())stopGuide();},{once:true});
+        audio.addEventListener('error',()=>{if(current()){stopGuide();guides.delete(lang);tell('Could not play the translation audio. Tap the globe to try again.');}},{once:true});
+        await audio.play();
+        if(!current())return;
+        guides.set(lang,{text:result.text,path});
+        voiceNotice.hidden=true;
       }catch{
-        if(token===translationRequest&&!guidePanel.hidden&&guidePanel.isConnected)translated.textContent='Translation unavailable. '+instruction;
+        if(!current())return;
+        stopGuide();guides.delete(lang);
+        if(!translated.hasAttribute('lang'))translated.textContent='Translation unavailable. '+instruction;
+        else tell('Could not play the translation audio. Tap the globe to try again.');
       }
     }
     select.addEventListener('change',()=>{if(!guidePanel.hidden)void showTranslation();});
