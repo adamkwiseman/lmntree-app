@@ -34,3 +34,24 @@
  #pickerStage.lmn-splash-v2 .lmn-splash-signed[data-demo]{padding:4px}
  #pickerStage.lmn-splash-v2 .lmn-splash-signed[data-demo] .lmn-splash-secondary{margin-top:5%;padding:0 4px}
 }
+
+/* Light only the three picture buttons, keeping the baked icons visible. */
+#pickerStage.lmn-splash-v2 [data-splash="explore"]{--lmn-entry-glow:255 183 42}
+#pickerStage.lmn-splash-v2 [data-splash="new"]{--lmn-entry-glow:97 226 119}
+#pickerStage.lmn-splash-v2 [data-splash="return"]{--lmn-entry-glow:68 176 255}
+#pickerStage.lmn-splash-v2 :is([data-splash="explore"],[data-splash="new"],[data-splash="return"]){
+ transition:background-color .14s ease,box-shadow .14s ease;
+}
+@media (any-hover:hover){
+ #pickerStage.lmn-splash-v2 :is([data-splash="explore"],[data-splash="new"],[data-splash="return"]):hover{
+  background-color:rgb(var(--lmn-entry-glow)/.28);
+  box-shadow:inset 0 0 0 2px rgb(var(--lmn-entry-glow)/.97),inset 0 0 15px rgb(var(--lmn-entry-glow)/.45),0 0 0 2px #fff9,0 0 15px rgb(var(--lmn-entry-glow)/.78);
+ }
+}
+#pickerStage.lmn-splash-v2 :is([data-splash="explore"],[data-splash="new"],[data-splash="return"]):focus-visible{
+ background-color:rgb(var(--lmn-entry-glow)/.28);
+ box-shadow:inset 0 0 0 2px rgb(var(--lmn-entry-glow)/.97),inset 0 0 15px rgb(var(--lmn-entry-glow)/.45),0 0 15px rgb(var(--lmn-entry-glow)/.64);
+}
+@media (prefers-reduced-motion:reduce){
+ #pickerStage.lmn-splash-v2 :is([data-splash="explore"],[data-splash="new"],[data-splash="return"]){transition:none}
+}
