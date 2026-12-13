@@ -88,7 +88,7 @@ function resetAll(){stopAudio();pendingDirections=null;queue=[];section=1;attemp
 function meter(){const fill=h('b');fill.style.width=100*seen.size/bank.items.length+'%';return h('div',{class:'progress','aria-hidden':'true'},fill);}
 function cover(){
  mode='cover';
- const playEntry=bank.unit===2&&bank.lesson===3&&qp.get('entry')==='play';
+ const playEntry=qp.get('entry')==='play';
  set(h('section',{class:'cover'},...(playEntry?[
   heading('h2','Play Orbit Cup'),
   h('p',{},'Finish Section 1 of Show What You Know with at least 80% to unlock the game.')
