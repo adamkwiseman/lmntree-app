@@ -18,6 +18,31 @@
     el.textContent=message;el.classList.remove('lmn-splash-hidden');
     clearTimeout(status.timer);status.timer=setTimeout(()=>el.classList.add('lmn-splash-hidden'),5200);
   }
+  const promptFiles={welcome:'welcome.mp3',explore:'explore.mp3',new:'get-started.mp3',return:'welcome-back.mp3'};
+  let promptPlayer=null,promptKey='',promptRun=0,hoverHintShown=false;
+  function stopPrompt(){
+    ++promptRun;promptKey='';
+    if(promptPlayer)promptPlayer.pause();
+  }
+  function playPrompt(key,explicit=false){
+    const file=promptFiles[key];if(!file)return;
+    const player=promptPlayer||(promptPlayer=new Audio());
+    if(!explicit && !player.paused && !player.ended && (promptKey==='welcome'||promptKey===key))return;
+    const run=++promptRun, url='/entry-audio/'+file;
+    player.pause();
+    if(player.getAttribute('src')!==url)player.src=url;
+    else player.currentTime=0;
+    promptKey=key;
+    Promise.resolve(player.play()).catch(error=>{
+      if(run!==promptRun)return;
+      promptKey='';
+      if(error?.name==='NotAllowedError'&&!explicit&&!hoverHintShown){
+        hoverHintShown=true;status('Click the speaker to enable audio.');
+      }else if(explicit&&error?.name!=='AbortError'){
+        status('The welcome recording could not play.');
+      }
+    });
+  }
   function drawWheel(n){
     const canvas=stage.querySelector('.lmn-splash-wheel');if(!canvas)return;
     const ctx=canvas.getContext('2d'),size=canvas.width,c=size/2,outer=c*.978,inner=c*.61;
@@ -127,6 +152,7 @@
   }
   function build(){
     if(!ready)return;
+    stopPrompt();
     stage.querySelector('#lmnSplashV2')?.remove();
     stage.classList.add('lmn-splash-v2');
     stage.style.backgroundImage='url("'+imagePath+'")';
@@ -164,14 +190,17 @@
       if(action==='new'){status('Your teacher can give you a new student code.');return;}
       if(action==='explore'){location.href='/?preview=1';return;}
       if(action==='back'){openLoginPanel();return;}
-      if(action==='speaker'){
-        if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Welcome to LMN Tree. Grow in English!');u.rate=.85;speechSynthesis.speak(u);}return;
-      }
+      if(action==='speaker')return playPrompt('welcome',true);
       if(isDemo(currentStudent)&&action==='demo-unit-1')return pickUnit(1);
       if(isDemo(currentStudent)&&action==='demo-unit-2')return pickUnit(2);
       if(action==='enter'&&!isDemo(currentStudent))return pickUnit(lastLevel);
       if(action==='logout')return logout();
     });
+    for(const key of ['explore','new','return']){
+      panel.querySelector('[data-splash='+key+']').addEventListener('pointerenter',event=>{
+        if(!currentStudent&&(event.pointerType==='mouse'||event.pointerType==='pen'))playPrompt(key);
+      });
+    }
     panel.querySelector('#lmnSplashCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void login();}});
     panel.querySelector('.lmn-splash-language').addEventListener('change',e=>{
       const choice=e.target.value;
