@@ -22,7 +22,7 @@ body:has(#hubScreen:not(.hidden) .lmc-stage) #lessonNav{display:none}
 .lmc-guidance button:first-child{left:59.7%;top:14.25%;width:4.3%;height:6.2%}
 .lmc-guidance button:last-child{left:77.6%;top:14.55%;width:4.3%;height:5.5%}
 .lmc-bubble{left:35.7%;top:29.3%;width:4.8%;height:7%}
-.lmc-language select{left:78.8%;top:4.1%;width:18.3%;height:5.75%}
+.lmc-language .lmc-language-open{left:78.8%;top:4.1%;width:18.3%;height:5.75%}
 .lmc-language-value,.lmc-next-cue,.lmc-status,.lmc-relabel,.lmc-hide-sample-points,.lmc-underlay-unlock{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .lmc-language-value{left:90.85%;top:5.29%;width:6.03%;height:3.7%;background:#dce3ee;border-radius:.42cqw;color:#111a42;font-size:1.04cqw;font-weight:900;padding:0 .3em;overflow:hidden}
 .lmc-next-cue{left:64.4%;top:15.2%;width:13%;height:4.46%;background:#f2e6dc;color:#0a153d;font-size:1.26cqw;font-weight:900;justify-content:flex-start;padding-left:.17em}
@@ -61,3 +61,16 @@ body:has(#hubScreen:not(.hidden) .lmc-stage) #lessonNav{display:none}
 .lmc-watch-unavailable{filter:grayscale(1)}
 .lmc-missing-video{position:absolute;z-index:3;left:31%;top:85%;min-height:15%;width:53%;display:grid;place-items:center;margin:0;background:#1b294b;color:white;font-size:1.85cqw;font-weight:900;border-radius:.3cqw}
 @media(max-width:650px){.lmc-mobile-lesson{display:block;margin:0;padding:6px 9px;text-align:center;background:#f2e6dc;font-weight:850}}
+
+.lmc-language-dialog{width:min(32rem,calc(100% - 2rem));max-height:85vh;max-height:85dvh;box-sizing:border-box;padding:1rem;border:1px solid #6c7b92;border-radius:14px;background:#f6f7fe;color:#0e1d42;box-shadow:0 15px 45px #11172980}
+.lmc-language-dialog::backdrop{background:#11172990}
+.lmc-language-dialog header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.65rem}
+.lmc-language-dialog h2{font-size:1.2rem;margin:0}
+.lmc-language-dialog input,.lmc-language-dialog button{font:inherit;min-height:44px;color:inherit;background:white;border:1px solid #6c7b92;border-radius:8px;padding:.35rem .7rem}
+.lmc-language-dialog input{width:100%;box-sizing:border-box;font-size:1rem}
+.lmc-language-dialog button{cursor:pointer;font-weight:650}
+.lmc-language-dialog :focus-visible{outline:3px solid #0568ff;outline-offset:1px}
+.lmc-language-count{margin:.5rem 0;font-size:.875rem}
+.lmc-language-results{list-style:none;margin:0;padding:4px;max-height:48vh;max-height:48dvh;overflow:auto;display:grid;gap:5px}
+.lmc-language-results button{width:100%;text-align:left}
+.lmc-language-results button[aria-current=true]{background:#d9edfe;border-color:#0568ff}
