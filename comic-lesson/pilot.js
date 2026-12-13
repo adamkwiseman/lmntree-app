@@ -9,7 +9,8 @@ const make=(tag,className,text)=>{
 function mount(stage,c){
  const host=make('main','lmc-template-host'),board=make('div','lmc-board');
  if(c.watchFirst)board.classList.add('lmc-is-locked');
- const partName='Hello!';
+ const partName=c.level===2&&c.part===3?'Hello!':(c.title||'Your lesson');
+ const mainTitle='Part '+c.part+' · '+partName;
  const top=make('header','lmc-header');
  const brand=make('img','lmc-brand');brand.src='/unit2-picker/brand-clear.webp';brand.alt='LMN Tree · Grow in English';
  const button=(label,handler,cls='lmc-button')=>{
@@ -27,7 +28,7 @@ function mount(stage,c){
  const langCaption=make('span','lmc-language-value');langCaption.setAttribute('aria-hidden','true');
  languageLabel.append(langCaption,language);top.append(brand,nav,languageLabel);
  const bar=make('section','lmc-header lmc-heading');
- const title=make('h1','','Part 3 · '+partName);
+ const title=make('h1',c.level===2&&c.part===3?'':'lmc-lesson-title',mainTitle);
  const guidance=make('div','lmc-guidance');
  const instruction=c.watchFirst?'Watch first.':'Choose an activity.';
  const description=make('strong',c.watchFirst?'lmc-sr':'lmc-next-cue',instruction);
@@ -95,12 +96,15 @@ function mount(stage,c){
  language.addEventListener('change',change);mobileLanguage.addEventListener('change',()=>{language.value=mobileLanguage.value;change();});
  const poster=make('div','lmc-comic');
  const watch=make('section','lmc-panel lmc-watch');watch.setAttribute('aria-labelledby','lmc-watch-title');
+ if(!c.video)watch.classList.add('lmc-watch-unavailable');
 
  const start=button('▶︎',openVideo,'lmc-big-play');start.setAttribute('aria-label','Start Watch');
  const watchCaption=make('div','lmc-video-caption');
  const watchTitle=make('h2','lmc-title','1 · Watch');watchTitle.id='lmc-watch-title';
  const watchButton=button(c.watchFirst?'Start ▶︎':'Replay ▶︎',openVideo,'lmc-start');watchButton.setAttribute('aria-label','Start lesson video');
+ start.disabled=watchButton.disabled=!c.video;
  watchCaption.append(watchTitle,watchButton);watch.append(start,watchCaption);
+ if(!c.video)watch.append(make('p','lmc-missing-video','Video not available'));
  function openVideo(){
   cancelTranslation();
   if(!c.video){c.missingVideo();return;}
@@ -137,7 +141,12 @@ function mount(stage,c){
  const score=make('div','lmc-hide-sample-points');score.setAttribute('aria-hidden','true');
  const footer=make('div','lmc-classic-tool');footer.append(button('Classic layout',c.classic));
  if(!c.watchFirst){const unlock=make('span','lmc-underlay-unlock','✓');unlock.setAttribute('aria-hidden','true');board.append(unlock);}
- board.append(top,bar,poster,bubble,progress,score);host.append(board,mobile,response,footer);
+ if(c.level!==2)board.append(make('span','lmc-level-label','Level '+c.level));
+ if(c.part!==3)board.append(make('span','lmc-part-label','Part '+c.part));
+ board.append(top,bar,poster,bubble,progress,score);
+ const mobileTitle=make('p','lmc-mobile-lesson',mainTitle);
+ host.append(board,mobileTitle,mobile,response,footer);
+ if(c.preview)footer.prepend(make('p','lmc-preview-flag','Explore preview · progress is not saved to an account'));
  stage.classList.add('lmc-stage');stage.style.backgroundImage='none';stage.replaceChildren(host);
 }
 window.LMNComicLesson=Object.freeze({mount});

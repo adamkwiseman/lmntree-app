@@ -275,8 +275,8 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 <link rel="stylesheet" href="splash-v2.css?v=entry-glow-2">
 <link rel="stylesheet" href="/unit2-picker/picker.css?v=7">
 <script src="/unit2-picker/picker.js?v=8"></script>
-<link rel="stylesheet" href="/comic-lesson/pilot.css?v=2">
-<script src="/comic-lesson/pilot.js?v=4"></script>
+<link rel="stylesheet" href="/comic-lesson/pilot.css?v=3">
+<script src="/comic-lesson/pilot.js?v=5"></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -986,23 +986,30 @@ ui('loading','');return api;
 
     function statusBadge(parent,name,position,label){const badge=document.createElement('span');badge.className='activity-badge '+name;badge.style.cssText='left:93%;top:'+(position.top+3.6)+'%;';badge.textContent=label;parent.append(badge);}
 
-    let useClassicPartThree=new URLSearchParams(location.search).get('lessonLayout')==='classic';
-    function buildComicPartThree(stage,status,hasVideo){
+    let useClassicComic=new URLSearchParams(location.search).get('lessonLayout')==='classic';
+    const publishedComicLesson=(u,l)=>Number.isInteger(l)&&l>=1&&(u===1?l<=15:u===2&&l<=12);
+    function buildComicLesson(stage,status,hasVideo){
       const u=Number(currentUnit?.unit_number??currentUnit?.id), l=Number(currentLesson?.lesson_number);
-      if(u!==2||l!==3||useClassicPartThree||!window.LMNComicLesson||LMN_PREVIEW)return false;
+      if(!publishedComicLesson(u,l)||useClassicComic||!window.LMNComicLesson||(!currentStudent&&!LMN_PREVIEW))return false;
       const lesson=currentLesson;
+      const legacy=u===2&&l===1;
       const openActivity=kind=>{
-        if(hasVideo&&!activities().video)return;
+        if(currentLesson!==lesson||(hasVideo&&!activities().video))return;
         stopOtherAudio();
         const isPractice=kind==='practice';
-        const url=new URL(isPractice?'./practice/sentence-builder/':'./show-what-you-know/lesson-assessments/',location.href);
-        url.searchParams.set('unit','2');url.searchParams.set('lesson','3');
-        if(kind==='play')url.searchParams.set('entry','play');
+        const path=legacy
+          ?isPractice?'./practice/unit-2/lesson-1/':kind==='play'?'./show-what-you-know/unit-2/lesson-1/orbit-cup/':'./show-what-you-know/unit-2/lesson-1/'
+          :isPractice?'./practice/sentence-builder/':'./show-what-you-know/lesson-assessments/';
+        const url=new URL(path,location.href);
+        if(!legacy){url.searchParams.set('unit',String(u));url.searchParams.set('lesson',String(l));}
+        if(kind==='play'&&!legacy)url.searchParams.set('entry','play');
         if(currentLang)url.searchParams.set('lmnLang',currentLang);
+        if(LMN_PREVIEW)url.searchParams.set('preview','1');
         launchActivity(url,isPractice?'Practice':kind==='play'?'Play · Orbit Cup':'Show What You Know');
       };
       window.LMNComicLesson.mount(stage,{
-        title:lesson.title?.trim(),video:lesson.video_url||'',poster:'/unit2-picker/part-3.webp',
+        level:u,part:l,title:lesson.title?.trim(),preview:LMN_PREVIEW,video:lesson.video_url||'',
+        poster:videoPoster(lesson.video_url)||'/unit'+u+'-picker/part-'+l+'.webp',
         watchFirst:hasVideo&&!status.video,spoken:!!status.speak,completed:(hasVideo&&status.video?1:0)+(status.speak?1:0),total:hasVideo?2:1,
         language:currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
         languageChanged(value){stopOtherAudio();currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
@@ -1045,7 +1052,7 @@ ui('loading','');return api;
         finishVideo:async()=>{if(currentLesson!==lesson||await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();},
         playVideo:video=>stopOtherAudio(video),missingVideo:()=>toast('Lesson video is unavailable.'),
         listen:()=>openSlides(),activity:openActivity,parts:()=>goToTile('lessons'),home:()=>goToTile('units'),
-        classic(){stopOtherAudio();useClassicPartThree=true;buildHub();}
+        classic(){stopOtherAudio();useClassicComic=true;buildHub();}
       });
       return true;
     }
@@ -1055,7 +1062,7 @@ ui('loading','');return api;
 
       const status=activities(),hasVideo=!!currentLesson.video_url,unlocked=!hasVideo||!!status.video;
       stage.classList.remove('lmc-stage');
-      try{if(buildComicPartThree(stage,status,hasVideo))return;}catch(error){
+      try{if(buildComicLesson(stage,status,hasVideo))return;}catch(error){
         console.warn('Using the classic lesson layout.',error);stage.classList.remove('lmc-stage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
       }
 
@@ -1080,7 +1087,7 @@ ui('loading','');return api;
 
       const unitNumber=Number(currentUnit?.unit_number ?? currentUnit?.id), lessonNumber=Number(currentLesson?.lesson_number);
       const originalPractice=unitNumber===2 && lessonNumber===1;
-      const pilotActivitiesLocked=unitNumber===2 && lessonNumber===3 && !unlocked && !LMN_PREVIEW;
+      const pilotActivitiesLocked=publishedComicLesson(unitNumber,lessonNumber)&&!unlocked;
       const assessmentReady=Number.isInteger(lessonNumber) && lessonNumber>=1 && (unitNumber===1?lessonNumber<=15:unitNumber===2&&lessonNumber<=12);
       const newPanels=document.getElementById('lessonPanelDesign').content.cloneNode(true);
       newPanels.querySelector('.lesson-panel-play').hidden=!assessmentReady;
