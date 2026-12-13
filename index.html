@@ -276,7 +276,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 <link rel="stylesheet" href="/unit2-picker/picker.css?v=7">
 <script src="/unit2-picker/picker.js?v=8"></script>
 <link rel="stylesheet" href="/comic-lesson/pilot.css?v=2">
-<script src="/comic-lesson/pilot.js?v=3"></script>
+<script src="/comic-lesson/pilot.js?v=4"></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -1006,22 +1006,41 @@ ui('loading','');return api;
         watchFirst:hasVideo&&!status.video,spoken:!!status.speak,completed:(hasVideo&&status.video?1:0)+(status.speak?1:0),total:hasVideo?2:1,
         language:currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
         languageChanged(value){stopOtherAudio();currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
-        async translate(text,lang){
-          if(lang==='en')return {text};
-          if(lang==='ti'||lang==='rhg')return window.LmnSpokenPilot?.resolve(text,lang,{audio:false});
-          const response=await fetch(FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({action:'translate',text,lang}),signal:AbortSignal.timeout(8000)});
-          if(!response.ok)throw Error('Translation unavailable');
-          const data=await response.json();return {text:typeof data.translation==='string'&&data.translation.length<=500?data.translation:''};
+        async translate(text,lang,signal){
+          const provider=window.LmnSpokenPilot;
+          if(lang==='ti'||lang==='rhg')return provider?.resolve(text,lang);
+          const liveText=async()=>{
+            if(lang==='en')return text;
+            const response=await fetch(FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({action:'translate',text,lang}),signal:AbortSignal.any([signal,AbortSignal.timeout(8000)])});
+            if(!response.ok)throw Error('Translation unavailable');
+            const data=await response.json();
+            const value=typeof data.translation==='string'&&data.translation.length<=500?data.translation.trim():'';
+            if(!value)throw Error('Translation unavailable');return value;
+          };
+          if(lang==='so'){
+            // The two reviewed Salma recordings keep their exact matching text.
+            const saved=text==='Watch first.'?{text:'Marka hore daawo.',path:'/comic-lesson/watch-first-so.mp3'}:
+              text==='Choose an activity.'?{text:'Dooro hawl.',path:'/comic-lesson/choose-activity-so.mp3'}:null;
+            const translated=liveText().catch(()=>null);
+            if(saved){
+              const value=await translated;
+              return {...saved,text:value===saved.text?value:saved.text};
+            }
+            // Hello! is a known prompt in the same Somali read-aloud service as the Study Cards.
+            const [value,spoken]=await Promise.all([translated,provider?.resolve(text,'so',{allowTextFallback:false}).catch(()=>null)]);
+            if(spoken?.path&&spoken.text)return spoken;
+            return {text:value||spoken?.text||'',notice:spoken?.notice||'Somali audio is currently unavailable.'};
+          }
+          const value=await liveText();
+          return {text:value,path:await provider?.standardAudio(value,lang,{signal})};
         },
-        somaliGuide:hasVideo&&!status.video
-          ?{text:'Marka hore daawo.',path:'/comic-lesson/watch-first-so.mp3'}
-          :{text:'Dooro hawl.',path:'/comic-lesson/choose-activity-so.mp3'},
-        speak(text){this.playGuide('/comic-lesson/'+(text==='Watch first.'?'watch-first':'choose-activity')+'.mp3');},
-        playGuide(path){
+        speak(text){void this.playGuide('/comic-lesson/'+(text==='Watch first.'?'watch-first':'choose-activity')+'.mp3');},
+        async playGuide(path){
           const repeat=curAudio?.getAttribute('src')===path&&!curAudio.paused;
-          stopOtherAudio();if(repeat)return;
+          stopOtherAudio();if(repeat)return true;
           const audio=new Audio(path);curAudio=audio;
-          void audio.play().catch(()=>{if(curAudio===audio)toast('Could not play the direction.');});
+          try{await audio.play();return true;}
+          catch{if(curAudio===audio){curAudio=null;toast('Could not play the direction.');}return false;}
         },
         finishVideo:async()=>{if(currentLesson!==lesson||await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();},
         playVideo:video=>stopOtherAudio(video),missingVideo:()=>toast('Lesson video is unavailable.'),

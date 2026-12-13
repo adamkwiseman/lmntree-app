@@ -32,42 +32,66 @@ function mount(stage,c){
  const instruction=c.watchFirst?'Watch first.':'Choose an activity.';
  const description=make('strong',c.watchFirst?'lmc-sr':'lmc-next-cue',instruction);
  const response=make('p','lmc-translation');response.hidden=true;response.dir='auto';response.setAttribute('aria-live','polite');
- let translationTicket=0;
- async function hearTranslation(){
-   const lang=language.value, ticket=++translationTicket;
-   response.hidden=false;response.removeAttribute('lang');
-   if(lang==='so'&&c.somaliGuide){
-    response.lang='so';response.textContent=c.somaliGuide.text;
-    c.playGuide(c.somaliGuide.path);return;
-   }
-   if(!lang){response.textContent='Choose a language.';(window.matchMedia('(max-width:650px)').matches?mobileLanguage:language).focus();return;}
-   response.textContent='Translating…';
-   try{
-    const result=await c.translate(instruction,lang);
-    if(ticket===translationTicket&&board.isConnected&&board.closest('#hubScreen:not(.hidden)'))response.textContent=(result?.text||result?.notice||'Translation unavailable. '+instruction);
-   }catch{
-    if(ticket===translationTicket&&board.isConnected)response.textContent='Translation unavailable. '+instruction;
+ let translationTicket=0, pending=null;
+ const translatedCues=new Map();
+ function cancelTranslation(){
+   ++translationTicket;pending?.abort();pending=null;
+ }
+ function isCurrent(ticket){
+   return ticket===translationTicket&&board.isConnected&&!!board.closest('#hubScreen:not(.hidden)');
+ }
+ function showCue(result,source,lang){
+   response.textContent=result?.text||result?.notice||'Translation unavailable. '+source;
+   if(result?.text)response.lang=lang;
+   if(result?.path){
+    const ticket=translationTicket;
+    void c.playGuide(result.path).then(ok=>{
+      if(ok===false&&isCurrent(ticket)&&response.lang===lang&&response.textContent===result.text)
+        response.textContent=result.text+' · Tap the globe again to play.';
+    });
+   }else if(result?.text){
+    response.textContent=result.text+' · '+(result.notice||'Audio is unavailable in this language.');
    }
  }
- const globe=button('🌐',hearTranslation);
- const bubble=button('🌐',hearTranslation,'lmc-bubble');
+ async function hearTranslation(source){
+   cancelTranslation();
+   const lang=language.value,ticket=translationTicket,key=lang+'\n'+source;
+   response.hidden=false;response.removeAttribute('lang');
+   if(!lang){response.textContent='Choose a language.';(window.matchMedia('(max-width:650px)').matches?mobileLanguage:language).focus();return;}
+   const cached=translatedCues.get(key);
+   if(cached){showCue(cached,source,lang);return;}
+   const ctl=new AbortController();pending=ctl;
+   response.textContent='Translating…';
+   try{
+    const result=await c.translate(source,lang,ctl.signal);
+    if(!isCurrent(ticket))return;
+    if(result?.path)translatedCues.set(key,result);
+    showCue(result,source,lang);
+   }catch{
+    if(isCurrent(ticket))response.textContent='Translation unavailable. '+source;
+   }finally{
+    if(pending===ctl)pending=null;
+   }
+ }
+ const globe=button('🌐',()=>hearTranslation(instruction));
+ const bubble=button('🌐',()=>hearTranslation('Hello!'),'lmc-bubble');
  const mobile=make('div','lmc-small-controls');
  const mobileLanguage=make('select');mobileLanguage.setAttribute('aria-label','Choose lesson language');mobileLanguage.innerHTML=c.languageOptions;
- const mobileGlobe=button('🌐',hearTranslation);
- const mobileSpeaker=button('🔊',()=>c.speak(instruction));mobileSpeaker.setAttribute('aria-label','Hear the English lesson direction');
+ const mobileGlobe=button('🌐',()=>hearTranslation(instruction));
+ const mobileSpeaker=button('🔊',()=>{cancelTranslation();c.speak(instruction);});mobileSpeaker.setAttribute('aria-label','Hear the English lesson direction');
  mobile.append(button('← Parts',c.parts),mobileLanguage,mobileGlobe,mobileSpeaker);
  const labelGlobe=()=>{
-   const label=language.value==='so'&&c.somaliGuide?'Hear the lesson direction in Somali':'Translate the lesson direction';
-   globe.setAttribute('aria-label',label);mobileGlobe.setAttribute('aria-label',label);bubble.setAttribute('aria-label','Comic bubble: '+label);
+   const label='Translate and hear the lesson direction';
+   globe.setAttribute('aria-label',label);mobileGlobe.setAttribute('aria-label',label);bubble.setAttribute('aria-label','Translate and hear Hello!');
    langCaption.textContent=language.value==='es'?'Español':language.value?(language.selectedOptions[0]?.textContent?.trim()||language.value):'Choose';
    mobileLanguage.value=language.value;
  };
  labelGlobe();
- const speaker=button('🔊',()=>c.speak(instruction));
+ const speaker=button('🔊',()=>{cancelTranslation();c.speak(instruction);});
  speaker.setAttribute('aria-label','Listen to the English lesson direction');
  guidance.append(globe,description,speaker);
  bar.append(button('← Parts',c.parts),title,guidance);
- const change=()=>{++translationTicket;response.hidden=true;labelGlobe();c.languageChanged(language.value);};
+ const change=()=>{cancelTranslation();response.hidden=true;labelGlobe();c.languageChanged(language.value);};
  language.addEventListener('change',change);mobileLanguage.addEventListener('change',()=>{language.value=mobileLanguage.value;change();});
  const poster=make('div','lmc-comic');
  const watch=make('section','lmc-panel lmc-watch');watch.setAttribute('aria-labelledby','lmc-watch-title');
@@ -78,6 +102,7 @@ function mount(stage,c){
  const watchButton=button(c.watchFirst?'Start ▶︎':'Replay ▶︎',openVideo,'lmc-start');watchButton.setAttribute('aria-label','Start lesson video');
  watchCaption.append(watchTitle,watchButton);watch.append(start,watchCaption);
  function openVideo(){
+  cancelTranslation();
   if(!c.video){c.missingVideo();return;}
   const box=make('div','lmc-video'), video=make('video');
   video.src=c.video; video.poster=c.poster; video.controls=true; video.playsInline=true; video.preload='metadata';
