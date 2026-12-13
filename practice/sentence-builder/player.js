@@ -517,6 +517,21 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
 
   const translationCache=new Map();
   let pickedInstructionLanguage="",closeCorkTranslation=null;
+  const somaliBase="/practice/sentence-builder/somali/";
+  let somaliManifest=null;
+  async function savedSomali(english){
+    if(!somaliManifest){
+      somaliManifest=win.fetch(somaliBase+"manifest.json?v=1",{credentials:"same-origin"})
+        .then(response=>{if(!response.ok)throw Error("Saved voices unavailable");return response.json();})
+        .then(data=>{if(data?.version!==1||data.voice!=="so-SO-UbaxNeural"||!data.clips)throw Error("Invalid voice manifest");return data.clips;})
+        .catch(()=>{somaliManifest=null;return null;});
+    }
+    const entries=await somaliManifest;
+    const key=String(english||"").replaceAll("’","'").replace(/\s+/g," ").trim();
+    const clip=entries&&Object.hasOwn(entries,key)?entries[key]:null;
+    return typeof clip?.text==="string"&&clip.text.trim()&&/^[a-f0-9]{64}\.mp3$/.test(clip.file)
+      ?{lang:"so",text:clip.text,path:somaliBase+clip.file,notice:"",saved:true}:null;
+  }
   let translationCounter=0;
   const translationPrefix="sb-translation-"+Math.random().toString(36).slice(2)+"-";
   function howToButton(spoken,hook,label){const b=button("",()=>play(spoken),hook,"quiet sp-how-to");b.setAttribute("aria-label",label);b.title=label;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.8h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3.4v-3.4H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><path d="M9.5 8.4a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2.8-1.2 1.5"/><circle cx="12" cy="14.4" r=".8" fill="currentColor" stroke="none"/></svg>';return b;}
@@ -578,7 +593,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     }
     let readyTranslation="", replayClip=null, gestureAudio=null;
     function prepareGestureAudio(){
-      if(!modern)return null;
+      if(!modern&&select.value!=="so")return null;
       // Resume Web Audio while the tap is still a trusted gesture. Keep the media element
       // for formats and environments where browser audio decoding is unavailable.
       try{
@@ -612,12 +627,20 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       if(!valid(ticket))return;
       audioHint.textContent=clip.notice;
       const context=translationContext;
-      if(automatic&&context?.state==="running"&&/^data:audio\/[a-z0-9.+-]+;base64,/i.test(clip.path)){
+      if(automatic&&context?.state==="running"&&(clip.saved||/^data:audio\/[a-z0-9.+-]+;base64,/i.test(clip.path))){
         silence();const generation=cueGeneration;
         try{
-          const content=win.atob(clip.path.slice(clip.path.indexOf(",")+1));
-          const bytes=Uint8Array.from(content,char=>char.charCodeAt(0));
-          const buffer=await context.decodeAudioData(bytes.buffer);
+          let bytes;
+          if(clip.saved){
+            const response=await win.fetch(clip.path,{credentials:"same-origin"});
+            if(!response.ok)throw Error("Saved audio unavailable");
+            bytes=await response.arrayBuffer();
+          }else{
+            const content=win.atob(clip.path.slice(clip.path.indexOf(",")+1));
+            bytes=Uint8Array.from(content,char=>char.charCodeAt(0)).buffer;
+          }
+          if(!valid(ticket)||cueGeneration!==generation)return;
+          const buffer=await context.decodeAudioData(bytes);
           if(!valid(ticket)||cueGeneration!==generation)return;
           const node=context.createBufferSource();node.buffer=buffer;node.connect(context.destination);
           node.onended=()=>{if(translationSource===node)translationSource=null;node.disconnect();};
@@ -641,7 +664,8 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       try{
         if(spokenPilot?.use(lang)){
           const result=await spokenPilot.resolve(text,lang,{allowTextFallback:false});
-          path=result.path;notice=result.notice;
+          if(lang!=="so"||String(result.text||"").replaceAll("’","'").replace(/\s+/g," ").trim()===value.replaceAll("’","'").replace(/\s+/g," ").trim())path=result.path;
+          notice=result.notice;
         }else{
           path=await spokenPilot?.standardAudio(value,lang,{signal:ctl.signal})||"";
         }
@@ -670,6 +694,18 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         showText(value,lang,ticket,notice);
         if(autoplay&&readyTranslation&&generation===cueGeneration)void hearTranslation(primed,true);
       };
+      if(lang==="so"){
+        audioHint.textContent="Loading Somali translation…";
+        const clip=await savedSomali(text);
+        if(!valid(ticket))return;
+        if(clip){
+          showText(clip.text,lang,ticket);
+          replayClip=clip;hear.hidden=false;
+          if(autoplay&&generation===cueGeneration)void startTranslatedClip(clip,ticket,primed,true);
+          return;
+        }
+        if(generation!==cueGeneration)autoplay=false;
+      }
       if(spokenPilot?.use(lang)&&lang!=="so"){
         audioHint.textContent="Translating…";
         try{
@@ -697,14 +733,14 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         if(modern){closeCorkTranslation?.(false,true);closeCorkTranslation=closePanel;}
         panel.hidden=false;b.setAttribute("aria-expanded","true");select.value=inherited();
       }
-      void show(modern);if(!select.value)select.focus();
+      void show(modern||select.value==="so");if(!select.value)select.focus();
     }
     function closePanel(restore=true,stop=true){
       active?.abort();active=null;speechTicket++;if(stop)silence();panel.hidden=true;b.setAttribute("aria-expanded","false");
       if(closeCorkTranslation===closePanel)closeCorkTranslation=null;if(restore)b.focus();
     }
     panel.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel();});
-    select.addEventListener("change",()=>{pickedInstructionLanguage=select.value;if(select.value)try{win.localStorage.setItem("lmnLang",select.value);}catch{}void show(modern);});
+    select.addEventListener("change",()=>{pickedInstructionLanguage=select.value;if(select.value)try{win.localStorage.setItem("lmnLang",select.value);}catch{}void show(modern||select.value==="so");});
 
   }
   function guide(){
