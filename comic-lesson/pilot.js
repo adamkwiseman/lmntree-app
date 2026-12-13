@@ -224,7 +224,7 @@ function mount(stage,c){
  progress.append(make('span','',c.completed+' / '+c.total+' steps complete'),meter);
  const score=make('div','lmc-hide-sample-points');score.setAttribute('aria-hidden','true');
  const footer=make('div','lmc-classic-tool');footer.append(button('Classic layout',c.classic));
- if(!c.watchFirst){const unlock=make('span','lmc-underlay-unlock','✓');unlock.setAttribute('aria-hidden','true');board.append(unlock);}
+ if(!c.watchFirst&&!c.extras?.assessment){const unlock=make('span','lmc-underlay-unlock','✓');unlock.setAttribute('aria-hidden','true');board.append(unlock);}
  if(c.level!==2)board.append(make('span','lmc-level-label','Level '+c.level));
  if(c.part!==3)board.append(make('span','lmc-part-label','Part '+c.part));
  board.append(top,bar,poster,bubble,progress,score);
