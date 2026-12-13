@@ -75,7 +75,7 @@ function mount(stage,c){
    }
  }
  const globe=button('🌐',()=>hearTranslation(instruction));
- const bubble=button('🌐',()=>hearTranslation('Hello!'),'lmc-bubble');
+ const bubble=button('Hello! 🌐',()=>hearTranslation('Hello!'),'lmc-bubble');
  const mobile=make('div','lmc-small-controls');
  const mobileLanguage=button('',chooseLanguage);
  const mobileGlobe=button('🌐',()=>hearTranslation(instruction));
@@ -136,23 +136,65 @@ function mount(stage,c){
  const poster=make('div','lmc-comic');
  const watch=make('section','lmc-panel lmc-watch');watch.setAttribute('aria-labelledby','lmc-watch-title');
  if(!c.video)watch.classList.add('lmc-watch-unavailable');
+ const still=make('img','lmc-watch-poster');
+ still.alt='';still.decoding='async';
+ if(c.poster&&c.video)still.src=c.poster;
 
  const start=button('▶︎',openVideo,'lmc-big-play');start.setAttribute('aria-label','Start Watch');
  const watchCaption=make('div','lmc-video-caption');
  const watchTitle=make('h2','lmc-title','1 · Watch');watchTitle.id='lmc-watch-title';
  const watchButton=button(c.watchFirst?'Start ▶︎':'Replay ▶︎',openVideo,'lmc-start');watchButton.setAttribute('aria-label','Start lesson video');
  start.disabled=watchButton.disabled=!c.video;
- watchCaption.append(watchTitle,watchButton);watch.append(start,watchCaption);
+ watchCaption.append(watchTitle,watchButton);watch.append(still,start,watchCaption);
  if(!c.video)watch.append(make('p','lmc-missing-video','Video not available'));
  function openVideo(){
   cancelTranslation();
   if(!c.video){c.missingVideo();return;}
   const box=make('div','lmc-video'), video=make('video');
-  video.src=c.video; video.poster=c.poster; video.controls=true; video.playsInline=true; video.preload='metadata';
+  video.src=c.video; video.poster=c.poster; video.playsInline=true; video.preload='metadata';video.tabIndex=0;
   video.setAttribute('aria-label','Main lesson video');
   video.addEventListener('play',()=>c.playVideo(video));
   video.addEventListener('ended',()=>c.finishVideo());
   watch.classList.add('lmc-video-active');watch.replaceChildren(box);box.append(video);
+  // A separate transport keeps its buttons outside the cut-off right corner.
+  const transport=make('div','lmc-transport');transport.setAttribute('role','group');transport.setAttribute('aria-label','Video controls');
+  const togglePlayback=()=>{if(video.paused)void video.play().catch(()=>{});else video.pause();};
+  const toggle=button('▶',togglePlayback);
+  const seek=make('input','lmc-seek');seek.type='range';seek.min='0';seek.max='1';seek.step='0.1';seek.value='0';seek.disabled=true;seek.setAttribute('aria-label','Video position');
+  const mute=button('🔊',()=>{video.muted=!video.muted;});
+  const full=button('⛶',async()=>{
+   try{
+    if(document.fullscreenElement===video){await document.exitFullscreen();return;}
+    if(document.fullscreenEnabled&&video.requestFullscreen){await video.requestFullscreen();return;}
+    if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+   }catch{}
+  });
+  full.hidden=!(document.fullscreenEnabled&&video.requestFullscreen)&&!video.webkitEnterFullscreen;
+  full.setAttribute('aria-label','Full screen');
+  const format=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  const syncSeek=()=>{
+   if(!Number.isFinite(video.duration)||video.duration<=0)return;
+   seek.max=video.duration;seek.disabled=false;seek.value=video.currentTime;
+   seek.setAttribute('aria-valuetext',format(video.currentTime)+' of '+format(video.duration));
+  };
+  const syncPlayback=()=>{toggle.textContent=video.paused?'▶':'❚❚';toggle.setAttribute('aria-label',video.paused?'Play video':'Pause video');};
+  const syncMute=()=>{mute.textContent=video.muted?'🔇':'🔊';mute.setAttribute('aria-label',video.muted?'Unmute video':'Mute video');};
+  seek.addEventListener('input',()=>{if(Number.isFinite(video.duration)){video.currentTime=Number(seek.value);syncSeek();}});
+  video.addEventListener('loadedmetadata',syncSeek);
+  video.addEventListener('durationchange',syncSeek);
+  video.addEventListener('timeupdate',syncSeek);
+  video.addEventListener('play',syncPlayback);
+  video.addEventListener('pause',syncPlayback);
+  video.addEventListener('volumechange',syncMute);
+  video.addEventListener('click',()=>{if(!video.controls)togglePlayback();});
+  video.addEventListener('keydown',event=>{
+   if(!video.controls&&['Enter',' '].includes(event.key)){event.preventDefault();togglePlayback();}
+  });
+  video.addEventListener('fullscreenchange',()=>{video.controls=document.fullscreenElement===video;});
+  video.addEventListener('webkitbeginfullscreen',()=>{video.controls=true;});
+  video.addEventListener('webkitendfullscreen',()=>{video.controls=false;});
+  syncPlayback();syncMute();
+  transport.append(toggle,seek,mute,full);board.after(transport);
   video.focus();void video.play().catch(()=>{});
  }
  poster.append(watch);
