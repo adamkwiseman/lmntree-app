@@ -29,7 +29,7 @@
     const enter=(entry)=>{if(actionable(entry)&&state(entry.number-1)!=='locked')config.openLesson(entry.number-1);};
     const board=node('section','u2p-board');board.setAttribute('aria-labelledby','u2p-title');
     const top=node('header','u2p-top');
-    const brand=node('img','u2p-brand');brand.src=prefix+'brand.webp';brand.alt='LMN Tree · Grow in English';brand.width=360;brand.height=70;
+    const brand=node('img','u2p-brand');brand.src=prefix+'brand-clear.webp';brand.alt='LMN Tree · Grow in English';brand.width=360;brand.height=70;
     const nav=node('nav','u2p-nav');nav.setAttribute('aria-label',levelLabel);
     const progress=node('footer','u2p-progress');progress.tabIndex=-1;
     const home=btn('⌂ Home','u2p-tab',config.home);
