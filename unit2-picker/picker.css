@@ -82,3 +82,16 @@
 @container (max-width:690px){
   .u2p-board .u2p-top{background-size:cover}
 }
+
+.u2p-guide-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-inline:4px}
+.u2p-board .u2p-guide-button{display:grid;place-items:center;width:47px;height:47px;padding:0;border-radius:12px;border:1px solid #86a5d6;background:#f3f7ff;color:#123b78;box-shadow:0 2px 4px #52391d45}
+.u2p-guide-button svg{width:25px;height:25px}
+.u2p-board .u2p-guide-button:hover,.u2p-board .u2p-guide-button[aria-pressed="true"],.u2p-board .u2p-guide-button[aria-expanded="true"]{background:#d9eeff;border-color:#2466bb}
+.u2p-guide-panel,.u2p-board .u2p-guide-notice{margin:5px 0 6px;padding:8px 12px;border:1px solid #a4bae0;border-radius:9px;background:#f9fbff;color:#162a54}
+.u2p-guide-panel[hidden],.u2p-guide-notice[hidden]{display:none}
+.u2p-guide-text{overflow-wrap:anywhere}
+@container (max-width:560px){
+ .u2p-controls .u2p-hint{grid-row:1;grid-column:1/-1;margin-inline-end:110px}
+ .u2p-guide-actions{grid-row:1;grid-column:1/-1;justify-self:end;margin:0}
+ .u2p-board .u2p-guide-button{width:44px;height:44px}
+}
