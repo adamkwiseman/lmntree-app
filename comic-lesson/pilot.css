@@ -39,7 +39,7 @@ body:has(#hubScreen:not(.hidden) .lmc-stage) #lessonNav{display:none}
 .lmc-watch-poster{display:block;object-fit:cover;object-position:44% 50%}
 .lmc-watch-poster:not([src]){display:none}
 .lmc-board .lmc-big-play{left:48%;top:40%;width:14.3%;height:26.5%;display:grid;place-items:center;border:max(1px,.29cqw) solid #fff;border-radius:50%;background:#101b30cc;color:#fff;font-size:0;line-height:1}
-.lmc-board .lmc-big-play::before{content:"";width:43%;height:48%;margin-left:8%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.lmc-board .lmc-big-play::before{content:"";position:absolute;top:50%;left:54%;width:43%;height:48%;transform:translate(-50%,-50%);background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
 .lmc-video-caption{position:absolute;left:6.6%;right:14.8%;top:83%;height:16%;display:flex;isolation:isolate;transform:skew(-14deg);border:max(1px,.2cqw) solid #fff;background:#0b2d93;box-shadow:0 .16cqw .21cqw #000a}
 .lmc-video-caption .lmc-title{position:relative;clip-path:none;width:43%;height:100%;display:grid;place-items:center;background:#ffdb33;color:#0b143a;font:950 italic 2.58cqw/1 system-ui,sans-serif}
 .lmc-board .lmc-start{position:static;flex:1;display:grid;place-items:center;color:#fff;font:950 italic 2.8cqw/1 system-ui,sans-serif}
