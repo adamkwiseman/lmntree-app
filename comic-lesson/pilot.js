@@ -32,7 +32,11 @@ function mount(stage,c){
  let translationTicket=0;
  const globe=button('🌐',async()=>{
    const lang=language.value, ticket=++translationTicket;
-   response.hidden=false;
+   response.hidden=false;response.removeAttribute('lang');
+   if(lang==='so'&&c.somaliGuide){
+    response.lang='so';response.textContent=c.somaliGuide.text;
+    c.playGuide(c.somaliGuide.path);return;
+   }
    if(!lang){response.textContent='Choose a language above.';language.focus();return;}
    response.textContent='Translating…';
    try{
@@ -42,12 +46,13 @@ function mount(stage,c){
     if(ticket===translationTicket&&board.isConnected)response.textContent='Translation unavailable. '+instruction;
    }
  });
- globe.setAttribute('aria-label','Translate the lesson direction');
+ const labelGlobe=()=>globe.setAttribute('aria-label',language.value==='so'&&c.somaliGuide?'Hear the lesson direction in Somali':'Translate the lesson direction');
+ labelGlobe();
  const speaker=button('🔊',()=>c.speak(instruction));
  speaker.setAttribute('aria-label','Listen to the English lesson direction');
  guidance.append(globe,description,speaker);
  bar.append(button('← Parts',c.parts),title,guidance);
- language.addEventListener('change',()=>{++translationTicket;response.hidden=true;c.languageChanged(language.value);});
+ language.addEventListener('change',()=>{++translationTicket;response.hidden=true;labelGlobe();c.languageChanged(language.value);});
  const poster=make('div','lmc-comic');
  const watch=make('section','lmc-panel lmc-watch');watch.setAttribute('aria-labelledby','lmc-watch-title');
  const thumb=make('img','lmc-poster');thumb.alt='';thumb.src=c.poster;
