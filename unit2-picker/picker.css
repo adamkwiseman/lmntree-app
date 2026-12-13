@@ -19,7 +19,17 @@
 .u2p-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:2px 1px}
 .u2p-hint{margin-right:auto;font-size:.82em;padding:0 5px}
 .u2p-position{min-width:7.2em;text-align:center;font-size:.82em;white-space:nowrap}
-.u2p-arrow{width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #a1b4d8;background:#f9fbff;color:#113876!important;font-size:30px!important;line-height:1!important}
+.u2p-board .u2p-controls .u2p-arrow{--arrow-size:clamp(58px,5.4cqw,74px);display:grid;place-items:center;flex:0 0 var(--arrow-size);width:var(--arrow-size);height:var(--arrow-size);padding:0;border-radius:50%;border:2px solid #fff7df;background:linear-gradient(155deg,#286be7,#093990);color:#fff!important;font-size:clamp(41px,4.5cqw,62px)!important;font-weight:800!important;line-height:.84!important;box-shadow:0 0 0 1px #173a75,0 3px 7px #442a1a70}
+.u2p-board .u2p-controls .u2p-arrow:last-child{background:linear-gradient(155deg,#fff075,#ffbd20);color:#17264c!important;box-shadow:0 0 0 1px #724616,0 3px 7px #442a1a70}
+.u2p-board .u2p-controls .u2p-arrow:hover:not(:disabled){filter:brightness(1.09)}
+.u2p-board .u2p-controls .u2p-arrow:focus-visible{outline:3px solid #08265e;outline-offset:4px}
+.u2p-board .u2p-controls .u2p-arrow:disabled{background:#ece5d9;color:#55515c!important;border-color:#fff7df;box-shadow:0 0 0 1px #706050;cursor:not-allowed}
+@container (max-width:560px){
+  .u2p-board .u2p-nav{min-width:0;flex-wrap:wrap}
+  .u2p-board .u2p-controls{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;gap:8px;padding-inline:3px}
+  .u2p-controls .u2p-hint{grid-column:1/-1;justify-self:start;max-width:none;margin:0}
+  .u2p-controls .u2p-position{justify-self:center;min-width:0}
+}
 .u2p-cards{--tile:min(52cqw,720px);--gap:clamp(14px,2.3cqw,34px);display:flex;align-items:stretch;gap:var(--gap);position:relative;
  overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;
  padding:21px 0 18px;margin:0;scrollbar-color:#715238 #f3d7ab}
