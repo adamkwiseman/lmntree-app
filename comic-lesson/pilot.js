@@ -21,12 +21,12 @@ function mount(stage,c){
  const playNav=button('Play',()=>c.activity('play'));
  playNav.disabled=c.watchFirst;
  nav.append(button('⌂ Home',c.home),learn,playNav,button('Progress',()=>progress.focus()));
- const languageLabel=make('label','lmc-language');
+ const languageLabel=make('div','lmc-language');
  const language=make('select');language.innerHTML=c.languageOptions;
  if([...language.options].some(o=>o.value===c.language))language.value=c.language;
- language.setAttribute('aria-label','Lesson language');
+ const openLanguage=button('',chooseLanguage,'lmc-language-open');
  const langCaption=make('span','lmc-language-value');langCaption.setAttribute('aria-hidden','true');
- languageLabel.append(langCaption,language);top.append(brand,nav,languageLabel);
+ languageLabel.append(langCaption,openLanguage);top.append(brand,nav,languageLabel);
  const bar=make('section','lmc-header lmc-heading');
  const title=make('h1',c.level===2&&c.part===3?'':'lmc-lesson-title',mainTitle);
  const guidance=make('div','lmc-guidance');
@@ -58,7 +58,7 @@ function mount(stage,c){
    cancelTranslation();
    const lang=language.value,ticket=translationTicket,key=lang+'\n'+source;
    response.hidden=false;response.removeAttribute('lang');
-   if(!lang){response.textContent='Choose a language.';(window.matchMedia('(max-width:650px)').matches?mobileLanguage:language).focus();return;}
+   if(!lang){response.textContent='Choose a language.';chooseLanguage();return;}
    const cached=translatedCues.get(key);
    if(cached){showCue(cached,source,lang);return;}
    const ctl=new AbortController();pending=ctl;
@@ -77,15 +77,20 @@ function mount(stage,c){
  const globe=button('🌐',()=>hearTranslation(instruction));
  const bubble=button('🌐',()=>hearTranslation('Hello!'),'lmc-bubble');
  const mobile=make('div','lmc-small-controls');
- const mobileLanguage=make('select');mobileLanguage.setAttribute('aria-label','Choose lesson language');mobileLanguage.innerHTML=c.languageOptions;
+ const mobileLanguage=button('',chooseLanguage);
  const mobileGlobe=button('🌐',()=>hearTranslation(instruction));
  const mobileSpeaker=button('🔊',()=>{cancelTranslation();c.speak(instruction);});mobileSpeaker.setAttribute('aria-label','Hear the English lesson direction');
  mobile.append(button('← Parts',c.parts),mobileLanguage,mobileGlobe,mobileSpeaker);
  const labelGlobe=()=>{
    const label='Translate and hear the lesson direction';
    globe.setAttribute('aria-label',label);mobileGlobe.setAttribute('aria-label',label);bubble.setAttribute('aria-label','Translate and hear Hello!');
-   langCaption.textContent=language.value==='es'?'Español':language.value?(language.selectedOptions[0]?.textContent?.trim()||language.value):'Choose';
-   mobileLanguage.value=language.value;
+   const selected=language.value?language.selectedOptions[0].textContent.trim():'';
+   langCaption.textContent=language.value==='es'?'Español':selected||'Choose';
+   mobileLanguage.textContent=selected||'Choose language';
+   for(const trigger of [openLanguage,mobileLanguage]){
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-label',selected?'Change language: '+selected:'Choose lesson language');
+   }
  };
  labelGlobe();
  const speaker=button('🔊',()=>{cancelTranslation();c.speak(instruction);});
@@ -93,7 +98,41 @@ function mount(stage,c){
  guidance.append(globe,description,speaker);
  bar.append(button('← Parts',c.parts),title,guidance);
  const change=()=>{cancelTranslation();response.hidden=true;labelGlobe();c.languageChanged(language.value);};
- language.addEventListener('change',change);mobileLanguage.addEventListener('change',()=>{language.value=mobileLanguage.value;change();});
+ const dialog=make('dialog','lmc-language-dialog');
+ const dialogTitle=make('h2','','Choose a language');dialogTitle.id='lmc-language-title';
+ dialog.setAttribute('aria-labelledby',dialogTitle.id);
+ const closeLanguage=button('Close',()=>dialog.close());
+ const dialogHeader=make('header');dialogHeader.append(dialogTitle,closeLanguage);
+ const search=make('input');search.type='search';search.placeholder='Search languages';search.autocomplete='off';
+ search.setAttribute('aria-label','Search languages');
+ const count=make('p','lmc-language-count');count.setAttribute('aria-live','polite');
+ const results=make('ul','lmc-language-results');
+ dialog.append(dialogHeader,search,count,results);
+ const names=new Map([...language.options].filter(o=>o.value).map(o=>[o.value,o.textContent.trim()]));
+ const searchText=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ const options=[...names].sort((a,b)=>a[1].localeCompare(b[1],'en'));
+ function showLanguages(){
+   const query=searchText(search.value.trim());
+   const matches=options.filter(([code,name])=>searchText(name+' '+code).includes(query));
+   const entries=matches.map(([code,name])=>{
+    const item=make('li');const pick=button(name,()=>{
+     language.value=code;change();dialog.close();
+    });
+    if(code===language.value)pick.setAttribute('aria-current','true');
+    item.append(pick);return item;
+   });
+   results.replaceChildren(...entries);
+   results.scrollTop=0;
+   count.textContent=matches.length?matches.length+(matches.length===1?' language':' languages'):'No languages found';
+ }
+ function chooseLanguage(){
+   if(dialog.open)return;
+   search.value='';showLanguages();dialog.showModal();search.focus();
+ }
+ search.addEventListener('input',showLanguages);
+ search.addEventListener('keydown',event=>{
+   if(event.key==='Enter'&&results.children.length===1){event.preventDefault();results.querySelector('button').click();}
+ });
  const poster=make('div','lmc-comic');
  const watch=make('section','lmc-panel lmc-watch');watch.setAttribute('aria-labelledby','lmc-watch-title');
  if(!c.video)watch.classList.add('lmc-watch-unavailable');
@@ -145,7 +184,7 @@ function mount(stage,c){
  if(c.part!==3)board.append(make('span','lmc-part-label','Part '+c.part));
  board.append(top,bar,poster,bubble,progress,score);
  const mobileTitle=make('p','lmc-mobile-lesson',mainTitle);
- host.append(board,mobileTitle,mobile,response,footer);
+ host.append(board,mobileTitle,mobile,response,footer,dialog);
  if(c.preview)footer.prepend(make('p','lmc-preview-flag','Explore preview · progress is not saved to an account'));
  stage.classList.add('lmc-stage');stage.style.backgroundImage='none';stage.replaceChildren(host);
 }
