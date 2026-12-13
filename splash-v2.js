@@ -28,7 +28,7 @@
     const file=promptFiles[key];if(!file)return;
     const player=promptPlayer||(promptPlayer=new Audio());
     if(!explicit && !player.paused && !player.ended && (promptKey==='welcome'||promptKey===key))return;
-    const run=++promptRun, url='/entry-audio/'+file;
+    const run=++promptRun, url='/entry-audio/'+file+'?v=2';
     player.pause();
     if(player.getAttribute('src')!==url)player.src=url;
     else player.currentTime=0;
