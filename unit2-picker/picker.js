@@ -10,7 +10,13 @@
       done:entries.filter(x=>x.state==='done').length};
   }
   const clean=(v)=>typeof v==='string'?v.trim():'';
+  let guidePlayback=null;
+  function stopGuide(){
+    const previous=guidePlayback;guidePlayback=null;
+    if(previous){previous.audio.pause();previous.button.setAttribute('aria-pressed','false');}
+  }
   function mount(stage, config){
+    stopGuide();
     if(!stage||!config.lessons||!Object.keys(config.lessons).length)return false;
     const level=config.level===1?1:2;
     const levelLabel='Level '+level;
@@ -26,17 +32,17 @@
     const btn=(label,cls,click)=>{const b=node('button',cls,label);b.type='button';b.addEventListener('click',click);return b;};
     const actionable=(entry)=>entry.state==='done'||entry.state==='available';
     const entryTitle=(entry)=>clean(entry.lesson.title)||('Lesson '+entry.number);
-    const enter=(entry)=>{if(actionable(entry)&&state(entry.number-1)!=='locked')config.openLesson(entry.number-1);};
+    const enter=(entry)=>{if(actionable(entry)&&state(entry.number-1)!=='locked'){stopGuide();config.openLesson(entry.number-1);}};
     const board=node('section','u2p-board');board.setAttribute('aria-labelledby','u2p-title');
     const top=node('header','u2p-top');
     const brand=node('img','u2p-brand');brand.src=prefix+'brand-clear.webp';brand.alt='LMN Tree · Grow in English';brand.width=360;brand.height=70;
     const nav=node('nav','u2p-nav');nav.setAttribute('aria-label',levelLabel);
     const progress=node('footer','u2p-progress');progress.tabIndex=-1;
-    const home=btn('⌂ Home','u2p-tab',config.home);
+    const home=btn('⌂ Home','u2p-tab',()=>{stopGuide();config.home();});
     const learn=btn('▤ Learn','u2p-tab u2p-active',()=>heading.focus());learn.setAttribute('aria-current','page');
     nav.append(home,learn,btn('▥ Progress','u2p-tab',()=>{progress.focus();progress.scrollIntoView({block:'nearest'});}));
     const language=node('label','u2p-language');language.append(node('span','','🌐 Language'));
-    const select=node('select');select.setAttribute('aria-label','Study Card translation language');
+    const select=node('select');select.setAttribute('aria-label','Translation language');
     select.innerHTML=config.languageOptions;
     if(select.options[0])select.options[0].textContent='Choose language';
     if([...select.options].some(o=>o.value===config.language))select.value=config.language;
@@ -69,6 +75,65 @@
     });
     const controls=node('div','u2p-controls');
     const hint=node('span','u2p-hint','Swipe or use the arrows.');hint.id='u2p-carousel-hint';
+    const instruction=levelLabel+'. Pick a lesson to continue.';
+    const guideActions=node('div','u2p-guide-actions');
+    const guidePanel=node('div','u2p-guide-panel');guidePanel.id='u2p-guide-translation';guidePanel.hidden=true;
+    const translated=node('p','u2p-guide-text');translated.dir='auto';translated.setAttribute('aria-live','polite');
+    const voiceNotice=node('p','u2p-guide-notice');voiceNotice.hidden=true;voiceNotice.setAttribute('role','status');
+    guidePanel.append(translated);
+    const icons={
+      listen:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
+      translate:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18m0-18a13 13 0 0 0 0 18"/>'
+    };
+    const iconButton=(name,label,act)=>{
+      const b=btn('','u2p-guide-button',act);b.setAttribute('aria-label',label);b.title=label;
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
+      return b;
+    };
+    const listen=iconButton('listen','Listen to the '+levelLabel+' instructions',async()=>{
+      voiceNotice.hidden=true;
+      if(guidePlayback?.button===listen){stopGuide();return;}
+      stopGuide();
+      const audio=new Audio('/unit2-picker/guide-audio/level-'+level+'.mp3');
+      guidePlayback={audio,button:listen};
+      listen.setAttribute('aria-pressed','true');
+      audio.addEventListener('ended',()=>{if(guidePlayback?.audio===audio)stopGuide();},{once:true});
+      try{await audio.play();}catch{
+        if(guidePlayback?.audio!==audio)return;
+        stopGuide();voiceNotice.textContent='Could not play the recording. '+instruction;voiceNotice.hidden=false;
+      }
+    });
+    listen.setAttribute('aria-pressed','false');
+    let translationRequest=0;
+    const translate=iconButton('translate','Translate the '+levelLabel+' instructions',()=>{
+      guidePanel.hidden=!guidePanel.hidden;
+      translate.setAttribute('aria-expanded',String(!guidePanel.hidden));
+      if(!guidePanel.hidden)void showTranslation(true);else ++translationRequest;
+    });
+    translate.setAttribute('aria-expanded','false');
+    translate.setAttribute('aria-controls',guidePanel.id);
+    const guides=new Map();
+    async function showTranslation(focusLanguage=false){
+      const token=++translationRequest, lang=select.value;
+      translated.removeAttribute('lang');
+      if(!lang){translated.textContent='Choose a language above to translate the instructions.';if(focusLanguage)select.focus();return;}
+      if(lang==='en'){translated.textContent=instruction;translated.lang='en';return;}
+      translated.textContent='Translating…';
+      try{
+        let result=guides.get(lang);
+        if(!result){
+          result=await config.translateGuide?.(instruction,lang);
+          if(clean(result?.text))guides.set(lang,result);
+        }
+        if(token!==translationRequest||!guidePanel.isConnected||guidePanel.hidden)return;
+        if(clean(result?.text)){translated.textContent=result.text;translated.lang=lang;}
+        else translated.textContent=result?.notice||'Translation unavailable. '+instruction;
+      }catch{
+        if(token===translationRequest&&!guidePanel.hidden&&guidePanel.isConnected)translated.textContent='Translation unavailable. '+instruction;
+      }
+    }
+    select.addEventListener('change',()=>{if(!guidePanel.hidden)void showTranslation();});
+    guideActions.append(listen,translate);
     const position=node('span','u2p-position');position.setAttribute('aria-live','polite');
     const previous=btn('‹','u2p-arrow',()=>moveTo(intent-1,true));previous.setAttribute('aria-label','Previous lesson preview');
     const next=btn('›','u2p-arrow',()=>moveTo(intent+1,true));next.setAttribute('aria-label','Next lesson preview');
@@ -109,8 +174,8 @@
       e.preventDefault();
       moveTo(e.key==='Home'?0:e.key==='End'?posters.length-1:intent+(e.key==='ArrowRight'?1:-1),true);
     });
-    controls.append(hint,previous,position,next);
-    carousel.append(controls,cards);
+    controls.append(hint,guideActions,previous,position,next);
+    carousel.append(controls,guidePanel,voiceNotice,cards);
     mark(initial);setArrows(initial);
     const strip=node('nav','u2p-strip');strip.setAttribute('aria-label','Parts');
     const all=node('ul','u2p-all');all.id='u2p-all';all.hidden=true;
@@ -128,13 +193,13 @@
     const meter=node('progress');meter.max=entries.length;meter.value=done;meter.setAttribute('aria-label',levelLabel+' lesson progress');
     progress.append(node('strong','',levelLabel),node('span','','Part '+featured.number),(config.preview?node('span','','Sign in to save your progress'):node('span','',done+' of '+entries.length+' lessons complete')),
       ...(config.preview?[]:[meter]),
-      btn('Classic picker','u2p-classic',config.classic));
+      btn('Classic picker','u2p-classic',()=>{stopGuide();config.classic();}));
     board.append(top,titleRow,carousel,strip,all,progress);
     stage.replaceChildren(board);
     stage.classList.add('u2p-stage');
     requestAnimationFrame(()=>{if(cards.isConnected)moveTo(initial,false);});
     return true;
   }
-  const api={choose,mount};
+  const api={choose,mount,stopGuide};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LMNUnit2Picker=Object.freeze(api);
 })(typeof window==='undefined'?globalThis:window);
