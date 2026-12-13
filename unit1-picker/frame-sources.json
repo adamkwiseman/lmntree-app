@@ -1,0 +1,107 @@
+[
+  {
+    "part": 1,
+    "title": "We Sit Where?",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_Unit_1_Lesson_1_Approved_Remaster_nmw17p.mp4",
+    "frame_second": 7,
+    "frame": "part-1.webp"
+  },
+  {
+    "part": 2,
+    "title": "I, You, Mom, together",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_Unit_1_Lesson_2_Approved_Remaster_itwge3.mp4",
+    "frame_second": 18,
+    "frame": "part-2.webp"
+  },
+  {
+    "part": 3,
+    "title": "Lesson 3",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L03_Main_20261128_q0jeic.mp4",
+    "frame_second": 32,
+    "frame": "part-3.webp"
+  },
+  {
+    "part": 4,
+    "title": "Lesson 4",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L04_Main_20261128_vo9i9z.mp4",
+    "frame_second": 18,
+    "frame": "part-4.webp"
+  },
+  {
+    "part": 5,
+    "title": "Lesson 5",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L05_Main_20261128_is7liy.mp4",
+    "frame_second": 18,
+    "frame": "part-5.webp"
+  },
+  {
+    "part": 6,
+    "title": "Lesson 6",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L06_Main_20261128_d0iqlj.mp4",
+    "frame_second": 32,
+    "frame": "part-6.webp"
+  },
+  {
+    "part": 7,
+    "title": "Lesson 7",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L07_Main_20261128_kdq5lu.mp4",
+    "frame_second": 7,
+    "frame": "part-7.webp"
+  },
+  {
+    "part": 8,
+    "title": "Lesson 8",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L08_Main_20261128_gkdanl.mp4",
+    "frame_second": 7,
+    "frame": "part-8.webp"
+  },
+  {
+    "part": 9,
+    "title": "Lesson 9",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L09_Main_20261128_r8xhlz.mp4",
+    "frame_second": 18,
+    "frame": "part-9.webp"
+  },
+  {
+    "part": 10,
+    "title": "Lesson 10",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L10_Main_20261128_p4tvzc.mp4",
+    "frame_second": 52,
+    "frame": "part-10.webp"
+  },
+  {
+    "part": 11,
+    "title": "Lesson 11",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L11_Main_20261128_gy37kc.mp4",
+    "frame_second": 18,
+    "frame": "part-11.webp"
+  },
+  {
+    "part": 12,
+    "title": "Lesson 12",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L12_Main_20261128_x6qavy.mp4",
+    "frame_second": 7,
+    "frame": "part-12.webp"
+  },
+  {
+    "part": 13,
+    "title": "Lesson 13",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_Unit_1_Lesson_13_Approved_Remaster_xkgng5.mp4",
+    "frame_second": 18,
+    "frame": "part-13.webp"
+  },
+  {
+    "part": 14,
+    "title": "Lesson 14",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L14_Main_20261128_v32kij.mp4",
+    "frame_second": 18,
+    "frame": "part-14.webp"
+  },
+  {
+    "part": 15,
+    "title": "Lesson 15",
+    "video": "https://res.cloudinary.com/dvokel99y/video/upload/LMN_U1_L15_Main_20261128_ssnovl.mp4",
+    "frame_second": 18,
+    "frame": "part-15.webp"
+  }
+]

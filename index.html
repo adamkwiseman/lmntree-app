@@ -274,7 +274,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 <script src="/private-demo/demo-signin.js?v=1"></script>
 <link rel="stylesheet" href="splash-v2.css?v=demo-units-1">
 <link rel="stylesheet" href="/unit2-picker/picker.css?v=4">
-<script src="/unit2-picker/picker.js?v=4"></script>
+<script src="/unit2-picker/picker.js?v=5"></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -775,7 +775,7 @@ ui('loading','');return api;
 
     }
 
-    let useClassicLevel2 = new URLSearchParams(location.search).get('picker')==='classic';
+    const classicCorkboardUnits=new Set(new URLSearchParams(location.search).get('picker')==='classic'?[1,2]:[]);
     function renderUnit(){
       const stage=document.getElementById('unitStage');
       stage.classList.remove('u2p-stage');
@@ -783,17 +783,18 @@ ui('loading','');return api;
         && String(currentStudent?.display_name || "").trim().toLowerCase()==="lmn demo"
         && currentStudent?.mode!=="code";
       document.getElementById("unitPrivateTools").classList.toggle("hidden", !showPrivateLink);
-      const hasLevel2Board = Number(currentUnit?.unit_number)===2 && (Boolean(currentStudent)||LMN_PREVIEW) && Boolean(window.LMNUnit2Picker);
-      if(hasLevel2Board && !useClassicLevel2){
+      const boardLevel=Number(currentUnit?.unit_number);
+      const canShowCorkboard=Boolean(window.LMNUnit2Picker) && (LMN_PREVIEW?boardLevel===2:[1,2].includes(boardLevel)&&Boolean(currentStudent));
+      if(canShowCorkboard && !classicCorkboardUnits.has(boardLevel)){
         try {
           if(window.LMNUnit2Picker.mount(stage,{
-            lessons:lessonsByNumber, stateFor, openLesson, language:currentLang, preview:LMN_PREVIEW,
+            level:boardLevel, unitTitle:currentUnit?.title, lessons:lessonsByNumber, stateFor, openLesson, language:currentLang, preview:LMN_PREVIEW,
             languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
             setLanguage(value){currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
             home(){if(LMN_PREVIEW)location.assign('/');else showCard('pickerScreen');},
-            classic(){useClassicLevel2=true;renderUnit();}
+            classic(){classicCorkboardUnits.add(boardLevel);renderUnit();}
           })) return;
-        }catch(error){console.warn('Using the classic Level 2 picker.', error);stage.classList.remove('u2p-stage');}
+        }catch(error){console.warn('Using the classic lesson picker.', error);stage.classList.remove('u2p-stage');}
       }
       let html="";
 
@@ -816,9 +817,9 @@ ui('loading','');return api;
       html+='<div id="pointsBox" data-n="POINTS" style="'+pxs(p)+'">\u2B50 '+DEMO_POINTS+'</div>';
 
       stage.innerHTML=html;
-      if(hasLevel2Board && useClassicLevel2){
+      if(canShowCorkboard && classicCorkboardUnits.has(boardLevel)){
         const back=document.createElement("button");back.type="button";back.className="u2p-show-board";
-        back.textContent="Corkboard picker";back.onclick=()=>{useClassicLevel2=false;renderUnit();};stage.append(back);
+        back.textContent="Corkboard picker";back.onclick=()=>{classicCorkboardUnits.delete(boardLevel);renderUnit();};stage.append(back);
       }
 
     }
