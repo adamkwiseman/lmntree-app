@@ -61,6 +61,7 @@ function mountSentencePlayer(root,project){
   wrap.append(stage);root.replaceChildren(wrap);
 
   let phase="build",queue=[],item=null,bank=[],built=[],completed=new Set(),attempts=0,hint=-1;
+  let translationContext=null,translationSource=null;
   let audio=null,utterance=null,cueGeneration=0,slideTimer=null,tileDrag=null,resultText="",burstOverlay=null,showModelText=false,openedInstructions=false;
   let mic=null,recording=null;
   const takes=new Map();
@@ -97,6 +98,7 @@ function mountSentencePlayer(root,project){
   function silence(keepBank=false){
     if(keepBank!==true)stopBank();
     cueGeneration++;
+    if(translationSource){const node=translationSource;translationSource=null;node.onended=null;try{node.stop();node.disconnect();}catch{}}
     if(audio){const a=audio;audio=null;a.pause();}
     if(utterance){utterance=null;win.speechSynthesis?.cancel();}
     const cancel=cueFinish;cueFinish=null;cancel?.(false,true);
@@ -542,7 +544,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     const code=v=>{v=String(v||"").trim().toLowerCase().replaceAll("_","-");const a=aliases[v]||v;return langs.find(x=>x.code.toLowerCase()===a)?.code||langs.find(x=>x.code.toLowerCase()===a.split("-")[0])?.code||"";};
     const query=w=>{try{return new URLSearchParams(w.location.search).get("lmnLang")}catch{return ""}};
     const stored=w=>{try{return w.localStorage.getItem("lmnLang")}catch{return ""}};
-    const inherited=()=>pickedInstructionLanguage||code(query(win))||code(query(win.parent))||code(stored(win))||code(stored(win.parent))||"";
+    const inherited=()=>pickedInstructionLanguage||code(stored(win))||code(stored(win.parent))||code(query(win))||code(query(win.parent))||"";
     select.append(el("option","","Choose a language"));select.options[0].value="";
     for(const l of langs){const o=el("option","",l.label);o.value=l.code;select.append(o);}
     cell.append(b);(options.panelHost||cell).append(panel);host.append(cell);
@@ -561,10 +563,29 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     hear.style.cssText="flex:none;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;vertical-align:middle";
     hear.hidden=true;
     select.style.minWidth="0";
-    bar.append(select,hear,close);
+    const activeLanguage=el("span","sb-cork-current-language");
+    const changeLanguage=button("Change language",()=>{
+      select.hidden=false;activeLanguage.hidden=true;changeLanguage.hidden=true;select.focus();
+    },"change-translation-language","quiet sb-cork-change-language");
+    bar.append(select);
+    if(modern)bar.append(activeLanguage,changeLanguage);
+    bar.append(hear,close);
+    function languageDisplay(){
+      if(!modern)return;
+      const known=Boolean(select.value);
+      select.hidden=known;activeLanguage.hidden=!known;changeLanguage.hidden=!known;
+      activeLanguage.textContent=known?select.selectedOptions[0]?.textContent||select.value:"";
+    }
     let readyTranslation="", replayClip=null, gestureAudio=null;
     function prepareGestureAudio(){
       if(!modern)return null;
+      // Resume Web Audio while the tap is still a trusted gesture. Keep the media element
+      // for formats and environments where browser audio decoding is unavailable.
+      try{
+        const Ctx=win.AudioContext||win.webkitAudioContext;
+        if(Ctx&&!translationContext)translationContext=new Ctx();
+        if(translationContext?.state==="suspended")void translationContext.resume().catch(()=>{});
+      }catch{}
       if(gestureAudio)return gestureAudio;
       // Give the same audio element a silent, gesture-initiated play before async translation.
       try{
@@ -587,9 +608,22 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       audioHint.textContent=notice;
       hear.disabled=!plain;
     }
-    function startTranslatedClip(clip,ticket,element,automatic){
+    async function startTranslatedClip(clip,ticket,element,automatic){
       if(!valid(ticket))return;
       audioHint.textContent=clip.notice;
+      const context=translationContext;
+      if(automatic&&context?.state==="running"&&/^data:audio\/[a-z0-9.+-]+;base64,/i.test(clip.path)){
+        silence();const generation=cueGeneration;
+        try{
+          const content=win.atob(clip.path.slice(clip.path.indexOf(",")+1));
+          const bytes=Uint8Array.from(content,char=>char.charCodeAt(0));
+          const buffer=await context.decodeAudioData(bytes.buffer);
+          if(!valid(ticket)||cueGeneration!==generation)return;
+          const node=context.createBufferSource();node.buffer=buffer;node.connect(context.destination);
+          node.onended=()=>{if(translationSource===node)translationSource=null;node.disconnect();};
+          node.start();translationSource=node;return;
+        }catch{if(!valid(ticket)||cueGeneration!==generation)return;}
+      }
       play(clip.path,"",(ok,canceled)=>{
         if(!valid(ticket))return;
         if(ok===false&&!canceled)audioHint.textContent=automatic?"Tap play to hear the translation.":"Audio could not play. Tap the triangle to try again.";
@@ -620,15 +654,16 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         audioHint.textContent=notice||"Audio unavailable for this language. Read the translation above.";
         return;
       }
-      replayClip={lang,path,notice};
-      startTranslatedClip(replayClip,ticket,element,automatic);
+      replayClip={lang,path,notice};hear.hidden=false;
+      void startTranslatedClip(replayClip,ticket,element,automatic);
     }
     async function show(autoplay=false){
       active?.abort();active=null;silence();
       const ticket=++speechTicket,lang=select.value;
-      readyTranslation="";replayClip=null;hear.hidden=!lang;hear.disabled=true;
+      readyTranslation="";replayClip=null;hear.hidden=modern||!lang;hear.disabled=true;languageDisplay();
       out.textContent="";written.hidden=true;written.open=false;audioHint.textContent="";
       if(!lang||(meaning&&lang==="en")){audioHint.textContent="Choose a language to translate.";return;}
+      if(modern)try{win.localStorage.setItem("lmnLang",lang);}catch{}
       const primed=autoplay?prepareGestureAudio():null,generation=cueGeneration;
       const publish=(value,notice="")=>{
         if(!valid(ticket))return;
@@ -992,5 +1027,5 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   const pageshow=e=>{if(e.persisted&&!disposed){if(phase==="leaving")openNext();else render();}};
   win.addEventListener?.("pagehide",pagehide);win.addEventListener?.("pageshow",pageshow);
   reset();
-  return()=>{disposed=true;win.removeEventListener?.("pagehide",pagehide);win.removeEventListener?.("pageshow",pageshow);pagehide();if(fontFace&&doc.fonts)doc.fonts.delete(fontFace);if(wrap.parentNode===root)wrap.remove();};
+  return()=>{disposed=true;win.removeEventListener?.("pagehide",pagehide);win.removeEventListener?.("pageshow",pageshow);pagehide();if(translationContext){void translationContext.close().catch(()=>{});translationContext=null;}if(fontFace&&doc.fonts)doc.fonts.delete(fontFace);if(wrap.parentNode===root)wrap.remove();};
 }

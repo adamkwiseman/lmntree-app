@@ -65,3 +65,8 @@ body:has(.sb-corkboard){background:#edeae1;color:#14283d}
 }
 .sb-corkboard .sb-cork-bank-globe .sp-translate-cell{display:flex}
 .sb-corkboard .sb-cork-slot{display:block;flex:none;width:clamp(25px,5vw,54px);height:clamp(30px,4vw,40px);background:#f7f8f9;border:0;border-radius:2px;pointer-events:none}
+
+/* The saved language doesn't need another picker interaction. */
+.sb-corkboard .sb-cork-translation .sp-translate-bar [hidden]{display:none!important}
+.sb-corkboard .sb-cork-current-language{color:#3b5260;font-weight:780;margin-inline-end:auto}
+.sb-corkboard .sb-cork-change-language{font-size:.75rem;min-height:38px;white-space:normal}
