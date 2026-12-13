@@ -10,7 +10,20 @@
   let ready=false, lastStudent=null, animation=0, lastLevel=1, requestId=0;
   const isDemo=person=>person?.mode!=='code' && String(person?.display_name||'').trim().toLowerCase()==='lmn demo';
   const languages=[['so','Soomaali'],['en','English'],['ar','العربية'],['es','Español'],['fr','Français'],['ti','ትግርኛ'],['fa','فارسی'],['ur','اردو'],['pt','Português'],['zh-CN','中文']];
-  const colors=['#1428c9','#f1198b','#f04405','#ff7011','#ffa500','#e8c600','#008b47','#03a3d4','#0578e9','#3515ae'];
+  // Source-pixel registration to the 2048 × 1152 splash master. Draw its actual
+  // wheel, not a second wheel, so the original rim, spokes and logo stay aligned.
+  const wheelCrop={x:500,y:600,width:400,height:408};
+  const wheelFrame='left:24.4140625%;top:52.083333333%;width:19.53125%;height:35.416666667%;';
+  const wheelRim=new Path2D('M 198,10 C 306,8 389,89 389,194 C 389,301 313,393 201,393 C 95,393 4,312 14,191 C 17,88 95,10 198,10 Z');
+  // Extend along the existing dividers to the outer rim. Level 1 starts at noon.
+  const wheelSpokes=[
+    [[198,103],[199,-15]],[[253,120],[321,23]],
+    [[287,165],[406,127]],[[288,230],[406,269]],
+    [[254,275],[321,376]],[[198,292],[199,413]],
+    [[144,275],[76,374]],[[109,229],[-5,267]],
+    [[109,166],[-5,128]],[[143,121],[75,23]]
+  ];
+  const wheelPaint=new WeakMap();
   const percent=(x,y,w,h)=>'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;';
   const button=(name,aria,x,y,w,h,disabled=false)=>'<button type="button" class="lmn-splash-hotspot" data-splash="'+name+'" aria-label="'+aria+'"'+(disabled?' disabled aria-disabled="true"':'')+' style="'+percent(x,y,w,h)+'"></button>';
   function status(message){
@@ -45,24 +58,27 @@
   }
   function drawWheel(n){
     const canvas=stage.querySelector('.lmn-splash-wheel');if(!canvas)return;
-    const ctx=canvas.getContext('2d'),size=canvas.width,c=size/2,outer=c*.978,inner=c*.61;
-    ctx.clearRect(0,0,size,size);
-    ctx.save();ctx.translate(c,c);
-    for(let k=1;k<=10;k++){
-      const a=(-90+(k-1)*36)*Math.PI/180,b=a+Math.PI/5;
-      ctx.beginPath();ctx.arc(0,0,outer,a,b);ctx.arc(0,0,inner,b,a,true);ctx.closePath();
-      ctx.fillStyle=(k===n)?colors[k-1]:'#cdd4dc';ctx.fill();
-      ctx.lineWidth=2;ctx.strokeStyle='#f8fbff';ctx.stroke();
-      const mid=a+Math.PI/10,rad=(outer+inner)/2;
-      ctx.font='bold 30px Andika, Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillStyle=k===n?'#fff':'#101b38';ctx.fillText(k,Math.cos(mid)*rad,Math.sin(mid)*rad);
+    if(wheelPaint.get(canvas)===n)return;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    const {x,y,width,height}=wheelCrop;
+    const paint=()=>ctx.drawImage(preload,x,y,width,height,0,0,width,height);
+    ctx.clearRect(0,0,width,height);
+    ctx.save();ctx.clip(wheelRim);
+    ctx.filter='grayscale(1)';
+    paint();
+    ctx.filter='none';
+    if(n>=1&&n<=10){
+      const [innerA,outerA]=wheelSpokes[n-1], [innerB,outerB]=wheelSpokes[n%10];
+      ctx.beginPath();ctx.moveTo(...innerA);
+      ctx.lineTo(...outerA);ctx.lineTo(...outerB);ctx.lineTo(...innerB);
+      ctx.closePath();ctx.clip();
+      // Keep the hub neutral while the selected piece of the original art lights up.
+      ctx.beginPath();ctx.rect(0,0,width,height);
+      ctx.ellipse(198,200,113,115,0,0,2*Math.PI);
+      ctx.clip('evenodd');paint();
     }
-    const grad=ctx.createRadialGradient(-22,-26,6,0,0,inner);
-    grad.addColorStop(0,'#fff');grad.addColorStop(1,'#d4e4fb');
-    ctx.beginPath();ctx.arc(0,0,inner-1,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();
-    ctx.lineWidth=4;ctx.strokeStyle='#edf7ff';ctx.stroke();
-    ctx.fillStyle='#143877';ctx.font='bold 43px Andika, Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('LEVEL',0,0);ctx.restore();
+    ctx.restore();wheelPaint.set(canvas,n);
   }
   function animateWheel(level){
     cancelAnimationFrame(animation);
@@ -175,8 +191,8 @@
       button('continue','Continue with student code',66.1,72.8,28.1,8.2)+
       button('back','Back or use name and PIN sign-in',73.7,85.3,13,6.1)+
       '</div>'+
-      '<canvas class="lmn-splash-wheel" width="368" height="368" aria-label="Level wheel"></canvas>'+
-      '<button type="button" class="lmn-splash-wheel-hit" aria-label="Open your current level" hidden></button>'+
+      '<canvas class="lmn-splash-wheel" width="'+wheelCrop.width+'" height="'+wheelCrop.height+'" style="'+wheelFrame+'" aria-hidden="true"></canvas>'+
+      '<button type="button" class="lmn-splash-wheel-hit" style="'+wheelFrame+'" aria-label="Open your current level" hidden></button>'+
       '<section class="lmn-splash-signed lmn-splash-hidden" aria-label="Signed in"><h2 class="lmn-splash-heading">Welcome back!</h2><p class="lmn-splash-level-text">Finding your level…</p><button type="button" class="lmn-splash-primary" data-splash="enter">Open my level ▶</button><div class="lmn-splash-demo" hidden><button type="button" class="lmn-splash-primary" data-splash="demo-unit-1">Unit 1</button><button type="button" class="lmn-splash-primary" data-splash="demo-unit-2">Unit 2</button></div><button type="button" class="lmn-splash-secondary" data-splash="logout">Sign out</button></section>'+
       '<div class="lmn-splash-status lmn-splash-hidden" role="status" aria-live="polite"></div>';
     stage.appendChild(panel);
