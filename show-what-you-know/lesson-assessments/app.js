@@ -158,9 +158,10 @@ function openGame(s){
  frame=h('iframe',{src:src.href,title:'Orbit Cup soccer break',allow:'autoplay',referrerpolicy:'same-origin'});page.append(frame);
 }
 function resume(){if(mode!=='game')return;frame?.remove();frame=null;const go=continuation;continuation=null;go?.();}
-window.addEventListener('message',e=>{if(mode==='game'&&e.origin===location.origin&&e.source===frame?.contentWindow&&e.data?.type==='lmn-orbit-finish'&&e.data.match===activeMatch)resume();});
+window.addEventListener('message',e=>{if(mode==='game'&&e.origin===location.origin&&e.source===frame?.contentWindow&&e.data?.type==='lmn-orbit-finish'&&e.data.match===activeMatch){if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'play'},location.origin);resume();}});
 function showResults(){
  mode='results';running=false;
+ if(bank?.items?.length&&seen.size===bank.items.length){if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'assessment'},location.origin);}
  const all=bank.items.length,weighted=Math.round(100*[...points.values()].reduce((a,b)=>a+b,0)/all),one=[...points.values()].filter(x=>x===1).length;
  set(h('section',{class:'result'},h('div',{class:'eyebrow'},'SHOW WHAT YOU KNOW · RESULTS'),heading('h2','Assessment finished'),h('p',{class:'score'},weighted+'%'),h('p',{},one+' / '+all+' correct on the first try.'),h('p',{class:'sub'},'Your English score includes partial credit for correct answers on retries. Soccer results don’t count. This test version does not save student scores.'),h('div',{class:'actions'},button('Try again',resetAll,'primary'),h('a',{href:'./'},'Choose another lesson'))));
 }

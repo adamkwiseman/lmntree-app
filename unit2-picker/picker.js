@@ -58,8 +58,9 @@
       const frame=node('div','u2p-picture');
       const img=node('img');img.src=imageFolder+'part-'+entry.number+'.webp'+(level===2&&entry.number===1?'?v=26s':'');img.alt='';img.decoding='async';img.loading=isFeatured?'eager':'lazy';
       img.addEventListener('error',()=>img.remove(),{once:true});frame.append(img);
-      const call=btn(entry.state==='locked'?'🔒 Later':entry.state==='done'?'✓ Review':isFeatured?'Continue ▶︎':'Open ▶︎','u2p-open',()=>enter(entry));
-      call.disabled=!actionable(entry);call.setAttribute('aria-label',call.textContent+' · Part '+entry.number+' · '+entryTitle(entry));
+      if(entry.state!=='available'){const lock=node('span','u2p-tile-lock','🔒');lock.setAttribute('aria-hidden','true');frame.append(lock);}
+      const call=btn(entry.state==='locked'?'🔒 Later':entry.state==='done'?'Review':isFeatured?'Continue ▶︎':'Open ▶︎','u2p-open',()=>enter(entry));
+      call.disabled=!actionable(entry);call.setAttribute('aria-label',call.textContent+' · Part '+entry.number+' · '+entryTitle(entry)+(entry.state==='done'?' · Complete':entry.state==='locked'?' · Locked':''));
       if(entry.state==='done')item.classList.add('u2p-done');
       item.append(label,frame,call);
       return item;
@@ -209,12 +210,12 @@
     const toggle=btn('All parts','u2p-part u2p-toggle',()=>{all.hidden=!all.hidden;toggle.setAttribute('aria-expanded',String(!all.hidden));});
     toggle.setAttribute('aria-controls',all.id);toggle.setAttribute('aria-expanded','false');strip.append(toggle);
     for(const entry of entries){
-      const symbol=entry.state==='done'?' ✓':entry.state==='locked'?' 🔒':'';
-      const p=btn(entry.number+symbol,'u2p-part',()=>enter(entry));p.disabled=!actionable(entry);
-      p.setAttribute('aria-label','Part '+entry.number+' · '+entryTitle(entry)+(entry.state==='locked'?' · Locked':entry.state==='done'?' · Done':''));
+      const symbol=entry.state!=='available'?' 🔒':'';
+      const p=btn(entry.number+symbol,'u2p-part'+(symbol?' u2p-part-muted':''),()=>enter(entry));p.disabled=!actionable(entry);
+      p.setAttribute('aria-label','Part '+entry.number+' · '+entryTitle(entry)+(entry.state==='locked'?' · Locked':entry.state==='done'?' · Complete. Review':''));
       if(entry.number===featured.number)p.setAttribute('aria-current','step');
       strip.append(p);
-      const li=node('li',entry.state==='locked'?'u2p-locked-row':'');
+      const li=node('li',entry.state==='available'?'':'u2p-muted-row');
       const link=btn('Part '+entry.number+' · '+entryTitle(entry)+symbol,'u2p-row',()=>enter(entry));link.disabled=!actionable(entry);li.append(link);all.append(li);
     }
     const meter=node('progress');meter.max=entries.length;meter.value=done;meter.setAttribute('aria-label',levelLabel+' lesson progress');
