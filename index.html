@@ -275,6 +275,8 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 <link rel="stylesheet" href="splash-v2.css?v=entry-glow-2">
 <link rel="stylesheet" href="/unit2-picker/picker.css?v=7">
 <script src="/unit2-picker/picker.js?v=8"></script>
+<link rel="stylesheet" href="/comic-lesson/pilot.css?v=1">
+<script src="/comic-lesson/pilot.js?v=1"></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -984,11 +986,53 @@ ui('loading','');return api;
 
     function statusBadge(parent,name,position,label){const badge=document.createElement('span');badge.className='activity-badge '+name;badge.style.cssText='left:93%;top:'+(position.top+3.6)+'%;';badge.textContent=label;parent.append(badge);}
 
+    let useClassicPartThree=new URLSearchParams(location.search).get('lessonLayout')==='classic';
+    function buildComicPartThree(stage,status,hasVideo){
+      const u=Number(currentUnit?.unit_number??currentUnit?.id), l=Number(currentLesson?.lesson_number);
+      if(u!==2||l!==3||useClassicPartThree||!window.LMNComicLesson||LMN_PREVIEW)return false;
+      const lesson=currentLesson;
+      const openActivity=kind=>{
+        if(hasVideo&&!activities().video)return;
+        stopOtherAudio();
+        const isPractice=kind==='practice';
+        const url=new URL(isPractice?'./practice/sentence-builder/':'./show-what-you-know/lesson-assessments/',location.href);
+        url.searchParams.set('unit','2');url.searchParams.set('lesson','3');
+        if(kind==='play')url.searchParams.set('entry','play');
+        if(currentLang)url.searchParams.set('lmnLang',currentLang);
+        launchActivity(url,isPractice?'Practice':kind==='play'?'Play · Orbit Cup':'Show What You Know');
+      };
+      window.LMNComicLesson.mount(stage,{
+        title:lesson.title?.trim(),video:lesson.video_url||'',poster:'/unit2-picker/part-3.webp',
+        watchFirst:hasVideo&&!status.video,spoken:!!status.speak,completed:(hasVideo&&status.video?1:0)+(status.speak?1:0),total:hasVideo?2:1,
+        language:currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
+        languageChanged(value){stopOtherAudio();currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
+        async translate(text,lang){
+          if(lang==='en')return {text};
+          if(lang==='ti'||lang==='rhg')return window.LmnSpokenPilot?.resolve(text,lang,{audio:false});
+          const response=await fetch(FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({action:'translate',text,lang}),signal:AbortSignal.timeout(8000)});
+          if(!response.ok)throw Error('Translation unavailable');
+          const data=await response.json();return {text:typeof data.translation==='string'&&data.translation.length<=500?data.translation:''};
+        },
+        speak(text){
+          stopOtherAudio();const audio=new Audio('/comic-lesson/'+(text==='Watch first.'?'watch-first':'choose-activity')+'.mp3');
+          curAudio=audio;void audio.play().catch(()=>{if(curAudio===audio)toast('Could not play the direction.');});
+        },
+        finishVideo:async()=>{if(currentLesson!==lesson||await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();},
+        playVideo:video=>stopOtherAudio(video),missingVideo:()=>toast('Lesson video is unavailable.'),
+        listen:()=>openSlides(),activity:openActivity,parts:()=>goToTile('lessons'),home:()=>goToTile('units'),
+        classic(){stopOtherAudio();useClassicPartThree=true;buildHub();}
+      });
+      return true;
+    }
     function buildHub(){
 
       const stage=document.getElementById('hubStage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
 
       const status=activities(),hasVideo=!!currentLesson.video_url,unlocked=!hasVideo||!!status.video;
+      stage.classList.remove('lmc-stage');
+      try{if(buildComicPartThree(stage,status,hasVideo))return;}catch(error){
+        console.warn('Using the classic lesson layout.',error);stage.classList.remove('lmc-stage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
+      }
 
       const title=document.createElement('section');title.className='hub-title';const number=document.createElement('h1');number.textContent='Lesson '+currentLesson.lesson_number;const phrase=document.createElement('p');phrase.textContent=currentLesson.title?.trim()||'Your lesson';title.append(number,phrase);stage.append(title);
 
@@ -1011,6 +1055,7 @@ ui('loading','');return api;
 
       const unitNumber=Number(currentUnit?.unit_number ?? currentUnit?.id), lessonNumber=Number(currentLesson?.lesson_number);
       const originalPractice=unitNumber===2 && lessonNumber===1;
+      const pilotActivitiesLocked=unitNumber===2 && lessonNumber===3 && !unlocked && !LMN_PREVIEW;
       const assessmentReady=Number.isInteger(lessonNumber) && lessonNumber>=1 && (unitNumber===1?lessonNumber<=15:unitNumber===2&&lessonNumber<=12);
       const newPanels=document.getElementById('lessonPanelDesign').content.cloneNode(true);
       newPanels.querySelector('.lesson-panel-play').hidden=!assessmentReady;
@@ -1023,7 +1068,7 @@ ui('loading','');return api;
           if(currentLang)picker.searchParams.set('lmnLang',currentLang);
           if(LMN_PREVIEW)picker.searchParams.set('preview','1');
           launchActivity(picker,'Practice It');
-        });
+        },pilotActivitiesLocked);
         practiceButton.classList.add('lesson-practice-action');
       }
       if(assessmentReady){
@@ -1035,7 +1080,7 @@ ui('loading','');return api;
           if(currentLang)picker.searchParams.set('lmnLang',currentLang);
           if(LMN_PREVIEW)picker.searchParams.set('preview','1');
           launchActivity(picker,'Show What You Know');
-        });
+        },pilotActivitiesLocked);
         showButton.classList.add('lesson-practice-action');
       }
 
