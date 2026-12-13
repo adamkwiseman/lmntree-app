@@ -1,9 +1,9 @@
 (function expose(root){
   'use strict';
-  const LIMIT=12, prefix='/unit2-picker/';
+  const prefix='/unit2-picker/';
   const previewCatalog=Object.freeze({"1":{"title":"Are You Ahmed?"},"2":{"title":"Getting ready for class"},"3":{"title":"Finding a desk and meeting Kyle and Amara"},"4":{"title":"The School Song"},"5":{"title":"Attendance and an errand to the office"},"6":{"title":"Why are we going to the office?"},"7":{"title":"Finding the washroom"},"8":{"title":"Meeting the secretary and principal"},"9":{"title":"Meeting the English teacher"},"10":{"title":"English conversation, letters, and sounds"},"11":{"title":"Counting and getting ready for break"},"12":{"title":"Looking for friends at break"}});
-  function choose(lessons,stateFor){
-    const entries=Array.from({length:LIMIT},(_,i)=>({number:i+1,lesson:lessons[i+1],state:stateFor(i)})).filter(x=>x.lesson);
+  function choose(lessons,stateFor,total=12){
+    const entries=Array.from({length:total},(_,i)=>({number:i+1,lesson:lessons[i+1],state:stateFor(i)})).filter(x=>x.lesson);
     const result=entries.find(x=>x.state==='available')||[...entries].reverse().find(x=>x.state==='done')||entries[0];
     const idx=entries.indexOf(result);
     return {entries, featured:result, neighbors:idx<0?[]:idx>0?[entries[idx-1],entries[idx+1]].filter(Boolean):entries.slice(1,3),
@@ -12,10 +12,15 @@
   const clean=(v)=>typeof v==='string'?v.trim():'';
   function mount(stage, config){
     if(!stage||!config.lessons||!Object.keys(config.lessons).length)return false;
+    const level=config.level===1?1:2;
+    const levelLabel='Level '+level;
+    const chapterTitle=level===2?'At school':clean(config.unitTitle);
+    const showChapter=chapterTitle&&!/^(?:level|unit)\s*1$/i.test(chapterTitle);
+    const imageFolder=level===1?'/unit1-picker/':prefix;
     const real=Object.keys(config.lessons);
     const state=(i)=>config.preview&&!real.includes(String(i+1))?'locked':config.stateFor(i);
     const catalog=config.preview?{...previewCatalog,...config.lessons}:config.lessons;
-    const {entries,featured,done}=choose(catalog,state);
+    const {entries,featured,done}=choose(catalog,state,level===1?15:12);
     if(!featured)return false;
     const node=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!=null)el.textContent=content;return el;};
     const btn=(label,cls,click)=>{const b=node('button',cls,label);b.type='button';b.addEventListener('click',click);return b;};
@@ -25,7 +30,7 @@
     const board=node('section','u2p-board');board.setAttribute('aria-labelledby','u2p-title');
     const top=node('header','u2p-top');
     const brand=node('img','u2p-brand');brand.src=prefix+'brand.webp';brand.alt='LMN Tree · Grow in English';brand.width=360;brand.height=70;
-    const nav=node('nav','u2p-nav');nav.setAttribute('aria-label','Level 2');
+    const nav=node('nav','u2p-nav');nav.setAttribute('aria-label',levelLabel);
     const progress=node('footer','u2p-progress');progress.tabIndex=-1;
     const home=btn('⌂ Home','u2p-tab',config.home);
     const learn=btn('▤ Learn','u2p-tab u2p-active',()=>heading.focus());learn.setAttribute('aria-current','page');
@@ -39,13 +44,13 @@
     language.append(select);
     top.append(brand,nav,language);
     const titleRow=node('div','u2p-title-row');
-    const heading=node('h1','','Level 2 · At school');heading.id='u2p-title';heading.tabIndex=-1;
+    const heading=node('h1','',showChapter?levelLabel+' · '+chapterTitle:levelLabel);heading.id='u2p-title';heading.tabIndex=-1;
     titleRow.append(heading,node('p','', config.preview?'Explore preview · Part 1 only':featured.state==='available'?'Continue your story.':featured.state==='done'?'Review your lessons.':'Choose a lesson when it unlocks.'));
     function poster(entry,isFeatured){
       const item=node('article','u2p-poster'+(isFeatured?' u2p-featured':'')+(entry.state==='locked'?' u2p-locked':''));
       const label=node('h2','','Part '+entry.number+' · '+entryTitle(entry));
       const frame=node('div','u2p-picture');
-      const img=node('img');img.src=prefix+'part-'+entry.number+'.webp'+(entry.number===1?'?v=26s':'');img.alt='';img.decoding='async';img.loading=isFeatured?'eager':'lazy';
+      const img=node('img');img.src=imageFolder+'part-'+entry.number+'.webp'+(level===2&&entry.number===1?'?v=26s':'');img.alt='';img.decoding='async';img.loading=isFeatured?'eager':'lazy';
       img.addEventListener('error',()=>img.remove(),{once:true});frame.append(img);
       const call=btn(entry.state==='locked'?'🔒 Later':entry.state==='done'?'✓ Review':isFeatured?'Continue ▶︎':'Open ▶︎','u2p-open',()=>enter(entry));
       call.disabled=!actionable(entry);call.setAttribute('aria-label',call.textContent+' · Part '+entry.number+' · '+entryTitle(entry));
@@ -74,7 +79,7 @@
       if(active===n)return;
       if(active>=0)posters[active].classList.remove('u2p-centered');
       active=n;posters[n].classList.add('u2p-centered');
-      position.textContent='Part '+entries[n].number+' of '+entries.length;
+      position.textContent='Part '+entries[n].number+(entries.every((x,i)=>x.number===i+1)?' of '+entries.length:' · '+(n+1)+' of '+entries.length);
     }
     function setArrows(n){previous.disabled=n===0;next.disabled=n===posters.length-1;}
     function targetX(card){return Math.max(0,Math.min(cards.scrollWidth-cards.clientWidth,card.offsetLeft-(cards.clientWidth-card.offsetWidth)/2));}
@@ -120,8 +125,8 @@
       const li=node('li',entry.state==='locked'?'u2p-locked-row':'');
       const link=btn('Part '+entry.number+' · '+entryTitle(entry)+symbol,'u2p-row',()=>enter(entry));link.disabled=!actionable(entry);li.append(link);all.append(li);
     }
-    const meter=node('progress');meter.max=entries.length;meter.value=done;meter.setAttribute('aria-label','Level 2 lesson progress');
-    progress.append(node('strong','','Level 2'),node('span','','Part '+featured.number),(config.preview?node('span','','Sign in to save your progress'):node('span','',done+' of '+entries.length+' lessons complete')),
+    const meter=node('progress');meter.max=entries.length;meter.value=done;meter.setAttribute('aria-label',levelLabel+' lesson progress');
+    progress.append(node('strong','',levelLabel),node('span','','Part '+featured.number),(config.preview?node('span','','Sign in to save your progress'):node('span','',done+' of '+entries.length+' lessons complete')),
       ...(config.preview?[]:[meter]),
       btn('Classic picker','u2p-classic',config.classic));
     board.append(top,titleRow,carousel,strip,all,progress);
