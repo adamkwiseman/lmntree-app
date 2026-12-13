@@ -1,0 +1,125 @@
+/* Shared presentation for the existing assessment templates. No behavior or gate overrides. */
+body.lmn-assessment-corkboard {
+ --cork-paper:#fff8e6;--cork-ink:#251c16;--cork-muted:#523d2b;--cork-line:#9b6b42;
+ --cork-accent:#fbd582;--cork-blue:#17344d;--cork-pin:#204f87;
+ --cork-grain:url('../unit2-picker/cork-grain.webp');
+ background:linear-gradient(120deg,#3a231632,#6e461e28),var(--cork-grain) center top/720px auto repeat,#b47b50;
+ color:var(--cork-ink);
+}
+.lmn-assessment-corkboard > header {
+ background:#fff3dc;color:var(--cork-ink);border-bottom:2px solid #99745a;
+ box-shadow:0 2px 7px #32180d33;
+}
+.lmn-assessment-corkboard > header :is(.brand,.brand b,strong) { color:#192c41 }
+.lmn-assessment-corkboard > header button,body.lmn-assessment-corkboard :is(#langLabel,.translateBar) select{
+ background:#fbf1db;color:#192e43;border:1px solid #835d39;
+}
+body.lmn-assessment-corkboard #langLabel,body.lmn-assessment-corkboard .translateBar{
+ color:#192e43;
+}
+body.lmn-assessment-corkboard .translateBar{background:#fff3dc;border-color:#a9815d}
+.lmn-assessment-corkboard #app :is(.cover,.card,.result:not(.leg-card),.game,.question-card,.game-wrap) {
+ position:relative;border:1px solid #d8b484;border-radius:14px;background:var(--cork-paper);
+ color:var(--cork-ink);box-shadow:0 7px 15px #341c1052,0 0 0 1px #8e6338a1;
+}
+.lmn-assessment-corkboard #app :is(.cover,.card,.result:not(.leg-card),.game,.question-card,.game-wrap)::before {
+ content:"";position:absolute;top:-7px;left:14px;width:15px;height:15px;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#d4efff 4%,#498bd0 34%,#1a467f 74%);
+ border:1px solid #164174;box-shadow:2px 2px 3px #13112675;z-index:2;pointer-events:none;
+}
+.lmn-assessment-corkboard #app :is(.cover,.card,.result:not(.leg-card),.game,.question-card,.game-wrap) :is(.sub,.count,.feedback,.eyebrow,.hud strong,.score,.scoreRow,.scoreRow strong,.stage-name) {
+ color:var(--cork-muted);
+}
+.lmn-assessment-corkboard #app :is(.cover,.card,.result:not(.leg-card),.game,.question-card,.game-wrap) .eyebrow {
+ color:#78410f;
+}
+.lmn-assessment-corkboard #app :is(.cover,.card,.result:not(.leg-card),.game,.question-card,.game-wrap) a:not(.nav-tile) {color:#173b61}
+.lmn-assessment-corkboard #app :is(.cover,.card,.result:not(.leg-card),.game,.question-card,.game-wrap) button {
+ --ink:#172b3d;color:#172b3d;background:#f5e9cc;border-color:#9b7753;
+}
+.lmn-assessment-corkboard #app :is(.cover,.card,.result:not(.leg-card),.game,.question-card,.game-wrap) :is(button.primary,.primary.ui) {
+ background:var(--cork-accent);color:#2b2115;border-color:#ad8148;
+}
+.lmn-assessment-corkboard #app :is(.cover,.card,.result:not(.leg-card),.game,.question-card,.game-wrap) button.secondary {
+ background:var(--cork-blue);color:white;border-color:#284f74;
+}
+.lmn-assessment-corkboard #app :is(button,a,select):focus-visible {outline:3px solid #194c79;outline-offset:3px}
+.lmn-assessment-corkboard #app .progress {background:#d9bc94}
+.lmn-assessment-corkboard #app .progress b{background:#2c8666}
+.lmn-assessment-corkboard #app .index-links a{background:#fffdf4;border:1px solid #a9835d;color:#183750}
+.lmn-assessment-corkboard #app .opt {
+ border-radius:8px;border-color:#b8936e;background:#fff;box-shadow:0 2px 1px #77584529;
+}
+.lmn-assessment-corkboard #app .opt button.pick{background:white;color:#172b3d}
+.lmn-assessment-corkboard #app .opt button.speaker{background:var(--cork-blue);color:white}
+.lmn-assessment-corkboard #app :is(.opt img,.stem img) {background:white}
+.lmn-assessment-corkboard #app .choices.pic .pick{padding:0}
+.lmn-assessment-corkboard #app .choices.pic img{
+ height:clamp(108px,19vw,245px);width:100%;object-fit:contain;border-radius:0;
+}
+.lmn-assessment-corkboard #app .opt.right{outline:2px solid #25815a}
+.lmn-assessment-corkboard #app .opt.wrong{outline:2px solid #a23827}
+.lmn-assessment-corkboard #app .game iframe{border-color:#b99470}
+@media(min-width:740px){
+ .lmn-assessment-corkboard:not(.lmn-assessment-legacy) #app>.card:has(>.choices.pic) {
+  display:grid;grid-template-columns:minmax(180px,.75fr) minmax(0,1.25fr);gap:0 1.25rem;align-items:center;
+ }
+ .lmn-assessment-corkboard:not(.lmn-assessment-legacy) #app>.card:has(>.choices.pic)>:is(.progress,.hud,.feedback){grid-column:1/-1}
+ .lmn-assessment-corkboard:not(.lmn-assessment-legacy) #app>.card:has(>.choices.pic)>.stem{grid-column:1;grid-template-columns:minmax(0,1fr)}
+ .lmn-assessment-corkboard:not(.lmn-assessment-legacy) #app>.card:has(>.choices.pic)>.choices{grid-column:2}
+}
+/* Legacy Orbit Cup and Northline Relay keep their game images, audio tools and controls. */
+.lmn-assessment-legacy #app .question-card :is(.count,.visual,.slot,.tile) {color:#172b3d}
+.lmn-assessment-legacy #app .question-card :is(.visual,.tile.pic,.pic img) {background:white}
+.lmn-assessment-legacy #app .question-card .slot{background:#f2e7d0;border-color:#967249}
+.lmn-assessment-legacy #app .question-card .tile.selected{outline:3px solid #23678c;outline-offset:-3px}
+.lmn-assessment-legacy #app .section.hub,
+.lmn-assessment-legacy #app .section:has(>.leg-card.result){
+ padding:.75rem;border-radius:13px;background:#f2deb3;color:#192c41;border:1px solid #9b784e;
+}
+.lmn-assessment-legacy #app .section.hub >.eyebrow{color:#5c391d}
+.lmn-assessment-legacy #app .leg-card{border:2px solid #896744}
+.lmn-assessment-legacy #app .leg-card .leg-copy{color:#f8f3e7}
+.lmn-assessment-legacy #app .cover .triptych{opacity:.24}
+.lmn-assessment-legacy #app .cover:after{
+ background:linear-gradient(90deg,#fff8e6 7%,#fff8e6de 64%,#fff8e65d);
+}
+.lmn-assessment-legacy #app .cover .cover-copy{color:var(--cork-ink)}
+.lmn-assessment-legacy #app .cover .cover-copy p{color:#423426}
+.lmn-assessment-legacy .footer{color:#21170f}
+/* The same brushed edge and pushpin cues as the corkboard choosers. */
+.lmn-assessment-corkboard #app{
+ border:4px solid #c1b29e;border-top-color:#dbd2c4;border-bottom-color:#9c8974;
+ border-radius:16px;box-shadow:inset 0 1px 3px #3623186b,0 4px 17px #351e124a;
+ margin-top:.9rem;max-width:min(1050px,calc(100% - 20px));
+ background:linear-gradient(120deg,#9a542216,#ffce860e),var(--cork-grain) center/720px auto repeat;
+}
+.lmn-assessment-corkboard #app>.card::after{
+ content:"";position:absolute;top:-7px;right:14px;width:15px;height:15px;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#e1f4ff 4%,#498bd0 34%,#1a467f 74%);
+ border:1px solid #164174;box-shadow:2px 2px 3px #13112675;z-index:2;pointer-events:none;
+}
+@media(min-width:740px){
+ .lmn-assessment-corkboard #app>.card:has(>.choices.pic) .stem h2{
+  font-size:clamp(1.7rem,3.25vw,2.95rem);line-height:1.08;letter-spacing:-.018em;
+ }
+}
+.lmn-assessment-corkboard #app .cover[data-cork-phase="break"]::after{
+ content:"";display:block;margin-top:1rem;aspect-ratio:16/9;
+ border:2px solid #8f7044;border-radius:9px;
+ background:#10263b url('./unit-2/lesson-1/orbit-cup/assets/orbit-arena.jpg') center/cover no-repeat;
+ box-shadow:2px 3px 0 #603c2438;
+}
+@media(min-width:740px){
+ .lmn-assessment-corkboard #app .cover[data-cork-phase="break"]{
+  padding-right:48%;min-height:clamp(220px,25vw,335px);display:flex;flex-direction:column;justify-content:center;
+ }
+ .lmn-assessment-corkboard #app .cover[data-cork-phase="break"]::after{
+  position:absolute;right:3%;width:41%;top:50%;transform:translateY(-50%);margin:0;
+ }
+}
+.lmn-assessment-corkboard #app>.result>.score{
+ display:grid;place-items:center;width:clamp(115px,15vw,170px);aspect-ratio:1;
+ border:7px solid #e9b757;border-radius:50%;background:#fff1ce;
+ color:#2e2420;box-shadow:inset 0 0 0 2px #9b7142;
+}

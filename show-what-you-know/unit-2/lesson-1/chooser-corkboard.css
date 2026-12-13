@@ -1,0 +1,179 @@
+/* Legacy Unit 2 / Lesson 1 chooser only. Native lesson navigation, modal and
+   assessment launches have their existing behavior; this file is visual. */
+@font-face {
+  font-family:"LMN Chooser Lexend";
+  src:url("../../../practice/sentence-builder/assets/sentence-lexend.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+body.student {background:#ead4b5;color:#172e42}
+.student .shell {max-width:1250px;padding:clamp(7px,2vw,21px)}
+.student .cover {
+  --head:"LMN Chooser Lexend","Segoe UI",Arial,sans-serif;--hw:790;
+  --board-pad:clamp(11px,2.3cqw,27px);--paper:#fff2d8;--ink:#183246;
+  --shadow:0 3px 8px #3925146b;--card-row:auto;
+  padding:var(--board-pad);
+  border:10px solid #a3aeb4;
+  border-image:url("../../../unit2-picker/metal-frame.webp") 32 stretch;
+  border-radius:15px;
+  background:#b58453 url("../../../unit2-picker/cork-grain.webp") repeat center top/540px auto;
+  box-shadow:inset 0 0 6px 2px #5835188c,0 6px 16px #3e2b2455;
+  min-height:0;
+}
+.student .cover .cover-top {
+  margin:0 0 clamp(9px,1.6cqw,17px);
+  min-height:53px;
+  gap:7px;
+  padding:8px 11px;
+  border:1px solid #90a4b4;
+  border-radius:9px;
+  background:#152d46;
+  box-shadow:var(--shadow);
+  color:#fff4dd;
+  font:680 11px/1.3 var(--head);
+  letter-spacing:.09em;
+}
+.student .cover .cover-top::before {
+  content:"";
+  width:130px;height:29px;flex:none;
+  background:#fff2d8 url("../../../unit2-picker/brand-clear.webp") no-repeat center/calc(100% - 12px) auto;
+  border-radius:5px;
+}
+.student .cover .cover-top span:last-child {
+  margin-left:auto;background:#334e62;border:1px solid #7c99af;border-radius:6px;
+  color:#fff7e7;padding:6px 8px;text-align:center;
+}
+.student .cover .layout {
+  display:block;
+}
+.student .cover .masthead {
+  display:block;
+  width:fit-content;max-width:100%;
+  padding:clamp(9px,1.9cqw,20px) clamp(12px,2.6cqw,26px);
+  margin:0 0 clamp(14px,2.2cqw,25px);
+  background:linear-gradient(185deg,#fff9eb,#ffebc9);
+  color:#173147;
+  border:1px solid #c7915f;border-radius:5px 11px 9px 7px;
+  box-shadow:var(--shadow);
+  overflow:visible;
+  filter:none;
+}
+.student .cover .masthead::before,.student .cover .masthead::after {display:none}
+.student .cover .masthead .issue {
+  color:#6f441e;background:none;padding:0;
+  transform:none;font:780 clamp(9px,1.2cqw,12px)/1.3 var(--head);
+  letter-spacing:.16em;
+}
+.student .cover .masthead .logo {
+  font:810 clamp(24px,5.4cqw,54px)/1.07 var(--head);
+  text-transform:none;letter-spacing:-.048em;
+  margin:4px 0 3px;color:#183247;
+  -webkit-text-stroke:0;text-shadow:none;transform:none;
+}
+.student .cover .masthead .logo span {
+  font:inherit;color:inherit;display:inline;letter-spacing:inherit;
+}
+.student .cover .masthead .subtitle {
+  padding:0;font:600 clamp(12px,1.5cqw,16px)/1.2 var(--head);
+  background:none;border:0;transform:none;color:#3b515f;
+}
+.student .cover .masthead .pick {display:none}
+.student .cover .panels20 {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;
+  gap:clamp(12px,2cqw,22px);
+  background:none;padding:0;
+}
+.student .cover .panel20 {
+  --pin:#c44738;
+  isolation:isolate;overflow:visible;
+  grid-column:auto!important;grid-row:auto!important;
+  display:flex;flex-direction:column;
+  min-width:0;min-height:0;
+  clip-path:none;
+  background:linear-gradient(165deg,#fff9e8,#ffedcd);
+  border:1px solid #a67751;
+  border-radius:7px;
+  padding:clamp(5px,1cqw,10px);
+  color:#152f44;
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  text-align:left;
+  transition:box-shadow .15s,transform .15s;
+}
+.student .cover .panel20:hover {transform:translateY(-2px);box-shadow:0 7px 13px #39251483}
+.student .cover .panel20:focus-visible {outline:3px solid #004d80;outline-offset:3px}
+.student .cover .panel20:nth-child(2) {--pin:#2e7467}
+.student .cover .panel20:nth-child(3) {--pin:#2a548e}
+.student .cover .panel20:nth-child(4) {--pin:#935732}
+.student .cover .panel20 .num {
+  left:50%;top:-7px;transform:translateX(-50%);
+  padding:0;
+  height:clamp(12px,1.4cqw,15px);width:clamp(12px,1.4cqw,15px);
+  border-radius:50%;border:1px solid #56351962;background:radial-gradient(circle at 30% 26%,#fff8,transparent 60%),var(--pin);
+  box-shadow:1px 2px 2px #36281e81;
+  text-indent:-9999px;white-space:nowrap;overflow:hidden;
+}
+.student .cover .panel20 .pic20 {
+  position:relative;inset:auto;display:block;flex:none;
+  border-radius:4px;aspect-ratio:2.25;width:100%;height:auto;background:#0d2134;
+}
+.student .cover .panel20 .pic20::after {display:none}
+.student .cover .panel20 .pic20 img {
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--pos,44%);
+}
+.student .cover .panel20 .caption {
+  position:relative;inset:auto;display:block;
+  padding:clamp(5px,1.2cqw,13px) 4px 3px;
+  width:auto;height:auto;
+  min-height:0;
+  background:none;border:0;box-shadow:none;border-radius:0;
+  color:#162f44;
+}
+.student .cover .panel20 .caption b {
+  font:770 clamp(15px,2.5cqw,28px)/1.13 var(--head);letter-spacing:-.037em;
+}
+.student .cover .panel20 .caption small {
+  font:540 clamp(10px,1.3cqw,15px)/1.16 var(--head);color:#455b65;
+}
+.student .cover .panel20 .caption i {
+  display:table;
+  margin:5px 0 0;padding:4px 7px;
+  font:750 clamp(8px,1.05cqw,11px)/1.25 var(--head);
+  color:#fff4df;background:#1c5362;
+  border-radius:5px;letter-spacing:.055em;
+}
+.student .cover .panel20:nth-child(n+3) .caption i {color:#68452d;background:#eedabe}
+.student .cover .cover-foot {
+  color:#513c2a;
+  padding:6px 8px;margin:12px 0 0;
+  border:0;border-radius:6px;
+  background:#f8e7c8;
+  font:730 clamp(8px,1.15cqw,12px)/1.2 var(--head);
+}
+.student .panel-dialog {
+  width:min(93vw,620px);
+  border-radius:12px;border:4px solid #789298;box-shadow:0 24px 70px #0a1d3080;
+  color:#173046;background:#fff4db;
+  font-family:"LMN Chooser Lexend","Segoe UI",sans-serif;
+}
+.student .panel-dialog::backdrop {background:#0c1c2bcc}
+.student .panel-dialog img {max-height:48vh;max-height:48dvh}
+.student .panel-dialog .dialog-copy {padding:13px 14px 16px}
+.student .panel-dialog .dialog-copy .close {min-height:44px;color:#173046;border-color:#9eb1ba}
+.student .panel-dialog .dialog-copy .strong {min-height:44px;align-content:center;border-radius:7px;background:#153f54}
+.student .panel-dialog .status {font-size:13px}
+@container(max-width:510px) {
+  .student .cover {border-width:6px;padding:9px}
+  .student .cover .cover-top {min-height:42px;padding:4px 6px;font-size:9px}
+  .student .cover .cover-top::before {width:96px;height:25px}
+  .student .cover .cover-top span:last-child {padding:5px;font-size:8px}
+  .student .cover .masthead .logo {font-size:clamp(23px,6cqw,34px)}
+  .student .cover .panels20 {gap:10px}
+  .student .cover .panel20 {padding:4px}
+  .student .cover .panel20 .pic20 {aspect-ratio:1.62}
+  .student .cover .panel20 .caption {padding:5px 2px}
+  .student .cover .panel20 .caption i {padding:4px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .student .cover .panel20 {transition:none}
+}

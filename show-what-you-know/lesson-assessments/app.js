@@ -150,7 +150,7 @@ function resolve(option,wrap,q,controls,target){
 }
 function breakScreen(s,after){
  mode='break';continuation=after;const title=s===1?'Great work!':s===2?'Game time! Let’s play!':'Final Orbit';const cue=s===3?'Play one last match or continue to your results.':'Play a short Orbit Cup match or continue to the next section.';
- set(h('section',{class:'cover'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),h('div',{class:'actions'},button('⚽ Play Orbit Cup',()=>openGame(s),'primary'),button('Continue assessment →',after),translation(title+' '+cue))));
+ set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),h('div',{class:'actions'},button('⚽ Play Orbit Cup',()=>openGame(s),'primary'),button('Continue assessment →',after),translation(title+' '+cue))));
 }
 function openGame(s){
  mode='game';activeMatch=s;const src=new URL(gameBase,location.href);src.searchParams.set('match',s);if(select.value)src.searchParams.set('lmnLang',select.value);

@@ -15,16 +15,23 @@ const existing='/practice/unit-2/lesson-1/build-a-sentence.html';
 const href=row=>row.existing?localLink(existing):localLink('./',{unit:row.unit,lesson:row.lesson});
 const json=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Practice unavailable');return r.json();};
 function showLibrary(catalog){
- const panel=node('section',null,'sb-library');panel.append(node('h1','Sentence Builder'),node('p','Hear the scrambled words. Put them in order. Then say your sentence.'));
+ const board=node('section',null,'practice-board pc-catalog'),head=node('header',null,'pc-head'),contents=node('div',null,'pc-contents');
+ const brand=node('img',null,'pc-brand');brand.src='/unit2-picker/brand-clear.webp';brand.alt='LMN Tree · Grow in English';
+ contents.append(node('span','Practice','pc-unit'),node('h1','Sentence Builder'),node('p','Hear the scrambled words. Put them in order. Then say your sentence.'));
+ head.append(contents,brand);board.append(head);
  for(const unit of [1,2]){
-  const list=node('ul');
-  for(const row of catalog.filter(x=>x.unit===unit)){
-   const li=node('li'),link=node('a',row.title);
-   const tag=node('small','Lesson '+row.lesson);link.prepend(tag);link.href=href(row);li.append(link);list.append(li);
-  }
-  panel.append(node('h2','Unit '+unit),list);
+   const shelf=node('section',null,'pc-shelf'),title=node('h2','Unit '+unit),list=node('ul',null,'pc-grid');
+   title.id='pc-unit-'+unit;shelf.setAttribute('aria-labelledby',title.id);
+   for(const row of catalog.filter(x=>x.unit===unit)){
+     const li=node('li'),a=node('a',null,'pc-card'),tag=node('small','Lesson '+row.lesson,'pc-badge');
+     const thumb=node('span',null,'pc-art'),image=node('img');
+     image.src='/unit'+unit+'-picker/part-'+row.lesson+'.webp';image.alt='';image.loading='lazy';image.decoding='async';
+     image.addEventListener('error',()=>{thumb.hidden=true},{once:true});thumb.append(image);
+     a.href=href(row);a.append(thumb,tag,node('span',row.title,'pc-title'));li.append(a);list.append(li);
+   }
+   shelf.append(title,list);board.append(shelf);
  }
- root.replaceChildren(panel);
+ root.replaceChildren(board);
 }
 async function start(){
  const index=await json('./catalog.json');
