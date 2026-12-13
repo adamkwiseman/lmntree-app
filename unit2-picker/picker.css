@@ -1,6 +1,6 @@
 #unitScreen #unitStage.u2p-stage{width:min(100%,1500px);aspect-ratio:auto;background:none!important;min-width:0;container-type:inline-size}
 #unitScreen:has(#unitStage.u2p-stage){justify-content:flex-start;background:#202b3b}
-.u2p-board{--ink:#101c48;--paper:#fff7de;color:var(--ink);width:100%;padding:clamp(9px,1.26cqw,20px);border:clamp(6px,1cqw,15px) solid #b6bdc5;box-shadow:inset 0 0 0 2px #724c27,inset 0 0 0 4px #edc683;background-color:#c89050;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E"),radial-gradient(ellipse at 46% 25%,#e2b47a,#bb854b);background-blend-mode:soft-light,normal;font:650 clamp(14px,1.4cqw,22px)/1.22 system-ui,sans-serif}
+.u2p-board{--ink:#101c48;--paper:#fff7de;color:var(--ink);width:100%;padding:clamp(9px,1.26cqw,20px);border:clamp(11px,1.92cqw,29px) solid #aeb6bd;border-image:url('/unit2-picker/metal-frame.webp') 32 stretch;box-shadow:inset 0 0 3px 1px #482609a6,inset 0 0 0 1px #714b2d;background-color:#b47a44;background-image:linear-gradient(175deg,#fff4d009,#40250824),url('/unit2-picker/cork-grain.webp');background-size:100% 100%,620px 620px;background-position:center;background-repeat:no-repeat,repeat;background-clip:padding-box;font:650 clamp(14px,1.4cqw,22px)/1.22 system-ui,sans-serif}
 .u2p-board :is(h1,h2,p){margin:0}
 .u2p-board button,.u2p-board select{font:inherit;color:inherit}
 .u2p-board button{min-height:44px;cursor:pointer}
@@ -59,3 +59,4 @@
 
 #unitStage .u2p-show-board{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;border-radius:8px;border:1px solid #88abec;background:#eff5ff;color:#0d3473;font:700 .88rem system-ui,sans-serif;padding:0 12px;min-height:44px;cursor:pointer}
 #unitStage .u2p-show-board:focus-visible{outline:3px solid #0b47c9;outline-offset:3px}
+.u2p-controls .u2p-hint,.u2p-controls .u2p-position{border-radius:8px;background:#fff5df;padding:5px 8px}
