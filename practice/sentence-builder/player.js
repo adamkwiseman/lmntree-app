@@ -97,6 +97,7 @@ function mountSentencePlayer(root,project){
     bankRead=null;
   }
   function silence(keepBank=false){
+    cancelScoreAdvance();
     if(keepBank!==true)stopBank();
     cueGeneration++;
     if(translationSource){const node=translationSource;translationSource=null;node.onended=null;try{node.stop();node.disconnect();}catch{}}
@@ -232,9 +233,23 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   const pauseMic=()=>{for(const track of tracks())track.enabled=false;};
   const active=s=>!disposed&&recording===s&&item?.key===s.key&&phase==="record";
   let recordNote="",matchResult=null,celebrating=false,celebrationTimer=null,heardSpeakingDirections=false;
+  let warmModel=null,scoreAdvance=null;
+  function cancelScoreAdvance(){
+    if(scoreAdvance===null)return;
+    clearTimeout(scoreAdvance);scoreAdvance=null;
+    seek("score-auto")?.remove();
+  }
+  function prepareModel(x){
+    const src=modelSrc(x);
+    if(!timingFeedback||!src)return Promise.resolve(null);
+    if(warmModel?.src===src)return warmModel.task;
+    const entry={src,task:readModel(src)};warmModel=entry;
+    void entry.task.then(result=>{if(!result&&warmModel===entry)warmModel=null;});
+    return entry.task;
+  }
   function abortCapture(){
     const prior=recording;recording=null;pauseMic();
-    if(prior){silence();clearTimeout(prior.timer);try{if(prior.recorder?.state==="recording")prior.recorder.stop();}catch{}}
+    if(prior){silence();clearTimeout(prior.timer);clearTimeout(prior.scoreWait);try{if(prior.recorder?.state==="recording")prior.recorder.stop();}catch{}}
     unwrapMic();
   }
   function clearRecorder(){
@@ -250,27 +265,42 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     abortCapture();if(release)unwrapMic();recordStatus(message,"record");
   }
   const listen=(src,words="",maxWait=45000)=>new Promise(ok=>{ok.spListener=true;play(src,words,ok,.9,maxWait);});
-  async function review(state,runScore){
+  async function review(state){
     if(!active(state))return;
     state.phase="comparing";recordStatus("Playing your recording…");
     const yourPlayed=await listen(takes.get(state.key));
     if(!active(state))return;
     const modelPlayed=yourPlayed?(recordStatus("Playing the model sentence…"),await listen(modelSrc(item),modelLine(item))):false;
     if(!active(state))return;
-    if(runScore){
-      const [learner,model]=await runScore;
-      if(!active(state))return;
-      matchResult=!learner?{note:"I couldn’t detect enough sound to score this take. Try recording again."}:!model?{note:"A timing score needs a readable model audio file. You can still listen to both takes."}:{score:timingMatch(learner,model)};
-      if(matchResult.score!=null){
-        const n=matchResult.score;
-        matchResult.tier=n>=84?"close":n>=65?"good":"practice";
-        recordStatus("");
-        await listen(scoreTone(matchResult.tier));
-         if(active(state)){const note=feedback.score?.[matchResult.tier];if(note?.voice)await listen(source(note.voice,"audio"));}
-      }
-    }
-    if(!active(state))return;
     recording=null;recordStatus(yourPlayed?(modelPlayed?"":"Model audio did not play. You can read the sentence or select Play both again."):"Autoplay didn’t start. Select Play both again.",matchResult?"comparison":"replay-both");
+  }
+  async function scoreTake(state,comparison){
+    if(!active(state))return;
+    const limit=new Promise(resolve=>{state.scoreWait=setTimeout(()=>resolve(null),1200);});
+    const profiles=await Promise.race([comparison,limit]);
+    clearTimeout(state.scoreWait);
+    if(!active(state))return;
+    recording=null;
+    if(!profiles){
+      matchResult={note:"The timing score wasn’t ready. You can play both takes or try again."};
+      recordStatus("","comparison");return;
+    }
+    const [learner,model]=profiles;
+    if(!learner||!model){
+      matchResult={note:!learner?"I couldn’t detect enough sound to score this take. Try recording again.":"Model audio isn’t available for scoring. You can still play both takes."};
+      recordStatus("","comparison");return;
+    }
+    const n=timingMatch(learner,model), high=n>80;
+    const tier=high?"close":n>=65?"good":"practice";
+    matchResult={score:n,tier,high};
+    if(high&&!doc.hidden){
+      play(scoreTone(tier),"",()=>{},1,1000);
+      scoreAdvance=setTimeout(()=>{
+        scoreAdvance=null;
+        if(!doc.hidden&&!disposed&&phase==="record"&&item?.key===state.key&&!recording)nextSuccess();
+      },1800);
+    }
+    recordStatus("","comparison");
   }
   async function startRecording(x){
     if(recording||celebrating||!canRecord||phase!=="record")return;
@@ -290,7 +320,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       }
       pauseMic();state.phase="model";recordStatus("Listen to the model sentence…","cancel-record");
       const src=modelSrc(x);
-      const profile=timingFeedback&&src?readModel(src):Promise.resolve(null);
+      const profile=prepareModel(x);
       const played=await listen(src,modelLine(x));if(!active(state))return;
       if(!played){recordStatus("Model audio did not play. Get ready to speak.","cancel-record");}
       state.phase="countdown";
@@ -333,7 +363,8 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
           if(prior)win.URL.revokeObjectURL(prior);
           takes.set(state.key,url);matchResult=null;
           const comparison=timingFeedback?Promise.all([clip.arrayBuffer().then(soundProfile).catch(()=>null),profile]):null;
-          void review(state,comparison).catch(()=>finishRecordError(state,"Could not play this take. Try again."));
+          if(comparison)void scoreTake(state,comparison).catch(()=>finishRecordError(state,"Could not score this take. Try again."));
+          else void review(state).catch(()=>finishRecordError(state,"Could not play this take. Try again."));
         }catch{finishRecordError(state,"Could not prepare this take. Try again.");}
       });
       r.start(250);state.phase="recording";state.timer=setTimeout(()=>stopRecording(state),30000);
@@ -344,7 +375,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(!active(state)||state.phase!=="recording")return;
     clearTimeout(state.timer);state.phase="saving";
     try{
-      recordStatus("Preparing playback…");
+      recordStatus(timingFeedback?"Checking timing…":"Preparing playback…");
       state.timer=setTimeout(()=>finishRecordError(state,"Could not finish recording. Try again."),4000);
       state.recorder.stop();
     }catch{finishRecordError(state,"Could not finish recording. Try again.");}
@@ -356,7 +387,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   function replayBoth(){
     if(recording||!takes.has(item.key))return;
     const s={key:item.key,phase:"comparing"};recording=s;
-    void review(s,null).catch(()=>finishRecordError(s,"Could not play both takes."));
+    void review(s).catch(()=>finishRecordError(s,"Could not play both takes."));
   }
   function stageMic(){
     const group=el("div","sp-mic");
@@ -370,7 +401,15 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(matchResult.note){r.append(el("span","",matchResult.note));return r;}
     const copy={close:"Great job!",good:"Nice work!",practice:"Good effort! Listen to the model and try again if you’d like."};
     r.dataset.tier=matchResult.tier;
-    r.append(el("strong","",matchResult.score+"% timing match"),el("span","",feedback.score?.[matchResult.tier]?.text||copy[matchResult.tier]),el("small","","This compares pace and rhythm. It does not grade pronunciation."));
+    if(matchResult.high){
+      r.classList.add("sp-score-win");
+      const stars=el("span","sp-score-stars","✦ ★ ✦");stars.setAttribute("aria-hidden","true");r.append(stars);
+    }
+    r.append(el("strong","",matchResult.score+"% timing match"),el("span","",matchResult.high?"Great job!":(feedback.score?.[matchResult.tier]?.text||copy[matchResult.tier])),el("small","","This compares pace and rhythm. It does not grade pronunciation."));
+    if(scoreAdvance!==null){
+      const note=el("div","sp-score-auto");note.dataset.sp="score-auto";
+      note.append(el("span","","Next sentence…"),button("Stay here",()=>{cancelScoreAdvance();focus("comparison");},"score-stay","quiet"));r.append(note);
+    }
     return r;
   }
   function micButton(){
@@ -879,6 +918,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(correct){
       const key=item.key,begin=win.performance.now();
       completed.add(key);if(items.length&&completed.size===items.length){if(win.location.protocol!=="file:"&&win.parent!==win)win.parent.postMessage({type:"lmn-activity-completed-v1",activity:"practice"},win.location.origin);}phase="record";celebrating=true;
+      if(canRecord)void prepareModel(item);
       resultText=feedbackPhrase(true,()=>{
         celebrationTimer=setTimeout(()=>{
           if(disposed||phase!=="record"||item.key!==key)return;
@@ -1059,7 +1099,9 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   }
   const pagehide=()=>{closeCorkTranslation?.(false,false);clearDrag();clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;silence();clearRecorder();};
   const pageshow=e=>{if(e.persisted&&!disposed){if(phase==="leaving")openNext();else render();}};
+  const visibility=()=>{if(doc.hidden)cancelScoreAdvance();};
+  doc.addEventListener("visibilitychange",visibility);
   win.addEventListener?.("pagehide",pagehide);win.addEventListener?.("pageshow",pageshow);
   reset();
-  return()=>{disposed=true;win.removeEventListener?.("pagehide",pagehide);win.removeEventListener?.("pageshow",pageshow);pagehide();if(translationContext){void translationContext.close().catch(()=>{});translationContext=null;}if(fontFace&&doc.fonts)doc.fonts.delete(fontFace);if(wrap.parentNode===root)wrap.remove();};
+  return()=>{disposed=true;doc.removeEventListener("visibilitychange",visibility);win.removeEventListener?.("pagehide",pagehide);win.removeEventListener?.("pageshow",pageshow);pagehide();if(translationContext){void translationContext.close().catch(()=>{});translationContext=null;}if(fontFace&&doc.fonts)doc.fonts.delete(fontFace);if(wrap.parentNode===root)wrap.remove();};
 }
