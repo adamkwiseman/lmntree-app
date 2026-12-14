@@ -1071,8 +1071,8 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         if(key!==null){assemblyWords.append(wordTile(key,true,i));return;}
         const slot=button("",()=>{
           const choice=selected;if(choice!==null&&put(choice,i,false,true))focusPiece("word",choice);
-        },"place-slot","sb-cork-slot"+(selected!==null?" sp-slot-target":""));
-        slot.classList.remove("sp-button");slot.setAttribute("aria-label","Place selected word in slot "+(i+1));
+        },"place-slot");
+        slot.classList.remove("sp-button");slot.classList.add("sb-cork-slot");slot.classList.toggle("sp-slot-target",selected!==null);slot.setAttribute("aria-label","Place selected word in slot "+(i+1));
         slot.title="Slot "+(i+1);
         slot.addEventListener("keydown",e=>{if(e.key==="Escape"){selected=null;paintSelection();}});
         dropPlace(slot,i);assemblyWords.append(slot);
