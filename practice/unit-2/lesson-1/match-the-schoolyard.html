@@ -228,12 +228,13 @@ function mountWordObject(root,project){
   svg.classList.add("wo-lines");svg.setAttribute("aria-hidden","true");
   hero.append(el("span","wo-kicker","LMN TREE / FIELD NOTEBOOK"),el("h2","wo-title",project?.title||"Word to Object"));
   live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");live.setAttribute("role","status");
+  const voiceNotice=el("p","wo-live");voiceNotice.hidden=true;voiceNotice.dataset.voiceNotice="";voiceNotice.setAttribute("role","status");
   const desc=el("p","wo-help","Hear a label, then connect it to a white dot. Tap both ends or drag between them.");
-  hero.append(desc);body.append(photoWrap,shelf,svg);photoWrap.append(photo);shelf.append(el("h3","wo-subtitle","Talking labels"),list);stage.append(hero,body,live,footer);wrap.append(stage);root.replaceChildren(wrap);
+  hero.append(desc);body.append(photoWrap,shelf,svg);photoWrap.append(photo);shelf.append(el("h3","wo-subtitle","Talking labels"),list);stage.append(hero,body,live,voiceNotice,footer);wrap.append(stage);root.replaceChildren(wrap);
   const scene=source(typeof project?.scene==="string"?project.scene:project?.scene?.image||project?.scene?.src,"image");
   const image=el("img","wo-scene");image.alt=String(project?.alt||project?.scene?.alt||"Picture to match with words");image.draggable=false;
   const missing=el("p","wo-help","The scene image is unavailable.");
-  let ready=false,broken=!scene,audio=null,utterance=null,cueGeneration=0,selected=null,checked=null,pointer=null,movedClick=null,observer=null;
+  let ready=false,broken=!scene,audio=null,cueGeneration=0,selected=null,checked=null,pointer=null,movedClick=null,observer=null;
   let connections=new Map(), wordOrder=[];
   const dotNodes=new Map(), tileNodes=new Map(), wordNodes=new Map();
   if(scene){image.addEventListener("load",()=>{ready=true;broken=false;photo.dataset.ready="yes";refresh();});image.addEventListener("error",()=>{broken=true;ready=false;photo.dataset.ready="no";image.hidden=true;photo.append(missing);refresh();});photo.append(image);image.src=scene;}
@@ -374,29 +375,29 @@ function mountWordObject(root,project){
   function silence(){
     cueGeneration++;
     if(audio){audio.pause();audio=null;}
-    if(utterance){utterance=null;win.speechSynthesis?.cancel();}
   }
   function play(src,text="",done=()=>{},rate=.9){
-    silence();const id=cueGeneration;
+    silence();if(text){voiceNotice.hidden=true;voiceNotice.textContent="";}const id=cueGeneration;
     const finish=(ok=true)=>{if(!disposed&&id===cueGeneration)done(ok);};
+    // Preserve authored media and captions, not the browser voice on failure.
+    const unavailable=()=>{
+      if(disposed||id!==cueGeneration)return;
+      if(text){
+        voiceNotice.hidden=false;
+        voiceNotice.textContent="This recording is unavailable. Read the words on screen, or try the speaker again.";
+      }
+      finish(false);
+    };
     if(src){
       try{
         const a=audio=new win.Audio(src);
         a.onended=()=>{if(audio===a){audio=null;finish();}};
-        const failed=()=>{if(audio===a){audio=null;if(text)play("",text,done,rate);else finish(false);}};
+        const failed=()=>{if(audio===a){audio=null;a.pause();unavailable();}};
         a.onerror=failed;Promise.resolve(a.play()).catch(failed);
-      }catch{if(text)play("",text,done,rate);else finish(false);}
+      }catch{audio=null;unavailable();}
       return;
     }
-    if(text&&win.speechSynthesis&&win.SpeechSynthesisUtterance){
-      try{
-        const u=new win.SpeechSynthesisUtterance(text);
-        u.lang="en-CA";u.rate=rate;utterance=u;
-        u.onend=u.onerror=()=>{if(utterance===u){utterance=null;finish();}};
-        win.speechSynthesis.speak(u);return;
-      }catch{utterance=null;}
-    }
-    finish();
+    unavailable();
   }
 
   let celebrationLayer=null,celebrationFrame=0,celebrationTimer=0;

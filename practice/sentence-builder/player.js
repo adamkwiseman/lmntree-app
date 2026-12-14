@@ -43,6 +43,7 @@ function mountSentencePlayer(root,project){
   }
   const bg="";
   if(bg){const img=el("img","sp-bg");img.alt="";img.src=bg;img.setAttribute("aria-hidden","true");img.addEventListener("error",()=>img.remove(),{once:true});wrap.append(img);}
+  const voiceNotice=el("p","sp-help");voiceNotice.hidden=true;voiceNotice.dataset.voiceNotice="";voiceNotice.setAttribute("role","status");
   const stage=el("div","sp-stage"), head=el("header","sp-header"), stepper=el("div","sp-steps"), page=el("section","sp-page"), live=el("p","sp-live"), footer=el("footer","sp-footer");
   const title=el("h2","sp-title","Sentence Builder"),titleRow=el("div","sb-title-row");
   const help=win.sentenceBuilderVideoButton?.(doc,()=>silence());
@@ -53,16 +54,16 @@ function mountSentencePlayer(root,project){
   if(cork){
     titleRow.append(kicker,title);head.append(headerSpeaker,titleRow,headerGlobe);
     directionLine.append(el("strong","","Directions"),doc.createTextNode(" "+buildDirections));directionBlock.append(directionLine,headerTranslation);
-    stage.append(head,directionBlock,page,live,footer,stepper);
+    stage.append(head,directionBlock,page,live,voiceNotice,footer,stepper);
   }else{
-    if(help)titleRow.append(help);titleRow.append(title);head.append(kicker,titleRow,stepper);stage.append(head,page,live,footer);
+    if(help)titleRow.append(help);titleRow.append(title);head.append(kicker,titleRow,stepper);stage.append(head,page,live,voiceNotice,footer);
   }
   live.setAttribute("role","status");live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
   wrap.append(stage);root.replaceChildren(wrap);
 
   let phase="build",queue=[],item=null,bank=[],built=[],completed=new Set(),attempts=0,hint=-1;
   let translationContext=null,translationSource=null;
-  let audio=null,utterance=null,cueGeneration=0,slideTimer=null,tileDrag=null,resultText="",burstOverlay=null,showModelText=false,openedInstructions=false;
+  let audio=null,cueGeneration=0,slideTimer=null,tileDrag=null,resultText="",burstOverlay=null,showModelText=false,openedInstructions=false;
   let mic=null,recording=null;
   const takes=new Map();
   const timingFeedback=project?.recordingTimingFeedback!==false;
@@ -100,11 +101,10 @@ function mountSentencePlayer(root,project){
     cueGeneration++;
     if(translationSource){const node=translationSource;translationSource=null;node.onended=null;try{node.stop();node.disconnect();}catch{}}
     if(audio){const a=audio;audio=null;a.pause();}
-    if(utterance){utterance=null;win.speechSynthesis?.cancel();}
     const cancel=cueFinish;cueFinish=null;cancel?.(false,true);
   }
   function play(src,text="",done=()=>{},rate=.9,maxWait=45000,options={}){
-    silence(options.bank);const id=cueGeneration;let settled=false,timer=null,registered;
+    silence(options.bank);if(text){voiceNotice.hidden=true;voiceNotice.textContent="";}const id=cueGeneration;let settled=false,timer=null,registered;
     const finish=(ok,cancelled=false)=>{
       if(settled)return;settled=true;clearTimeout(timer);
       if(cueFinish===registered)cueFinish=null;
@@ -113,27 +113,24 @@ function mountSentencePlayer(root,project){
     // Only promise-based listeners request cancellation callbacks; old cue chains must not advance.
     cueFinish=registered=(ok,cancelled)=>{if(cancelled){settled=true;clearTimeout(timer);if(done.spListener)done(false);}else finish(ok);};
     const isCurrent=()=>!disposed&&id===cueGeneration&&!settled;
-    const speech=()=>{
+    // Assigned English recordings never fall back to a device voice.
+    const unavailable=()=>{
       if(!isCurrent())return;
-      if(text&&win.speechSynthesis&&win.SpeechSynthesisUtterance)try{
-        const u=new win.SpeechSynthesisUtterance(text);u.lang="en-CA";u.rate=rate;utterance=u;
-        u.onstart=()=>{if(isCurrent()&&utterance===u)options.started?.();};
-        u.onend=()=>{if(utterance===u){utterance=null;finish(true);}};
-        u.onerror=()=>{if(utterance===u){utterance=null;finish(false);}};
-        clearTimeout(timer);timer=setTimeout(()=>{if(utterance===u){utterance=null;win.speechSynthesis.cancel();finish(false);}},Math.min(45000,3500+text.length*135));
-        win.speechSynthesis.speak(u);return;
-      }catch{utterance=null;}
+      if(text){
+        voiceNotice.hidden=false;
+        voiceNotice.textContent="This recording is unavailable. Read the words on screen, or try the speaker again.";
+      }
       finish(false);
     };
-    if(!src){speech();return;}
+    if(!src){unavailable();return;}
     try{
       const a=audio=options.element||(options.bank?(bankAudio||=new win.Audio()):new win.Audio(src));
       if(options.element||options.bank){a.src=src;a.preload="auto";}
       a.onplaying=()=>{if(isCurrent()&&audio===a)options.started?.();};
       a.onended=()=>{if(audio===a){audio=null;finish(true);}};
-      const failed=()=>{if(audio===a){audio=null;a.pause();if(text)speech();else finish(false);}};
+      const failed=()=>{if(audio===a){audio=null;a.pause();unavailable();}};
       a.onerror=failed;timer=setTimeout(failed,maxWait);Promise.resolve(a.play()).catch(failed);
-    }catch{audio=null;if(text)speech();else finish(false);}
+    }catch{audio=null;unavailable();}
   }
   function shuffled(list){
     const a=list.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;
@@ -258,7 +255,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     state.phase="comparing";recordStatus("Playing your recording…");
     const yourPlayed=await listen(takes.get(state.key));
     if(!active(state))return;
-    if(yourPlayed){recordStatus("Playing the model sentence…");await listen(modelSrc(item),modelLine(item));}
+    const modelPlayed=yourPlayed?(recordStatus("Playing the model sentence…"),await listen(modelSrc(item),modelLine(item))):false;
     if(!active(state))return;
     if(runScore){
       const [learner,model]=await runScore;
@@ -273,7 +270,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       }
     }
     if(!active(state))return;
-    recording=null;recordStatus(yourPlayed?"":"Autoplay didn’t start. Select Play both again.",matchResult?"comparison":"replay-both");
+    recording=null;recordStatus(yourPlayed?(modelPlayed?"":"Model audio did not play. You can read the sentence or select Play both again."):"Autoplay didn’t start. Select Play both again.",matchResult?"comparison":"replay-both");
   }
   async function startRecording(x){
     if(recording||celebrating||!canRecord||phase!=="record")return;
@@ -392,7 +389,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       .replace(/“\s+/g,"“").replace(/\s+”/g,"”").trim();
   }
   const getPiece=id=>item.pieces.find(p=>p.key===id);
-  function speaker(p){if(recording)return;const src=source(p.audio,"audio");if(!src)return play("",p.text);play(src,"",ok=>{if(!ok)status("This tile recording could not play. Tap it again.","error");else status("");});}
+  function speaker(p){if(recording)return;const src=source(p.audio,"audio");play(src,p.text,ok=>{if(ok)status("");});}
   function hearBank(shelf,control,tip){
     if(disposed||phase!=="build"||!shelf?.isConnected)return;
     if(bankRead?.control===control){silence();return;}
@@ -411,7 +408,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       play(source(p.audio,"audio"),"",ok=>{
         if(bankRead!==run)return;
         run.lit?.classList.remove("sb-word-speaking");run.lit=null;
-        if(!ok){stopBank();tip.hidden=false;return;}
+        if(!ok){stopBank();tip.textContent="A word recording could not play. Tap the speaker to try again.";tip.hidden=false;return;}
         bankTimer=setTimeout(()=>next(i+1),160);
       },.9,5500,{bank:true,started:()=>{
         if(bankRead!==run)return;
@@ -440,7 +437,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(!current.some(p=>source(p.audio,"audio")))return play("",natural(current));
     const next=i=>{
       const p=current[i];if(!p)return;
-      const clip=source(p.audio,"audio");play(clip,clip?"":p.text,ok=>{if(clip&&!ok){status("A tile recording could not play. Try again.","error");return;}next(i+1);});
+      const clip=source(p.audio,"audio");play(clip,p.text,ok=>{if(ok)next(i+1);});
     };
     next(0);
   }
@@ -935,6 +932,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   function render(flash=false){
     if(bankRead||bankObserver||bankTimer)silence();
     if(cork)closeCorkTranslation?.(false,false);
+    voiceNotice.hidden=true;voiceNotice.textContent="";
     if(help)help.disabled=Boolean(recording)||celebrating||phase==="leaving";
     burstOverlay?.remove();burstOverlay=null;page.classList.remove("sp-leaving");wrap.dataset.phase=phase;
     clearDrag();stepper.replaceChildren();page.replaceChildren();footer.replaceChildren();
@@ -947,7 +945,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       if(phase==="build"&&item){
         const approved=source(project?.instructions?.corkBuildAudio,"audio")||"/practice/sentence-builder/assets/voices/en/noura/build-words.mp3";
         const directions=button("",()=>{
-          if(approved)play(approved);
+          if(approved)play(approved,buildDirections);
           else status("Read the directions below, or tap the banner globe for a translation.");
         },"build-instructions","quiet sb-cork-directions-speaker");
         directions.setAttribute("aria-label","Hear the directions");

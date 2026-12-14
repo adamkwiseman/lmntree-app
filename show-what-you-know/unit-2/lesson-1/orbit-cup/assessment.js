@@ -17,15 +17,14 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const speechErrors=new Set();
 function announce(s){$('#announce').textContent=s;}
 function screen(html,{focus=true}={}){stopAudio();soundtrack.setScreen(mode,currentLeg?.id);root.innerHTML=html;window.scrollTo({top:0,behavior:'instant'});if(focus)root.querySelector('[data-focus]')?.focus({preventScroll:true});}
-let pendingGuideSpeech=null;
-function stopAudio(){phase++;TR.clear();if(pendingGuideSpeech){const old=pendingGuideSpeech;pendingGuideSpeech=null;window.speechSynthesis?.cancel();old();}if(active){const old=active;active=null;old.end();}}
+function stopAudio(){phase++;TR.clear();if(active){const old=active;active=null;old.end();}}
 async function play(url,kind){if((kind==='voice'||kind==='translation')&&!voiceOn||kind==='effect'&&!sfxOn)return true; if(active){const prev=active;active=null;prev.end();}
  const release=kind==='effect'?soundtrack.beginEffect():()=>{};const audio=new Audio(url);audio.volume=kind==='effect'?.70:1;return new Promise(resolve=>{let stopped=false;
  const done=(ok=true)=>{if(stopped)return;stopped=true;release();clearTimeout(timer);audio.pause();if(active?.audio===audio)active=null;resolve(ok);};
  const timer=setTimeout(()=>done(false),kind==='translation'?75000:21000);
  active={audio,kind,end:()=>done(false)};audio.addEventListener('ended',()=>done(),{once:true});audio.addEventListener('error',()=>done(false),{once:true});audio.play().catch(()=>done(false));
  });}
-async function speak(ids,token=phase){TR.clear();const release=voiceOn?soundtrack.beginVoice():()=>{};try{for(const id of ids){if(phase!==token)return false;const ok=VO[id]?await play('orbit-audio/'+id+'.mp3','voice'):await play(narration(id),'voice');if(phase!==token)return false;if(!ok&&!VO[id]&&voiceOn&&!active&&!speechErrors.has(id)){speechErrors.add(id);announce('Audio was unavailable. Use the on-screen text or tap the play button again.');}}return true;}finally{release();}}
+async function speak(ids,token=phase){TR.clear();const release=voiceOn?soundtrack.beginVoice():()=>{};try{for(const id of ids){if(phase!==token)return false;const ok=VO[id]?await play('orbit-audio/'+(id==='LEG-03'?'LEG-03-JACKSON':id)+'.mp3','voice'):await play(narration(id),'voice');if(phase!==token)return false;if(!ok&&voiceOn&&!active&&!speechErrors.has(id)){speechErrors.add(id);announce('Audio was unavailable. Use the on-screen text or tap the play button again.');}}return true;}finally{release();}}
 TR.onChange(()=>{if(TR.isBusy())stopAudio();else TR.clear();});
 root.addEventListener('click',async e=>{
  const b=e.target.closest('[data-nr-translation]');if(!b||b.disabled)return;
@@ -101,21 +100,16 @@ function continueGate(){
  screen('<section class="section"><div class="question-card"><div class="eyebrow">Part 1 · Keep going</div><h2 tabindex="-1" data-focus>Try the questions you missed</h2><p><strong id="gateStatus">'+gateStatus()+'</strong>. Get at least 80% correct to unlock soccer. Correct answers on retries count here. '+tr('ORGATE')+'</p><button id="gateGo" class="primary">Continue Part 1</button></div></section>');
  $('#gateGo').onclick=()=>{gateQueue=partOne.filter(q=>!points.has(q.id));continueGate();};
 }
-async function guideCue(key,clip){
+async function guideCue(clip){
  if(!voiceOn)return;
  const token=phase, release=soundtrack.beginVoice();try{
   const heard=await play('tutorial/audio/'+clip+'.mp3','voice');
-  if(heard||token!==phase||!voiceOn||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
-  await new Promise(resolve=>{
-   const u=new SpeechSynthesisUtterance(GUIDE.lines[key]||GUIDE.cues[key]);u.lang='en-CA';u.rate=.89;
-   const timer=setTimeout(done,9500);function done(){clearTimeout(timer);if(pendingGuideSpeech===done)pendingGuideSpeech=null;resolve();}
-   pendingGuideSpeech=done;u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);
-  });
+  if(!heard&&token===phase&&voiceOn)announce('Recording unavailable. Read the instructions on screen.');
  }finally{release();}
 }
 function legIntro(n,bonus){const l=L[n], clip=bonus?'LEG-04':l.audio, gameTime=n===1&&!bonus;currentLeg={...l,n,bonus};mode='leg';
 screen('<section class="section hub"><div class="eyebrow">'+(bonus?'Optional replay':'Orbit Cup · Match '+l.n)+'</div><div class="leg-card" style="background-image:url(\''+img(l.id)+'\')"><div class="leg-copy"><span class="tag">'+'Orbit Cup'+'</span><h2 tabindex="-1" data-focus>'+(gameTime?'Game time! Let’s play!':l.title)+'</h2>'+(gameTime?'<div class="flex"><button id="gameCue">Listen</button>'+tr('ORGAME')+'</div>':'')+'<p>'+esc(VO[clip])+'</p><div class="flex"><button id="showGuide">Watch controls guide</button><button id="legPlay" class="primary">Open match&nbsp; →</button><button id="legReplay">▶ Hear briefing</button>'+tr(bonus?'ORBONUS':(Number(l.n)===3?'OR2W-LEG3':'ORLEG'+Number(l.n)))+'<button id="legSkip">Skip game</button></div></div></div><p class="quiet">This game does not change your English score.</p></section>');
- const read=()=>{stopAudio();speak([clip]);};if(clip==='LEG-03')$('#legReplay').hidden=true;else $('#legReplay').onclick=read;$('#legPlay').onclick=game;$('#legSkip').onclick=endLeg;$('#showGuide').onclick=()=>showGuide(()=>legIntro(n,bonus),game);if(gameTime)$('#gameCue').onclick=()=>{stopAudio();guideCue('ORGAME','GAME-TIME');};
+ const read=()=>{stopAudio();speak([clip]);};$('#legReplay').onclick=read;$('#legPlay').onclick=game;$('#legSkip').onclick=endLeg;$('#showGuide').onclick=()=>showGuide(()=>legIntro(n,bonus),game);if(gameTime)$('#gameCue').onclick=()=>{stopAudio();guideCue('GAME-TIME-JACKSON');};
 }
 function showGuide(back,playNext,passed=false){
  mode='tutorial';
@@ -124,10 +118,10 @@ function showGuide(back,playNext,passed=false){
  $('#guideBack').onclick=()=>{video.pause();back();};if($('#guidePlay'))$('#guidePlay').onclick=()=>{video.pause();playNext();};
  const video=$('#guideVideo');video.muted=true;video.addEventListener('play',stopAudio);
  $('#guideSilent').onclick=()=>{stopAudio();video.muted=true;video.play().catch(()=>announce('Use Play on the video to start.'));};
- if(passed)$('#guideCue').onclick=()=>{video.pause();stopAudio();guideCue('ORGUIDE1','GREAT-WORK');};
+ if(passed)$('#guideCue').onclick=()=>{video.pause();stopAudio();guideCue('GREAT-WORK');};
 }
 function game(){mode='game';const l=currentLeg;
-screen('<section class="game-wrap"><div class="flex" style="justify-content:space-between"><strong>'+'Orbit Cup · '+l.title+'</strong><div class="translationTools">'+tr(l.bonus?'ORBONUS':(l.n===2?'OR2W-LEG3':'ORLEG'+(l.n+1)))+'<button id="legDone" data-focus>Return to assessment&nbsp; →</button></div></div><iframe title="'+l.title+' playable course" id="gameFrame" src="games/orbit.html?v=arrow-keys&amp;match='+(l.n+1)+'&amp;lmnLang='+encodeURIComponent(TR.code())+'"></iframe></section>');frame=$('#gameFrame');soundtrack.attach(frame);$('#legDone').onclick=endLeg;}
+screen('<section class="game-wrap"><div class="flex" style="justify-content:space-between"><strong>'+'Orbit Cup · '+l.title+'</strong><div class="translationTools">'+tr(l.bonus?'ORBONUS':(l.n===2?'OR2W-LEG3':'ORLEG'+(l.n+1)))+'<button id="legDone" data-focus>Return to assessment&nbsp; →</button></div></div><iframe title="'+l.title+' playable course" id="gameFrame" src="games/orbit.html?v=legacy-recorded-audio-v1&amp;match='+(l.n+1)+'&amp;lmnLang='+encodeURIComponent(TR.code())+'"></iframe></section>');frame=$('#gameFrame');soundtrack.attach(frame);$('#legDone').onclick=endLeg;}
 window.addEventListener('message',e=>{if(mode==='game'&&e.source===frame?.contentWindow&&(location.protocol==='file:'||e.origin===location.origin)&&e.data?.type==='lmn-orbit-finish'&&e.data.match===currentLeg.n+1){if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'play'},location.origin);endLeg();}});
 function endLeg(){const leg=currentLeg;if(!leg)return;currentLeg=null;frame=null;if(leg.bonus){continueReview();return;}if(Q[next])showPart(Q[next].type);else reviewStart();}
 function reviewStart(){retry=retry.filter(id=>!points.has(id));if(!retry.length){results();return;}mode='review';screen('<section class="section"><div class="question-card"><div class="eyebrow">Finish stronger</div><h2 tabindex="-1" data-focus>Review missed questions</h2><p>'+retry.length+' '+(retry.length===1?'question comes':'questions come')+' back here. Correct answers earn partial points. '+tr('REVIEW')+'</p><button id="reviewGo" class="primary">Start review&nbsp; →</button>'+stats(true)+'</div></section>');$('#reviewGo').onclick=()=>{pass=retry.splice(0);continueReview();};speak(['REVIEW']);}

@@ -113,8 +113,8 @@ const roster=[{"name":"Ahmed","num":"07","color":"#8df8ef","hue":0},{"name":"Tos
 
  const instructionText=['Pick your player.','Use the arrow keys to move. Hold D to sprint.','Press A to pass. Release the sprint key, get close to the ball, and press W to intercept.','Hold S and let go to shoot. Press I to switch players when your team doesn’t have the ball.','On a touch screen, tap the field to move, then use the buttons.'].join(' ');
  const instructionTextLocal={
-  fr:"Choisis ton joueur. Utilise W, A, S et D pour te déplacer. Maintiens la touche Maj gauche pour sprinter. Appuie sur J pour faire une passe. Relâche la touche de sprint, approche-toi du ballon et appuie sur K pour l’intercepter. Maintiens L, puis relâche la touche pour tirer. Appuie sur I pour changer de joueur quand ton équipe n’a pas le ballon. Sur un écran tactile, touche le terrain pour te déplacer, puis utilise les boutons.",
-  es:"Elige a tu jugador. Usa W, A, S y D para moverte. Mantén pulsada la tecla Mayús izquierda para esprintar. Pulsa J para pasar. Suelta la tecla de esprintar, acércate al balón y pulsa K para interceptarlo. Mantén pulsada L y suéltala para tirar. Pulsa I para cambiar de jugador cuando tu equipo no tenga el balón. En una pantalla táctil, toca el campo para moverte y usa los botones."
+  fr:"Choisis ton joueur. Utilise les touches fléchées pour te déplacer. Maintiens D pour sprinter. Appuie sur A pour faire une passe. Relâche D, approche-toi du ballon et appuie sur W pour l’intercepter. Maintiens S, puis relâche la touche pour tirer. Appuie sur I pour changer de joueur quand ton équipe n’a pas le ballon. Sur un écran tactile, touche le terrain pour te déplacer, puis utilise les boutons.",
+  es:"Elige a tu jugador. Usa las flechas para moverte. Mantén pulsada D para esprintar. Pulsa A para pasar. Suelta D, acércate al balón y pulsa W para interceptarlo. Mantén pulsada S y suéltala para tirar. Pulsa I para cambiar de jugador cuando tu equipo no tenga el balón. En una pantalla táctil, toca el campo para moverte y usa los botones."
  };
  const langSelect=$('#orbitLanguage'), helpAudio=new Audio(), translatedAudio=new Map();
  let audioRequest=null, helpToken=0, narrationUrl='';
@@ -140,7 +140,7 @@ const roster=[{"name":"Ahmed","num":"07","color":"#8df8ef","hue":0},{"name":"Tos
  async function playTranslation(){
   stopHelp();const token=helpToken,code=langSelect.value;
   if(!code){helpStatus('Choose a language.');langSelect.focus();return;}
-  if(code==='en'&&narrationUrl){playNarration();return;}
+  if(code==='en'){if(narrationUrl)playNarration();else helpStatus('No English recording is available here. Read the controls below.',instructionText,'en');return;}
   const bt=$('#translateHelp');bt.setAttribute('aria-busy','true');helpStatus('Loading audio…');
   if(spokenPilot?.use(code)){
    const result=await spokenPilot.resolve(instructionText,code);
