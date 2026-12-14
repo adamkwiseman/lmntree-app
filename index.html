@@ -205,6 +205,11 @@
 /* Integrated transparent player: one shared column aligns both play controls. */
 
 #slidesStage{container-type:inline-size}
+#slidesScreen{position:relative}
+#studyDeskToggle{z-index:9;align-self:flex-start;margin:4px 3%;min-height:44px;padding:5px 13px;border:1px solid #876339;border-radius:20px;background:#fff4ddeb;color:#213952;font:750 14px/1.15 system-ui,sans-serif;cursor:pointer}
+#studyDeskToggle:hover{background:#fffaf0}
+#studyDeskToggle:focus-visible{outline:3px solid #155786;outline-offset:2px}
+@media(min-width:1000px){#studyDeskToggle{position:absolute;top:calc(56.25vw - 55px);left:2.5%;margin:0}}
 
 #practicePlayer{position:absolute;left:13.5%;top:54%;width:50%;height:27%;background:transparent;display:grid;grid-template-columns:14% 1fr 14%;grid-template-rows:35% 35% 30%;column-gap:2%;align-items:center}
 
@@ -339,7 +344,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
   <div class="screen artfull hidden" id="hubScreen"><div class="stage" id="hubStage"></div></div>
 
-  <div class="screen artfull hidden" id="slidesScreen"><div class="stage" id="slidesStage"></div></div>
+  <div class="screen artfull hidden" id="slidesScreen"><div class="stage" id="slidesStage"></div><button type="button" id="studyDeskToggle">Classic desk</button></div>
 
   <div class="screen hidden" id="activityScreen"><iframe id="activityFrame" title="Lesson activity" allow="autoplay; microphone; fullscreen" allowfullscreen></iframe></div>
   <div id="toast"></div>
@@ -582,6 +587,8 @@ ui('loading','');return api;
     const WHEEL_IMG   = "https://res.cloudinary.com/dvokel99y/image/upload/v1786859227/YAAAAAAAAAAAYYYYYYYYYYYYYYYYYY_bskthl.png";
 
     const CUE_CARD_BG = "study-card.png";
+    const ILLUSTRATED_CUE_BG = "study-card-illustrated.webp";
+    const STUDY_DESK_KEY = "lmn.study-desk.v1";
 
     const FUNCTION_URL = "https://us-central1-eco-groove-475802-i4.cloudfunctions.net/lmn-translate";
 
@@ -748,7 +755,24 @@ ui('loading','');return api;
 
     document.getElementById("pickerStage").style.backgroundImage='url("'+WHEEL_IMG+'")';
 
-    document.getElementById("slidesStage").style.backgroundImage='url("'+CUE_CARD_BG+'")';
+    const studyDeskStage=document.getElementById("slidesStage");
+    const studyDeskToggle=document.getElementById("studyDeskToggle");
+    let studyDeskStyle="illustrated";
+    function useStudyDesk(style){
+      studyDeskStyle=style;
+      const classic=style==="classic";
+      // Underlay the unchanged desk so cards are still readable if the new asset fails to load.
+      studyDeskStage.style.backgroundImage=classic?'url("'+CUE_CARD_BG+'")':'url("'+ILLUSTRATED_CUE_BG+'"), url("'+CUE_CARD_BG+'")';
+      studyDeskStage.dataset.deskStyle=style;
+      studyDeskToggle.textContent=classic?"Illustrated desk":"Classic desk";
+      studyDeskToggle.setAttribute("aria-label",classic?"Switch to the illustrated Study Cards desk":"Switch to the classic Study Cards desk");
+    }
+    try{if(localStorage.getItem(STUDY_DESK_KEY)==="classic")studyDeskStyle="classic";}catch{}
+    useStudyDesk(studyDeskStyle);
+    studyDeskToggle.addEventListener("click",()=>{
+      useStudyDesk(studyDeskStyle==="classic"?"illustrated":"classic");
+      try{localStorage.setItem(STUDY_DESK_KEY,studyDeskStyle);}catch{}
+    });
 
 
 
