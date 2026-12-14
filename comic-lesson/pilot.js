@@ -17,10 +17,13 @@ function mount(stage,c){
   const el=make('button',cls,label);el.type='button';el.addEventListener('click',handler);return el;
  };
  const nav=make('nav','lmc-nav');nav.setAttribute('aria-label','Lesson navigation');
- const learn=button('Learn',c.parts);learn.setAttribute('aria-current','page');
- const playNav=button('Play',()=>c.activity('play'));
- playNav.disabled=c.watchFirst;
- nav.append(button('⌂ Home',c.home),learn,playNav,button('Progress',()=>progress.focus()));
+ const home=button('Home',c.home,'lmc-button lmc-home-link');
+ const lessons=button('',c.parts,'lmc-button lmc-lessons-link');
+ const lessonsIcon=make('span','lmc-lessons-icon');
+ lessonsIcon.setAttribute('aria-hidden','true');
+ lessonsIcon.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 52 52" aria-hidden="true" focusable="false"><g fill="none" stroke="#1D3E59" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="29" height="30" rx="3" transform="rotate(-11 23 23)" fill="#DFEFF5"></rect><rect x="15" y="15" width="33" height="28" rx="3" fill="#FCFBF5"></rect><path d="m18 36 8-8 6 6 5-4 8 6"></path><circle cx="37" cy="23" r="2.25" fill="#EDB177" stroke="none"></circle></g></svg>';
+ lessons.append(lessonsIcon,make('span','lmc-lessons-label','Lessons'));
+ nav.append(make('span','lmc-nav-clear'),home,lessons);
  const languageLabel=make('div','lmc-language');
  const language=make('select');language.innerHTML=c.languageOptions;
  if([...language.options].some(o=>o.value===c.language))language.value=c.language;
@@ -80,7 +83,7 @@ function mount(stage,c){
  const mobileLanguage=button('',chooseLanguage);
  const mobileGlobe=button('🌐',()=>hearTranslation(instruction));
  const mobileSpeaker=button('🔊',()=>{cancelTranslation();c.speak(instruction);});mobileSpeaker.setAttribute('aria-label','Hear the English lesson direction');
- mobile.append(button('← Parts',c.parts),mobileLanguage,mobileGlobe,mobileSpeaker);
+ mobile.append(button('Home',c.home),button('← Lessons',c.parts),mobileLanguage,mobileGlobe,mobileSpeaker);
  const labelGlobe=()=>{
    const label='Translate and hear the lesson direction';
    globe.setAttribute('aria-label',label);mobileGlobe.setAttribute('aria-label',label);bubble.setAttribute('aria-label','Translate and hear Hello!');
