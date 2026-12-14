@@ -36,11 +36,7 @@
     const board=node('section','u2p-board');board.setAttribute('aria-labelledby','u2p-title');
     const top=node('header','u2p-top');
     const brand=node('img','u2p-brand');brand.src=prefix+'brand-clear.webp';brand.alt='LMN Tree · Grow in English';brand.width=360;brand.height=70;
-    const nav=node('nav','u2p-nav');nav.setAttribute('aria-label',levelLabel);
     const progress=node('footer','u2p-progress');progress.tabIndex=-1;
-    const home=btn('⌂ Home','u2p-tab',()=>{stopGuide();config.home();});
-    const learn=btn('▤ Learn','u2p-tab u2p-active',()=>heading.focus());learn.setAttribute('aria-current','page');
-    nav.append(home,learn,btn('▥ Progress','u2p-tab',()=>{progress.focus();progress.scrollIntoView({block:'nearest'});}));
     const language=node('label','u2p-language');language.append(node('span','','🌐 Language'));
     const select=node('select');select.setAttribute('aria-label','Translation language');
     select.innerHTML=config.languageOptions;
@@ -48,7 +44,7 @@
     if([...select.options].some(o=>o.value===config.language))select.value=config.language;
     select.addEventListener('change',()=>config.setLanguage(select.value));
     language.append(select);
-    top.append(brand,nav,language);
+    top.append(brand,language);
     const titleRow=node('div','u2p-title-row');
     const heading=node('h1','',showChapter?levelLabel+' · '+chapterTitle:levelLabel);heading.id='u2p-title';heading.tabIndex=-1;
     titleRow.append(heading,node('p','', config.preview?'Explore preview · Part 1 only':featured.state==='available'?'Continue your story.':featured.state==='done'?'Review your lessons.':'Choose a lesson when it unlocks.'));
