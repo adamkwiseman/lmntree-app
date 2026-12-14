@@ -161,3 +161,28 @@ body:has(#sentence .sb-corkboard.sp-player){margin:0}
   .sb-inline-footer .sb-footer-meta{justify-content:space-between}
   #sentence .sb-modern.sb-corkboard .sb-inline-footer .sp-footer{max-width:132px;padding-inline:3px}
 }
+
+/* Sentence placement works by tap or drag, at every slot. */
+#sentence .sb-modern.sb-corkboard[data-phase="build"] .sp-word{
+  display:block;font-size:clamp(1.42rem,3.6vw,2.55rem);min-height:clamp(50px,6vw,68px);
+  font-weight:800;letter-spacing:-.025em;white-space:normal;overflow-wrap:anywhere
+}
+.sb-modern.sp-player .sp-word-first{color:#b21d2b;font-weight:950}
+.sb-modern.sp-player .sp-word[aria-pressed="true"]{
+  background:#e7f3ff;outline:3px solid #17699e;outline-offset:1px;position:relative;z-index:1
+}
+#sentence .sb-modern.sb-corkboard .sp-build-words{gap:clamp(8px,1vw,15px)}
+#sentence .sb-modern.sb-corkboard .sb-cork-slot{
+  width:clamp(62px,7.2vw,110px);height:clamp(50px,6vw,68px);padding:0;flex:none;
+  border:2px solid #a5b4bc;border-radius:5px;background:#f7fafb;pointer-events:auto;cursor:pointer
+}
+#sentence .sb-modern.sb-corkboard .sb-cork-slot.sp-slot-target{background:#e5f4ff;border-color:#3190b9}
+#sentence .sb-modern.sb-corkboard .sb-cork-slot:hover{background:#dbf0ff}
+#sentence .sb-modern.sb-corkboard .sb-cork-slot:focus-visible{outline:3px solid #12588e;outline-offset:2px}
+.sb-modern.sp-player .sp-slot-guide{font-size:clamp(.73rem,1.2vw,.95rem);font-weight:650;color:#244866}
+.sb-modern.sp-player [data-sp="return-word"][hidden]{display:none}
+@media(max-width:480px){
+  #sentence .sb-modern.sb-corkboard[data-phase="build"] .sp-word{font-size:clamp(1.3rem,5.25vw,1.75rem)}
+}
+
+#sentence .sb-modern.sb-corkboard[data-phase="build"] .sp-build-words .sp-placed{min-width:clamp(62px,7.2vw,110px);justify-content:center}
