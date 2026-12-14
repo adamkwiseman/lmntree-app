@@ -177,10 +177,6 @@
     const lang=(()=>{try{return localStorage.getItem('lmnLang')||'so';}catch{return 'so';}})();
     panel.innerHTML=
       '<div class="lmn-splash-guest">'+
-      button('home','Home',29,4,11,10)+
-      button('learn','Learn is not yet available',44,4,12,10,true)+
-      button('play','Play menu is not yet available',59,4,11,10,true)+
-      button('progress','Progress menu is not yet available',73,4,12,10,true)+
       '<select class="lmn-splash-language" aria-label="Choose your language">'+languages.map(([code,name])=>'<option value="'+code+'"'+(code===lang?' selected':'')+'>'+name+'</option>').join('')+'</select>'+
       button('speaker','Hear the welcome message',91.4,27,4,7)+
       button('explore','Explore without saving progress',66.2,39.5,9,13)+
@@ -200,7 +196,6 @@
     panel.addEventListener('click',async event=>{
       const b=event.target.closest('[data-splash]');if(!b||b.disabled)return;
       const action=b.dataset.splash;
-      if(action==='home')return;
       if(action==='continue')return login();
       if(action==='return')return panel.querySelector('#lmnSplashCode').focus();
       if(action==='new'){status('Your teacher can give you a new student code.');return;}

@@ -55,3 +55,12 @@
 @media (prefers-reduced-motion:reduce){
  #pickerStage.lmn-splash-v2 :is([data-splash="explore"],[data-splash="new"],[data-splash="return"]){transition:none}
 }
+
+/* Retire the painted menu without replacing the approved splash illustration. */
+#pickerStage.lmn-splash-v2 .lmn-splash-layer::before{
+  content:"";position:absolute;pointer-events:none;left:25.98%;right:20.9%;top:3.25%;height:9.12%;
+  background:
+    radial-gradient(ellipse at 32% 49%,#e3eff4 0%,transparent 64%),
+    linear-gradient(100deg,#b6d6f7 0%,#bfdcf5 38%,#c9dee8 64%,#d7e0d9 86%,#d1dde1 100%);
+  mask-image:linear-gradient(to right,transparent,#000 .65%,#000 99.35%,transparent)
+}
