@@ -70,3 +70,67 @@ body:has(.sb-corkboard){background:#edeae1;color:#14283d}
 .sb-corkboard .sb-cork-translation .sp-translate-bar [hidden]{display:none!important}
 .sb-corkboard .sb-cork-current-language{color:#3b5260;font-weight:780;margin-inline-end:auto}
 .sb-corkboard .sb-cork-change-language{font-size:.75rem;min-height:38px;white-space:normal}
+
+/* Fit the exercise itself. Never hide overflowing content or shrink its touch targets. */
+body:has(#sentence .sb-corkboard.sp-player){margin:0}
+#sentence .sb-modern.sb-corkboard.sp-player{padding:0}
+#sentence .sb-modern.sb-corkboard.sp-player .sp-stage{
+  min-height:0;display:grid;
+  grid-template:"heading heading" auto "directions directions" auto "content content" auto "live live" auto "voice voice" auto "steps controls" auto / minmax(0,1fr) minmax(0,1.3fr)
+}
+#sentence .sb-modern.sb-corkboard .sp-header{grid-area:heading;padding:5px clamp(6px,1.5vw,14px);grid-template-columns:clamp(44px,5vw,52px) minmax(0,1fr) clamp(44px,5vw,52px)}
+#sentence .sb-corkboard .sp-header .sb-cork-directions-speaker,#sentence .sb-corkboard .sp-header .sb-cork-instruction-icon{height:clamp(44px,5vw,52px)}
+#sentence .sb-corkboard .sb-cork-direction-block{grid-area:directions}
+#sentence .sb-corkboard .sb-cork-direction{padding:4px 7px}
+#sentence .sb-modern.sb-corkboard .sp-page{grid-area:content;padding:clamp(6px,1.05vw,12px);border-width:clamp(5px,.75vw,8px)}
+#sentence .sb-modern.sb-corkboard[data-phase="build"] .sb-layout{gap:clamp(5px,1vw,10px)}
+#sentence .sb-modern.sb-corkboard .sb-prompt-pane{padding-top:4px;gap:3px}
+#sentence .sb-modern.sb-corkboard .sb-prompt-tools{gap:5px}
+#sentence .sb-modern.sb-corkboard .sb-prompt-tools button{height:44px;min-height:44px;min-width:44px}
+#sentence .sb-modern.sb-corkboard .sp-picture{--sb-height:clamp(105px,29svh,245px)}
+#sentence .sb-modern.sb-corkboard .sb-action-pane{padding:clamp(6px,.85vw,12px)}
+#sentence .sb-corkboard .sb-cork-bank-zone{--sb-globe-hit:clamp(46px,5.5vw,62px);margin-bottom:5px;column-gap:4px}
+#sentence .sb-modern.sb-corkboard .sp-bank{min-height:52px;gap:4px}
+#sentence .sb-modern.sb-corkboard .sp-word{min-height:44px;line-height:1.1;padding-inline:clamp(8px,1.1vw,14px)}
+#sentence .sb-modern.sb-corkboard .sp-sentence-heading{margin:0 0 3px}
+#sentence .sb-modern.sb-corkboard .sp-build{min-height:54px;padding:4px 5px}
+#sentence .sb-modern.sb-corkboard .sp-check{margin-top:4px}
+#sentence .sb-modern.sb-corkboard .sp-live{grid-area:live}
+#sentence .sb-modern.sb-corkboard .sp-live:empty{margin:0}
+#sentence .sb-modern.sb-corkboard [data-voice-notice]{grid-area:voice}
+#sentence .sb-modern.sb-corkboard .sp-footer{grid-area:controls;justify-content:flex-end;margin:0;padding:2px 6px}
+#sentence .sb-modern.sb-corkboard .sp-steps{grid-area:steps;justify-content:center;min-width:0;gap:1px;padding:2px 6px}
+#sentence .sb-modern.sb-corkboard .sp-step{padding:2px 3px}
+#sentence .sb-modern.sb-corkboard .sp-footer .sp-primary{margin-inline-start:0}
+.sb-shortcut-dock{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 12px;width:min(100%,1080px);margin:0 auto;padding:3px 6px}
+.sb-shortcut-dock .lmn-nav[data-surface="sentence"]{margin:0;padding:0}
+.sb-shortcut-dock .lmn-nav a{width:clamp(44px,5vw,58px);height:clamp(44px,5vw,58px)}
+.sb-shortcut-dock .sb-nav{background:transparent;padding:0;gap:0}
+.sb-shortcut-dock .sb-nav #currentTitle{display:none}
+.sb-shortcut-dock .sb-nav #allLessons:not([hidden]){min-height:44px;display:inline-flex;align-items:center;padding:0;font-size:clamp(.75rem,1vw,.92rem)}
+@media(min-width:780px) and (max-height:810px){
+  #sentence .sb-modern.sb-corkboard.sp-player[data-phase="build"] .sb-layout{
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;justify-items:stretch;gap:clamp(8px,1.5vw,19px)
+  }
+  #sentence .sb-corkboard[data-phase="build"] .sb-cork-bank-zone{
+    grid-template-columns:minmax(0,1fr) var(--sb-globe-hit);
+    grid-template-areas:"label label" "cards globe" "meaning meaning"
+  }
+  #sentence .sb-modern.sb-corkboard[data-phase="build"] .sp-picture{--sb-height:clamp(135px,40svh,288px)}
+}
+@media(max-width:620px){
+  #sentence .sb-modern.sb-corkboard .sp-picture{--sb-height:clamp(88px,calc(100svh - 418px),174px)}
+  #sentence .sb-modern.sb-corkboard .sp-word{font-size:clamp(1.08rem,4.25vw,1.45rem)}
+  #sentence .sb-modern.sb-corkboard .sp-footer{gap:3px}
+  .sb-shortcut-dock .lmn-nav{gap:4px}
+}
+@media(max-width:620px){
+  #sentence .sb-modern.sb-corkboard[data-phase="build"] .sb-prompt-pane{
+    grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px
+  }
+  #sentence .sb-modern.sb-corkboard[data-phase="build"] .sb-prompt-tools{flex-direction:column}
+}
+@media(max-width:360px){
+  .sb-shortcut-dock{column-gap:5px}
+  .sb-shortcut-dock .sb-nav #allLessons:not([hidden]){font-size:.7rem}
+}
