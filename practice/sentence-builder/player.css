@@ -276,3 +276,10 @@ body{background:#f8cb86;color:#111543;font:16px/1.4 system-ui,sans-serif}
 .sp-player .sp-tap-mode[aria-pressed=true]{background:var(--sp-accent-fill);color:var(--sp-accent-ink)}
 .sp-player .sp-word:focus-visible{outline-offset:-4px}
 @media(max-width:480px){.sb-nav{font-size:.875rem}}
+
+.sp-player .sp-score-win{background:linear-gradient(125deg,#fff8c4,#e3fbed 80%);border-color:#3b8962;text-align:center;outline:3px solid #ffcc57aa;outline-offset:2px}
+.sp-player .sp-score-win strong{font-size:clamp(1.32rem,4vw,2.2rem);line-height:1.1}
+.sp-player .sp-score-stars{font-size:1.35em;color:#9a5708;line-height:1;animation:spScoreStars .55s ease-out both}
+.sp-player .sp-score-auto{display:flex;justify-content:center;align-items:center;gap:.5em;flex-wrap:wrap}
+@keyframes spScoreStars{from{opacity:.25;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.sp-player .sp-score-stars{animation:none}}
