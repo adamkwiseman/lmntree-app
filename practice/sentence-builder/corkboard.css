@@ -134,3 +134,30 @@ body:has(#sentence .sb-corkboard.sp-player){margin:0}
   .sb-shortcut-dock{column-gap:5px}
   .sb-shortcut-dock .sb-nav #allLessons:not([hidden]){font-size:.7rem}
 }
+
+/* The links and Start over share one footer row; progress moves below on narrow screens. */
+#sentence .sb-modern.sb-corkboard.sp-player .sp-stage.sb-inline-footer{
+  grid-template:"heading heading heading" auto "directions directions directions" auto
+    "content content content" auto "live live live" auto "voice voice voice" auto
+    "meta shortcuts controls" auto / minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center
+}
+.sb-inline-footer .sb-footer-meta{
+  grid-area:meta;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;padding-inline:5px
+}
+#sentence .sb-inline-footer .sb-footer-meta .sp-steps{padding-inline:0}
+.sb-inline-footer .sb-shortcut-dock{grid-area:shortcuts;width:auto;margin:0;padding:3px 2px}
+.sb-inline-footer .sb-footer-meta .sb-nav{gap:0;background:transparent;padding:0}
+.sb-inline-footer .sb-footer-meta #currentTitle{display:none}
+.sb-inline-footer .sb-footer-meta #allLessons:not([hidden]){
+  display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:clamp(.7rem,.95vw,.88rem)
+}
+@media(max-width:650px){
+  #sentence .sb-modern.sb-corkboard.sp-player .sp-stage.sb-inline-footer{
+    grid-template:"heading heading" auto "directions directions" auto "content content" auto
+      "live live" auto "voice voice" auto "shortcuts controls" auto "meta meta" auto / minmax(0,1fr) auto
+  }
+  .sb-inline-footer .sb-shortcut-dock{justify-content:flex-start;padding-inline:5px 0}
+  .sb-inline-footer .sb-footer-meta{justify-content:space-between}
+  #sentence .sb-modern.sb-corkboard .sb-inline-footer .sp-footer{max-width:132px;padding-inline:3px}
+}
