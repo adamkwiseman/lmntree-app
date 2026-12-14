@@ -184,3 +184,5 @@ body:has(#sentence .sb-corkboard.sp-player){margin:0}
 @media(max-width:480px){
   #sentence .sb-modern.sb-corkboard[data-phase="build"] .sp-word{font-size:clamp(1.3rem,5.25vw,1.75rem)}
 }
+
+#sentence .sb-modern.sb-corkboard[data-phase="build"] .sp-build-words .sp-placed{min-width:clamp(62px,7.2vw,110px);justify-content:center}
