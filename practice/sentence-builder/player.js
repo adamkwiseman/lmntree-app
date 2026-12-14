@@ -945,7 +945,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       headerSpeaker.replaceChildren();headerGlobe.replaceChildren();headerTranslation.replaceChildren();
       directionBlock.hidden=phase!=="build"||!item;
       if(phase==="build"&&item){
-        const approved=source(project?.instructions?.corkBuildAudio,"audio");
+        const approved=source(project?.instructions?.corkBuildAudio,"audio")||"/practice/sentence-builder/assets/voices/en/noura/build-words.mp3";
         const directions=button("",()=>{
           if(approved)play(approved);
           else status("Read the directions below, or tap the banner globe for a translation.");
