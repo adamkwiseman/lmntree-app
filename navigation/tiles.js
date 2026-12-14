@@ -55,7 +55,16 @@
     const exercise=document.querySelector('main#sentence,main#word-object');
     const cover=document.querySelector('.desk .frame');
     const head=document.querySelector('body > header, main:not([inert]) > header');
-    if(exercise){nav.dataset.surface='exercise';exercise.before(nav);}
+    const sentenceExercise=exercise?.id==='sentence'&&(
+      (params.has('unit')&&params.has('lesson'))||/\/build-a-sentence\.html$/.test(location.pathname));
+    if(sentenceExercise){
+      // Keep the shortcut controls outside the player, which redraws on every turn.
+      const dock=document.createElement('div');dock.className='sb-shortcut-dock';
+      nav.dataset.surface='sentence';dock.append(nav);exercise.after(dock);
+      const library=document.querySelector('body > .sb-nav');
+      if(library)dock.append(library);
+    }
+    else if(exercise){nav.dataset.surface='exercise';exercise.before(nav);}
     else if(cover)cover.prepend(nav);
     else if(head)head.append(nav);
     else {
