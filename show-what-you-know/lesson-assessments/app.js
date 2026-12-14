@@ -6,7 +6,8 @@ const params={unit:Number(qp.get('unit')),lesson:Number(qp.get('lesson'))};
 const qUnit=/^[12]$/.test(qp.get('unit')||'')&&/^\d{1,2}$/.test(qp.get('lesson')||'');
 const langConfig=window.NorthlineSiteTranslation;
 const spokenPilot=window.LmnSpokenPilot;
-const gameBase='../unit-2/lesson-1/orbit-cup/games/orbit.html?v=arrow-keys';
+const Games=window.LmnAssessmentGames;
+let playingGame=null,hoopsCarry=null,gameFinished=false;
 const sections=['Listen and choose','Look and choose','English in context'];
 const directions=['Listen to the English. Choose the picture that matches.','Look at each picture. Choose the English that matches.','Listen or read. Choose the best answer for each situation.'];
 const repeatedDirections=new Set([
@@ -142,15 +143,15 @@ function translation(text){
 function asset(kind,id){return id==null?null:bank.assets[String(id)]?.[kind];}
 function pickList(q){let out=q.choices.map((x,i)=>({...x,correct:i===q.answer,i}));for(let j=out.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[out[j],out[k]]=[out[k],out[j]];}return out;}
 function art(id,alt){const src=asset('image',id);return src?h('img',{src,alt,draggable:false}):null;}
-function resetAll(){stopAudio();pendingDirections=null;queue=[];section=1;attempts=new Map();points=new Map();seen=new Set();misses=[];running=false;first=false;finalBreak=false;mode='cover';cover();}
+function resetAll(){stopAudio();hoopsCarry=null;pendingDirections=null;queue=[];section=1;attempts=new Map();points=new Map();seen=new Set();misses=[];running=false;first=false;finalBreak=false;mode='cover';cover();}
 function meter(){const fill=h('b');fill.style.width=100*seen.size/bank.items.length+'%';return h('div',{class:'progress','aria-hidden':'true'},fill);}
 function cover(){
  mode='cover';
  const playEntry=qp.get('entry')==='play';
  set(h('section',{class:'cover'},...(playEntry?[
-  heading('h2','Play Orbit Cup'),
-  h('p',{},'Finish Section 1 of Show What You Know with at least 80% to unlock the game.')
- ]:[]),h('div',{class:'eyebrow'},'TEST EDITION · UNIT '+bank.unit+' / LESSON '+bank.lesson),heading('h1',bank.title),h('p',{},bank.items.length+' questions. Three short sections.'),h('p',{},'Score 80% in Section 1 to unlock a soccer break. Soccer doesn’t change your English score.'),h('p',{class:'sub'},'Questions play automatically. Tap Listen to hear a question again. No microphone or account is needed.'),h('div',{class:'actions'},button('Start assessment',()=>{running=true;startSection(1);},'primary'),translation('Answer the English questions. When you pass the first section, you can play a short soccer match.'))));
+  heading('h2','Choose a game break'),
+  h('p',{},'Finish Section 1 of Show What You Know with at least 80% to unlock the game choices.')
+ ]:[]),h('div',{class:'eyebrow'},'TEST EDITION · UNIT '+bank.unit+' / LESSON '+bank.lesson),heading('h1',bank.title),h('p',{},bank.items.length+' questions. Three short sections.'),h('p',{},'Score 80% in Section 1 to unlock a game break. Games don’t change your English score.'),h('p',{class:'sub'},'Questions play automatically. Tap Listen to hear a question again. No microphone or account is needed.'),h('div',{class:'actions'},button('Start assessment',()=>{running=true;startSection(1);},'primary'),translation('Answer the English questions. When you pass the first section, you can choose a short game.'))));
 }
 function startSection(s){section=s;pendingDirections=directions[s-1];queue=bank.items.filter(x=>x.section===s).slice();first=true;next();}
 function next(){
@@ -158,7 +159,7 @@ function next(){
  const sectionItems=bank.items.filter(q=>q.section===section),got=sectionItems.filter(q=>points.has(q.id)).length;
  if(mode==='review-question'||mode==='review'){showResults();return;}
  if(section===1&&got*100<sectionItems.length*80){mode='gate';const remain=sectionItems.filter(q=>!points.has(q.id));
-  set(h('section',{class:'card'},h('div',{class:'eyebrow'},'SECTION 1 · TRY AGAIN'),heading('h2','One more try'),h('p',{},got+' / '+sectionItems.length+' correct. Reach 80% to unlock soccer.'),button('Retry missed questions',()=>{pendingDirections='Try the missed questions. '+directions[0];queue=remain.slice();first=false;next();},'primary')));return;}
+  set(h('section',{class:'card'},h('div',{class:'eyebrow'},'SECTION 1 · TRY AGAIN'),heading('h2','One more try'),h('p',{},got+' / '+sectionItems.length+' correct. Reach 80% to unlock the games.'),button('Retry missed questions',()=>{pendingDirections='Try the missed questions. '+directions[0];queue=remain.slice();first=false;next();},'primary')));return;}
  if(section<3){const after=section+1;breakScreen(section,()=>startSection(after));return;}
  if(!finalBreak){finalBreak=true;breakScreen(3,finish);return;}
  finish();
@@ -207,21 +208,36 @@ function resolve(option,wrap,q,controls,target){
  say(option.correct?'../assessment-correct.wav':'../assessment-try-again.wav',ready);
 }
 function breakScreen(s,after){
- mode='break';continuation=after;const title=s===1?'Great work!':s===2?'Game time! Let’s play!':'Final Orbit';const cue=s===3?'Play one last match or continue to your results.':'Play a short Orbit Cup match or continue to the next section.';
- set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),h('div',{class:'actions'},button('⚽ Play Orbit Cup',()=>openGame(s),'primary'),button('Continue assessment →',after),translation(title+' '+cue))));
+ mode='break';continuation=after;
+ const title=s===1?'Great work!':s===2?'Time for a game!':'One last game?';
+ const cue=s===3?'Choose a game or continue to your results.':'Choose a game or continue to the next section.';
+ set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),Games.select(id=>openGame(s,id)),h('div',{class:'actions'},button('Continue assessment →',after,'primary'),translation(title+' '+cue))));
 }
-function openGame(s){
- mode='game';activeMatch=s;const src=new URL(gameBase,location.href);src.searchParams.set('match',s);if(select.value)src.searchParams.set('lmnLang',select.value);
- const page=h('section',{class:'game'},h('div',{class:'hud'},heading('h2','Orbit Cup'),button('Return to assessment →',resume,'primary')));set(page);
- frame=h('iframe',{src:src.href,title:'Orbit Cup soccer break',allow:'autoplay',referrerpolicy:'same-origin'});page.append(frame);
+function openGame(s,id){
+ const info=Games.by(id);if(!info||mode!=='break')return;
+ mode='game';activeMatch=s;playingGame=id;gameFinished=false;
+ const src=Games.url(id,s,select.value);
+ const back=button('Return to assessment →',resume,'primary');
+ const page=h('section',{class:'game lmn-assessment-break'},h('div',{class:'hud lmn-game-return'},heading('h2',info.title),back));set(page);
+ frame=h('iframe',{title:info.title+' game break',allow:'autoplay',referrerpolicy:'same-origin'});
+ if(id==='hoops')Games.carryHoops(frame,s,hoopsCarry);
+ frame.src=src.href;page.append(frame);
 }
-function resume(){if(mode!=='game')return;frame?.remove();frame=null;const go=continuation;continuation=null;go?.();}
-window.addEventListener('message',e=>{if(mode==='game'&&e.origin===location.origin&&e.source===frame?.contentWindow&&e.data?.type==='lmn-orbit-finish'&&e.data.match===activeMatch){if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'play'},location.origin);resume();}});
+function resume(){if(mode!=='game')return;frame?.remove();frame=null;playingGame=null;const go=continuation;continuation=null;go?.();}
+window.addEventListener('message',e=>{
+ if(mode!=='game'||gameFinished)return;
+ const result=Games.ended(e,frame,playingGame,activeMatch);if(!result)return;
+ gameFinished=true;
+ if(playingGame==='hoops')hoopsCarry=result.carry;
+ if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'play'},location.origin);
+ // Rio shows its course results in the game; the return button is always available.
+ if(playingGame!=='rio-run')resume();
+});
 function showResults(){
  mode='results';running=false;
  if(bank?.items?.length&&seen.size===bank.items.length){if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'assessment'},location.origin);}
  const all=bank.items.length,weighted=Math.round(100*[...points.values()].reduce((a,b)=>a+b,0)/all),one=[...points.values()].filter(x=>x===1).length;
- set(h('section',{class:'result'},h('div',{class:'eyebrow'},'SHOW WHAT YOU KNOW · RESULTS'),heading('h2','Assessment finished'),h('p',{class:'score'},weighted+'%'),h('p',{},one+' / '+all+' correct on the first try.'),h('p',{class:'sub'},'Your English score includes partial credit for correct answers on retries. Soccer results don’t count. This test version does not save student scores.'),h('div',{class:'actions'},button('Try again',resetAll,'primary'),h('a',{href:'./'},'Choose another lesson'))));
+ set(h('section',{class:'result'},h('div',{class:'eyebrow'},'SHOW WHAT YOU KNOW · RESULTS'),heading('h2','Assessment finished'),h('p',{class:'score'},weighted+'%'),h('p',{},one+' / '+all+' correct on the first try.'),h('p',{class:'sub'},'Your English score includes partial credit for correct answers on retries. Game results don’t count. This test version does not save student scores.'),h('div',{class:'actions'},button('Try again',resetAll,'primary'),h('a',{href:'./'},'Choose another lesson'))));
 }
 async function start(){
  const r=await fetch('catalog.json',{cache:'no-cache'});if(!r.ok)throw Error();
