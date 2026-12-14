@@ -48,13 +48,13 @@
 
   * { box-sizing:border-box; } html,body { height:100%; }
 
-  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:#1a2230; background:#000; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:#1a2230; background:#f3ebd9; }
 
   .screen { min-height:100vh; }
 
   .screen.center { display:flex; align-items:center; justify-content:center; padding:16px; background:#eef2f7; }
 
-  .screen.artfull { display:flex; align-items:center; justify-content:center; background:#000; }
+  .screen.artfull { display:flex; align-items:center; justify-content:center; background:#f3ebd9; }
 
   #unitScreen { flex-direction:column; }
   #unitScreen:has(#unitPrivateTools:not(.hidden)) .stage {
@@ -269,7 +269,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 .lesson-panel-practice h2{--title-fill:#7daac8}.lesson-panel-show h2{--title-fill:#cc9569}
 .lesson-panel-show .lesson-panel-copy{align-content:center;transform:translateY(.35cqw)}.lesson-panel-show h2{width:26.6cqw}</style>
 
-<link rel="stylesheet" href="./navigation/tiles.css?v=flat-shortcuts1">
+<link rel="stylesheet" href="./navigation/tiles.css?v=page-art1">
 <script src="./navigation/tiles.js?v=flat-shortcuts1"></script>
 <script src="/private-demo/demo-signin.js?v=1"></script>
 <link rel="stylesheet" href="splash-v2.css?v=wheel-align-1">
@@ -611,7 +611,7 @@ ui('loading','');return api;
         if(view==='units'){mount=document.getElementById('pickerStage');dock='units';}
       }else if(id==='unitScreen'){
         view='lessons';
-        const cork=document.querySelector('#unitStage .u2p-title-row');
+        const cork=document.querySelector('#unitStage .u2p-board');
         if(cork){mount=cork;dock='cork';}
       }else if(id==='slidesScreen'){
         mount=document.getElementById('slidesStage');dock='slides';
@@ -624,7 +624,7 @@ ui('loading','');return api;
         LmnTiles.populate(sharedShortcuts,{view,context:shortcutContext(),go:goToTile});
       }
       if(mount!==sharedShortcuts.parentNode){
-        if(dock==='cork')mount.append(sharedShortcuts);
+        if(dock==='cork')mount.querySelector('.u2p-title-row').after(sharedShortcuts);
         else mount.prepend(sharedShortcuts);
       }
     }
@@ -640,6 +640,7 @@ ui('loading','');return api;
       document.getElementById(id).classList.remove("hidden");
       if(id==='pickerScreen'){document.getElementById(id).dataset.navView=pickerView;window.LmnSplashView?.(pickerView);}
       placeShortcuts(id,pickerView);
+      window.scrollTo(0,0);
     }
 
     function goToTile(dest){
@@ -708,6 +709,7 @@ ui('loading','');return api;
     });
     function launchActivity(url,label){
       activityNavScreen.classList.remove('lmn-frame-docked');
+      activityNavScreen.dataset.lmnSurface=url.pathname.startsWith('/practice/')?'desk':'cork';
       const frame=document.getElementById('activityFrame');
       activeActivity={lesson:currentLesson,learner:currentStudent,unit:Number(currentUnit?.unit_number??currentUnit?.id),part:Number(currentLesson?.lesson_number)};
       frame.title=label;
