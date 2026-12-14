@@ -16,16 +16,60 @@ const repeatedDirections=new Set([
  'Choose the word for the picture.',
  'Choose the words for the picture.'
 ]);
-const audio=new Audio(), synth=window.speechSynthesis;let audioTurn=0, speaking=null, pendingDirections=null;let finalBreak=false, activeMatch=null, currentAbort=null, frame=null, card=null, bank=null, queue=[], section=1, attempts=new Map(), points=new Map(), seen=new Set(), misses=[], running=false, mode='wait', first=false, continuation=null, feedback=false;
+const audio=new Audio();let audioTurn=0, pendingDirections=null;let finalBreak=false, activeMatch=null, currentAbort=null, frame=null, card=null, bank=null, queue=[], section=1, attempts=new Map(), points=new Map(), seen=new Set(), misses=[], running=false, mode='wait', first=false, continuation=null, feedback=false;
 function h(tag,attrs={},...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='onClick')n.addEventListener('click',v);else if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(v!==null&&v!==undefined)n.setAttribute(k,String(v));}for(const child of kids.flat())if(child!=null)n.append(child instanceof Node?child:document.createTextNode(String(child)));return n;}
 function button(label,fn, cls='',extra={}){return h('button',{type:'button',class:cls,onClick:fn,...extra},label);}
 function say(url,unavailable){if(!url)return;stopAudio();const turn=audioTurn;audio.src=url;audio.play().catch(e=>{if(turn===audioTurn&&e?.name!=='AbortError')unavailable?.();});}
 function readQuestion(q,link){
  const retry=()=>{link.title='Audio did not play. Try pressing Listen again.';};
- const url=asset('audio',q.audio);
+ const url=asset('audio',q.audio)||recordedPrompt(q.prompt);
  if(url){say(url,retry);return;}
- speakText(q.prompt,ok=>{if(!ok)retry();});
+ retry();
 }
+const englishPrompts=new Map([
+ [ "Which words match the picture?","prompt-001.mp3"],
+ [ "The attendant is speaking to Yasmin. Which line fits?","prompt-002.mp3"],
+ [ "Ahmed is talking about his own seat. Which words does he use?","prompt-003.mp3"],
+ [ "What happens first?","prompt-004.mp3"],
+ [ "What happens before the plane goes up?","prompt-005.mp3"],
+ [ "Ahmed wants two cups of water. What does he ask?","prompt-006.mp3"],
+ [ "Look at the clock and the attendant’s hand. What does she tell Yasmin?","prompt-007.mp3"],
+ [ "Mom is at the counter. What does the officer ask her for?","prompt-008.mp3"],
+ [ "Look at the picture. Choose the line that matches.","prompt-009.mp3"],
+ [ "Choose the word for the picture.","prompt-010.mp3"],
+ [ "Choose the words for the picture.","prompt-011.mp3"],
+ [ "Where is Ahmed’s backpack?","prompt-012.mp3"],
+ [ "What is Ahmed taking out?","prompt-013.mp3"],
+ [ "Does Khaleed have a water bottle?","prompt-014.mp3"],
+ [ "Ahmed wants permission to take his water bottle. What can he ask?","prompt-015.mp3"],
+ [ "What does Amara like?","prompt-016.mp3"],
+ [ "What can Ahmed ask before he sits?","prompt-017.mp3"],
+ [ "What can Kyle ask to learn where Ahmed is from?","prompt-018.mp3"],
+ [ "What can Ahmed say to ask for help with English?","prompt-019.mp3"],
+ [ "Choose the word for the chart.","prompt-020.mp3"],
+ [ "Choose the word for the place.","prompt-021.mp3"],
+ [ "What are they learning?","prompt-022.mp3"],
+ [ "Which part of the school day is this?","prompt-023.mp3"],
+ [ "What is Kyle doing?","prompt-024.mp3"],
+ [ "What are Ahmed and Kyle doing?","prompt-025.mp3"],
+ [ "Which place does the picture show?","prompt-026.mp3"],
+ [ "Ms. Jackson asks, “Do you understand?” Ahmed does. What can he say?","prompt-027.mp3"],
+ [ "Ms. Jackson calls Ahmed’s name. What can he say?","prompt-028.mp3"],
+ [ "Where does Ms. Jackson want the paper to go?","prompt-029.mp3"],
+ [ "Are Ahmed and Kyle together?","prompt-030.mp3"],
+ [ "What does the repeat arrow mean?","prompt-031.mp3"],
+ [ "What two places will they show Ahmed?","prompt-032.mp3"],
+ [ "Why are they going to the office?","prompt-033.mp3"],
+ [ "What can Ahmed ask?","prompt-034.mp3"],
+ [ "Ahmed wants to hear it one more time. What can he say?","prompt-035.mp3"],
+ [ "Look at the picture. Choose the best answer.","prompt-036.mp3"],
+ [ "Amara gives Ms. Lopez the paper. What does Amara say?","prompt-037.mp3"],
+ [ "Ahmed looks worried. What can Kyle say?","prompt-038.mp3"],
+ [ "The bell rings. What do you do?","prompt-039.mp3"],
+ [ "Ahmed wants to join the game. What can he ask?","prompt-040.mp3"],
+ [ "Kyle and Amara invite Ahmed. What can they say?","prompt-041.mp3"],
+]);
+function recordedPrompt(text){const file=englishPrompts.get(text);return file? './assets/voices/en/miss-jackson/prompts/'+file : null;}
 const englishDirections=new Map([
  ['Listen to the English. Choose the picture that matches.','listen-and-choose'],
  ['Look at each picture. Choose the English that matches.','look-and-choose'],
@@ -49,17 +93,9 @@ function speakRecordedDirection(name,done,maxWait){
 }
 function speakText(text,done,maxWait){
  const clip=englishDirections.get(text);if(clip){speakRecordedDirection(clip,done,maxWait);return;}
- stopAudio();if(!synth||!window.SpeechSynthesisUtterance){done?.(false);return;}
- const line=new SpeechSynthesisUtterance(text);line.lang='en-CA';line.rate=.91;
- const voices=synth.getVoices();
- line.voice=voices.find(v=>v.localService&&v.lang.toLowerCase()==='en-ca')||voices.find(v=>v.localService&&v.lang.toLowerCase()==='en-us')||voices.find(v=>v.localService&&/^en(?:-|$)/i.test(v.lang))||null;
- speaking=line;
- const finish=(ok,cancel=false)=>{if(speaking!==line)return;clearTimeout(timer);speaking=null;if(cancel)synth.cancel();done?.(ok);};
- const timer=maxWait?setTimeout(()=>finish(false,true),maxWait):null;
- line.onend=()=>finish(true);line.onerror=()=>finish(false);
- try{synth.speak(line);}catch{finish(false);}
+ stopAudio();done?.(false);
 }
-function stopAudio(){stopBoardRecording();audioTurn++;audio.pause();audio.removeAttribute('src');audio.load();if(speaking){speaking=null;synth?.cancel();}if(currentAbort){currentAbort.abort();currentAbort=null;}}
+function stopAudio(){stopBoardRecording();audioTurn++;audio.pause();audio.removeAttribute('src');audio.load();if(currentAbort){currentAbort.abort();currentAbort=null;}}
 function set(page,focus=true){stopAudio();message.hidden=true;main.replaceChildren(page);if(focus)main.querySelector('h1,h2')?.focus({preventScroll:true});scrollTo(0,0);}
 function heading(n,txt){return h(n,{tabindex:-1},txt);}
 if(langConfig?.langs&&langConfig?.endpoint){
