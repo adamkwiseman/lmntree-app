@@ -26,7 +26,29 @@ function readQuestion(q,link){
  if(url){say(url,retry);return;}
  speakText(q.prompt,ok=>{if(!ok)retry();});
 }
+const englishDirections=new Map([
+ ['Listen to the English. Choose the picture that matches.','listen-and-choose'],
+ ['Look at each picture. Choose the English that matches.','look-and-choose'],
+ ['Listen or read. Choose the best answer for each situation.','english-in-context'],
+ ['Try the missed questions. Listen to the English. Choose the picture that matches.','retry-missed'],
+ ['Try the questions you missed.','review-missed']
+]);
+let boardRecordingTimer=null;
+function stopBoardRecording(){
+ if(boardRecordingTimer===null)return;
+ clearTimeout(boardRecordingTimer);boardRecordingTimer=null;audio.onended=audio.onerror=null;
+}
+function speakRecordedDirection(name,done,maxWait){
+ stopAudio();
+ const turn=audioTurn;
+ const end=ok=>{if(turn!==audioTurn||boardRecordingTimer===null)return;stopBoardRecording();if(!ok)audio.pause();done?.(ok);};
+ audio.onended=()=>end(true);audio.onerror=()=>end(false);
+ boardRecordingTimer=setTimeout(()=>end(false),Math.max(1000,maxWait||12000));
+ audio.src='./assets/voices/en/miss-jackson/'+name+'.mp3';
+ audio.play().catch(()=>end(false));
+}
 function speakText(text,done,maxWait){
+ const clip=englishDirections.get(text);if(clip){speakRecordedDirection(clip,done,maxWait);return;}
  stopAudio();if(!synth||!window.SpeechSynthesisUtterance){done?.(false);return;}
  const line=new SpeechSynthesisUtterance(text);line.lang='en-CA';line.rate=.91;
  const voices=synth.getVoices();
@@ -37,7 +59,7 @@ function speakText(text,done,maxWait){
  line.onend=()=>finish(true);line.onerror=()=>finish(false);
  try{synth.speak(line);}catch{finish(false);}
 }
-function stopAudio(){audioTurn++;audio.pause();audio.removeAttribute('src');audio.load();if(speaking){speaking=null;synth?.cancel();}if(currentAbort){currentAbort.abort();currentAbort=null;}}
+function stopAudio(){stopBoardRecording();audioTurn++;audio.pause();audio.removeAttribute('src');audio.load();if(speaking){speaking=null;synth?.cancel();}if(currentAbort){currentAbort.abort();currentAbort=null;}}
 function set(page,focus=true){stopAudio();message.hidden=true;main.replaceChildren(page);if(focus)main.querySelector('h1,h2')?.focus({preventScroll:true});scrollTo(0,0);}
 function heading(n,txt){return h(n,{tabindex:-1},txt);}
 if(langConfig?.langs&&langConfig?.endpoint){
