@@ -7,7 +7,7 @@
   const unit = (str) => number(str,10);
   const lesson = (str) => number(str,15);
   const destinations = [
-    ['home','LMN Tree home','badge-home.png'],
+    ['home','LMN Tree home','badge-home-tree.svg'],
     ['units','Unit picker','badge-units.png'],
     ['lessons','Lesson picker','badge-lessons.png'],
     ['lesson','Lesson main page','badge-lesson.png']
