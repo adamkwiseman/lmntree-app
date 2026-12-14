@@ -1,18 +1,37 @@
-/* Compact, consistent destinations. This strip takes space rather than covering play controls. */
-.lmn-nav{box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:4px max(8px,env(safe-area-inset-right)) 4px 8px;min-height:60px;background:#0b2036;color:#fff;border-bottom:1px solid #41627f;font:700 11px/1.12 system-ui,sans-serif}
+/* A flat, picture-only shortcut row, integrated with each learner surface. */
+.lmn-nav{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;gap:clamp(4px,.6vw,10px);min-width:0;max-width:100%;width:max-content;padding:3px}
 .lmn-nav[hidden]{display:none!important}
-.lmn-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:72px;min-width:0;flex:0 1 72px;min-height:50px;box-sizing:border-box;text-align:center;background:#173852;color:#fff;border:1px solid #58788d;border-radius:7px;text-decoration:none;overflow:hidden}
-.lmn-nav a img{display:block;width:42px;height:38px;object-fit:contain;border-radius:0}
-.lmn-nav a span{padding:1px 2px 2px;white-space:nowrap}
-.lmn-nav a:hover{background:#255373;border-color:#ffdf85}
-.lmn-nav a:focus-visible{outline:3px solid #ffdf85;outline-offset:1px}
-html[data-lmn-shell] body:has(#lessonNav:not([hidden])) .screen.artfull {min-height:calc(100dvh - 60px)}
-html[data-lmn-shell] body:has(#lessonNav:not([hidden])) .stage{width:min(100vw,calc((100dvh - 60px) * 1.7778))}
-#activityScreen{height:calc(100dvh - 60px);min-height:0}
-#activityFrame{display:block;width:100%;height:100%;border:0;background:#102b4b}
+.lmn-nav a{display:grid;place-items:center;flex:none;width:clamp(46px,5.5vw,80px);height:clamp(44px,4.65vw,67px);box-sizing:border-box;border:1px solid #f8fbffdf;border-radius:7px;background:#f5f7ebed;text-decoration:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.lmn-nav a img{display:block;width:86%;height:86%;min-height:0;min-width:0;object-fit:contain;border-radius:0}
+.lmn-nav a:hover{background:#fff9db;border-color:#5181a3}
+.lmn-nav a:focus-visible{outline:3px solid #165784;outline-offset:1px}
+#lessonNav[data-dock="slides"],#lessonNav[data-dock="units"]{position:absolute;z-index:8}
+#lessonNav[data-dock="slides"]{right:3.5%;top:2%}
+#lessonNav[data-dock="units"]{left:4.35%;bottom:2.3%}
+#lessonNav[data-dock="cork"]{margin:0 auto 0 0;align-self:center}
+#unitScreen .u2p-title-row:has(>#lessonNav:not([hidden])){flex-wrap:wrap}
+#unitScreen .u2p-title-row:has(>#lessonNav:not([hidden])) >p{margin-left:auto;order:2}
+#unitScreen .u2p-title-row:has(>#lessonNav:not([hidden]))>#lessonNav{order:1;margin:0}
+html[data-lmn-shell] #unitScreen:has(#unitStage.u2p-stage){background:#c49a68 url('/unit2-picker/cork-grain.webp') repeat center top;background-size:620px}
+html[data-lmn-shell] #slidesScreen{background:#d6a05c}
+html[data-lmn-shell] #pickerScreen[data-nav-view="units"]{background:#c6dbe3}
+html[data-lmn-shell] #unitScreen:not(:has(#unitStage.u2p-stage)),html[data-lmn-shell] #hubScreen:not(:has(.lmc-stage)){background:#e9e1d1}
+#lessonNav[data-dock="classic"]{align-self:center;margin:0 auto}
+#hubScreen:has(>#lessonNav:not([hidden])){flex-direction:column}
+#activityScreen:not(.hidden){height:100dvh;min-height:0;display:flex;flex-direction:column;background:#e9e1d1}
+#activityScreen > #lessonNav{margin:0 auto 0 clamp(8px,3%,32px)}
+#activityScreen.lmn-frame-docked > #lessonNav{display:none}
+#activityFrame{display:block;flex:1;min-height:0;width:100%;border:0;background:transparent}
+.lmn-nav-standalone{margin:0 auto 0 0;align-self:center}
+header:has(>.lmn-nav-standalone){flex-wrap:wrap}
+header>.lmn-nav-standalone{margin:0}
 .lmn-embedded .sb-nav > a:first-child,.lmn-standalone .sb-nav > a:first-child,
 .lmn-embedded header > a.brand,.lmn-standalone header > a.brand,
 .lmn-embedded .cover-top > a[aria-label="LMN Tree home"],.lmn-standalone .cover-top > a[aria-label="LMN Tree home"]{display:none}
-@media(max-width:390px){.lmn-nav{gap:5px}.lmn-nav a{width:66px;flex-basis:66px}.lmn-nav a img{width:38px;height:36px}}
-/* The old Lessons text is part of the painted header, not a DOM label. */
-#hubStage::before{content:"";position:absolute;pointer-events:none;left:21.1%;top:0;width:17.4%;height:6.4%;background:linear-gradient(90deg,#0a2350,#0c2240 82%,#0c2240 94%,transparent)}
+@media(max-width:650px){
+  .lmn-nav a img{width:84%;height:84%}
+  #lessonNav[data-dock="units"]{bottom:1.75%;left:3%}
+  #lessonNav[data-dock="slides"]{top:0;right:1.4%}
+  #unitScreen .u2p-title-row:has(>#lessonNav:not([hidden]))>p{margin-left:0}
+}
+.lmn-nav[data-surface="exercise"],.lmn-nav[data-surface="game"]{margin-left:clamp(8px,2vw,26px)}
