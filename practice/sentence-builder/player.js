@@ -61,7 +61,7 @@ function mountSentencePlayer(root,project){
   live.setAttribute("role","status");live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
   wrap.append(stage);root.replaceChildren(wrap);
 
-  let phase="build",queue=[],item=null,bank=[],built=[],completed=new Set(),attempts=0,hint=-1;
+  let phase="build",queue=[],item=null,bank=[],built=[],cells=[],selected=null,completed=new Set(),attempts=0,hint=-1;
   let translationContext=null,translationSource=null;
   let audio=null,cueGeneration=0,slideTimer=null,tileDrag=null,resultText="",burstOverlay=null,showModelText=false,openedInstructions=false;
   let mic=null,recording=null;
@@ -792,7 +792,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   function openNext(){
     clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;recordNote="";matchResult=null;silence();
     if(!queue.length){phase="done";item=null;unwrapMic();status("");render();focus("section-title");return;}
-    item=by.get(queue.shift());phase="build";attempts=0;hint=-1;built=[];resultText="";showModelText=false;
+    item=by.get(queue.shift());phase="build";attempts=0;hint=-1;built=[];cells=Array(item.pieces.length).fill(null);selected=null;resultText="";showModelText=false;
     bank=shuffled(item.pieces.map(p=>p.key));
     if(bank.length>1&&bank.every((k,i)=>getPiece(k).text===item.pieces[i].text))bank.push(bank.shift());
     status("");render();focus("section-title");cueVisibleBank();
@@ -802,16 +802,52 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     heardSpeakingDirections=false;completed=new Set();queue=items.map(i=>i.key);item=null;phase="build";clearDrag();
     if(queue.length)openNext();else render();
   }
-  function put(id,at=built.length,relative=false){
-    if(phase!=="build"||!getPiece(id))return;
-    const old=built.indexOf(id);
-    if(old>=0){built.splice(old,1);if(relative&&old<at)at--;}
-    built.splice(Math.max(0,Math.min(built.length,at)),0,id);
-    silence();hint=-1;status("");render();return true;
+  const firstEmpty=()=>cells.indexOf(null);
+  function paintSelection(){
+    for(const word of wrap.querySelectorAll('[data-sp="word"]')){
+      word.setAttribute("aria-pressed",String(selected===Number(word.dataset.key)));
+    }
+    for(const slot of wrap.querySelectorAll(".sb-cork-slot"))slot.classList.toggle("sp-slot-target",selected!==null);
+    const back=seek("return-word");if(back)back.hidden=selected===null||!cells.includes(selected);
+  }
+  function selectWord(id){
+    selected=id;paintSelection();speaker(getPiece(id));
+  }
+  function commitPlacement(keepSound=false){
+    built=cells.filter(id=>id!==null);selected=null;
+    if(!keepSound)silence();hint=-1;status("");render();
+  }
+  function put(id,at=firstEmpty(),relative=false,keepSound=false){
+    if(phase!=="build"||!getPiece(id)||!Number.isInteger(at)||at<0)return false;
+    const old=cells.indexOf(id);
+    if(!relative){
+      if(at>=cells.length||old===at)return false;
+      const displaced=cells[at];
+      if(old>=0)cells[old]=displaced;
+      cells[at]=id;
+    }else{
+      const next=cells.slice();
+      let remove=old;
+      if(remove<0){
+        remove=next.findIndex((key,i)=>i>=at&&key===null);
+        if(remove<0)remove=next.lastIndexOf(null);
+      }
+      if(remove<0)return false;
+      next.splice(remove,1);if(remove<at)at--;
+      next.splice(Math.min(next.length,at),0,id);cells=next;
+    }
+    commitPlacement(keepSound);return true;
   }
   function discard(id){
-    if(!built.includes(id))return;
-    built=built.filter(x=>x!==id);silence();hint=-1;status("");render();
+    const at=cells.indexOf(id);if(at<0)return;
+    cells[at]=null;commitPlacement();
+  }
+  function fillWordLabel(node,text){
+    const letters=/(\p{L}\p{M}*)([\p{L}\p{M}\p{N}’']*)/gu;
+    let end=0;for(const m of text.matchAll(letters)){
+      node.append(text.slice(end,m.index),el("strong","sp-word-first",m[1]),m[2]);end=m.index+m[0].length;
+    }
+    node.append(text.slice(end));
   }
   function focusPiece(hook,id){
     wrap.querySelector('[data-sp="'+hook+'"][data-key="'+id+'"]')?.focus({preventScroll:true});
@@ -826,21 +862,27 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     const hit=doc.elementFromPoint?.(e.clientX,e.clientY)?.closest?.("[data-sp-drop]");
     return hit&&wrap.contains(hit)?hit:null;
   }
-  let tapMoves=false;
   function moveTile(node,id,inSentence){
     const p=getPiece(id);
     node.dataset.key=String(id);node.setAttribute("aria-label",p.text);
-    node.setAttribute("aria-description",tapMoves?(inSentence?"Tap to return this tile to the word bank. Drag or use arrow keys to reorder.":"Tap or drag to add this tile to your sentence."):inSentence?"Press Enter to hear. Shift Enter or Delete moves it to the word bank. Arrow keys reorder.":"Press Enter to hear. Shift Enter adds it to your sentence.");
+    node.setAttribute("aria-pressed",String(selected===id));
+    node.setAttribute("aria-description",inSentence?"Select and hear this word, or move the selected word here. Use arrow keys to reorder or Delete to return it to the bank.":"Select and hear this word, then choose a sentence slot. You can also drag it or press Shift and Enter to put it in the first empty slot.");
     let suppressClick=false;
-    node.addEventListener("click",e=>{if(suppressClick&&e.detail>0){suppressClick=false;return;}if(tapMoves){if(built.includes(id))discard(id);else put(id);focusPiece("word",id);}else speaker(p);});
+    node.addEventListener("click",e=>{
+      if(suppressClick&&e.detail>0){suppressClick=false;return;}
+      if(inSentence&&selected!==null&&selected!==id){
+        const key=selected;if(put(key,cells.indexOf(id),false,true))focusPiece("word",key);
+      }else selectWord(id);
+    });
     node.addEventListener("keydown",e=>{
-      const old=built.indexOf(id);
+      const old=cells.indexOf(id);
+      if(e.key==="Escape"){selected=null;paintSelection();return;}
       if(e.shiftKey&&(e.key==="Enter"||e.key===" ")){
         e.preventDefault();if(old<0)put(id);else discard(id);focusPiece("word",id);
       }else if(old>=0&&["ArrowLeft","ArrowRight","Delete","Backspace"].includes(e.key)){
         e.preventDefault();
         if(e.key==="Delete"||e.key==="Backspace")discard(id);
-        else {const at=old+(e.key==="ArrowLeft"?-1:1);if(at>=0&&at<built.length)put(id,at);}
+        else {const at=old+(e.key==="ArrowLeft"?-1:1);if(at>=0&&at<cells.length)put(id,at);}
         focusPiece("word",id);
       }
     });
@@ -873,11 +915,12 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const at=target.dataset.spDrop;
       if(at==="bank"){discard(id);return;}
       let pos=Number(at);
-      if(target.classList.contains("sp-placed")){
+      const occupied=target.classList.contains("sp-placed");
+      if(occupied){
         const r=target.getBoundingClientRect();
         if(e.clientX>r.left+r.width/2)pos++;
       }
-      put(id,pos,true);
+      if(put(id,pos,occupied))focusPiece("word",id);
     };
     node.addEventListener("dragstart",e=>e.preventDefault());
   }
@@ -1012,21 +1055,28 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         const row=el("div","sp-instruction-pair");row.append(howToButton(directions,"build-instructions","Hear build instructions"));instructionTranslate(project?.instructions?.buildTranscript,row);controls.append(row);
       }
       picture.append(controls);layout.append(picture,actions);page.append(layout);
-      const assembly=el("div","sp-build");assembly.setAttribute("aria-label","Your sentence");dropPlace(assembly,built.length);const assemblyWords=el("div","sp-build-words");assembly.append(assemblyWords);
-      if(!cork&&!built.length){const empty=el("span","sp-drop-empty");empty.setAttribute("aria-hidden","true");assemblyWords.append(empty);}
+      const assembly=el("div","sp-build");assembly.setAttribute("aria-label","Your sentence");dropPlace(assembly,firstEmpty());const assemblyWords=el("div","sp-build-words");assembly.append(assemblyWords);
       function wordTile(key,inSentence,at=-1){
         const p=getPiece(key),bad=inSentence&&at===hint;
         const chip=el("div",inSentence?"sp-placed"+(bad?" sp-misplaced":""):"sp-bank-tile");
         if(bad){chip.tabIndex=-1;chip.setAttribute("aria-label","Check this first: "+p.text);}
         if(inSentence)dropPlace(chip,at);
-        const word=button(p.text,null,"word","word");
+        const word=button("",null,"word","word");fillWordLabel(word,p.text);
 
         word.classList.remove("sp-button");moveTile(word,key,inSentence);chip.append(word);
         if(bad)chip.append(el("span","sp-first-hint","Check this first"));
         return chip;
       }
-      built.forEach((key,i)=>assemblyWords.append(wordTile(key,true,i)));
-      if(cork)for(let j=built.length;j<item.pieces.length;j++){const slot=el("span","sb-cork-slot");slot.setAttribute("aria-hidden","true");assemblyWords.append(slot);}
+      cells.forEach((key,i)=>{
+        if(key!==null){assemblyWords.append(wordTile(key,true,i));return;}
+        const slot=button("",()=>{
+          const choice=selected;if(choice!==null&&put(choice,i,false,true))focusPiece("word",choice);
+        },"place-slot","sb-cork-slot"+(selected!==null?" sp-slot-target":""));
+        slot.classList.remove("sp-button");slot.setAttribute("aria-label","Place selected word in slot "+(i+1));
+        slot.title="Slot "+(i+1);
+        slot.addEventListener("keydown",e=>{if(e.key==="Escape"){selected=null;paintSelection();}});
+        dropPlace(slot,i);assemblyWords.append(slot);
+      });
       const shelf=el("div","sp-bank");dropPlace(shelf,"bank");
       for(const key of bank.filter(k=>!built.includes(k)))shelf.append(wordTile(key,false));
       if(!shelf.childElementCount)shelf.append(el("p","sp-help","All pieces are in your sentence."));
@@ -1036,14 +1086,9 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const ns="http://www.w3.org/2000/svg",icon=doc.createElementNS(ns,"svg");
       icon.setAttribute("viewBox","0 0 24 24");icon.setAttribute("aria-hidden","true");icon.setAttribute("focusable","false"); const playMark=doc.createElementNS(ns,"path");playMark.setAttribute("d","M7 4v16l13-8Z");playMark.setAttribute("fill","currentColor");icon.append(playMark);read.append(icon);
       const heading=el("div","sp-sentence-heading");
-      const tapMode=button("Tap to move",()=>{
-        tapMoves=!tapMoves;
-        render();focus("tap-to-move");
-      },"tap-to-move","quiet sp-tap-mode");
-      tapMode.setAttribute("aria-pressed",String(tapMoves));
-      tapMode.title="Optional: tap a tile to place or remove it instead of hearing it. Dragging still works.";
-      heading.append(el("h4","sp-shelf-label","Your sentence"),tapMode);assembly.append(read);
-      visualButton(tapMode,"move");
+      const backWord=button("Return word",()=>{const key=selected;if(key!==null){discard(key);focusPiece("word",key);}},"return-word","quiet");
+      backWord.hidden=selected===null||!cells.includes(selected);
+      heading.append(el("h4","sp-shelf-label","Your sentence"),el("span","sp-slot-guide","Tap a word, then a slot."),backWord);assembly.append(read);
       const bankHeading=el("div","sb-bank-heading");
       const tip=el("span","sb-bank-tip","Tap the speaker to hear the tiles.");
       tip.hidden=true;tip.setAttribute("role","status");
