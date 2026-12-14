@@ -58,11 +58,27 @@
     const sentenceExercise=exercise?.id==='sentence'&&(
       (params.has('unit')&&params.has('lesson'))||/\/build-a-sentence\.html$/.test(location.pathname));
     if(sentenceExercise){
-      // Keep the shortcut controls outside the player, which redraws on every turn.
       const dock=document.createElement('div');dock.className='sb-shortcut-dock';
       nav.dataset.surface='sentence';dock.append(nav);exercise.after(dock);
       const library=document.querySelector('body > .sb-nav');
       if(library)dock.append(library);
+      // The stage and footer persist while the player redraws the current sentence.
+      // Keep the dock below the panel as a fallback if the player cannot load.
+      const alignDock=()=>{
+        const stage=exercise.querySelector('.sb-corkboard > .sp-stage');
+        const footer=stage?.querySelector(':scope > .sp-footer');
+        const steps=stage?.querySelector(':scope > .sp-steps');
+        if(!footer||!steps)return false;
+        const meta=document.createElement('div');meta.className='sb-footer-meta';
+        footer.before(meta,dock);meta.append(steps);
+        if(library)meta.append(library);
+        stage.classList.add('sb-inline-footer');
+        return true;
+      };
+      if(!alignDock()){
+        const ready=new MutationObserver(()=>{if(alignDock())ready.disconnect();});
+        ready.observe(exercise,{childList:true});
+      }
     }
     else if(exercise){nav.dataset.surface='exercise';exercise.before(nav);}
     else if(cover)cover.prepend(nav);
