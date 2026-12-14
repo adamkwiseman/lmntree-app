@@ -106,3 +106,7 @@ body:has(#hubScreen:not(.hidden) #hubStage.lmc-stage) > #lessonNav{display:none}
 
 .lmc-complete .lmc-title,.lmc-locked .lmc-title{filter:grayscale(1)}
 .lmc-gray-show{clip-path:polygon(4% 76.3%,42.5% 76.3%,44.6% 74.8%,60.5% 75.1%,63% 76.3%,95.8% 76.3%,95.8% 88.3%,4% 88.3%)}
+
+/* Each tile has its own lock state after Watch, not a shared unlock for all tiles. */
+.lmc-locked .lmc-title{background:linear-gradient(100deg,#dedede,#bcbcbc);color:#242424}
+.lmc-board .lmc-underlay-locked{background:#d6d6d6;color:#252525;filter:grayscale(1);font-size:1.65cqw}

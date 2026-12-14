@@ -2,6 +2,7 @@
 'use strict';
 const main=document.querySelector('#app'), select=document.querySelector('#lang'), message=document.querySelector('#translation');
 const qp=new URLSearchParams(location.search);
+const lessonPlay=qp.get('entry')==='lesson-play';
 const params={unit:Number(qp.get('unit')),lesson:Number(qp.get('lesson'))};
 const qUnit=/^[12]$/.test(qp.get('unit')||'')&&/^\d{1,2}$/.test(qp.get('lesson')||'');
 const langConfig=window.NorthlineSiteTranslation;
@@ -213,11 +214,32 @@ function breakScreen(s,after){
  const cue=s===3?'Choose a game or continue to your results.':'Choose a game or continue to the next section.';
  set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),Games.select(id=>openGame(s,id)),h('div',{class:'actions'},button('Continue assessment →',after,'primary'),translation(title+' '+cue))));
 }
+function playShell(){
+ try{return window.parent!==window&&window.parent.LmnShortcutFrame?.context(window)?window.parent.LmnShortcutFrame:null;}catch{return null;}
+}
+function lessonReturn(){
+ const shell=playShell();if(shell){shell.go(window,'lesson');return;}
+ location.assign(window.LmnTiles.target('lesson',{...params,lang:select.value,preview:qp.get('preview')==='1'}));
+}
+function playChoices(){
+ mode='break';continuation=playChoices;
+ document.title='Play · LMN Tree';
+ const headingLabel=document.querySelector('body > header > strong');if(headingLabel)headingLabel.textContent='PLAY';
+ set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'PLAY · LEVEL '+params.unit+' / PART '+params.lesson),
+  heading('h1','Choose a game'),h('p',{},'Finish a round of any game to unlock Show What You Know. Your game score is not your English score.'),
+  Games.select(id=>openGame(1,id)),h('div',{class:'actions'},button('Back to lesson',lessonReturn))));
+}
+function playDone(){
+ if(frame?.isConnected)frame.remove();
+ frame=null;playingGame=null;continuation=null;mode='play-result';
+ set(h('section',{class:'card'},heading('h1','Game complete!'),h('p',{},playShell()?'Show What You Know is unlocked.':'Return to the lesson or choose another game.'),
+  h('div',{class:'actions'},button('Back to lesson',lessonReturn,'primary'),button('Play another game',playChoices))));
+}
 function openGame(s,id){
  const info=Games.by(id);if(!info||mode!=='break')return;
  mode='game';activeMatch=s;playingGame=id;gameFinished=false;
  const src=Games.url(id,s,select.value);
- const back=button('Return to assessment →',resume,'primary');
+ const back=button(lessonPlay?'Choose another game':'Return to assessment →',resume,'primary');
  const page=h('section',{class:'game lmn-assessment-break'},h('div',{class:'hud lmn-game-return'},heading('h2',info.title),back));set(page);
  frame=h('iframe',{title:info.title+' game break',allow:'autoplay',referrerpolicy:'same-origin'});
  if(id==='hoops')Games.carryHoops(frame,s,hoopsCarry);
@@ -230,6 +252,7 @@ window.addEventListener('message',e=>{
  gameFinished=true;
  if(playingGame==='hoops')hoopsCarry=result.carry;
  if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'play'},location.origin);
+ if(lessonPlay){playDone();return;}
  // Rio shows its course results in the game; the return button is always available.
  if(playingGame!=='rio-run')resume();
 });
@@ -245,7 +268,7 @@ async function start(){
  for(const l of catalog){const href=l.legacy?new URL('../unit-2/lesson-1/',location.href):new URL('?unit='+l.unit+'&lesson='+l.lesson,location.href);if(select.value)href.searchParams.set('lmnLang',select.value);list.append(h('a',{href:href.href},'Unit '+l.unit+' · Lesson '+l.lesson+' · '+l.title));}
  return set(h('section',{class:'card'},h('div',{class:'eyebrow'},'TEST EDITION'),heading('h1','Show What You Know'),h('p',{},'Choose a lesson assessment.'),list));}
  const item=catalog.find(l=>l.unit===params.unit&&l.lesson===params.lesson);
- if(!item)throw Error();if(item.legacy){const to=new URL('../unit-2/lesson-1/',location.href);if(select.value)to.searchParams.set('lmnLang',select.value);location.replace(to.href);return;}
+ if(!item)throw Error();if(lessonPlay){playChoices();return;}if(item.legacy){const to=new URL('../unit-2/lesson-1/',location.href);if(select.value)to.searchParams.set('lmnLang',select.value);location.replace(to.href);return;}
  const data=await fetch(item.path);if(!data.ok)throw Error();bank=await data.json();document.title=bank.title+' · Show What You Know';cover();
 }
 start().catch(()=>set(h('section',{class:'card'},heading('h2','Assessment not available'),h('p',{},'Return to the lesson list and choose an assessment.'),h('a',{href:'./'},'Choose a lesson'))));
