@@ -235,8 +235,17 @@
     el.value=''; // The server will verify the code; never store it in page markup.
     try{await openCodeSession(code);if(!currentStudent){status(document.getElementById('codeLoginStatus').textContent||'Unable to sign in. Please try again.');el.value=code;}}catch{status('Unable to sign in. Please try again.');}
   }
+  window.LmnSplashView=(view)=>{
+    const h=stage.querySelector('.lmn-splash-heading');
+    if(h)h.textContent=view==='units'?'Choose a unit':isDemo(currentStudent)?'Welcome, LMN Demo!':'Welcome back!';
+  };
+  window.LmnSplashUnitFocus=()=>{
+    if(!currentStudent)return;
+    const key=isDemo(currentStudent)?'demo-unit-1':'enter';
+    stage.querySelector('[data-splash="'+key+'"]:not([hidden])')?.focus({preventScroll:true});
+  };
   const previousRender=renderPicker;
-  renderPicker=function(){previousRender();build();};
+  renderPicker=function(){previousRender();build();window.LmnSplashView(stage.closest('.screen')?.dataset.navView);};
   const preload=new Image();
   preload.onload=()=>{ready=true;renderPicker();};
   preload.onerror=()=>{console.warn('LMN December splash asset not installed. Existing picker remains unchanged.');};
