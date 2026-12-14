@@ -241,7 +241,9 @@
 
 #hubVideo{border-radius:9px}#hubVideo video{object-fit:contain}
 
-.hub-action{position:absolute;border:0;background:transparent;border-radius:12px;cursor:pointer}.hub-action:hover{outline:3px solid #57c8ff}.hub-action:focus-visible{outline:4px solid #ffce43}.hub-action:disabled{cursor:default;background:#0c1f332b}.hub-action:disabled:hover{outline:none}
+  .hub-action.classic-play-action{z-index:4;border:1px solid #ecf6ff;background:#176744;color:#fff;font:800 clamp(10px,1.35vw,18px) system-ui,sans-serif}
+  .hub-action.classic-play-action:disabled{background:#d9d9d9;color:#263140;filter:grayscale(1)}
+  .hub-action{position:absolute;border:0;background:transparent;border-radius:12px;cursor:pointer}.hub-action:hover{outline:3px solid #57c8ff}.hub-action:focus-visible{outline:4px solid #ffce43}.hub-action:disabled{cursor:default;background:#0c1f332b}.hub-action:disabled:hover{outline:none}
 
 .hub-title{position:absolute;left:54%;top:7.2%;width:45%;height:25.1%;background:linear-gradient(125deg,#fff 68%,#e8f6ff 68%);border-radius:10px;border:3px solid #102b4b;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:1%}.hub-title h1{margin:0;color:#006bf2;font-size:6vw;line-height:1.1;letter-spacing:-.045em;text-shadow:2px 2px #001c46;font-weight:950;font-style:italic}.hub-title p{margin:.4vw 0 0;color:#0b203a;font-size:2.6vw;line-height:1.15;font-weight:850;font-style:italic;text-align:center}
 
@@ -280,12 +282,12 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 <link rel="stylesheet" href="splash-v2.css?v=clean-header1">
 <link rel="stylesheet" href="/unit2-picker/picker.css?v=fit-screen1">
 <script src="/unit2-picker/picker.js?v=clean-header1"></script>
-<link rel="stylesheet" href="/comic-lesson/pilot.css?v=lessons-header1">
+<link rel="stylesheet" href="/comic-lesson/pilot.css?v=lesson-order1">
 <style>
 .zone[data-n]:is(.done,.locked){backdrop-filter:grayscale(1);background:#19191933}.zone[data-n]:is(.done,.locked)::after{content:"🔒";filter:grayscale(1);position:absolute;inset:auto 5% auto auto;top:4%;width:1.8em;height:1.8em;display:grid;place-items:center;border:1px solid white;border-radius:7px;background:#263343;color:white;font-size:clamp(12px,2.0vw,24px);text-shadow:none}.zone[data-n].done:hover{background:#fff2}
 .hub-muted{backdrop-filter:grayscale(1);background:#23304729}.activity-badge:is(.done,.locked){filter:grayscale(1)}.classic-panel-lock{position:absolute;top:6%;right:6%;padding:.26em .4em;border-radius:6px;background:#273549;color:#fff;filter:grayscale(1);pointer-events:none;font-size:clamp(11px,1.8vw,24px);z-index:2}.classic-muted-panel{filter:grayscale(1)}.hub-video-playing .classic-video-lock{display:none}
 </style>
-<script src="/comic-lesson/pilot.js?v=lessons-header1"></script>
+<script src="/comic-lesson/pilot.js?v=lesson-order1"></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -665,41 +667,58 @@ ui('loading','');return api;
       if(dest==='lesson'&&currentLesson){buildHub();return showCard('hubScreen');}
     }
 
-    let activeActivity=null;
+    let activeActivity=null, schoolyardObserver=null;
+    const activityMemory=new Map();
     const optionalSteps=['practice','play','assessment'];
     const optionalStorage=()=>LMN_PREVIEW||currentStudent?.mode==='code'?sessionStorage:localStorage;
     const optionalPrefix=()=> 'lmn.optional.v1.'+(LMN_PREVIEW?'preview':currentStudent?.mode==='code'?'code':('id-'+String(currentStudent?.id||'guest'))) +'.';
     function optionalProgress(lesson=currentLesson){
       if(!lesson)return {};
-      try{
-        const saved=JSON.parse(optionalStorage().getItem(optionalPrefix()+lesson.id)||'{}');
-        return Object.fromEntries(optionalSteps.filter(k=>saved?.[k]===true).map(k=>[k,true]));
-      }catch{return {};}
+      const key=optionalPrefix()+lesson.id;let saved={};
+      try{saved=JSON.parse(optionalStorage().getItem(key)||'{}');}catch{}
+      return Object.fromEntries(optionalSteps.filter(k=>saved?.[k]===true||activityMemory.get(key)?.[k]===true).map(k=>[k,true]));
     }
     function clearCodeOptionalProgress(){
       // The anonymous code session has no learner identifier in the browser. Avoid sharing
       // optional activity state between two different students signing in to this tab.
+      for(const key of activityMemory.keys())if(key.startsWith('lmn.optional.v1.code.'))activityMemory.delete(key);
       try{for(let n=sessionStorage.length-1;n>=0;n--){
         const k=sessionStorage.key(n);if(k?.startsWith('lmn.optional.v1.code.'))sessionStorage.removeItem(k);
       }}catch{}
     }
+    function lessonTrack(status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson?.video_url){
+      const videoReady=!hasVideo||!!status.video;
+      const allThroughPractice=videoReady&&!!status.speak&&!!extra.practice;
+      return {
+        study:!!status.speak||videoReady,
+        practice:!!extra.practice||(videoReady&&!!status.speak),
+        play:!!extra.play||allThroughPractice,
+        assessment:!!extra.assessment||(allThroughPractice&&!!extra.play)
+      };
+    }
+    function recordActivity(launch,kind){
+      if(!launch||launch!==activeActivity||currentLesson!==launch.lesson||currentStudent!==launch.learner||
+        activityNavScreen.classList.contains('hidden')||launch.kind!==kind||!lessonTrack()[kind])return;
+      const value=optionalProgress();if(value[kind])return;
+      value[kind]=true;
+      const key=optionalPrefix()+currentLesson.id;
+      activityMemory.set(key,value);
+      try{optionalStorage().setItem(key,JSON.stringify(value));}catch{}
+      toast(kind==='practice'?'Practice complete! Play is unlocked.':kind==='play'?'Play complete! Show What You Know is unlocked.':'Show What You Know complete!');
+    }
     window.addEventListener('message',event=>{
       const launch=activeActivity,frame=document.getElementById('activityFrame');
       if(!launch||event.origin!==location.origin||event.source!==frame.contentWindow||
-        currentLesson!==launch.lesson||currentStudent!==launch.learner||
-        document.getElementById('activityScreen').classList.contains('hidden')||
-        event.data?.type!=='lmn-activity-completed-v1'||!optionalSteps.includes(event.data.activity))return;
+        event.data?.type!=='lmn-activity-completed-v1'||event.data.activity!==launch.kind)return;
       let url;try{url=new URL(frame.contentWindow.location.href);}catch{return;}
       if(url.origin!==location.origin)return;
-      const {unit,part}=launch, kind=event.data.activity, path=url.pathname,legacy=unit===2&&part===1;
+      const {unit,part,kind}=launch,path=url.pathname,legacy=unit===2&&part===1;
       const route=kind==='practice'?'/practice/sentence-builder':'/show-what-you-know/lesson-assessments';
-      const shared=(path===route+'/'||path===route+'/index.html')&&Number(url.searchParams.get('unit'))===unit&&Number(url.searchParams.get('lesson'))===part;
+      const shared=(path===route+'/'||path===route+'/index.html')&&Number(url.searchParams.get('unit'))===unit&&Number(url.searchParams.get('lesson'))===part
+        &&(kind==='play'?(url.searchParams.get('entry')==='lesson-play'):(url.searchParams.get('entry')!=='lesson-play'));
       const old=legacy&&(kind==='practice'?path==='/practice/unit-2/lesson-1/build-a-sentence.html':
-        /^\/show-what-you-know\/unit-2\/lesson-1\/orbit-cup\/(?:index\.html)?$/.test(path)||
-        kind==='assessment'&&/^\/show-what-you-know\/unit-2\/lesson-1\/northline-relay\/(?:index\.html)?$/.test(path));
-      if(!shared&&!old)return;
-      const value=optionalProgress();if(value[kind])return;
-      value[kind]=true;try{optionalStorage().setItem(optionalPrefix()+currentLesson.id,JSON.stringify(value));}catch{}
+        kind==='assessment'&&/^\/show-what-you-know\/unit-2\/lesson-1\/(?:orbit-cup|northline-relay)\/(?:index\.html)?$/.test(path));
+      if(shared||old)recordActivity(launch,kind);
     });
     const activityNavScreen=document.getElementById('activityScreen');
     const activityNavFrame=document.getElementById('activityFrame');
@@ -711,14 +730,35 @@ ui('loading','');return api;
     });
     activityNavFrame.addEventListener('load',()=>{
       let docked=false;
-      try{docked=!!activityNavFrame.contentDocument?.querySelector('[data-lmn-frame-nav]');}catch{}
+      schoolyardObserver?.disconnect();schoolyardObserver=null;
+      try{
+        const child=activityNavFrame.contentDocument;
+        docked=!!child?.querySelector('[data-lmn-frame-nav]');
+        const launch=activeActivity;
+        // The original Schoolyard exercise signals success with its checked result.
+        if(launch?.kind==='practice'&&launch.unit===2&&launch.part===1&&
+          child?.location?.pathname==='/practice/unit-2/lesson-1/match-the-schoolyard.html'){
+          const board=child.querySelector('#word-object');
+          if(board){
+            const check=()=>{
+              if(board.querySelector('.wo-success')){
+                schoolyardObserver?.disconnect();schoolyardObserver=null;
+                recordActivity(launch,'practice');
+              }
+            };
+            schoolyardObserver=new MutationObserver(check);schoolyardObserver.observe(board,{subtree:true,childList:true});check();
+          }
+        }
+      }catch{}
       activityNavScreen.classList.toggle('lmn-frame-docked',docked);
     });
-    function launchActivity(url,label){
+    function launchActivity(url,label,kind){
+      if(!currentLesson||!optionalSteps.includes(kind)||!lessonTrack()[kind])return;
+      schoolyardObserver?.disconnect();schoolyardObserver=null;
       activityNavScreen.classList.remove('lmn-frame-docked');
       activityNavScreen.dataset.lmnSurface=url.pathname.startsWith('/practice/')?'desk':'cork';
       const frame=document.getElementById('activityFrame');
-      activeActivity={lesson:currentLesson,learner:currentStudent,unit:Number(currentUnit?.unit_number??currentUnit?.id),part:Number(currentLesson?.lesson_number)};
+      activeActivity={lesson:currentLesson,learner:currentStudent,unit:Number(currentUnit?.unit_number??currentUnit?.id),part:Number(currentLesson?.lesson_number),kind};
       frame.title=label;
       frame.src=url.href;
       showCard('activityScreen');
@@ -1114,30 +1154,29 @@ ui('loading','');return api;
 
     let useClassicComic=new URLSearchParams(location.search).get('lessonLayout')==='classic';
     const publishedComicLesson=(u,l)=>Number.isInteger(l)&&l>=1&&(u===1?l<=15:u===2&&l<=12);
+    function openLessonActivity(kind,lesson=currentLesson){
+      const u=Number(currentUnit?.unit_number??currentUnit?.id),l=Number(currentLesson?.lesson_number);
+      if(currentLesson!==lesson||!publishedComicLesson(u,l)||!lessonTrack()[kind])return;
+      stopOtherAudio();
+      const legacy=u===2&&l===1;
+      const path=kind==='practice'?(legacy?'./practice/unit-2/lesson-1/':'./practice/sentence-builder/'):
+        kind==='assessment'&&legacy?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/';
+      const url=new URL(path,location.href);
+      url.searchParams.set('unit',String(u));url.searchParams.set('lesson',String(l));
+      if(kind==='play')url.searchParams.set('entry','lesson-play');
+      if(currentLang)url.searchParams.set('lmnLang',currentLang);
+      if(LMN_PREVIEW)url.searchParams.set('preview','1');
+      launchActivity(url,kind==='practice'?'Practice':kind==='play'?'Play':'Show What You Know',kind);
+    }
     function buildComicLesson(stage,status,hasVideo){
       const u=Number(currentUnit?.unit_number??currentUnit?.id), l=Number(currentLesson?.lesson_number);
       if(!publishedComicLesson(u,l)||useClassicComic||!window.LMNComicLesson||(!currentStudent&&!LMN_PREVIEW))return false;
       const lesson=currentLesson;
-      const legacy=u===2&&l===1;
-      const openActivity=kind=>{
-        if(currentLesson!==lesson||(hasVideo&&!activities().video))return;
-        stopOtherAudio();
-        const isPractice=kind==='practice';
-        const path=legacy
-          ?isPractice?'./practice/unit-2/lesson-1/':kind==='play'?'./show-what-you-know/unit-2/lesson-1/orbit-cup/':'./show-what-you-know/unit-2/lesson-1/'
-          :isPractice?'./practice/sentence-builder/':'./show-what-you-know/lesson-assessments/';
-        const url=new URL(path,location.href);
-        if(!legacy){url.searchParams.set('unit',String(u));url.searchParams.set('lesson',String(l));}
-        if(kind==='play'&&!legacy)url.searchParams.set('entry','play');
-        if(currentLang)url.searchParams.set('lmnLang',currentLang);
-        if(LMN_PREVIEW)url.searchParams.set('preview','1');
-        launchActivity(url,isPractice?'Practice':kind==='play'?'Play · Orbit Cup':'Show What You Know');
-      };
-      const extras=optionalProgress(lesson);
+      const extras=optionalProgress(lesson),access=lessonTrack(status,extras,hasVideo);
       window.LMNComicLesson.mount(stage,{
         level:u,part:l,title:lesson.title?.trim(),preview:LMN_PREVIEW,video:lesson.video_url||'',
         poster:'/unit'+u+'-picker/part-'+l+'.webp'+(u===2&&l===1?'?v=26s':''),
-        watchFirst:hasVideo&&!status.video,watched:!!status.video,spoken:!!status.speak,extras,
+        watchFirst:hasVideo&&!status.video&&!status.speak,watched:!!status.video,spoken:!!status.speak,extras,access,
         completed:(hasVideo&&status.video?1:0)+(status.speak?1:0)+optionalSteps.filter(k=>extras[k]).length,total:hasVideo?5:4,
         language:currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
         languageChanged(value){stopOtherAudio();currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
@@ -1184,7 +1223,7 @@ ui('loading','');return api;
         },
         finishVideo:async()=>{if(currentLesson!==lesson||await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();},
         playVideo:video=>stopOtherAudio(video),missingVideo:()=>toast('Lesson video is unavailable.'),
-        listen:()=>openSlides(),activity:openActivity,parts:()=>goToTile('lessons'),home:()=>goToTile('home'),
+        listen:()=>openSlides(),activity:kind=>openLessonActivity(kind,lesson),parts:()=>goToTile('lessons'),home:()=>goToTile('home'),
         classic(){stopOtherAudio();useClassicComic=true;buildHub();}
       });
       return true;
@@ -1193,7 +1232,7 @@ ui('loading','');return api;
 
       const stage=document.getElementById('hubStage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
 
-      const status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson.video_url,unlocked=!hasVideo||!!status.video;
+      const status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson.video_url,access=lessonTrack(status,extra,hasVideo),unlocked=access.study;
       stage.classList.remove('lmc-stage');
       try{if(buildComicLesson(stage,status,hasVideo)){
         if(!document.getElementById('hubScreen').classList.contains('hidden'))placeShortcuts('hubScreen');
@@ -1206,7 +1245,7 @@ ui('loading','');return api;
 
 
       const published=publishedComicLesson(Number(currentUnit?.unit_number??currentUnit?.id),Number(currentLesson?.lesson_number));
-      const available=(hasVideo?2:1)+(published?2:0),completed=(hasVideo&&status.video?1:0)+(status.speak?1:0)+(published?Number(!!extra.practice)+Number(!!extra.assessment):0);const progress=document.createElement('div');progress.className='hub-progress';progress.textContent=completed+' / '+available+' completed';stage.append(progress);
+      const available=(hasVideo?2:1)+(published?3:0),completed=(hasVideo&&status.video?1:0)+(status.speak?1:0)+(published?optionalSteps.filter(k=>extra[k]).length:0);const progress=document.createElement('div');progress.className='hub-progress';progress.textContent=completed+' / '+available+' completed';stage.append(progress);
 
       if(hasVideo){
 
@@ -1224,39 +1263,23 @@ ui('loading','');return api;
       if(!unlocked){const hint=document.createElement('span');hint.className='hub-unlock-hint';hint.textContent='Watch the video to unlock';stage.append(hint);}
 
       const unitNumber=Number(currentUnit?.unit_number ?? currentUnit?.id), lessonNumber=Number(currentLesson?.lesson_number);
-      const originalPractice=unitNumber===2 && lessonNumber===1;
-      const pilotActivitiesLocked=publishedComicLesson(unitNumber,lessonNumber)&&!unlocked;
-      const assessmentReady=Number.isInteger(lessonNumber) && lessonNumber>=1 && (unitNumber===1?lessonNumber<=15:unitNumber===2&&lessonNumber<=12);
+      const assessmentReady=publishedComicLesson(unitNumber,lessonNumber);
       const newPanels=document.getElementById('lessonPanelDesign').content.cloneNode(true);
-      newPanels.querySelector('.lesson-panel-play').hidden=!assessmentReady;
+      newPanels.querySelector('.lesson-panel-play').hidden=true;
       for(const [selector,key,title] of [['practice','practice','Practice'],['show','assessment','Show What You Know']]){
         const card=newPanels.querySelector('.lesson-panel-'+selector);
-        if(!card||!assessmentReady||(!pilotActivitiesLocked&&!extra[key]))continue;
-        card.classList.add('classic-muted-panel');card.setAttribute('aria-label',title+(pilotActivitiesLocked?' · Locked':' · Complete'));
-        const lock=document.createElement('span');lock.className='classic-panel-lock';lock.textContent='🔒';lock.setAttribute('aria-hidden','true');card.append(lock);
+        if(!card||!assessmentReady||(access[key]&&!extra[key]))continue;
+        card.classList.add('classic-muted-panel');card.setAttribute('aria-label',title+(access[key]?' · Complete':' · Locked'));
+        const lock=document.createElement('span');lock.className='classic-panel-lock';lock.textContent=access[key]?'✓':'🔒';lock.setAttribute('aria-hidden','true');card.append(lock);
       }
       stage.append(newPanels);
       if(assessmentReady){
-        const practiceButton=hubButton(stage,'practice',HUB.read,extra.practice?'Practice It · Complete. Review':'Practice It',()=>{
-          stopOtherAudio();
-          const picker=new URL(originalPractice?'./practice/unit-2/lesson-1/':'./practice/sentence-builder/',location.href);
-          if(!originalPractice){picker.searchParams.set('unit',unitNumber);picker.searchParams.set('lesson',lessonNumber);}
-          if(currentLang)picker.searchParams.set('lmnLang',currentLang);
-          if(LMN_PREVIEW)picker.searchParams.set('preview','1');
-          launchActivity(picker,'Practice It');
-        },pilotActivitiesLocked);
+        const lesson=currentLesson;
+        const practiceButton=hubButton(stage,'practice',HUB.read,access.practice?(extra.practice?'Practice · Complete. Review':'Practice'):'Practice — finish Study Cards first',()=>openLessonActivity('practice',lesson),!access.practice);
         practiceButton.classList.add('lesson-practice-action');
-      }
-      if(assessmentReady){
-        stage.querySelector('.lesson-panel-show .lesson-panel-copy p').textContent=originalPractice?'Choose a game.':'Try the lesson assessment.';
-        const showButton=hubButton(stage,'show',HUB.games,extra.assessment?'Show What You Know · Complete. Review':'Show What You Know',()=>{
-          stopOtherAudio();
-          const picker=new URL(originalPractice?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/',location.href);
-          if(!originalPractice){picker.searchParams.set('unit',unitNumber);picker.searchParams.set('lesson',lessonNumber);}
-          if(currentLang)picker.searchParams.set('lmnLang',currentLang);
-          if(LMN_PREVIEW)picker.searchParams.set('preview','1');
-          launchActivity(picker,'Show What You Know');
-        },pilotActivitiesLocked);
+        const gameButton=hubButton(stage,'play',{left:90,top:61,width:8,height:8},access.play?(extra.play?'Play · Complete. Review':'Play'):'Play — finish Practice first',()=>openLessonActivity('play',lesson),!access.play);
+        gameButton.classList.add('classic-play-action');gameButton.textContent=access.play?'Play ▶':'🔒 Play';
+        const showButton=hubButton(stage,'show',HUB.games,access.assessment?(extra.assessment?'Show What You Know · Complete. Review':'Show What You Know'):'Show What You Know — finish Play first',()=>openLessonActivity('assessment',lesson),!access.assessment);
         showButton.classList.add('lesson-practice-action');
       }
 
@@ -1287,15 +1310,18 @@ ui('loading','');return api;
 
     let sIdx=0, curAudio=null, xlateShown=false, translationRequest=0;
 
+    let studyCardsSeen=new Set();
     async function openSlides(){
-
-      const { data, error } = LMN_PREVIEW ? {data:previewCards,error:null} : await db.from("cards").select("*").eq("lesson_id",currentLesson.id).order("card_order");
+      const lesson=currentLesson,learner=currentStudent;
+      if(!lesson||!lessonTrack().study)return;
+      const { data, error } = LMN_PREVIEW ? {data:previewCards,error:null} : await db.from("cards").select("*").eq("lesson_id",lesson.id).order("card_order");
+      if(currentLesson!==lesson||currentStudent!==learner)return;
 
       if(error){ console.error("cards load:",error); toast("Couldn't load cards (see console)"); return; }
 
       if(!data || !data.length){ toast("No cards yet for this lesson"); return; }
 
-      currentCards=data; sIdx=0; buildSlides(); showCard("slidesScreen");
+      currentCards=data; sIdx=0; studyCardsSeen=new Set();buildSlides(); showCard("slidesScreen");
 
     }
 
@@ -1379,6 +1405,7 @@ ui('loading','');return api;
       stopOtherAudio();slideRevision++;
 
       const s=curS();
+      studyCardsSeen.add(sIdx);
 
       renderClickablePhrase(document.getElementById("phraseBox"), s.phrase);
 
@@ -1449,7 +1476,11 @@ ui('loading','');return api;
 
       if(sIdx<currentCards.length-1){ sIdx++; showSlide(); }
 
-      else { void finishStudyAndReturn(); }
+      else {
+        const unseen=currentCards.findIndex((_,i)=>!studyCardsSeen.has(i));
+        if(unseen!==-1){sIdx=unseen;showSlide();return;}
+        void finishStudyAndReturn();
+      }
 
     }
 
