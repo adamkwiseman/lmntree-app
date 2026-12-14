@@ -81,7 +81,12 @@
     const guidePanel=node('div','u2p-guide-panel');guidePanel.id='u2p-guide-translation';guidePanel.hidden=true;
     const translated=node('p','u2p-guide-text');translated.dir='auto';translated.setAttribute('aria-live','polite');
     const voiceNotice=node('p','u2p-guide-notice');voiceNotice.hidden=true;voiceNotice.setAttribute('role','status');
-    guidePanel.append(translated);
+    const closeGuide=btn('Close','u2p-guide-close',()=>{
+      stopGuide();guidePanel.hidden=true;
+      translate.setAttribute('aria-expanded','false');translate.focus();
+    });
+    guidePanel.append(translated,voiceNotice,closeGuide);
+    guidePanel.addEventListener('keydown',e=>{if(e.key==='Escape')closeGuide.click();});
     const icons={
       listen:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
       translate:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18m0-18a13 13 0 0 0 0 18"/>'
@@ -101,7 +106,7 @@
       audio.addEventListener('ended',()=>{if(guidePlayback?.audio===audio)stopGuide();},{once:true});
       try{await audio.play();}catch{
         if(guidePlayback?.audio!==audio)return;
-        stopGuide();voiceNotice.textContent='Could not play the recording. '+instruction;voiceNotice.hidden=false;
+        stopGuide();translated.textContent='';voiceNotice.textContent='Could not play the recording. '+instruction;voiceNotice.hidden=false;guidePanel.hidden=false;translate.setAttribute('aria-expanded','true');
       }
     });
     listen.setAttribute('aria-pressed','false');
@@ -202,12 +207,22 @@
       e.preventDefault();
       moveTo(e.key==='Home'?0:e.key==='End'?posters.length-1:intent+(e.key==='ArrowRight'?1:-1),true);
     });
-    controls.append(hint,guideActions,previous,position,next);
-    carousel.append(controls,guidePanel,voiceNotice,cards);
+    const arrows=node('div','u2p-arrow-group');
+    arrows.append(previous,position,next);
+    const tools=node('div','u2p-toolbar');
+    tools.append(guideActions);
+    controls.append(hint,arrows,tools);
+    carousel.append(controls,guidePanel,cards);
     mark(initial);setArrows(initial);
     const strip=node('nav','u2p-strip');strip.setAttribute('aria-label','Parts');
     const all=node('ul','u2p-all');all.id='u2p-all';all.hidden=true;
-    const toggle=btn('All parts','u2p-part u2p-toggle',()=>{all.hidden=!all.hidden;toggle.setAttribute('aria-expanded',String(!all.hidden));});
+    const toggle=btn('All parts','u2p-part u2p-toggle',()=>{
+      all.hidden=!all.hidden;
+      toggle.setAttribute('aria-expanded',String(!all.hidden));
+      if(!all.hidden)all.focus();
+    });
+    all.tabIndex=-1;
+    all.addEventListener('keydown',e=>{if(e.key==='Escape'){all.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();}});
     toggle.setAttribute('aria-controls',all.id);toggle.setAttribute('aria-expanded','false');strip.append(toggle);
     for(const entry of entries){
       const symbol=entry.state!=='available'?' 🔒':'';

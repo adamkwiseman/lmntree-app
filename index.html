@@ -270,11 +270,11 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 .lesson-panel-show .lesson-panel-copy{align-content:center;transform:translateY(.35cqw)}.lesson-panel-show h2{width:26.6cqw}</style>
 
 <link rel="stylesheet" href="./navigation/tiles.css?v=page-art1">
-<script src="./navigation/tiles.js?v=flat-shortcuts1"></script>
+<script src="./navigation/tiles.js?v=tree-home1"></script>
 <script src="/private-demo/demo-signin.js?v=1"></script>
 <link rel="stylesheet" href="splash-v2.css?v=wheel-align-1">
-<link rel="stylesheet" href="/unit2-picker/picker.css?v=unfinished1">
-<script src="/unit2-picker/picker.js?v=unfinished1"></script>
+<link rel="stylesheet" href="/unit2-picker/picker.css?v=fit-screen1">
+<script src="/unit2-picker/picker.js?v=fit-screen1"></script>
 <link rel="stylesheet" href="/comic-lesson/pilot.css?v=lessons-header1">
 <style>
 .zone[data-n]:is(.done,.locked){backdrop-filter:grayscale(1);background:#19191933}.zone[data-n]:is(.done,.locked)::after{content:"🔒";filter:grayscale(1);position:absolute;inset:auto 5% auto auto;top:4%;width:1.8em;height:1.8em;display:grid;place-items:center;border:1px solid white;border-radius:7px;background:#263343;color:white;font-size:clamp(12px,2.0vw,24px);text-shadow:none}.zone[data-n].done:hover{background:#fff2}
@@ -611,7 +611,7 @@ ui('loading','');return api;
         if(view==='units'){mount=document.getElementById('pickerStage');dock='units';}
       }else if(id==='unitScreen'){
         view='lessons';
-        const cork=document.querySelector('#unitStage .u2p-board');
+        const cork=document.querySelector('#unitStage .u2p-toolbar');
         if(cork){mount=cork;dock='cork';}
       }else if(id==='slidesScreen'){
         mount=document.getElementById('slidesStage');dock='slides';
@@ -624,7 +624,7 @@ ui('loading','');return api;
         LmnTiles.populate(sharedShortcuts,{view,context:shortcutContext(),go:goToTile});
       }
       if(mount!==sharedShortcuts.parentNode){
-        if(dock==='cork')mount.querySelector('.u2p-title-row').after(sharedShortcuts);
+        if(dock==='cork')mount.append(sharedShortcuts);
         else mount.prepend(sharedShortcuts);
       }
     }
@@ -874,6 +874,8 @@ ui('loading','');return api;
     const classicCorkboardUnits=new Set(new URLSearchParams(location.search).get('picker')==='classic'?[1,2]:[]);
     function renderUnit(){
       const stage=document.getElementById('unitStage');
+      const privateTools=document.getElementById('unitPrivateTools');
+      stage.after(privateTools);
       stage.classList.remove('u2p-stage');
       const showPrivateLink = !LMN_PREVIEW && [1,2].includes(Number(currentUnit?.unit_number))
         && String(currentStudent?.display_name || "").trim().toLowerCase()==="lmn demo"
@@ -909,6 +911,7 @@ ui('loading','');return api;
             home(){goToTile('home');},
             classic(){classicCorkboardUnits.add(boardLevel);renderUnit();}
           })){
+            stage.querySelector('.u2p-progress').append(privateTools);
             if(!document.getElementById('unitScreen').classList.contains('hidden'))placeShortcuts('unitScreen');
             return;
           }

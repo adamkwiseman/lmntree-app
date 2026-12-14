@@ -100,3 +100,61 @@
  .u2p-guide-actions{grid-row:1;grid-column:1/-1;justify-self:end;margin:0}
  .u2p-board .u2p-guide-button{width:44px;height:44px}
 }
+
+/* Keep the learner's corkboard in one viewport instead of clipping the page.
+   The board may still scroll in unusually short windows or at high browser zoom. */
+#unitScreen #unitStage.u2p-stage .u2p-board{
+  box-sizing:border-box;position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;
+  gap:clamp(5px,1dvh,13px);height:max(540px,100dvh);padding:clamp(7px,1.05cqw,16px);
+  border-width:clamp(9px,1.25cqw,21px)
+}
+.u2p-board .u2p-top{gap:5px 10px;padding-block:3px}
+.u2p-board .u2p-brand{width:clamp(135px,22cqw,285px)}
+.u2p-board .u2p-title-row{margin:0;padding:5px clamp(8px,1.4cqw,22px)}
+.u2p-board .u2p-title-row h1{font-size:clamp(19px,1.88cqw,31px)}
+.u2p-board .u2p-carousel{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;margin:0;container-type:size}
+.u2p-board .u2p-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px 10px;padding:0}
+.u2p-board .u2p-controls .u2p-hint{grid-area:1/1;justify-self:start;margin:0;max-width:none}
+.u2p-arrow-group{display:flex;justify-content:center;align-items:center;gap:7px;grid-area:1/2}
+.u2p-board .u2p-arrow-group .u2p-arrow{--arrow-size:clamp(47px,4.3cqw,66px);font-size:clamp(33px,3.7cqw,56px)!important}
+.u2p-board .u2p-arrow-group .u2p-position{min-width:0}
+.u2p-toolbar{grid-area:1/3;display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
+.u2p-toolbar .u2p-guide-actions{margin:0;gap:5px}
+.u2p-board .u2p-toolbar .u2p-guide-button{width:clamp(44px,3.5cqw,50px);height:clamp(44px,3.5cqw,50px);border-radius:50%}
+#unitScreen .u2p-toolbar #lessonNav[data-dock="cork"]{padding:2px;margin:0;gap:clamp(4px,.5cqw,7px)}
+.u2p-toolbar .lmn-nav a{width:clamp(45px,3.85cqw,59px);height:clamp(45px,3.85cqw,59px)}
+.u2p-board .u2p-cards{--tile:min(52cqw,720px,max(280px,calc((100cqh - 151px) * 1.7778)));min-height:0;padding-block:12px 8px}
+.u2p-board .u2p-poster{min-height:0}
+.u2p-board .u2p-poster h2{min-height:2.05em;padding:4px 9px;font-size:clamp(14px,1.45cqw,23px)}
+.u2p-board .u2p-picture{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+.u2p-board .u2p-picture img{object-fit:contain}
+.u2p-board .u2p-open{flex:none;min-height:44px!important;font-size:clamp(15px,1.48cqw,24px)!important}
+.u2p-board .u2p-strip{gap:4px;margin:0;padding:3px 5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.u2p-board .u2p-strip button{flex:none;padding-inline:clamp(6px,.85cqw,13px)}
+.u2p-board .u2p-progress{padding:3px 10px;gap:3px 11px}
+#unitStage .u2p-progress #unitPrivateTools{display:flex;gap:3px;flex-wrap:wrap;padding:0;margin-left:auto}
+#unitStage .u2p-progress #unitPrivateTools.hidden{display:none}
+#unitStage .u2p-progress #unitPrivateTools a{padding:5px 8px;align-items:center;font-size:clamp(11px,.89cqw,15px)}
+.u2p-board .u2p-guide-panel{position:absolute;z-index:5;top:56px;right:0;width:min(400px,100%);box-sizing:border-box;max-height:70%;overflow:auto;box-shadow:0 4px 15px #3f2d1a55}
+.u2p-board .u2p-guide-notice{margin:4px 0;padding:5px 7px}
+.u2p-board .u2p-guide-close{display:block;margin:3px 0 0 auto;padding:0 10px;border:1px solid #a2b8d6;border-radius:7px;background:#eaf2ff}
+.u2p-board .u2p-all{position:absolute;z-index:6;inset:auto clamp(7px,1.05cqw,16px) 95px;max-height:57%;overflow:auto;background:#fff4db;border:2px solid #b29878;border-radius:10px;padding:9px;box-shadow:0 4px 16px #30231855}
+.u2p-board .u2p-all[hidden]{display:none}
+@container (max-width:850px){
+  .u2p-board .u2p-controls{grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center}
+  .u2p-board .u2p-controls .u2p-hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+  .u2p-arrow-group{grid-area:1/1}.u2p-toolbar{grid-area:2/1;justify-content:center}
+  .u2p-board .u2p-guide-panel{top:100px}
+}
+@container (max-width:600px){
+  .u2p-board .u2p-top .u2p-nav{display:none}
+  .u2p-board .u2p-language{gap:3px}.u2p-board .u2p-language span{display:none}
+  .u2p-board .u2p-language select{min-width:99px;max-width:125px;font-size:14px}
+  .u2p-board .u2p-title-row{flex-direction:row;align-items:center;flex-wrap:wrap;gap:2px 8px}
+  .u2p-board .u2p-title-row p{font-size:12px}
+  .u2p-board .u2p-cards{--tile:min(78cqw,540px)}
+  .u2p-board .u2p-strip > button:not(.u2p-toggle){display:none}
+  .u2p-board .u2p-progress{font-size:12px}
+  .u2p-board .u2p-progress progress{min-width:58px}
+  #unitStage .u2p-progress #unitPrivateTools{margin-left:0}
+}
