@@ -7,19 +7,21 @@
   const unit = (str) => number(str,10);
   const lesson = (str) => number(str,15);
   const destinations = [
-    ['units','Units','Unit picker','units.webp'],
-    ['lessons','Lessons','Lesson picker','lessons.webp'],
-    ['lesson','This lesson','This lesson','lesson.webp']
+    ['home','Home','LMN Tree home','badge-home.png'],
+    ['units','Units','Unit picker','badge-units.png'],
+    ['lessons','Lessons','Lesson picker','badge-lessons.png'],
+    ['lesson','This lesson','Lesson main page','badge-lesson.png']
   ];
   function target(route, context={}) {
     const url = new URL(base);
     const u = unit(context.unit), l = lesson(context.lesson);
-    if (u && route !== 'units') {
+    if (route==='units')url.searchParams.set('go','units');
+    if (u && (route==='lessons'||route==='lesson')) {
       url.searchParams.set('go',route);
       url.searchParams.set('unit',u);
       if (l && route === 'lesson') url.searchParams.set('lesson',l);
     }
-    if (context.preview){
+    if (context.preview&&route!=='home'){
       url.searchParams.set('preview','1');
       if(route==='units')url.searchParams.set('go','units');
     }
@@ -30,11 +32,11 @@
   function populate(nav,{view,context={},go}={}) {
     nav.replaceChildren();
     for (const [id,label,description,asset] of destinations) {
-      if (id === view || (id !== 'units' && !unit(context.unit)) || (id === 'lesson' && !lesson(context.lesson))) continue;
+      if (id === view || ((id==='lessons'||id==='lesson') && !unit(context.unit)) || (id === 'lesson' && !lesson(context.lesson))) continue;
       const a=document.createElement('a'), img=document.createElement('img'), text=document.createElement('span');
       a.href=target(id,context); a.dataset.destination=id; a.title=description;
       a.setAttribute('aria-label', id==='lesson' ? 'Back to lesson '+context.lesson : description);
-      img.src=new URL(asset,imgBase); img.alt=''; img.width=68; img.height=36;
+      img.src=new URL(asset,imgBase); img.alt=''; img.width=40; img.height=40;
       text.textContent=label;
       if (go) a.addEventListener('click',e=>{
         if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -48,14 +50,18 @@
     const route=location.pathname.match(/\/(?:practice|show-what-you-know)\/unit-(\d+)\/lesson-(\d+)(?:\/|$)/);
     return {unit:unit(route?.[1]||params.get('unit')),lesson:lesson(route?.[2]||params.get('lesson')),preview:params.get('preview')==='1'};
   }
-  window.LmnTiles=Object.freeze({populate,contextFromLocation,unit,lesson});
+  window.LmnTiles=Object.freeze({populate,contextFromLocation,target,unit,lesson});
   // An activity framed by the lesson shell uses the shell's single navigation bar.
   if (document.documentElement.hasAttribute('data-lmn-shell')) return;
   document.addEventListener('DOMContentLoaded',()=>{
-    try {if(top!==self && top.document.documentElement.hasAttribute('data-lmn-shell')){
-      document.documentElement.classList.add('lmn-embedded');
-      return;
-    }} catch {}
+    try {
+      for(let ancestor=parent;ancestor!==self;ancestor=ancestor.parent){
+        if(ancestor.document.documentElement.hasAttribute('data-lmn-shell')||ancestor.document.querySelector('.lmn-nav')){
+          document.documentElement.classList.add('lmn-embedded');return;
+        }
+        if(ancestor===ancestor.parent)break;
+      }
+    }catch{}
     const context=contextFromLocation();
     const nav=document.createElement('nav');nav.className='lmn-nav lmn-nav-standalone';
     nav.setAttribute('aria-label','LMN Tree navigation');

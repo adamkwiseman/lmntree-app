@@ -1,5 +1,4 @@
 #hubScreen:has(.lmc-stage):not(.hidden){align-items:flex-start;background:#111729}
-body:has(#hubScreen:not(.hidden) .lmc-stage) #lessonNav{display:none}
 #hubStage.lmc-stage{width:min(100%,1671px);aspect-ratio:auto;background:none}
 #hubStage .lmc-template-host{position:relative;container-type:inline-size}
 .lmc-template-host{color:#0a153d;font-family:'Lexend Deca','Trebuchet MS',system-ui,sans-serif}
