@@ -7,10 +7,10 @@
   const unit = (str) => number(str,10);
   const lesson = (str) => number(str,15);
   const destinations = [
-    ['home','Home','LMN Tree home','badge-home.png'],
-    ['units','Units','Unit picker','badge-units.png'],
-    ['lessons','Lessons','Lesson picker','badge-lessons.png'],
-    ['lesson','This lesson','Lesson main page','badge-lesson.png']
+    ['home','LMN Tree home','badge-home.png'],
+    ['units','Unit picker','badge-units.png'],
+    ['lessons','Lesson picker','badge-lessons.png'],
+    ['lesson','Lesson main page','badge-lesson.png']
   ];
   function target(route, context={}) {
     const url = new URL(base);
@@ -31,18 +31,17 @@
   }
   function populate(nav,{view,context={},go}={}) {
     nav.replaceChildren();
-    for (const [id,label,description,asset] of destinations) {
+    for (const [id,description,asset] of destinations) {
       if (id === view || ((id==='lessons'||id==='lesson') && !unit(context.unit)) || (id === 'lesson' && !lesson(context.lesson))) continue;
-      const a=document.createElement('a'), img=document.createElement('img'), text=document.createElement('span');
+      const a=document.createElement('a'), img=document.createElement('img');
       a.href=target(id,context); a.dataset.destination=id; a.title=description;
       a.setAttribute('aria-label', id==='lesson' ? 'Back to lesson '+context.lesson : description);
-      img.src=new URL(asset,imgBase); img.alt=''; img.width=40; img.height=40;
-      text.textContent=label;
+      img.src=new URL(asset,imgBase); img.alt=''; img.width=58; img.height=54;
       if (go) a.addEventListener('click',e=>{
         if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
         e.preventDefault();go(id);
       });
-      a.append(img,text);nav.append(a);
+      a.append(img);nav.append(a);
     }
     nav.hidden=!nav.childElementCount;
   }
@@ -51,22 +50,46 @@
     return {unit:unit(route?.[1]||params.get('unit')),lesson:lesson(route?.[2]||params.get('lesson')),preview:params.get('preview')==='1'};
   }
   window.LmnTiles=Object.freeze({populate,contextFromLocation,target,unit,lesson});
-  // An activity framed by the lesson shell uses the shell's single navigation bar.
+  function mountOnPage(nav){
+    // Use each page's own header or artwork surface, not a separate app bar.
+    const exercise=document.querySelector('main#sentence,main#word-object');
+    const cover=document.querySelector('.desk .frame');
+    const head=document.querySelector('body > header, main:not([inert]) > header');
+    if(exercise){nav.dataset.surface='exercise';exercise.before(nav);}
+    else if(cover)cover.prepend(nav);
+    else if(head)head.append(nav);
+    else {
+      const main=document.querySelector('main:not([inert])');
+      if(main){nav.dataset.surface='game';main.before(nav);}
+      else document.body.prepend(nav);
+    }
+  }
   if (document.documentElement.hasAttribute('data-lmn-shell')) return;
   document.addEventListener('DOMContentLoaded',()=>{
+    let bridge=null;
     try {
       for(let ancestor=parent;ancestor!==self;ancestor=ancestor.parent){
-        if(ancestor.document.documentElement.hasAttribute('data-lmn-shell')||ancestor.document.querySelector('.lmn-nav')){
+        if(ancestor.document.documentElement.hasAttribute('data-lmn-shell')){
+          document.documentElement.classList.add('lmn-embedded');
+          // Only the first activity frame gets a strip. Games inside its frame do not.
+          if(ancestor!==parent||!parent.LmnShortcutFrame)return;
+          bridge=parent.LmnShortcutFrame;
+          break;
+        }
+        if(ancestor.document.querySelector('.lmn-nav')){
           document.documentElement.classList.add('lmn-embedded');return;
         }
         if(ancestor===ancestor.parent)break;
       }
     }catch{}
-    const context=contextFromLocation();
+    const bridged=bridge?.context(window);
+    if(bridge&&!bridged)return;
+    const context=bridged||contextFromLocation();
     const nav=document.createElement('nav');nav.className='lmn-nav lmn-nav-standalone';
     nav.setAttribute('aria-label','LMN Tree navigation');
-    populate(nav,{context});
-    document.body.prepend(nav);
-    document.documentElement.classList.add('lmn-standalone');
+    populate(nav,{context,go:bridge?dest=>bridge.go(window,dest):undefined});
+    mountOnPage(nav);
+    if(bridge){nav.dataset.lmnFrameNav='';bridge.ready(window);}
+    else document.documentElement.classList.add('lmn-standalone');
   });
 })();
