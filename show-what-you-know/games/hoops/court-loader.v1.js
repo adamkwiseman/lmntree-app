@@ -2,7 +2,24 @@
   'use strict';
   // Load the exact approved runtime from this directory without a CDN or eval.
   const runtime = new URL('./court-runtime.v1.js.gz', document.currentScript.src);
+  // The parent may post carry from iframe.onload while the compressed runtime
+  // is still fetching. Hold one matching same-origin initialization message
+  // until the original runtime listener is installed; its own validation still
+  // enforces score bounds, unique roster, size and ready state.
+  const q = new URLSearchParams(location.search);
+  const wanted = q.get('embed') === 'assessment' ? Number(q.get('period')) : 0;
+  let pending = null;
+  const rememberInit = (event) => {
+    if (parent === window || event.source !== parent || event.origin !== location.origin) return;
+    const d = event.data;
+    if ([1,2,3].includes(wanted) && d?.type === 'lmn-hoops-period-init' &&
+        d.version === 1 && d.period === wanted) pending = event;
+  };
+  addEventListener('message', rememberInit);
+  const forget = () => removeEventListener('message', rememberInit);
   const fail = () => {
+    forget();
+    pending = null;
     document.getElementById('loading').hidden = true;
     document.getElementById('unsupported').hidden = false;
   };
@@ -20,7 +37,16 @@
     const blob = URL.createObjectURL(new Blob([decoded], {type:'text/javascript'}));
     const script = document.createElement('script');
     script.src = blob;
-    script.onload = () => { URL.revokeObjectURL(blob); script.remove(); };
+    script.onload = () => {
+      URL.revokeObjectURL(blob);
+      script.remove();
+      forget();
+      if (pending) {
+        const {data, origin, source} = pending;
+        pending = null;
+        dispatchEvent(new MessageEvent('message', {data, origin, source}));
+      }
+    };
     script.onerror = () => { URL.revokeObjectURL(blob); script.remove(); fail(); };
     document.head.append(script);
   })().catch(err => { console.error(err); fail(); });
