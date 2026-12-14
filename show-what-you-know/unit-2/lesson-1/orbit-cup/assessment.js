@@ -2,7 +2,9 @@
 const soundtrack=window.NorthlineSound, TR=window.NorthlineTranslate, tr=TR.markup;
 const $=s=>document.querySelector(s), root=$('#app'), A=window.ART, Q=window.CARDS, CL=window.CLIPS;
 const parts={A:{n:1,name:'Words'},B:{n:2,name:'Picture Questions'},C:{n:3,name:'Match the Picture'}};
-const VO=window.OrbitCopy, GUIDE=window.OrbitGuide;
+const VO=window.OrbitCopy, GUIDE=window.OrbitGuide, Games=window.LmnAssessmentGames;
+const preferred=Games.by(new URLSearchParams(location.search).get('game'))?.id||'orbit-cup';
+let playingGame=preferred,hoopsCarry=null,gameFinished=false;
 const L=[{id:'orbit',n:'01',title:'First Touch',audio:'LEG-01'},{id:'orbit',n:'02',title:'Crossfire',audio:'LEG-02'},{id:'orbit',n:'03',title:'Final Orbit',audio:'LEG-03'}];
 let mode='cover',current=null,next=0,retry=[],round=1,prevOrder={},order=[],choice=null,locked=false,miss=null,phase=0,frame=null,currentLeg=null,bonusUsed=false,voiceOn=true,sfxOn=true,musicOn=true,active=null,busy=false;
 const tries=new Map(), points=new Map();
@@ -47,7 +49,11 @@ root.addEventListener('click',async e=>{
 $('#voiceToggle').onclick=e=>{voiceOn=!voiceOn;const video=$('#guideVideo');if(video&&!voiceOn)video.muted=true;e.target.textContent=voiceOn?'Voice on':'Voice off';e.target.setAttribute('aria-pressed',String(!voiceOn));if(!voiceOn&&TR.isBusy())stopAudio();else if(!voiceOn&&['voice','translation'].includes(active?.kind))active.end()};
 $('#soundToggle').onclick=e=>{sfxOn=!sfxOn;soundtrack.setEffects(sfxOn);e.target.textContent=sfxOn?'Effects on':'Effects off';e.target.setAttribute('aria-pressed',String(!sfxOn));if(!sfxOn&&active?.kind==='effect')active.end()};
 $('#musicToggle').onclick=e=>{musicOn=!musicOn;soundtrack.setMusic(musicOn);e.target.textContent=musicOn?'Music on':'Music off';e.target.setAttribute('aria-pressed',String(musicOn));};
-function cover(){mode='cover';screen('<section class="section"><div class="cover"><div class="triptych">'+L.map(l=>'<span style="background-image:url(\''+img(l.id)+'\')"></span>').join('')+'</div><div class="cover-copy"><span class="tag">SHOW WHAT YOU KNOW</span><h1>Orbit<br>Cup</h1><p>'+esc(VO['INTRO-01'])+'</p><button class="primary" data-focus id="start">Start assessment&nbsp; →</button> '+tr('ORINTRO')+'</div></div><div class="route">'+L.map(l=>'<div class="stop"><b>'+l.n+'</b><div><strong>'+l.title+'</strong><br><span>Soccer match</span></div></div>').join('')+'</div></section>');$('#start').onclick=launch;}
+function cover(){mode='cover';
+ if(preferred!=='orbit-cup'){
+  const g=Games.by(preferred);
+  screen('<section class="section"><div class="question-card"><div class="eyebrow">UNIT 2 · LESSON 1</div><h1 tabindex="-1" data-focus>Show What You Know</h1><p>Answer the English questions. Reach 80% in Part 1 to unlock optional game breaks.</p><p>Game choice: <strong>'+esc(g.title)+'</strong>. You can switch games later.</p><button class="primary" id="start">Start assessment&nbsp; →</button></div></section>');$('#start').onclick=demo;return;
+ }screen('<section class="section"><div class="cover"><div class="triptych">'+L.map(l=>'<span style="background-image:url(\''+img(l.id)+'\')"></span>').join('')+'</div><div class="cover-copy"><span class="tag">SHOW WHAT YOU KNOW</span><h1>Orbit<br>Cup</h1><p>'+esc(VO['INTRO-01'])+'</p><button class="primary" data-focus id="start">Start assessment&nbsp; →</button> '+tr('ORINTRO')+'</div></div><div class="route">'+L.map(l=>'<div class="stop"><b>'+l.n+'</b><div><strong>'+l.title+'</strong><br><span>Soccer match</span></div></div>').join('')+'</div></section>');$('#start').onclick=launch;}
 async function launch(){mode='intro';soundtrack.setScreen(mode);$('.cover').classList.add('launching');$('.cover-copy p').textContent=VO['INTRO-01'];$('#start').outerHTML='<button id="skipIntro">Skip intro&nbsp; →</button>';$('#skipIntro').onclick=demo;const token=phase;await wait(musicOn?1100:80);if(token!==phase)return;await speak(['INTRO-01'],token);if(token!==phase)return;await wait(600);if(token===phase)demo();}
 function demo(){mode='demo';screen('<section class="section"><div class="question-card"><div class="eyebrow">Warm-up · no points</div><h2 tabindex="-1" data-focus>Try the controls</h2><p>Choose the star, then tap the box. You can also drag it. '+tr('WARM')+'</p><div class="choices"><button class="tile" data-demo="star" draggable="true" aria-label="Star">★</button><button class="tile" data-demo="circle" draggable="true" aria-label="Circle">●</button></div><button class="drop" id="warmDrop">Place it here</button><p id="warmMessage" aria-live="polite"></p><button class="primary" id="warmGo">Go to Part 1&nbsp; →</button></div></section>');let d;const run=()=>{$('#warmMessage').textContent=d==='star'?'Nice! That’s how you submit.':d?'Try the star.':'Choose a shape first.';};
 root.querySelectorAll('[data-demo]').forEach(b=>{b.onclick=()=>{d=b.dataset.demo;root.querySelectorAll('[data-demo]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));};b.ondragstart=e=>e.dataTransfer.setData('text/plain',b.dataset.demo);});
@@ -88,16 +94,16 @@ if(good){feedback.innerHTML='<div class="burst">Great job!</div><strong>'+esc(CL
 else {feedback.innerHTML='<span class="shake" aria-hidden="true">🙁</span><strong>Try again later.</strong>';await play('../../../assessment-try-again.wav','effect');if(phase!==token)return;await speak(['TRY-AGAIN'],token);if(phase!==token)return;root.querySelector('[data-pick="0"]').classList.add('correct');feedback.innerHTML='<div class="reveal">✓ '+esc(CL[q.reveal])+'</div><p class="quiet">This question will come back.</p><button class="primary" id="advance" disabled aria-label="Next question">Next&nbsp; →</button>';await speak([q.reveal],token);if(phase!==token)return;$('#advance').disabled=false;$('#advance').onclick=()=>forward(review,q);$('#advance').focus({preventScroll:true});}
 }
 let pass=[],crossed=new Set();
-function forward(review,q){if(gateActive){continueGate();return;}if(review){continueReview();return;}const ahead=Q[next];if(ahead&&ahead.type===q.type){nextItem();return;}const leg=parts[q.type].n-1;if(!crossed.has(leg)){crossed.add(leg);if(leg===0){continueGate();return;}legIntro(leg,false);}else if(ahead)showPart(ahead.type);else reviewStart();}
+function forward(review,q){if(gateActive){continueGate();return;}if(review){continueReview();return;}const ahead=Q[next];if(ahead&&ahead.type===q.type){nextItem();return;}const leg=parts[q.type].n-1;if(!crossed.has(leg)){crossed.add(leg);if(leg===0){continueGate();return;}chooseBreak(leg,false);}else if(ahead)showPart(ahead.type);else reviewStart();}
 function continueGate(){
- if(gateRight()>=gateNeed){gateActive=false;gateQueue=[];currentLeg={...L[0],n:0,bonus:false};showGuide(()=>legIntro(0,false),game,true);return;}
+ if(gateRight()>=gateNeed){gateActive=false;gateQueue=[];chooseBreak(0,false);return;}
  gateActive=true;
  while(gateQueue.length){
   const q=gateQueue.shift();
   if(!points.has(q.id))return showItem(q,true);
  }
  mode='gate';
- screen('<section class="section"><div class="question-card"><div class="eyebrow">Part 1 · Keep going</div><h2 tabindex="-1" data-focus>Try the questions you missed</h2><p><strong id="gateStatus">'+gateStatus()+'</strong>. Get at least 80% correct to unlock soccer. Correct answers on retries count here. '+tr('ORGATE')+'</p><button id="gateGo" class="primary">Continue Part 1</button></div></section>');
+ screen('<section class="section"><div class="question-card"><div class="eyebrow">Part 1 · Keep going</div><h2 tabindex="-1" data-focus>Try the questions you missed</h2><p><strong id="gateStatus">'+gateStatus()+'</strong>. Get at least 80% correct to unlock a game break. Correct answers on retries count here. '+tr('ORGATE')+'</p><button id="gateGo" class="primary">Continue Part 1</button></div></section>');
  $('#gateGo').onclick=()=>{gateQueue=partOne.filter(q=>!points.has(q.id));continueGate();};
 }
 async function guideCue(clip){
@@ -106,6 +112,18 @@ async function guideCue(clip){
   const heard=await play('tutorial/audio/'+clip+'.mp3','voice');
   if(!heard&&token===phase&&voiceOn)announce('Recording unavailable. Read the instructions on screen.');
  }finally{release();}
+}
+function chooseBreak(n,bonus){
+ currentLeg={...L[n],n,bonus};mode='leg';
+ screen('<section class="section hub"><div class="question-card"><div class="eyebrow">'+(bonus?'OPTIONAL REPLAY':'ENGLISH PART '+(n+1)+' COMPLETE')+'</div><h2 tabindex="-1" data-focus>Choose a game</h2><p>Play a round or return to the English questions. Games do not change your English score.</p><div id="gameChoices"></div><button class="primary" id="skipChoice">Continue assessment&nbsp; →</button></div></section>');
+ $('#gameChoices').append(Games.select(id=>{
+  if(mode!=='leg')return;
+  playingGame=id;
+  if(id!=='orbit-cup'){game();return;}
+  if(n===0&&!bonus){showGuide(()=>legIntro(n,bonus),game,true);return;}
+  legIntro(n,bonus);
+ },preferred));
+ $('#skipChoice').onclick=endLeg;
 }
 function legIntro(n,bonus){const l=L[n], clip=bonus?'LEG-04':l.audio, gameTime=n===1&&!bonus;currentLeg={...l,n,bonus};mode='leg';
 screen('<section class="section hub"><div class="eyebrow">'+(bonus?'Optional replay':'Orbit Cup · Match '+l.n)+'</div><div class="leg-card" style="background-image:url(\''+img(l.id)+'\')"><div class="leg-copy"><span class="tag">'+'Orbit Cup'+'</span><h2 tabindex="-1" data-focus>'+(gameTime?'Game time! Let’s play!':l.title)+'</h2>'+(gameTime?'<div class="flex"><button id="gameCue">Listen</button>'+tr('ORGAME')+'</div>':'')+'<p>'+esc(VO[clip])+'</p><div class="flex"><button id="showGuide">Watch controls guide</button><button id="legPlay" class="primary">Open match&nbsp; →</button><button id="legReplay">▶ Hear briefing</button>'+tr(bonus?'ORBONUS':(Number(l.n)===3?'OR2W-LEG3':'ORLEG'+Number(l.n)))+'<button id="legSkip">Skip game</button></div></div></div><p class="quiet">This game does not change your English score.</p></section>');
@@ -120,19 +138,35 @@ function showGuide(back,playNext,passed=false){
  $('#guideSilent').onclick=()=>{stopAudio();video.muted=true;video.play().catch(()=>announce('Use Play on the video to start.'));};
  if(passed)$('#guideCue').onclick=()=>{video.pause();stopAudio();guideCue('GREAT-WORK');};
 }
-function game(){mode='game';const l=currentLeg;
-screen('<section class="game-wrap"><div class="flex" style="justify-content:space-between"><strong>'+'Orbit Cup · '+l.title+'</strong><div class="translationTools">'+tr(l.bonus?'ORBONUS':(l.n===2?'OR2W-LEG3':'ORLEG'+(l.n+1)))+'<button id="legDone" data-focus>Return to assessment&nbsp; →</button></div></div><iframe title="'+l.title+' playable course" id="gameFrame" src="games/orbit.html?v=legacy-recorded-audio-v1&amp;match='+(l.n+1)+'&amp;lmnLang='+encodeURIComponent(TR.code())+'"></iframe></section>');frame=$('#gameFrame');soundtrack.attach(frame);$('#legDone').onclick=endLeg;}
-window.addEventListener('message',e=>{if(mode==='game'&&e.source===frame?.contentWindow&&(location.protocol==='file:'||e.origin===location.origin)&&e.data?.type==='lmn-orbit-finish'&&e.data.match===currentLeg.n+1){if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'play'},location.origin);endLeg();}});
+function game(){
+ const l=currentLeg,g=Games.by(playingGame);if(!l||!g)return;
+ mode='game';gameFinished=false;
+ screen('<section class="game-wrap lmn-assessment-break"><div class="flex lmn-game-return"><strong>'+esc(g.title)+'</strong><div class="translationTools">'+(playingGame==='orbit-cup'?tr(l.bonus?'ORBONUS':(l.n===2?'OR2W-LEG3':'ORLEG'+(l.n+1))):'')+'<button id="legDone" data-focus>Return to assessment&nbsp; →</button></div></div><div id="gameMount"></div></section>');
+ frame=document.createElement('iframe');frame.title=g.title+' game break';frame.id='gameFrame';
+ frame.allow='autoplay';frame.referrerPolicy='same-origin';
+ if(playingGame==='hoops')Games.carryHoops(frame,l.n+1,hoopsCarry);
+ frame.src=Games.url(playingGame,l.n+1,TR.code()).href;$('#gameMount').append(frame);
+ if(playingGame==='orbit-cup')soundtrack.attach(frame);else soundtrack.setScreen('cover');
+ $('#legDone').onclick=endLeg;
+}
+window.addEventListener('message',e=>{
+ if(mode!=='game'||!currentLeg||gameFinished)return;
+ const result=Games.ended(e,frame,playingGame,currentLeg.n+1);if(!result)return;
+ gameFinished=true;
+ if(playingGame==='hoops')hoopsCarry=result.carry;
+ if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'play'},location.origin);
+ if(playingGame!=='rio-run')endLeg();
+});
 function endLeg(){const leg=currentLeg;if(!leg)return;currentLeg=null;frame=null;if(leg.bonus){continueReview();return;}if(Q[next])showPart(Q[next].type);else reviewStart();}
 function reviewStart(){retry=retry.filter(id=>!points.has(id));if(!retry.length){results();return;}mode='review';screen('<section class="section"><div class="question-card"><div class="eyebrow">Finish stronger</div><h2 tabindex="-1" data-focus>Review missed questions</h2><p>'+retry.length+' '+(retry.length===1?'question comes':'questions come')+' back here. Correct answers earn partial points. '+tr('REVIEW')+'</p><button id="reviewGo" class="primary">Start review&nbsp; →</button>'+stats(true)+'</div></section>');$('#reviewGo').onclick=()=>{pass=retry.splice(0);continueReview();};speak(['REVIEW']);}
-function continueReview(){if(pass.length){const id=pass.shift(),q=Q.find(q=>q.id===id);return showItem(q,true);}if(!retry.length){results();return;}round++;const only=retry.length===1;mode='review-break';screen('<section class="section"><div class="question-card"><div class="eyebrow">Review · Round '+round+'</div><h2 tabindex="-1" data-focus>Ready for another pass?</h2><p>'+retry.length+' '+(only?'question left.':'questions left.')+' Take a short break if you need it. '+tr('BREAK')+'</p><div class="flex"><button id="again" class="primary">Try again&nbsp; →</button>'+(!bonusUsed?'<button id="bonus">Replay First Touch</button>':'')+(round>3?'<button id="stopReview">Finish assessment</button>':'')+'</div>'+stats(true)+'</div></section>');const load=()=>{pass=retry.splice(0);};$('#again').onclick=()=>{load();continueReview();};if($('#bonus'))$('#bonus').onclick=()=>{bonusUsed=true;load();legIntro(0,true);};if($('#stopReview'))$('#stopReview').onclick=results;}
+function continueReview(){if(pass.length){const id=pass.shift(),q=Q.find(q=>q.id===id);return showItem(q,true);}if(!retry.length){results();return;}round++;const only=retry.length===1;mode='review-break';screen('<section class="section"><div class="question-card"><div class="eyebrow">Review · Round '+round+'</div><h2 tabindex="-1" data-focus>Ready for another pass?</h2><p>'+retry.length+' '+(only?'question left.':'questions left.')+' Take a short break if you need it. '+tr('BREAK')+'</p><div class="flex"><button id="again" class="primary">Try again&nbsp; →</button>'+(!bonusUsed?'<button id="bonus">Replay First Touch</button>':'')+(round>3?'<button id="stopReview">Finish assessment</button>':'')+'</div>'+stats(true)+'</div></section>');const load=()=>{pass=retry.splice(0);};$('#again').onclick=()=>{load();continueReview();};if($('#bonus'))$('#bonus').onclick=()=>{bonusUsed=true;load();chooseBreak(0,true);};if($('#stopReview'))$('#stopReview').onclick=results;}
 function results(showSounds=true){mode='result';if(showSounds){if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'assessment'},location.origin);}const n=total(),p=pct(n,Q.length),f=first(),remaining=Q.length-points.size;
 const colors=['#c1f4ff','#ffd16f','#f5a7a3','#8ff2bf','#e8e6ff'];
 const sparks=[...Array(48)].map((_,i)=>{const origin=[[24,20],[77,22],[54,42],[13,59]][i%4],angle=(i%12)*Math.PI/6+(i%4)*.17,r=77+(i%6)*10;return '<i style="--x:'+origin[0]+'%;--y:'+origin[1]+'%;--dx:'+Math.round(Math.cos(angle)*r)+'px;--dy:'+Math.round(Math.sin(angle)*r)+'px;--d:'+((i%4)*.28)+'s;--c:'+colors[i%5]+'"></i>';}).join('');
-screen('<section class="section"><div class="leg-card result" style="background-image:url(\''+img('orbit')+'\')"><div class="spark-layer" aria-hidden="true">'+sparks+'</div><div class="leg-copy"><div class="burst">Orbit Cup complete!</div><h2 tabindex="-1" data-focus>Show What You Know</h2><strong id="finalScore">'+p+'%</strong><p>'+Number(n.toFixed(2))+' / '+Q.length+' points after review<br>First try: '+f+' / '+Q.length+' ('+pct(f,Q.length)+'%)'+(remaining?'<br>'+remaining+' not yet correct':'')+'</p><p>'+esc(VO.FINISH)+' '+tr('ORFINISH')+'</p><button id="resultGuide">Watch controls guide</button><button id="restart">Back to title</button></div></div></section>');$('#restart').onclick=()=>location.reload();
+screen('<section class="section"><div class="leg-card result" style="background-image:url(\''+img('orbit')+'\')"><div class="spark-layer" aria-hidden="true">'+sparks+'</div><div class="leg-copy"><div class="burst">Assessment complete!</div><h2 tabindex="-1" data-focus>Show What You Know</h2><strong id="finalScore">'+p+'%</strong><p>'+Number(n.toFixed(2))+' / '+Q.length+' points after review<br>First try: '+f+' / '+Q.length+' ('+pct(f,Q.length)+'%)'+(remaining?'<br>'+remaining+' not yet correct':'')+'</p><p>Look at your English score. Check how many you got right on your first try.</p><button id="resultGuide">Watch controls guide</button><button id="restart">Back to title</button></div></div></section>');$('#restart').onclick=()=>location.reload();
  $('#resultGuide').onclick=()=>showGuide(()=>results(false),null,false);
  if(!showSounds)return;
- const token=phase;play('assets/applause.wav','effect').then(()=>{if(token===phase)speak(['FINISH'],token);});
+ const token=phase;play('assets/applause.wav','effect').then(()=>{if(token===phase&&preferred==='orbit-cup')speak(['FINISH'],token);});
 }
 cover();
 })();

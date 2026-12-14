@@ -1,0 +1,18 @@
+.lmn-game-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.7vw,17px);text-align:left;margin:1rem 0;width:100%;max-width:910px}
+.lmn-game-options .lmn-game-card{appearance:none;display:grid;grid-template-rows:auto auto 1fr;min-width:0;width:100%;align-content:start;overflow:hidden;padding:0 0 12px;text-align:left;background:#fff8e7;color:#172b42;border:2px solid #364359;border-radius:8px;box-shadow:0 4px 1px #1b233952;white-space:normal;transition:transform .15s ease,box-shadow .15s ease;font-family:inherit}
+.lmn-game-options .lmn-game-card:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 8px 6px #1b233949}
+.lmn-game-options .lmn-game-card:focus-visible{outline:3px solid #0871b9;outline-offset:3px}
+.lmn-game-options .lmn-game-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin:0 0 8px;background:#19334e}
+.lmn-game-options .lmn-game-card strong,.lmn-game-options .lmn-game-card span{margin-inline:10px;display:block}
+.lmn-game-options .lmn-game-card strong{font-size:clamp(16px,2vw,23px);line-height:1.17}
+.lmn-game-options .lmn-game-card span{font-size:clamp(12px,1.4vw,15px);line-height:1.25;margin-top:4px;color:#364359}
+.lmn-game-options .lmn-game-preferred{border-color:#1966a1}
+.lmn-assessment-break iframe{width:100%;height:min(76svh,840px);min-height:400px;display:block;background:#112237}
+.lmn-assessment-break .lmn-game-return{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+@media(max-width:520px){.lmn-game-options{grid-template-columns:1fr;gap:9px}
+ .lmn-game-options .lmn-game-card{grid-template-columns:minmax(96px,37%) 1fr;grid-template-rows:1fr 1fr;align-items:end;min-height:76px;padding:0}
+ .lmn-game-options .lmn-game-card img{grid-row:1/span 2;align-self:stretch;object-fit:cover;height:100%;margin:0}
+ .lmn-game-options .lmn-game-card span{align-self:start;margin-bottom:4px}
+ .lmn-assessment-break iframe{height:75svh;min-height:330px}
+}
+@media(prefers-reduced-motion:reduce){.lmn-game-options .lmn-game-card{transition:none}}
