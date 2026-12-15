@@ -617,7 +617,8 @@ ui('loading','');return api;
     // A marker means a take was made, not that audio or a score was uploaded.
     let signedMarkers=new Map();
     const signedKey=(lesson,kind)=>String(lesson.id)+':'+kind;
-    const recordsRequired=()=>!LMN_PREVIEW&&!!currentStudent&&String(currentStudent.display_name||'').trim().toLowerCase()!=='lmn demo';
+    const demoAccount=()=>!LMN_PREVIEW&&!!currentStudent&&currentStudent.mode!=='code'&&String(currentStudent.display_name||'').trim().toLowerCase()==='lmn demo';
+    const recordsRequired=()=>!LMN_PREVIEW&&!!currentStudent&&!demoAccount();
     const markerStorageKey=(lesson,kind)=>'lmn.recorded.v1.'+String(currentStudent?.id)+'.'+signedKey(lesson,kind);
     function savedMarkers(lesson,kind){
       if(!lesson||!recordsRequired())return new Set();
@@ -663,6 +664,7 @@ ui('loading','');return api;
       }}catch{}
     }
     function lessonTrack(status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson?.video_url){
+      if(demoAccount())return {study:true,practice:true,play:true,assessment:true};
       const videoReady=!hasVideo||!!status.video;
       const allThroughPractice=videoReady&&!!status.speak&&!!extra.practice;
       return {
@@ -719,6 +721,14 @@ ui('loading','');return api;
       context(child){return ownsActivityShortcuts(child)?shortcutContext():null;},
       ready(child){if(ownsActivityShortcuts(child))activityNavScreen.classList.add('lmn-frame-docked');},
       go(child,route){if(ownsActivityShortcuts(child)&&['home','units','lessons','lesson'].includes(route))goToTile(route);}
+    });
+    const demoActivity=(child)=>demoAccount()&&ownsActivityShortcuts(child);
+    window.LmnDemoFrame=Object.freeze({
+      enabled(child){return demoActivity(child);},
+      openGames(child,game=''){
+        if(!demoActivity(child)||activeActivity.kind!=='assessment')return false;
+        openLessonActivity('play',currentLesson,game);return true;
+      }
     });
     function ownsSentenceCheckpoint(child){
       if(!ownsActivityShortcuts(child)||activeActivity.kind!=='practice'||!recordsRequired()||optionalProgress().practice)return false;
@@ -930,6 +940,7 @@ ui('loading','');return api;
       const id=String(lesson.id);
 
       if(doneLessons.includes(id)) return "done";
+      if(demoAccount()&&publishedComicLesson(Number(lesson.unit_id),num))return "available";
           if(Number(lesson.unit_id)===2 && [2,5,6,7,8,9,10,11,12,13,14,15].includes(Number(lesson.id))) return "available";
       if(Number(lesson.unit_id)===1 && num>=3 && num<=15 && lesson.video_url) return "available";
 
@@ -1171,7 +1182,7 @@ ui('loading','');return api;
 
     let useClassicComic=new URLSearchParams(location.search).get('lessonLayout')==='classic';
     const publishedComicLesson=(u,l)=>Number.isInteger(l)&&l>=1&&(u===1?l<=15:u===2&&l<=12);
-    function openLessonActivity(kind,lesson=currentLesson){
+    function openLessonActivity(kind,lesson=currentLesson,demoGame=''){
       const u=Number(currentUnit?.unit_number??currentUnit?.id),l=Number(currentLesson?.lesson_number);
       if(currentLesson!==lesson||!publishedComicLesson(u,l)||!lessonTrack()[kind])return;
       stopOtherAudio();
@@ -1180,8 +1191,11 @@ ui('loading','');return api;
         kind==='assessment'&&legacy?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/';
       const url=new URL(path,location.href);
       url.searchParams.set('unit',String(u));url.searchParams.set('lesson',String(l));
-      if(kind==='practice')url.searchParams.set('release','recording-checkpoint1');
-      if(kind==='play')url.searchParams.set('entry','lesson-play');
+      url.searchParams.set('release','demo-access1');
+      if(kind==='play'){
+        url.searchParams.set('entry','lesson-play');
+        if(demoAccount()&&['hoops','orbit-cup','rio-run'].includes(demoGame))url.searchParams.set('demoGame',demoGame);
+      }
       if(currentLang)url.searchParams.set('lmnLang',currentLang);
       if(LMN_PREVIEW)url.searchParams.set('preview','1');
       launchActivity(url,kind==='practice'?'Practice':kind==='play'?'Play':'Show What You Know',kind);
@@ -1276,7 +1290,7 @@ ui('loading','');return api;
       const listenButton=hubButton(stage,'speak',HUB.listen,unlocked?(status.speak?'Listen & Speak · Complete. Review':'Listen & Speak'):'Listen & Speak — finish the video first',()=>openSlides(),!unlocked);
       if(status.speak||!unlocked)listenButton.classList.add('hub-muted');
 
-      statusBadge(stage,status.speak?'done':unlocked?'ready':'locked',HUB.listen,status.speak?'🔒':unlocked?'▶':'🔒');
+      statusBadge(stage,status.speak?'done':unlocked?'ready':'locked',HUB.listen,status.speak?(demoAccount()?'✓':'🔒'):unlocked?'▶':'🔒');
 
       if(!unlocked){const hint=document.createElement('span');hint.className='hub-unlock-hint';hint.textContent='Watch the video to unlock';stage.append(hint);}
 

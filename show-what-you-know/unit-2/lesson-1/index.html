@@ -13,7 +13,7 @@
 </style><link rel="stylesheet" href="/navigation/tiles.css?v=page-art1"><script defer src="/navigation/tiles.js?v=flat-shortcuts1"></script></head>
 <body class="student"><main class="shell"><section class="cover lmn-legacy-game-cover"><header class="lmn-legacy-head">
 <a class="lmn-legacy-home" href="../../../" aria-label="LMN Tree home">LMN Tree</a> · Unit 2 · Lesson 1
-<h1>Show What You Know</h1><p>Choose a game, then answer the English questions to unlock your game break.</p>
+<h1>Show What You Know</h1><p id="gameDirections">Choose a game, then answer the English questions to unlock your game break.</p><p id="demoAssessment" hidden><a class="lmn-legacy-home" href="orbit-cup/?release=demo-access1">Start the English assessment →</a></p>
 </header>
 <div class="lmn-game-options" aria-label="Choose a game" role="group">
  <a class="lmn-game-card" data-game-choice="hoops" href="orbit-cup/?game=hoops"><img src="../../games/hoops/thumbnail.webp" width="480" height="270" alt=""><strong>Hoops</strong><span>Play basketball in the LMN Tree gym.</span></a>
@@ -24,5 +24,18 @@
 'use strict';
 let language=new URLSearchParams(location.search).get('lmnLang');
 if(!language){try{language=localStorage.getItem('lmnLang')}catch{}}
-if(language)for(const card of document.querySelectorAll('a[data-game-choice]')){const u=new URL(card.href);u.searchParams.set('lmnLang',language);card.href=u.href;}
+const gameLinks=[...document.querySelectorAll('a[data-game-choice]')];
+for(const card of [...gameLinks,document.querySelector('#demoAssessment a')]){
+ const u=new URL(card.href);u.searchParams.set('release','demo-access1');
+ if(language)u.searchParams.set('lmnLang',language);card.href=u.href;
+}
+try{
+ if(parent!==window&&parent.LmnDemoFrame?.enabled(window)===true){
+  document.querySelector('#gameDirections').textContent='Demo mode: choose any game or start the English assessment.';
+  document.querySelector('#demoAssessment').hidden=false;
+  for(const card of gameLinks)card.addEventListener('click',e=>{
+   if(parent.LmnDemoFrame.openGames(window,card.dataset.gameChoice))e.preventDefault();
+  });
+ }
+}catch{}
 </script></body></html>
