@@ -5,8 +5,8 @@ window.OrbitGuide={
    "OR2W-MOVE":"Right hand: use the arrow keys to move.",
    "OR2W-SPRINT":"Hold D while moving to sprint. Let go to slow down.",
    "OR2W-PASS":"Left hand: press A to pass to your teammate.",
-   "OR2W-STEAL":"Stop sprinting and get close to the ball. Press W to intercept.",
-   "OR2W-SHOOT":"Hold S to charge your shot. Let go to shoot at the far goal.",
+   "ORFDA-STEAL":"Stop sprinting and get close to the ball. Press F to intercept.",
+   "ORFDA-SHOOT":"Hold the space bar to charge your shot. Let go to shoot at the far goal.",
    "OR2W-SWITCH":"When your team doesn’t have the ball, press I to switch players.",
    "OR2W-TOUCH":"On a touch screen, tap the field to move and use the labelled action buttons.",
    "ORGUIDE9":"Ready? Let’s play!"

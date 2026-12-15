@@ -4,7 +4,7 @@
 const root='/show-what-you-know/';
 const list=Object.freeze([
  Object.freeze({id:'hoops',title:'Hoops',line:'Play basketball in the LMN Tree gym.',photo:'games/hoops/thumbnail.webp',path:'games/hoops/'}),
- Object.freeze({id:'orbit-cup',title:'Orbit Cup',line:'Pass and shoot in the space arena.',photo:'unit-2/lesson-1/previews/orbit-cup.jpg',path:'unit-2/lesson-1/orbit-cup/games/orbit.html?v=legacy-recorded-audio-v1'}),
+ Object.freeze({id:'orbit-cup',title:'Orbit Cup',line:'Pass and shoot in the space arena.',photo:'unit-2/lesson-1/previews/orbit-cup.jpg',path:'unit-2/lesson-1/orbit-cup/games/orbit.html?v=keys-faspace1'}),
  Object.freeze({id:'rio-run',title:'Rio Run',line:'Skate downhill through Rio.',photo:'games/rio-run/thumb.webp',path:'games/rio-run/'})
 ]);
 const roster=new Set(['ahmed','toshi','noura','nicole','mei','khaleed','nadia','arjan','marco']);
