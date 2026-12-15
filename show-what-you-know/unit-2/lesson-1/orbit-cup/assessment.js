@@ -3,6 +3,7 @@ const soundtrack=window.NorthlineSound, TR=window.NorthlineTranslate, tr=TR.mark
 const $=s=>document.querySelector(s), root=$('#app'), A=window.ART, Q=window.CARDS, CL=window.CLIPS;
 const parts={A:{n:1,name:'Words'},B:{n:2,name:'Picture Questions'},C:{n:3,name:'Match the Picture'}};
 const VO=window.OrbitCopy, GUIDE=window.OrbitGuide, Games=window.LmnAssessmentGames;
+function demoAccess(){try{return parent!==window&&parent.LmnDemoFrame?.enabled(window)===true;}catch{return false;}}
 const preferred=Games.by(new URLSearchParams(location.search).get('game'))?.id||'orbit-cup';
 let playingGame=preferred,hoopsCarry=null,gameFinished=false;
 const L=[{id:'orbit',n:'01',title:'First Touch',audio:'LEG-01'},{id:'orbit',n:'02',title:'Crossfire',audio:'LEG-02'},{id:'orbit',n:'03',title:'Final Orbit',audio:'LEG-03'}];
@@ -52,7 +53,7 @@ $('#musicToggle').onclick=e=>{musicOn=!musicOn;soundtrack.setMusic(musicOn);e.ta
 function cover(){mode='cover';
  if(preferred!=='orbit-cup'){
   const g=Games.by(preferred);
-  screen('<section class="section"><div class="question-card"><div class="eyebrow">UNIT 2 · LESSON 1</div><h1 tabindex="-1" data-focus>Show What You Know</h1><p>Answer the English questions. Reach 80% in Part 1 to unlock optional game breaks.</p><p>Game choice: <strong>'+esc(g.title)+'</strong>. You can switch games later.</p><button class="primary" id="start">Start assessment&nbsp; →</button></div></section>');$('#start').onclick=demo;return;
+  screen('<section class="section"><div class="question-card"><div class="eyebrow">UNIT 2 · LESSON 1</div><h1 tabindex="-1" data-focus>Show What You Know</h1><p>'+(demoAccess()?'Demo mode: no score is needed for game breaks.':'Answer the English questions. Reach 80% in Part 1 to unlock optional game breaks.')+'</p><p>Game choice: <strong>'+esc(g.title)+'</strong>. You can switch games later.</p><button class="primary" id="start">Start assessment&nbsp; →</button></div></section>');$('#start').onclick=demo;return;
  }screen('<section class="section"><div class="cover"><div class="triptych">'+L.map(l=>'<span style="background-image:url(\''+img(l.id)+'\')"></span>').join('')+'</div><div class="cover-copy"><span class="tag">SHOW WHAT YOU KNOW</span><h1>Orbit<br>Cup</h1><p>'+esc(VO['INTRO-01'])+'</p><button class="primary" data-focus id="start">Start assessment&nbsp; →</button> '+tr('ORINTRO')+'</div></div><div class="route">'+L.map(l=>'<div class="stop"><b>'+l.n+'</b><div><strong>'+l.title+'</strong><br><span>Soccer match</span></div></div>').join('')+'</div></section>');$('#start').onclick=launch;}
 async function launch(){mode='intro';soundtrack.setScreen(mode);$('.cover').classList.add('launching');$('.cover-copy p').textContent=VO['INTRO-01'];$('#start').outerHTML='<button id="skipIntro">Skip intro&nbsp; →</button>';$('#skipIntro').onclick=demo;const token=phase;await wait(musicOn?1100:80);if(token!==phase)return;await speak(['INTRO-01'],token);if(token!==phase)return;await wait(600);if(token===phase)demo();}
 function demo(){mode='demo';screen('<section class="section"><div class="question-card"><div class="eyebrow">Warm-up · no points</div><h2 tabindex="-1" data-focus>Try the controls</h2><p>Choose the star, then tap the box. You can also drag it. '+tr('WARM')+'</p><div class="choices"><button class="tile" data-demo="star" draggable="true" aria-label="Star">★</button><button class="tile" data-demo="circle" draggable="true" aria-label="Circle">●</button></div><button class="drop" id="warmDrop">Place it here</button><p id="warmMessage" aria-live="polite"></p><button class="primary" id="warmGo">Go to Part 1&nbsp; →</button></div></section>');let d;const run=()=>{$('#warmMessage').textContent=d==='star'?'Nice! That’s how you submit.':d?'Try the star.':'Choose a shape first.';};
@@ -96,7 +97,7 @@ else {feedback.innerHTML='<span class="shake" aria-hidden="true">🙁</span><str
 let pass=[],crossed=new Set();
 function forward(review,q){if(gateActive){continueGate();return;}if(review){continueReview();return;}const ahead=Q[next];if(ahead&&ahead.type===q.type){nextItem();return;}const leg=parts[q.type].n-1;if(!crossed.has(leg)){crossed.add(leg);if(leg===0){continueGate();return;}chooseBreak(leg,false);}else if(ahead)showPart(ahead.type);else reviewStart();}
 function continueGate(){
- if(gateRight()>=gateNeed){gateActive=false;gateQueue=[];chooseBreak(0,false);return;}
+ if(demoAccess()||gateRight()>=gateNeed){gateActive=false;gateQueue=[];chooseBreak(0,false);return;}
  gateActive=true;
  while(gateQueue.length){
   const q=gateQueue.shift();
