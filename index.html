@@ -1369,7 +1369,8 @@ ui('loading','');return api;
 
       currentCards=data; studyCardsSeen=new Set();
       const saved=savedMarkers(lesson,'study-card');
-      sIdx=studyNeed()?Math.max(0,data.findIndex(c=>!saved.has(cardMark(c)))):0;
+      const missing=studyNeed()?data.findIndex(c=>!saved.has(cardMark(c))):0;
+      sIdx=missing===-1?data.length-1:missing;
       studyStarted=true;studyMicArmed=false;studyMic=readStudyMic();showMicMode();studyLanguage=readStudyLanguage();buildSlides();showCard("slidesScreen");practicePlayer?.start();
 
     }
@@ -1559,10 +1560,12 @@ ui('loading','');return api;
         const pending=studyPending.get(String(lesson.id)+':'+cardMark(b));
         if(pending&&!(await (pending.saving||saveStudyTake(lesson,b,learner))))return;
         if(lesson!==currentLesson||learner!==currentStudent||revision!==slideRevision||!studyVisible())return;
+        const saved=savedMarkers(lesson,'study-card');
+        const missing=currentCards.findIndex(c=>!saved.has(cardMark(c)));
+        // The saved recording itself counts, even if it was made in another session.
+        if(missing===-1){await finishStudyAndReturn();return;}
         if(sIdx>=currentCards.length-1){
-          const saved=savedMarkers(lesson,'study-card');
-          const at=currentCards.findIndex(c=>!saved.has(cardMark(c)));
-          if(at!==-1){sIdx=at;showSlide();toast('Record each card to unlock Practice.');return;}
+          sIdx=missing;showSlide();toast('Record each card to unlock Practice.');return;
         }
       }
       if(sIdx<currentCards.length-1){ sIdx++; showSlide(); }
