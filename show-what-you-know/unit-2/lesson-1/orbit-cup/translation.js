@@ -15,7 +15,7 @@ for(const {code,label} of langs)select.add(new Option(label,code));
 select.value=toCode(query(window))||toCode(query(window.parent))||toCode(saved(window,'lmnLang'))||toCode(saved(window.parent,'lmnLang'))||toCode(saved(window,'northlineTranslationLang'))||'';
 const label='Listen to audio translation';
 const playIcon='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg>';
-const orbitKeys={ORINTRO:'INTRO-01',ORLEG1:'LEG-01',ORLEG2:'LEG-02','OR2W-LEG3':'LEG-03',ORBONUS:'LEG-04',ORFINISH:'FINISH'};
+const orbitKeys={ORINTRO:'INTRO-01',ORLEG1:'LEG-01',ORLEG2:'LEG-02','ORFDA-LEG3':'LEG-03',ORBONUS:'LEG-04',ORFINISH:'FINISH'};
 const markup=(key)=>(data[key]||orbitKeys[key]||window.OrbitGuide?.lines[key]||window.OrbitGuide?.cues[key])?'<button type="button" data-nr-translation="'+key+'" class="translationPlay" aria-label="'+label+'"'+(select.value?'':' hidden style="display:none"')+'>'+playIcon+'</button>':'';
 let button=null, pending=null;
 const cache=new Map();
