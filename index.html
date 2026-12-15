@@ -240,6 +240,7 @@
 #studyStart select{width:100%;background:#fff;color:#203c53} #studyStart button{border:1px solid #1f4d69;background:#215777;color:white;cursor:pointer}
 #studyStart .study-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #studyTools{z-index:9;align-self:flex-end;display:flex;align-items:center;gap:8px;margin:4px 3%;font:750 14px/1.15 system-ui,sans-serif}
+#studyRecorded{padding:6px 8px;border-radius:8px;background:#fff4dd;color:#203c53;font-size:clamp(11px,1.2vw,14px)}
 #studyTools button{min-height:44px;border:1px solid #76573e;background:#fff4dd;color:#203c53;cursor:pointer}
 #studyTools button:focus-visible{outline:3px solid #155786;outline-offset:2px}
 #studyLangButton{border-radius:50%;min-width:44px;font-size:21px}
@@ -367,7 +368,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
   <div class="screen artfull hidden" id="hubScreen"><div class="stage" id="hubStage"></div></div>
 
-  <div class="screen artfull hidden" id="slidesScreen"><div class="stage" id="slidesStage"></div><button type="button" id="studyDeskToggle">Classic desk</button><div id="studyTools"><button type="button" id="studyLangButton" onclick="openStudySetup()" aria-label="Change translation language" title="Change translation language">🌐</button><button type="button" id="studyMicMode" role="switch" aria-label="Speak and Record" aria-checked="true" onclick="toggleStudyMic()"><span class="mic-on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span><span class="mic-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6m4-1v2a7 7 0 0 1-.5 2.6M5 10v2a7 7 0 0 0 10.1 6.3M12 19v3m-4 0h8M3 3l18 18"/></svg></span></button></div><dialog id="studyStart" aria-labelledby="studyStartTitle"><h2 id="studyStartTitle">🌐 Translation language</h2><form onsubmit="saveStudyLanguage(event)"><label for="studyLanguage">Choose your language</label><select id="studyLanguage"></select><div class="study-actions"><button type="submit">✓ Save</button><button type="button" onclick="document.getElementById('studyStart').close()">Cancel</button></div></form></dialog></div>
+  <div class="screen artfull hidden" id="slidesScreen"><div class="stage" id="slidesStage"></div><button type="button" id="studyDeskToggle">Classic desk</button><div id="studyTools"><span id="studyRecorded" role="status" hidden></span><button type="button" id="studyLangButton" onclick="openStudySetup()" aria-label="Change translation language" title="Change translation language">🌐</button><button type="button" id="studyMicMode" role="switch" aria-label="Speak and Record" aria-checked="true" onclick="toggleStudyMic()"><span class="mic-on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span><span class="mic-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6m4-1v2a7 7 0 0 1-.5 2.6M5 10v2a7 7 0 0 0 10.1 6.3M12 19v3m-4 0h8M3 3l18 18"/></svg></span></button></div><dialog id="studyStart" aria-labelledby="studyStartTitle"><h2 id="studyStartTitle">🌐 Translation language</h2><form onsubmit="saveStudyLanguage(event)"><label for="studyLanguage">Choose your language</label><select id="studyLanguage"></select><div class="study-actions"><button type="submit">✓ Save</button><button type="button" onclick="document.getElementById('studyStart').close()">Cancel</button></div></form></dialog></div>
 
   <div class="screen hidden" id="activityScreen"><iframe id="activityFrame" title="Lesson activity" allow="autoplay; microphone; fullscreen" allowfullscreen></iframe></div>
   <div id="toast"></div>
@@ -389,7 +390,7 @@ function createPracticePlayer(root,options){
 
 const $=id=>root.querySelector('[data-player="'+id+'"]'), buttons=['listen','record','compare'];
 
-let ctx,model,user,stream,recorder,analyser,micSource,raf,timer,sources=[],phase='loading',heard=false,token=0,text='',modelPeaks=[],userPeaks=[],cancelTake=false,playbackKind=null,autoQueued=false;
+let ctx,model,user,stream,recorder,analyser,micSource,raf,timer,sources=[],phase='loading',heard=false,token=0,text='',modelPeaks=[],userPeaks=[],cancelTake=false,playbackKind=null,autoQueued=false,modelMissing=false;
 
 const say=s=>{const n=$('status');n.replaceChildren();if(s!==undefined&&s!=='')n.textContent=s;};
 const active=()=>!document.hidden&&options.visible();
@@ -398,7 +399,7 @@ function unlock(){try{void audioContext().resume().catch(()=>{});}catch{}}
 
 function audioContext(){return ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());}
 
-function ui(next,message){phase=next;if(message!==undefined)say(message);buttons.forEach(id=>{$(id).classList.remove('pulse','active');$(id).disabled=false;});$('listen').disabled=!model||['permission','countdown','recording','saving','loading','checking'].includes(phase);$('record').disabled=!model||!options.recordEnabled()||['permission','saving','loading','checking'].includes(phase);$('compare').disabled=!user||!['ready','review','playing'].includes(phase);if(phase==='ready'&&(!heard||options.recordEnabled()))$(heard?'record':'listen').classList.add('pulse');if(phase==='review'){ $('compare').classList.add('pulse');}if(phase==='recording')$('record').classList.add('active');if(phase==='recording'||phase==='countdown')$('record').classList.add('pulse');if(phase==='playing'&&playbackKind==='model')$('listen').classList.add('pulse');$('record').setAttribute('aria-label',phase==='recording'?'Stop recording':phase==='countdown'?'Cancel countdown':'Record your voice');syncStopControls();}
+function ui(next,message){phase=next;if(message!==undefined)say(message);buttons.forEach(id=>{$(id).classList.remove('pulse','active');$(id).disabled=false;});$('listen').disabled=!model||['permission','countdown','recording','saving','loading','checking'].includes(phase);$('record').disabled=(!model&&!modelMissing)||!options.recordEnabled()||(options.recordWithoutModel?.()&&phase==='playing'&&playbackKind==='model')||['permission','saving','loading','checking'].includes(phase);$('compare').disabled=!model||!user||!['ready','review','playing'].includes(phase);if(phase==='ready'&&(modelMissing?options.recordEnabled():!heard||options.recordEnabled()))$((heard||modelMissing)?'record':'listen').classList.add('pulse');if(phase==='review'){ $('compare').classList.add('pulse');}if(phase==='recording')$('record').classList.add('active');if(phase==='recording'||phase==='countdown')$('record').classList.add('pulse');if(phase==='playing'&&playbackKind==='model')$('listen').classList.add('pulse');$('record').setAttribute('aria-label',phase==='recording'?'Stop recording':phase==='countdown'?'Cancel countdown':'Record your voice');syncStopControls();}
 
 function syncStopControls(){
 
@@ -436,13 +437,13 @@ function stopPlayback(){playbackKind=null;syncStopControls();sources.forEach(s=>
 
 function trim(buffer){const d=buffer.getChannelData(0),block=256;let peak=0;for(let i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]));const threshold=Math.max(.006,peak*.07);let first=0,last=d.length;for(let i=0;i<d.length;i+=block){let sum=0;for(let j=i;j<Math.min(d.length,i+block);j++)sum+=d[j]*d[j];if(Math.sqrt(sum/block)>threshold){first=Math.max(0,i-Math.floor(buffer.sampleRate*.07));break;}}for(let i=d.length-block;i>first;i-=block){let sum=0;for(let j=i;j<i+block;j++)sum+=d[j]*d[j];if(Math.sqrt(sum/block)>threshold){last=Math.min(d.length,i+block+Math.floor(buffer.sampleRate*.15));break;}}const out=audioContext().createBuffer(buffer.numberOfChannels,Math.max(1,last-first),buffer.sampleRate);for(let ch=0;ch<buffer.numberOfChannels;ch++)out.copyToChannel(buffer.getChannelData(ch).subarray(first,last),ch);return out;}
 
-async function play(kind,auto=false){if(!active())return;options.onAction?.();const mine=++token;stopPlayback();try{await audioContext().resume();if(mine!==token)return;const list=kind==='model'?[model]:kind==='user'?[user]:[model,user];if(list.some(x=>!x))return;playbackKind=kind;ui('playing',kind==='model'?'Listen to the model…':kind==='user'?'Listen to your voice…':'Listen to both voices…');const start=ctx.currentTime+.06,duration=Math.max(...list.map(b=>b.duration));let pending=list.length;for(const b of list){const s=ctx.createBufferSource(),gain=ctx.createGain();s.buffer=b;gain.gain.value=list.length===2?.5:1;s.connect(gain).connect(ctx.destination);s.onended=()=>{gain.disconnect();if(--pending===0&&mine===token){sources=[];cancelAnimationFrame(raf);redraw();if(kind==='model'){heard=true;ui('ready',autoMic()?'Your turn!':options.recordEnabled()&&!user?'Tap the red mic to record.':'');if(auto&&autoMic())void record(true);}else if(kind==='both')check(mine);else ui('review','Press the green/red button to compare.');}};sources.push(s);s.start(start);}function tick(){const t=Math.max(0,ctx.currentTime-start);draw('modelWave',modelPeaks,'#168d55',kind==='user'?0:Math.min(1,t/model.duration));draw('userWave',userPeaks,'#dd3444',kind==='model'?0:Math.min(1,t/user.duration));if(t<duration)raf=requestAnimationFrame(tick);}tick();}catch(e){if(mine===token)ui(user?'review':'ready','Playback unavailable. Please try again.');}}
+async function play(kind,auto=false){if(!active())return;options.onAction?.();const mine=++token;stopPlayback();try{await audioContext().resume();if(mine!==token)return;const list=kind==='model'?[model]:kind==='user'?[user]:[model,user];if(list.some(x=>!x))return;playbackKind=kind;ui('playing',kind==='model'?'Listen to the model…':kind==='user'?'Listen to your voice…':'Listen to both voices…');const start=ctx.currentTime+.06,duration=Math.max(...list.map(b=>b.duration));let pending=list.length;for(const b of list){const s=ctx.createBufferSource(),gain=ctx.createGain();s.buffer=b;gain.gain.value=list.length===2?.5:1;s.connect(gain).connect(ctx.destination);s.onended=()=>{gain.disconnect();if(--pending===0&&mine===token){sources=[];cancelAnimationFrame(raf);redraw();if(kind==='model'){heard=true;ui('ready',autoMic()?'Your turn!':options.recordEnabled()&&!user?'Tap the red mic to record.':'');if(auto&&autoMic())void record(true);}else if(kind==='both')check(mine);else ui('review',model?'Press the green/red button to compare.':'Recorded on this device. Model timing is unavailable.');}};sources.push(s);s.start(start);}function tick(){const t=Math.max(0,ctx.currentTime-start);draw('modelWave',modelPeaks,'#168d55',kind==='user'?0:Math.min(1,t/model.duration));draw('userWave',userPeaks,'#dd3444',kind==='model'?0:Math.min(1,t/user.duration));if(t<duration)raf=requestAnimationFrame(tick);}tick();}catch(e){if(mine===token)ui(user?'review':'ready','Playback unavailable. Please try again.');}}
 
 function closeMic(){clearInterval(timer);cancelAnimationFrame(raf);if(micSource)micSource.disconnect();micSource=null;analyser=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('count').hidden=true;}
 
 async function record(auto=false){if(!active()||!options.recordEnabled()||auto&&!autoMic())return;if(phase==='playing'&&$('record').classList.contains('stop-face')){++token;stopPlayback();ui('review','Press the green/red button to compare.');return;}if(phase==='countdown'){token++;closeMic();ui('ready','Press the microphone when you are ready.');return;}if(phase==='recording'){finish();return;}options.onAction?.();const mine=++token;stopPlayback();ui('permission','Allow microphone access to begin.');try{await audioContext().resume();if(mine!==token)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('unsupported');const incoming=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(mine!==token||!active()||auto&&!autoMic()){incoming.getTracks().forEach(t=>t.stop());return;}if(!auto)options.micAllowed();stream=incoming;ui('countdown','Get ready…');let n=3;$('count').hidden=false;$('count').textContent=n;timer=setInterval(()=>{n--;if(n){$('count').textContent=n;}else{clearInterval(timer);$('count').hidden=true;capture(mine);}},500);}catch(e){if(mine!==token)return;closeMic();options.micUnavailable();ui('ready',e.name==='NotAllowedError'?'Please allow microphone access, then try again.':e.name==='NotFoundError'?'No microphone found. Connect one and try again.':'Microphone unavailable. Open this in Chrome or Edge, or on an HTTPS page.');}}
 
-function capture(mine){try{const supported=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(stream,supported?{mimeType:supported}:{});const takeRecorder=recorder;const chunks=[];cancelTake=false;user=null;userPeaks=[];let spoke=false,voiceFrames=0,lastVoice=0,noise=.003;const start=performance.now();recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onerror=()=>{cancelTake=true;finish();};recorder.onstop=async()=>{if(mine!==token)return;recorder=null;closeMic();if(cancelTake||!spoke){ui('ready',cancelTake?'Recording interrupted. Please try again.':'I didn’t hear your voice. Try again.');return;}ui('saving','Getting your recording ready…');try{const blob=new Blob(chunks,{type:takeRecorder.mimeType});const decoded=await audioContext().decodeAudioData(await blob.arrayBuffer());if(mine!==token)return;user=trim(decoded);userPeaks=peaks(user);redraw();await play('both');}catch{if(mine===token)ui('ready','Could not read the recording. Please try again.');}};micSource=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=2048;micSource.connect(analyser);const data=new Float32Array(analyser.fftSize);ui('recording','Speak now… Press the square to stop.');recorder.start(100);function tick(){if(phase!=='recording'||mine!==token)return;analyser.getFloatTimeDomainData(data);let sum=0;for(const v of data)sum+=v*v;const rms=Math.sqrt(sum/data.length),now=performance.now();if(now-start<220)noise=Math.min(.018,Math.max(.002,rms));const threshold=Math.max(.012,noise*2.8);if(rms>threshold){voiceFrames++;if(voiceFrames>=3)spoke=true;lastVoice=now;}else voiceFrames=0;userPeaks.push(Math.min(1,rms*9));if(userPeaks.length>110)userPeaks.shift();draw('userWave',userPeaks,'#dd3444');if((spoke&&now-lastVoice>1500)||(!spoke&&now-start>7000)||now-start>15000){finish();return;}raf=requestAnimationFrame(tick);}tick();}catch{closeMic();ui('ready','Could not start recording. Please try again.');}}
+function capture(mine){try{const supported=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(stream,supported?{mimeType:supported}:{});const takeRecorder=recorder;const chunks=[];cancelTake=false;user=null;userPeaks=[];let spoke=false,voiceFrames=0,lastVoice=0,noise=.003;const start=performance.now();recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onerror=()=>{cancelTake=true;finish();};recorder.onstop=async()=>{if(mine!==token)return;recorder=null;closeMic();if(cancelTake||!spoke){ui('ready',cancelTake?'Recording interrupted. Please try again.':'I didn’t hear your voice. Try again.');return;}ui('saving','Getting your recording ready…');try{const blob=new Blob(chunks,{type:takeRecorder.mimeType});const decoded=await audioContext().decodeAudioData(await blob.arrayBuffer());if(mine!==token)return;user=trim(decoded);userPeaks=peaks(user);redraw();options.checkpoint?.();await play(model?'both':'user');}catch{if(mine===token)ui('ready','Could not read the recording. Please try again.');}};micSource=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=2048;micSource.connect(analyser);const data=new Float32Array(analyser.fftSize);ui('recording','Speak now… Press the square to stop.');recorder.start(100);function tick(){if(phase!=='recording'||mine!==token)return;analyser.getFloatTimeDomainData(data);let sum=0;for(const v of data)sum+=v*v;const rms=Math.sqrt(sum/data.length),now=performance.now();if(now-start<220)noise=Math.min(.018,Math.max(.002,rms));const threshold=Math.max(.012,noise*2.8);if(rms>threshold){voiceFrames++;if(voiceFrames>=3)spoke=true;lastVoice=now;}else voiceFrames=0;userPeaks.push(Math.min(1,rms*9));if(userPeaks.length>110)userPeaks.shift();draw('userWave',userPeaks,'#dd3444');if((spoke&&now-lastVoice>1500)||(!spoke&&now-start>7000)||now-start>15000){finish();return;}raf=requestAnimationFrame(tick);}tick();}catch{closeMic();ui('ready','Could not start recording. Please try again.');}}
 
 function finish(){if(recorder?.state==='recording'){ui('saving','Finishing your recording…');recorder.stop();closeMic();}}
 
@@ -464,7 +465,7 @@ async function setLesson(lesson){
 
   loadAbort?.abort();reset();autoQueued=true;const mine=token;
 
-  model=null;modelPeaks=[];text=String(lesson.text||'');ui('loading','Loading audio…');redraw();
+  model=null;modelMissing=false;modelPeaks=[];text=String(lesson.text||'');ui('loading','Loading audio…');redraw();
 
   loadAbort=new AbortController();const signal=loadAbort.signal;
 
@@ -488,7 +489,7 @@ async function setLesson(lesson){
 
     model=trim(b);modelPeaks=peaks(model);ui('ready','');redraw();if(autoQueued&&options.autoplay()&&active())void play('model',true);
 
-  }catch(e){if(mine===token&&e.name!=='AbortError')ui('loading','Audio unavailable. Try reopening this slide.');}
+  }catch(e){if(mine===token&&e.name!=='AbortError'){modelMissing=options.recordWithoutModel?.()===true;ui(modelMissing?'ready':'loading',modelMissing?'Model audio unavailable. You can still record this card.':'Audio unavailable. Try reopening this slide.');}}
 
 }
 
@@ -613,13 +614,46 @@ ui('loading','');return api;
     const optionalSteps=['practice','play','assessment'];
     const optionalStorage=()=>LMN_PREVIEW||currentStudent?.mode==='code'?sessionStorage:localStorage;
     const optionalPrefix=()=> 'lmn.optional.v1.'+(LMN_PREVIEW?'preview':currentStudent?.mode==='code'?'code':('id-'+String(currentStudent?.id||'guest'))) +'.';
+    // A marker means a take was made, not that audio or a score was uploaded.
+    let signedMarkers=new Map();
+    const signedKey=(lesson,kind)=>String(lesson.id)+':'+kind;
+    const recordsRequired=()=>!LMN_PREVIEW&&!!currentStudent&&String(currentStudent.display_name||'').trim().toLowerCase()!=='lmn demo';
+    const markerStorageKey=(lesson,kind)=>'lmn.recorded.v1.'+String(currentStudent?.id)+'.'+signedKey(lesson,kind);
+    function savedMarkers(lesson,kind){
+      if(!lesson||!recordsRequired())return new Set();
+      if(currentStudent.mode==='code')return new Set(signedMarkers.get(signedKey(lesson,kind))||[]);
+      try{return new Set(JSON.parse(localStorage.getItem(markerStorageKey(lesson,kind))||'[]'));}catch{return new Set();}
+    }
+    async function recordingCall(action,proof,lesson=null,mark=null){
+      const {data,error}=await db.rpc('lmn_recording_progress_v1',{p_action:action,p_proof:proof,p_lesson:lesson,p_mark:mark}).abortSignal(AbortSignal.timeout(12000));
+      if(error||!data||data.error)throw Error(data?.error||'network');
+      return data;
+    }
+    async function saveMarker(lesson,kind,mark){
+      const learner=currentStudent,proof=codeSession,items=savedMarkers(lesson,kind);
+      if(!recordsRequired()||!learner)return false;
+      if(items.has(mark))return true;
+      try{
+        if(learner.mode==='code'){
+          await recordingCall(kind,proof,Number(lesson.id),mark);
+          if(currentStudent!==learner||codeSession!==proof)return false;
+          const key=signedKey(lesson,kind);
+          if(!signedMarkers.has(key))signedMarkers.set(key,new Set());
+          signedMarkers.get(key).add(mark);
+        }else{
+          items.add(mark);localStorage.setItem(markerStorageKey(lesson,kind),JSON.stringify([...items]));
+        }
+        return true;
+      }catch{return false;}
+    }
     function optionalProgress(lesson=currentLesson){
       if(!lesson)return {};
       const key=optionalPrefix()+lesson.id;let saved={};
       try{saved=JSON.parse(optionalStorage().getItem(key)||'{}');}catch{}
-      return Object.fromEntries(optionalSteps.filter(k=>saved?.[k]===true||activityMemory.get(key)?.[k]===true).map(k=>[k,true]));
+      const synced=savedMarkers(lesson,'stage');return Object.fromEntries(optionalSteps.filter(k=>synced.has(k)||saved?.[k]===true||activityMemory.get(key)?.[k]===true).map(k=>[k,true]));
     }
     function clearCodeOptionalProgress(){
+      signedMarkers=new Map();studyPending.clear();
       try{sessionStorage.removeItem('lmn.study-language.v1.code');sessionStorage.removeItem('lmn.study-mic-off.v1.code');}catch{}
       // The anonymous code session has no learner identifier in the browser. Avoid sharing
       // optional activity state between two different students signing in to this tab.
@@ -638,14 +672,29 @@ ui('loading','');return api;
         assessment:!!extra.assessment||(allThroughPractice&&!!extra.play)
       };
     }
-    function recordActivity(launch,kind){
+    async function recordActivity(launch,kind){
       if(!launch||launch!==activeActivity||currentLesson!==launch.lesson||currentStudent!==launch.learner||
         activityNavScreen.classList.contains('hidden')||launch.kind!==kind||!lessonTrack()[kind])return;
-      const value=optionalProgress();if(value[kind])return;
+      const value=optionalProgress(),synced=savedMarkers(launch.lesson,'stage');
+      if(launch.saving||(value[kind]&&(!recordsRequired()||synced.has(kind))))return;
+      if(recordsRequired()){
+        launch.saving=true;
+        let ok=true;
+        // Carry legitimate in-tab completions forward from the earlier release if needed.
+        if(currentStudent.mode==='code')for(const earlier of optionalSteps.slice(0,optionalSteps.indexOf(kind))){
+          if(value[earlier]&&!synced.has(earlier)&&!(await saveMarker(launch.lesson,'stage',earlier))){ok=false;break;}
+          if(currentStudent!==launch.learner){ok=false;break;}
+        }
+        if(ok)ok=await saveMarker(launch.lesson,'stage',kind);
+        launch.saving=false;
+        if(!ok){toast('Progress was not saved. Try this activity again when connected.');return;}
+        if(currentLesson!==launch.lesson||currentStudent!==launch.learner)return;
+      }
       value[kind]=true;
       const key=optionalPrefix()+currentLesson.id;
       activityMemory.set(key,value);
       try{optionalStorage().setItem(key,JSON.stringify(value));}catch{}
+      if(!document.getElementById('hubScreen').classList.contains('hidden'))buildHub();
       toast(kind==='practice'?'Practice complete! Play is unlocked.':kind==='play'?'Play complete! Show What You Know is unlocked.':'Show What You Know complete!');
     }
     window.addEventListener('message',event=>{
@@ -660,7 +709,8 @@ ui('loading','');return api;
         &&(kind==='play'?(url.searchParams.get('entry')==='lesson-play'):(url.searchParams.get('entry')!=='lesson-play'));
       const old=legacy&&(kind==='practice'?path==='/practice/unit-2/lesson-1/build-a-sentence.html':
         kind==='assessment'&&/^\/show-what-you-know\/unit-2\/lesson-1\/(?:orbit-cup|northline-relay)\/(?:index\.html)?$/.test(path));
-      if(shared||old)recordActivity(launch,kind);
+      if(kind==='practice'&&recordsRequired()&&!optionalProgress().practice&&event.data.recorded!==true)return;
+      if(shared||old)void recordActivity(launch,kind);
     });
     const activityNavScreen=document.getElementById('activityScreen');
     const activityNavFrame=document.getElementById('activityFrame');
@@ -669,6 +719,22 @@ ui('loading','');return api;
       context(child){return ownsActivityShortcuts(child)?shortcutContext():null;},
       ready(child){if(ownsActivityShortcuts(child))activityNavScreen.classList.add('lmn-frame-docked');},
       go(child,route){if(ownsActivityShortcuts(child)&&['home','units','lessons','lesson'].includes(route))goToTile(route);}
+    });
+    function ownsSentenceCheckpoint(child){
+      if(!ownsActivityShortcuts(child)||activeActivity.kind!=='practice'||!recordsRequired()||optionalProgress().practice)return false;
+      try{
+        const u=new URL(child.location.href),a=activeActivity;
+        return u.origin===location.origin&&((/^\/practice\/sentence-builder\/(?:index\.html)?$/.test(u.pathname)
+          &&Number(u.searchParams.get('unit'))===a.unit&&Number(u.searchParams.get('lesson'))===a.part)
+          ||(u.pathname==='/practice/unit-2/lesson-1/build-a-sentence.html'&&a.unit===2&&a.part===1));
+      }catch{return false;}
+    }
+    window.LmnRecordingFrame=Object.freeze({
+      state(child){return ownsSentenceCheckpoint(child)?[...savedMarkers(activeActivity.lesson,'practice-card')]:null;},
+      async save(child,key){
+        if(!ownsSentenceCheckpoint(child)||typeof key!=='string'||!/^sb1:[0-9]{1,2}:[0-9a-f]{1,8}$/.test(key))return false;
+        return saveMarker(activeActivity.lesson,'practice-card',key);
+      }
     });
     activityNavFrame.addEventListener('load',()=>{
       let docked=false;
@@ -1007,8 +1073,17 @@ ui('loading','');return api;
         const data=await codeCall(restore?'state':'login',proof);
         if(ticket!==codeLoginTicket||currentStudent)return;
         if(!restore)clearCodeOptionalProgress();
-        codeSession=restore?proof:data.session;
-        if(!/^[a-f0-9]{64}$/.test(codeSession||''))throw Error('network');
+        const session=restore?proof:data.session;
+        if(!/^[a-f0-9]{64}$/.test(session||''))throw Error('network');
+        const progress=await recordingCall('state',session);
+        if(ticket!==codeLoginTicket||currentStudent)return;
+        signedMarkers=new Map();
+        for(const [lid,kind,mark] of progress.marks||[]){
+          const key=String(lid)+':'+kind;
+          if(!signedMarkers.has(key))signedMarkers.set(key,new Set());
+          signedMarkers.get(key).add(String(mark));
+        }
+        codeSession=session;
         putStoredCode(codeSession);
         takeCodeSteps(data);
         window.LMNRohingyaSharedDemo?.clear();
@@ -1105,6 +1180,7 @@ ui('loading','');return api;
         kind==='assessment'&&legacy?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/';
       const url=new URL(path,location.href);
       url.searchParams.set('unit',String(u));url.searchParams.set('lesson',String(l));
+      if(kind==='practice')url.searchParams.set('release','recording-checkpoint1');
       if(kind==='play')url.searchParams.set('entry','lesson-play');
       if(currentLang)url.searchParams.set('lmnLang',currentLang);
       if(LMN_PREVIEW)url.searchParams.set('preview','1');
@@ -1253,6 +1329,34 @@ ui('loading','');return api;
     let sIdx=0, curAudio=null;
 
     let studyCardsSeen=new Set();
+    const studyPending=new Map();
+    const studyNeed=()=>recordsRequired()&&!activities().speak;
+    const cardMark=card=>String(card?.id??'');
+    function updateStudyCheckpoint(){
+      const node=document.getElementById('studyRecorded');
+      if(!node)return;
+      node.hidden=!studyNeed();
+      if(!node.hidden){
+        const saved=savedMarkers(currentLesson,'study-card');
+        const n=currentCards.filter(c=>saved.has(cardMark(c))).length;
+        node.textContent=(saved.has(cardMark(curS()))?'✓ ':'🎙 ')+n+' / '+currentCards.length+' recorded';
+      }
+    }
+    function saveStudyTake(lesson,card,learner){
+      const mark=cardMark(card),key=String(lesson?.id)+':'+mark;
+      if(!studyNeed()||!mark||currentStudent!==learner||currentLesson!==lesson)return Promise.resolve(false);
+      const prior=studyPending.get(key);if(prior?.saving)return prior.saving;
+      const entry={lesson,card,learner,saving:null};
+      studyPending.set(key,entry);
+      entry.saving=saveMarker(lesson,'study-card',mark).then(ok=>{
+        if(studyPending.get(key)===entry){entry.saving=null;if(ok)studyPending.delete(key);}
+        if(currentLesson===lesson&&currentStudent===learner&&studyVisible()){
+          updateStudyCheckpoint();if(!ok)toast('Could not save this recording check. Tap the next arrow to retry.');
+        }
+        return ok;
+      });
+      return entry.saving;
+    }
     async function openSlides(){
       const lesson=currentLesson,learner=currentStudent;
       if(!lesson||!lessonTrack().study)return;
@@ -1263,7 +1367,9 @@ ui('loading','');return api;
 
       if(!data || !data.length){ toast("No cards yet for this lesson"); return; }
 
-      currentCards=data; sIdx=0; studyCardsSeen=new Set();
+      currentCards=data; studyCardsSeen=new Set();
+      const saved=savedMarkers(lesson,'study-card');
+      sIdx=studyNeed()?Math.max(0,data.findIndex(c=>!saved.has(cardMark(c)))):0;
       studyStarted=true;studyMicArmed=false;studyMic=readStudyMic();showMicMode();studyLanguage=readStudyLanguage();buildSlides();showCard("slidesScreen");practicePlayer?.start();
 
     }
@@ -1342,7 +1448,7 @@ ui('loading','');return api;
       phraseFitObserver.observe(heading);
       document.fonts?.ready.then(()=>{if(heading.isConnected)fitStudyPhrase(heading);});
 
-      practicePlayer=createPracticePlayer(document.getElementById("practicePlayer"),{onAction:stopOtherAudio,makeVoice:makeModelVoice,visible:studyVisible,autoplay:()=>studyStarted,recordEnabled:()=>studyMic,guided:()=>studyMic&&studyMicArmed,micAllowed(){studyMicArmed=true;},micUnavailable(){studyMicArmed=false;}});
+      practicePlayer=createPracticePlayer(document.getElementById("practicePlayer"),{onAction:stopOtherAudio,makeVoice:makeModelVoice,visible:studyVisible,autoplay:()=>studyStarted,recordEnabled:()=>studyMic,guided:()=>studyMic&&studyMicArmed,checkpoint(){void saveStudyTake(currentLesson,curS(),currentStudent);},recordWithoutModel:studyNeed,micAllowed(){studyMicArmed=true;},micUnavailable(){studyMicArmed=false;}});
 
       showSlide();
 
@@ -1386,7 +1492,7 @@ ui('loading','');return api;
       stopOtherAudio();slideRevision++;
 
       const s=curS();
-      studyCardsSeen.add(sIdx);
+      studyCardsSeen.add(sIdx);updateStudyCheckpoint();
 
       renderClickablePhrase(document.getElementById("phraseBox"), s.phrase);
 
@@ -1447,8 +1553,18 @@ ui('loading','');return api;
 
     function prevSlide(){ if(sIdx>0){ sIdx--; } else { sIdx=currentCards.length-1; } showSlide(); }
 
-    function nextSlide(){
-
+    async function nextSlide(){
+      if(studyNeed()){
+        const lesson=currentLesson,learner=currentStudent,revision=slideRevision,b=curS();
+        const pending=studyPending.get(String(lesson.id)+':'+cardMark(b));
+        if(pending&&!(await (pending.saving||saveStudyTake(lesson,b,learner))))return;
+        if(lesson!==currentLesson||learner!==currentStudent||revision!==slideRevision||!studyVisible())return;
+        if(sIdx>=currentCards.length-1){
+          const saved=savedMarkers(lesson,'study-card');
+          const at=currentCards.findIndex(c=>!saved.has(cardMark(c)));
+          if(at!==-1){sIdx=at;showSlide();toast('Record each card to unlock Practice.');return;}
+        }
+      }
       if(sIdx<currentCards.length-1){ sIdx++; showSlide(); }
 
       else {
@@ -1468,7 +1584,17 @@ ui('loading','');return api;
 
       if(!currentLesson)return;
 
-      if(await setActivity('speak')===false)return false;
+      if(studyNeed()){
+        const lesson=currentLesson,learner=currentStudent,proof=codeSession;
+        if(currentCards.some(c=>!savedMarkers(lesson,'study-card').has(cardMark(c))))return false;
+        if(learner.mode==='code'){
+          try{
+            const data=await recordingCall('complete-study',proof,Number(lesson.id));
+            if(currentStudent!==learner||codeSession!==proof)return false;
+            takeCodeSteps(data);renderUnit();
+          }catch{toast('Could not finish saving Study Cards. Tap the next arrow to retry.');return false;}
+        }else if(await setActivity('speak')===false)return false;
+      }else if(!activities().speak&&await setActivity('speak')===false)return false;
 
       await saveLessonCompletion();
 
