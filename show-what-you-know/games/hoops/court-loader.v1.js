@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   // Load the exact approved runtime from this directory without a CDN or eval.
-  const runtime = new URL('./court-runtime.v1.js.gz', document.currentScript.src);
+  const runtime = new URL('./court-runtime.v1.js.gz?v=keys-fda1', document.currentScript.src);
   // The parent may post carry from iframe.onload while the compressed runtime
   // is still fetching. Hold one matching same-origin initialization message
   // until the original runtime listener is installed; its own validation still
