@@ -428,13 +428,12 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   function scoreCard(){
     const r=el("div","sp-score");r.dataset.sp="comparison";r.tabIndex=-1;r.setAttribute("role","status");
     if(matchResult.note){r.append(el("span","",matchResult.note));return r;}
-    const copy={close:"Great job!",good:"Nice work!",practice:"Good effort! Listen to the model and try again if you’d like."};
-    r.dataset.tier=matchResult.tier;
-    if(matchResult.high){
-      r.classList.add("sp-score-win");
-      const stars=el("span","sp-score-stars","✦ ★ ✦");stars.setAttribute("aria-hidden","true");r.append(stars);
-    }
-    r.append(el("strong","",matchResult.score+"% timing match"),el("span","",matchResult.high?"Great job!":(feedback.score?.[matchResult.tier]?.text||copy[matchResult.tier])),el("small","","This compares pace and rhythm. It does not grade pronunciation."));
+    r.dataset.tier=matchResult.high?"close":"practice";
+    if(matchResult.high)r.classList.add("sp-score-win");
+    const thumb=el("strong","",matchResult.high?"👍":"👎");
+    thumb.setAttribute("role","img");
+    thumb.setAttribute("aria-label",matchResult.high?"Good pace match":"Try again with the model pace");
+    r.append(thumb);
     if(scoreAdvance!==null){
       const note=el("div","sp-score-auto");note.dataset.sp="score-auto";
       note.append(el("span","","Next sentence…"),button("Stay here",()=>{cancelScoreAdvance();focus("comparison");},"score-stay","quiet"));r.append(note);

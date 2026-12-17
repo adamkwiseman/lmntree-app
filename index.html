@@ -453,9 +453,12 @@ function check(mine){
   // Give full pacing credit when the shorter take is at least 85% as long.
   const ratio=Math.min(model.duration,user.duration)/Math.max(model.duration,user.duration);
   const pace=Math.min(100,Math.round(100*ratio/.85));
-  ui('review','');const scoreNode=document.createElement('strong');
-  scoreNode.className='lp-score';scoreNode.textContent=pace+'%';
-  $('status').append(scoreNode,'Pace match only');
+  ui('review','');const feedback=document.createElement('span');
+  const close=pace>80;
+  feedback.className='lp-score';feedback.textContent=close?'👍':'👎';
+  feedback.setAttribute('role','img');
+  feedback.setAttribute('aria-label',close?'Good pace match':'Try again with the model pace');
+  $('status').append(feedback);
 }
 function reset(){token++;cancelTake=true;if(recorder){recorder.onstop=null;recorder.ondataavailable=null;recorder.onerror=null;if(recorder.state==='recording')recorder.stop();recorder=null;}stopPlayback();closeMic();user=null;userPeaks=[];heard=false;ui('ready','');redraw();}
 
