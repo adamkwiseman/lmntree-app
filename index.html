@@ -1170,7 +1170,7 @@ ui('loading','');return api;
 
     }
 
-    function videoPoster(url){return url?.includes('/video/upload/')?url.replace('/video/upload/','/video/upload/so_0/').replace(/\.(mp4|mov|webm|m4v|ogv)(\?|#|$)/i,'.jpg'):'';}
+    function videoPoster(url){if(url?.endsWith("/unit1-picker/lesson-4-cabin-20261216.mp4"))return "/unit1-picker/part-4.webp";return url?.includes('/video/upload/')?url.replace('/video/upload/','/video/upload/so_0/').replace(/\.(mp4|mov|webm|m4v|ogv)(\?|#|$)/i,'.jpg'):'';}
 
     function hubButton(parent,name,position,label,handler,disabled=false){
 
