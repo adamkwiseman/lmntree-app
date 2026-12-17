@@ -310,6 +310,8 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 .hub-muted{backdrop-filter:grayscale(1);background:#23304729}.activity-badge:is(.done,.locked){filter:grayscale(1)}.classic-panel-lock{position:absolute;top:6%;right:6%;padding:.26em .4em;border-radius:6px;background:#273549;color:#fff;filter:grayscale(1);pointer-events:none;font-size:clamp(11px,1.8vw,24px);z-index:2}.classic-muted-panel{filter:grayscale(1)}.hub-video-playing .classic-video-lock{display:none}
 </style>
 <script src="/comic-lesson/pilot.js?v=lesson-order1"></script>
+<link rel="stylesheet" href="/unit1-study5/cards.css?v=1">
+<script src="/unit1-study5/cards.js?v=1" defer></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -502,7 +504,9 @@ function pause(){
 
   if(['recording','countdown','permission','saving'].includes(phase)){reset();return;}
 
+  const takeFeedback=root.closest('.study5')&&$('status').querySelector('.lp-score');
   ++token;stopPlayback();ui(user?'review':'ready','');
+  if(takeFeedback)$('status').append(takeFeedback);
 
 }
 
@@ -1374,6 +1378,7 @@ ui('loading','');return api;
       });
       return entry.saving;
     }
+    let study5=null;
     async function openSlides(){
       const lesson=currentLesson,learner=currentStudent;
       if(!lesson||!lessonTrack().study)return;
@@ -1388,6 +1393,8 @@ ui('loading','');return api;
       const saved=savedMarkers(lesson,'study-card');
       const missing=studyNeed()?data.findIndex(c=>!saved.has(cardMark(c))):0;
       sIdx=missing===-1?data.length-1:missing;
+      study5=window.LmnStudy5&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(lesson.lesson_number)===5?window.LmnStudy5:null;
+      if(study5){await study5.load();if(currentLesson!==lesson||currentStudent!==learner)return;}
       studyStarted=true;studyMicArmed=false;studyMic=readStudyMic();showMicMode();studyLanguage=readStudyLanguage();buildSlides();showCard("slidesScreen");practicePlayer?.start();
 
     }
@@ -1460,6 +1467,9 @@ ui('loading','');return api;
 
 
       document.getElementById("slidesStage").innerHTML=h;
+      studyDeskStage.classList.toggle('study5',Boolean(study5));
+      studyDeskToggle.hidden=Boolean(study5);
+      study5?.mount(studyDeskStage);
       if(!document.getElementById('slidesScreen').classList.contains('hidden'))placeShortcuts('slidesScreen');
       const heading=document.getElementById("phraseBox");
       phraseFitObserver=new ResizeObserver(()=>fitStudyPhrase(heading));
@@ -1470,7 +1480,7 @@ ui('loading','');return api;
 
       showSlide();
 
-      LMNLayout.apply(LMNLayout.load());
+      if(!study5)LMNLayout.apply(LMNLayout.load());
 
     }
 
@@ -1505,11 +1515,12 @@ ui('loading','');return api;
       return true;
     }
 
-    function showSlide(){
+    function showSlide(advance=false){
 
       stopOtherAudio();slideRevision++;
 
       const s=curS();
+      const studyArt=study5?.set(studyDeskStage,s,sIdx,currentCards.length,advance);
       studyCardsSeen.add(sIdx);updateStudyCheckpoint();
 
       renderClickablePhrase(document.getElementById("phraseBox"), s.phrase);
@@ -1530,13 +1541,17 @@ ui('loading','');return api;
 
       practicePlayer.setLesson({text:s.phrase,audioUrl});
 
-      const media=s.phone_media_url, pm=document.getElementById("phoneMedia");
+      const media=studyArt?.src||s.phone_media_url, pm=document.getElementById("phoneMedia");
 
-      const mt=(s.phone_media_type||"").toLowerCase().trim();
+      const mt=studyArt?.src?"image":(s.phone_media_type||"").toLowerCase().trim();
 
       const isVideo = !!media && ( mt.indexOf("video")>-1 || ( mt!=="image" && mt!=="img" && /\.(mp4|m4v|mov|webm|ogv)(\?|#|$)/i.test(media) ) );
 
       const revisedPhone = renderPhoneMedia(pm,media,isVideo);
+      if(studyArt){
+        const img=pm.querySelector('img');
+        img?.addEventListener('error',()=>{if(curS()!==s||!img.isConnected)return;study5?.fallback(studyDeskStage);renderPhoneMedia(pm,s.phone_media_url,false);},{once:true});
+      }
 
       const oldBtn=document.getElementById("playToggle"); if(oldBtn) oldBtn.remove();
 
@@ -1582,14 +1597,14 @@ ui('loading','');return api;
         // The saved recording itself counts, even if it was made in another session.
         if(missing===-1){await finishStudyAndReturn();return;}
         if(sIdx>=currentCards.length-1){
-          sIdx=missing;showSlide();toast('Record each card to unlock Practice.');return;
+          sIdx=missing;showSlide(true);toast('Record each card to unlock Practice.');return;
         }
       }
-      if(sIdx<currentCards.length-1){ sIdx++; showSlide(); }
+      if(sIdx<currentCards.length-1){ sIdx++; showSlide(true); }
 
       else {
         const unseen=currentCards.findIndex((_,i)=>!studyCardsSeen.has(i));
-        if(unseen!==-1){sIdx=unseen;showSlide();return;}
+        if(unseen!==-1){sIdx=unseen;showSlide(true);return;}
         void finishStudyAndReturn();
       }
 
@@ -1697,7 +1712,7 @@ function toggleTranslate(){
     function fitStudyPhrase(box){
       const text=box.firstElementChild;
       const available=box.clientWidth;
-      if(!text||available<3)return;
+      if(!text||available<3||box.closest(".study5"))return;
       // Measure the real clickable text in the current font, including word padding.
       text.style.removeProperty("font-size");
       if(text.getBoundingClientRect().width<=available-2)return;
@@ -1727,6 +1742,7 @@ function toggleTranslate(){
         const clean=tok.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,"");
 
         const sp=document.createElement("span"); sp.className="wtap"; sp.textContent=tok;
+        if(el.id==="phraseBox")study5?.highlight(sp,tok);
 
         sp.onclick=function(){ speakWord(clean||tok); };
 
