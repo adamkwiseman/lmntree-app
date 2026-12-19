@@ -318,6 +318,7 @@ function backToPractice(){
  const practice=new URL('/unit1-decks/practice.html',location.origin);
  practice.searchParams.set('lesson',String(lesson+1));
  if(review)practice.searchParams.set('review','1');
+ if(incoming.get('from')==='demo')practice.searchParams.set('from','demo');
  if(lang)practice.searchParams.set('lmnLang',lang);
  location.assign(practice.href);
 }
