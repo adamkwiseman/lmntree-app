@@ -64,22 +64,78 @@ function saveComplete(l,id){
   try{const s=completeStored(l);s.add(id);sessionStorage.setItem('lmn.u1-review-complete.'+l,JSON.stringify([...s]));}catch{}
 }
 const palette=['#5872a8','#9b5845','#2b846f','#8060a2','#a27829','#537d97'];
+function reviewAll(on){
+  try{if(typeof on==='boolean')sessionStorage.setItem('lmn.u1-desk-review-all',on?'yes':'no');return sessionStorage.getItem('lmn.u1-desk-review-all')==='yes';}
+  catch{return false;}
+}
+function statusIcon(status){
+  const holder=dom('span','','pile-glyph');holder.setAttribute('aria-hidden','true');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');
+  svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2.4');
+  svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d',status==='locked'?'M8 10V7a4 4 0 0 1 8 0v3M6 10h12v10H6zM12 14v2':status==='done'?'M5 12l4 4L19 6':'M8 5l11 7-11 7z');
+  if(status==='active')path.setAttribute('fill','currentColor');svg.append(path);holder.append(svg);return holder;
+}
 function picker(data){
+  document.body.classList.add('has-desk');
   const tabs=dom('nav','','lesson-switch');tabs.setAttribute('aria-label','Review lessons');
   for(let i=1;i<=5;i++){const a=go('Lesson '+i,url('index.html',{},i));if(i===lesson)a.setAttribute('aria-current','page');tabs.append(a);}
-  const heading=dom('section','','heading');
-  heading.append(dom('h1',data.title),dom('p','Pick a deck. Listen, say it, then practise.'));
-  const list=dom('section','','pile-grid');
-  const completed=completeStored(lesson);
+  const scene=dom('section','','illustrated-picker'),top=dom('div','','desk-classroom'),bottom=dom('div','','desk-surface');
+  const heading=dom('section','','heading'),controls=dom('div','','desk-controls'),note=dom('p','','desk-status');
+  note.setAttribute('role','status');
+  document.title=data.title+' · Study Decks · LMN Tree';
+  const guide='/comic-lesson/choose-activity.mp3';
+  controls.append(btn('🔊 Explain',()=>{stopSpeech();note.textContent='';if(!play(guide,note))note.textContent='Choose an activity.';}));
+  const globe=btn('🌐 Translate',async()=>{
+    stopSpeech();
+    if(!lang){note.textContent='Choose a language in LMN Tree first.';return;}
+    if(lang==='en'){play(guide,note);return;}
+    const current=playVersion;const controller=new AbortController();translationAbort=controller;
+    try{
+      note.textContent='Getting audio…';
+      const {resolveTranslation}=await import('./translate.js');
+      const r=await resolveTranslation('Choose an activity.',lang,controller.signal);
+      if(current!==playVersion||!note.isConnected)return;
+      if(!r?.audio)throw Error();
+      note.textContent='';play(r.audio,note);
+    }catch{if(current===playVersion&&note.isConnected)note.textContent='Spoken translation is not available.';}
+  },'translate');
+  controls.append(globe);
+  heading.append(dom('h1',data.title),controls,note);
+  top.append(heading);
+  const list=dom('section','','pile-grid'),foot=dom('div','','desk-review');
+  list.setAttribute('aria-label','Study decks');
+  list.style.setProperty('--deck-columns',data.decks.length>6?'4':data.decks.length>4?'3':'2');
+  const completed=completeStored(lesson),all=reviewAll();
+  const first=data.decks.findIndex(d=>!completed.has(d.id));
   data.decks.forEach((deck,i)=>{
-    const shot=deck.cards.map(srcCard).find(c=>c.image)?.image;
-    const a=go('',url('index.html',{deck:deck.id}),'pile');a.style.setProperty('--h',palette[i%palette.length]);
-    a.append(mediaImage(shot)||dom('div',({people:'👥',seat:'▤',plane:'✈',spark:'✧'})[deck.icon]||deck.icon||'▷','symbol'),
-      dom('span',deck.title),dom('small',(completed.has(deck.id)?'✓ Reviewed · ':'')+deck.cards.length+' '+(deck.cards.length===1?'card':'cards')));
+    const covers={1:{numbers:'1-3','people-and-things':'1-2','mine-and-yours':'1-2','this-is':'1-3'},2:{'people-and-places':'5-2','look-and-move':'2-2','short-patterns':'2-3',describing:'2-1'},3:{food:'3-1',drinks:'3-2','meal-choices':'3-4','ask-for-food':'3-3'},4:{'washroom-things':'4-3',permission:'4-2','washroom-actions':'4-3','washroom-order':'4-4'},5:{'airport-things':'5-2','name-and-family':'5-1','airport-and-home':'5-2','passport-exchange':'5-4','airport-help':'5-3'}};
+    const preferred=covers[lesson]?.[deck.id]||(lesson===3?'3-4':lesson===4?(i===3?'4-4':'4-3'):lesson===5?'5-2':'');
+    const extraCovers=new Set(['3-1','3-2','3-3','4-2','5-1','5-3','5-4']);
+    const shot=preferred?(extraCovers.has(preferred)?'/unit1-decks/covers/':'/read-along/art/')+preferred+'.webp':deck.cards.map(srcCard).find(c=>c.image)?.image;
+    const done=completed.has(deck.id), locked=!all&&!done&&first>=0&&i>first;
+    const state=done?'done':locked?'locked':'active';
+    const a=locked?btn('',()=>{note.textContent='Finish deck '+(first+1)+' to open this one.';},'pile locked'):go('',url('index.html',{deck:deck.id}),'pile '+state);
+    a.setAttribute('aria-label','Deck '+(i+1)+': '+deck.title+(done?' · Complete':locked?' · Locked':' · Open'));
+    if(locked)a.setAttribute('aria-disabled','true');
+    a.style.setProperty('--h',palette[i%palette.length]);
+    const cover=dom('span','','pile-cover');
+    const sym=dom('span',({people:'👥',seat:'▤',plane:'✈',spark:'✧'})[deck.icon]||deck.icon||'▷','pile-art-label');sym.setAttribute('aria-hidden','true');
+    cover.append(sym);
+    const img=mediaImage(shot);
+    if(img)cover.append(img);
+    const index=dom('span',String(i+1),'pile-number');index.setAttribute('aria-hidden','true');
+    cover.append(index,statusIcon(state));
+    a.append(cover,dom('span',deck.title,'pile-title'),dom('small',deck.cards.length+' '+(deck.cards.length===1?'card':'cards')));
     list.append(a);
   });
-  const note=dom('p','Review only. These decks do not change student progress.','status');
-  main.replaceChildren(tabs,heading,list,note);
+  const toggle=btn(all?'Show unlock order':'Review all decks',()=>{
+    stopSpeech();reviewAll(!all);picker(data);document.querySelector('.desk-review button')?.focus({preventScroll:true});
+  });toggle.setAttribute('aria-pressed',String(all));
+  foot.append(dom('p',all?'Review mode · All decks open':'Finish a deck to open the next.'),toggle);
+  bottom.append(tabs,list,foot);scene.append(top,bottom);main.replaceChildren(scene);
 }
 function card(data,deck,autoplay=false){
   cleanup();
