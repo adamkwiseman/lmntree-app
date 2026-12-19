@@ -310,8 +310,8 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 .hub-muted{backdrop-filter:grayscale(1);background:#23304729}.activity-badge:is(.done,.locked){filter:grayscale(1)}.classic-panel-lock{position:absolute;top:6%;right:6%;padding:.26em .4em;border-radius:6px;background:#273549;color:#fff;filter:grayscale(1);pointer-events:none;font-size:clamp(11px,1.8vw,24px);z-index:2}.classic-muted-panel{filter:grayscale(1)}.hub-video-playing .classic-video-lock{display:none}
 </style>
 <script src="/comic-lesson/pilot.js?v=lesson-order1"></script>
-<link rel="stylesheet" href="/unit1-study5/cards.css?v=1">
-<script src="/unit1-study5/cards.js?v=1" defer></script>
+<link rel="stylesheet" href="/unit1-study5/cards.css?v=2">
+<script src="/unit1-study5/cards.js?v=2" defer></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -504,7 +504,7 @@ function pause(){
 
   if(['recording','countdown','permission','saving'].includes(phase)){reset();return;}
 
-  const takeFeedback=root.closest('.study5')&&$('status').querySelector('.lp-score');
+  const takeFeedback=root.closest('.studyDeck')&&$('status').querySelector('.lp-score');
   ++token;stopPlayback();ui(user?'review':'ready','');
   if(takeFeedback)$('status').append(takeFeedback);
 
@@ -1378,7 +1378,7 @@ ui('loading','');return api;
       });
       return entry.saving;
     }
-    let study5=null;
+    let studyDeck=null,ringCustomArt=false;
     async function openSlides(){
       const lesson=currentLesson,learner=currentStudent;
       if(!lesson||!lessonTrack().study)return;
@@ -1393,8 +1393,10 @@ ui('loading','');return api;
       const saved=savedMarkers(lesson,'study-card');
       const missing=studyNeed()?data.findIndex(c=>!saved.has(cardMark(c))):0;
       sIdx=missing===-1?data.length-1:missing;
-      study5=window.LmnStudy5&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(lesson.lesson_number)===5?window.LmnStudy5:null;
-      if(study5){await study5.load();if(currentLesson!==lesson||currentStudent!==learner)return;}
+      studyDeck=window.LmnStudyDeck||null;
+      const customArt=Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(lesson.lesson_number)===5;
+      if(customArt&&studyDeck){await studyDeck.load();if(currentLesson!==lesson||currentStudent!==learner)return;}
+      ringCustomArt=customArt;
       studyStarted=true;studyMicArmed=false;studyMic=readStudyMic();showMicMode();studyLanguage=readStudyLanguage();buildSlides();showCard("slidesScreen");practicePlayer?.start();
 
     }
@@ -1467,9 +1469,9 @@ ui('loading','');return api;
 
 
       document.getElementById("slidesStage").innerHTML=h;
-      studyDeskStage.classList.toggle('study5',Boolean(study5));
-      studyDeskToggle.hidden=Boolean(study5);
-      study5?.mount(studyDeskStage);
+      studyDeskStage.classList.toggle('studyDeck',Boolean(studyDeck));
+      studyDeskToggle.hidden=Boolean(studyDeck);
+      studyDeck?.mount(studyDeskStage);
       if(!document.getElementById('slidesScreen').classList.contains('hidden'))placeShortcuts('slidesScreen');
       const heading=document.getElementById("phraseBox");
       phraseFitObserver=new ResizeObserver(()=>fitStudyPhrase(heading));
@@ -1480,28 +1482,35 @@ ui('loading','');return api;
 
       showSlide();
 
-      if(!study5)LMNLayout.apply(LMNLayout.load());
+      if(!studyDeck)LMNLayout.apply(LMNLayout.load());
 
     }
 
-    function renderPhoneMedia(phone, source, isVideo) {
+    function renderPhoneMedia(phone, source, isVideo, fixedArt=false) {
       const crop=(Number(currentUnit?.id)===2 && Number(currentLesson?.id)!==4)
         ? window.LMNPhoneCrops?.[source] : null;
       phone.classList.toggle("phone-revised", Boolean(crop));
       phone.replaceChildren();
-      if(!source){phone.textContent="media";return false;}
+      if(!source){phone.textContent=studyDeck?"":"media";return false;}
       const media=document.createElement(isVideo ? "video" : "img");
       media.src=source;
       if(isVideo){
         media.id="cardVideo";media.playsInline=true;media.setAttribute("webkit-playsinline","");
         media.preload="metadata";
       }else media.alt="";
+      if(studyDeck&&!fixedArt){
+        if(crop)studyDeck.size(studyDeskStage,crop[2]-crop[0],crop[3]-crop[1]);
+        else {
+          const size=()=>{if(media.isConnected)studyDeck.size(studyDeskStage,media.videoWidth||media.naturalWidth,media.videoHeight||media.naturalHeight);};
+          media.addEventListener(isVideo?'loadedmetadata':'load',size,{once:true});
+        }
+      }
       if(!crop){phone.append(media);return false;}
       const [x0,y0,x1,y1,w,h,bleed]=crop;
       const frame=document.createElement("div"), clip=document.createElement("div");
       frame.className="phone-art";clip.className="phone-art-clip";media.className="phone-art-source";
       const cw=x1-x0,ch=y1-y0,ar=cw/ch;
-      if(bleed){
+      if(bleed&&!studyDeck){
         clip.style.width=clip.style.height="100%";
         media.style.width="max("+(100*w/cw)+"cqw,"+(100*w/ch)+"cqh)";
         media.style.height="max("+(100*h/cw)+"cqw,"+(100*h/ch)+"cqh)";
@@ -1520,7 +1529,7 @@ ui('loading','');return api;
       stopOtherAudio();slideRevision++;
 
       const s=curS();
-      const studyArt=study5?.set(studyDeskStage,s,sIdx,currentCards.length,advance);
+      const studyArt=studyDeck?.set(studyDeskStage,s,sIdx,currentCards.length,advance,ringCustomArt);
       studyCardsSeen.add(sIdx);updateStudyCheckpoint();
 
       renderClickablePhrase(document.getElementById("phraseBox"), s.phrase);
@@ -1547,10 +1556,10 @@ ui('loading','');return api;
 
       const isVideo = !!media && ( mt.indexOf("video")>-1 || ( mt!=="image" && mt!=="img" && /\.(mp4|m4v|mov|webm|ogv)(\?|#|$)/i.test(media) ) );
 
-      const revisedPhone = renderPhoneMedia(pm,media,isVideo);
+      const revisedPhone = renderPhoneMedia(pm,media,isVideo,Boolean(studyArt));
       if(studyArt){
         const img=pm.querySelector('img');
-        img?.addEventListener('error',()=>{if(curS()!==s||!img.isConnected)return;study5?.fallback(studyDeskStage);renderPhoneMedia(pm,s.phone_media_url,false);},{once:true});
+        img?.addEventListener('error',()=>{if(curS()!==s||!img.isConnected)return;studyDeck?.fallback(studyDeskStage);renderPhoneMedia(pm,s.phone_media_url,false);},{once:true});
       }
 
       const oldBtn=document.getElementById("playToggle"); if(oldBtn) oldBtn.remove();
@@ -1568,7 +1577,7 @@ ui('loading','');return api;
 
         b.onclick=togglePlay;
 
-        document.getElementById("slidesStage").appendChild(b);
+        (studyDeck?pm:studyDeskStage).appendChild(b);
 
         const v=document.getElementById("cardVideo");
 
@@ -1578,7 +1587,7 @@ ui('loading','');return api;
 
         v.onended=function(){ b.innerHTML=PLAY_ICON; };
 
-        v.play().catch(function(){});   // autoplay on card open; if the browser blocks it, the play button remains
+        if(!studyDeck||!audioUrl)v.play().catch(function(){}); // Let a saved spoken model play first when available.
 
       }
 
@@ -1712,7 +1721,7 @@ function toggleTranslate(){
     function fitStudyPhrase(box){
       const text=box.firstElementChild;
       const available=box.clientWidth;
-      if(!text||available<3||box.closest(".study5"))return;
+      if(!text||available<3||box.closest(".studyDeck"))return;
       // Measure the real clickable text in the current font, including word padding.
       text.style.removeProperty("font-size");
       if(text.getBoundingClientRect().width<=available-2)return;
@@ -1741,9 +1750,10 @@ function toggleTranslate(){
 
         const clean=tok.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,"");
 
-        const sp=document.createElement("span"); sp.className="wtap"; sp.textContent=tok;
-        if(el.id==="phraseBox")study5?.highlight(sp,tok);
-
+        const ring=el.id==="phraseBox"&&studyDeck;
+        if(ring&&!clean){wrap.appendChild(document.createTextNode(tok));return;}
+        const sp=document.createElement(ring?"button":"span"); sp.className="wtap"; sp.textContent=tok;
+        if(ring){sp.type="button";studyDeck.highlight(sp,tok);}
         sp.onclick=function(){ speakWord(clean||tok); };
 
         wrap.appendChild(sp);
