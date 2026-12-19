@@ -1,6 +1,7 @@
 import inventory from './inventory.js';
 import {asset,safeURL,spoken,beatAudio,phonicsAudio} from './media.js';
 const q=new URLSearchParams(location.search);
+const fromDemo=q.get('from')==='demo';
 const n=Number(q.get('lesson')||1);
 const lesson=Number.isInteger(n)&&n>=1&&n<=5?n:1;
 let lang=q.get('lmnLang')||'';
@@ -9,10 +10,12 @@ if(!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(lang))lang='';
 const main=document.querySelector('main');
 const url=(dest='index.html',more={},l=lesson)=>{
   const p=new URLSearchParams({lesson:l,review:'1',...more});
+  if(fromDemo)p.set('from','demo');
   if(lang)p.set('lmnLang',lang);
   return dest+'?'+p;
 };
-const classic=new URLSearchParams({go:'lesson',unit:1,lesson,review:'unit1-decks'});
+const classic=new URLSearchParams({go:'lesson',unit:1,lesson});
+if(!fromDemo)classic.set('review','unit1-decks');
 if(lang)classic.set('lmnLang',lang);
 document.querySelector('#back').href='/?'+classic;
 document.querySelector('#practice').href=url('practice.html');

@@ -1,14 +1,15 @@
 import {asset, spoken, visual, safeURL} from './media.js';
 const app=document.getElementById('app'),nav=document.getElementById('nav'),clip=document.getElementById('clip'),live=document.getElementById('announce');
 const qp=new URLSearchParams(location.search);
+const fromDemo=qp.get('from')==='demo';
 const lesson=/^[1-5]$/.test(qp.get('lesson')||'')?Number(qp.get('lesson')):1;
 const cleanId=(x)=>typeof x==='string'&&/^[a-z0-9-]{1,55}$/i.test(x)?x:'';
 const deckID=cleanId(qp.get('deck')),actID=cleanId(qp.get('activity'));
 let lang=qp.get('lmnLang')||'';
 if(!lang){try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')||'';}catch{}}
 if(!/^[A-Za-z0-9_-]{1,35}$/.test(lang))lang='';
-const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
-const home='/?go=lesson&unit=1&lesson='+lesson+'&review=unit1-decks';
+const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(fromDemo)url.searchParams.set('from','demo');if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
+const home='/?go=lesson&unit=1&lesson='+lesson+(fromDemo?'':'&review=unit1-decks');
 document.getElementById('home').href=home;
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==null&&text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e;};
 const append=(parent,...children)=>{parent.append(...children);return parent;};
