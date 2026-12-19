@@ -209,7 +209,8 @@ const roster=[{"name":"Ahmed","num":"07","color":"#8df8ef","hue":0},{"name":"Tos
 const assessmentMatch=(()=>{const s=new URLSearchParams(location.search).get('match');return parent!==window&&/^[123]$/.test(s)?Number(s)-1:null})();
 if(assessmentMatch!==null){$('#main').textContent='Play match';$('#train').hidden=true;$('#kicker').textContent=modes[assessmentMatch].name+' / Match '+(assessmentMatch+1);}
 let round=0, phase='menu', practice=false, assist=true, muted=false, clock=65, pts=0, goals=0, fouls=0, stats, team=[], rivals=[], keeper, active=0, ball, particles=[], trail=[], t=0, effect=null, cursor=null, pointer=null, input=new Set(), sprintToggle=false, pickAim=null, charge=0, charging=false, stateAge=0,timer=0, banner, restartReason='', goalReplay=null, replayTime=0, replaySource=[], sample=0,audioCtx, amb=null, stageSound=0,lastStamp,hudStamp='', lastResult='', liveClock=0;
-let awayGoals=0, defendingFor=0, takeTimer=0, rivalDecision=0, kickoffSide='home';
+let awayGoals=0, defendingFor=0, takeTimer=0, rivalDecision=0, kickoffSide='home', awayKickoffTime=0;
+const AWAY_KICKOFF_WINDOW=2.3;
  function readBest(){try{return Math.max(0,Number(localStorage.getItem('lmn.orbit.showcase.best.v1'))||0)}catch{return 0}}
 let best=readBest();
 const actor=(x,z,id)=>({x,z,id,home:{x,z},vx:0,vz:0,face:id===0?1:-1,kitDir:2,step:0,pose:0,contact:0});
@@ -217,8 +218,12 @@ function position(side='home'){
  const m=modes[round];
  team=[actor(...m.a,0),actor(...m.b,1)];rivals=m.d.map((p,i)=>actor(...p,2+i));keeper=actor(0,36,4);active=0;
  ball={x:team[0].x+10,z:team[0].z-21,h:0,vx:0,vz:0,vh:0,owner:team[0],flight:'',age:0,receiver:null};
- cursor=null;pointer=null;charging=false;charge=0;pickAim=null;trail=[];replaySource=[];sample=0;sprintSwitch(false);defendingFor=0;takeTimer=0;rivalDecision=.45;
-  if(side==='away'){const q=rivals[0];q.x=-16;q.z=572;team[0].x=-27;team[0].z=765;setOwner(q);}
+ cursor=null;pointer=null;charging=false;charge=0;pickAim=null;trail=[];replaySource=[];sample=0;sprintSwitch(false);defendingFor=0;takeTimer=0;rivalDecision=.45;awayKickoffTime=0;
+  if(side==='away'){
+   // Start Red at midfield, with the controlled Blue player already goal-side.
+   const q=rivals[0];q.x=-12;q.z=500;team[0].x=-57;team[0].z=618;
+   setOwner(q);awayKickoffTime=AWAY_KICKOFF_WINDOW;
+  }
 }
 function status(s){if($('#status').textContent!==s)$('#status').textContent=s}
 function screen(visible,k,title,copy,go,extra){
@@ -234,7 +239,7 @@ function fx(s){if(s==='goal'){[293,392,493,587,784].forEach((h,i)=>tone(h,.48,.0
 function blast(x,z,kind,n=22){for(let i=0;i<n;i++){let a=Math.random()*6.283,s=10+Math.random()*100;particles.push({x,z,h:Math.random()*19,vx:Math.sin(a)*s,vz:Math.cos(a)*s,life:.2+Math.random()*.54,kind})}}
 function popup(word,sub,color){banner={word,sub,color,age:0}}
 function freeBall(x,z,vx,vz,h=0,vh=0,kind='',receiver=null){Object.assign(ball,{x,z,vx,vz,h,vh,owner:null,age:0,flight:kind,receiver});}
-function setOwner(a){Object.assign(ball,{owner:a,x:a.x,z:a.z,h:0,vh:0,vx:0,vz:0,flight:'',receiver:null,age:0})}
+function setOwner(a){Object.assign(ball,{owner:a,x:a.x,z:a.z,h:0,vh:0,vx:0,vz:0,flight:'',receiver:null,age:0});if(team.includes(a))awayKickoffTime=0;}
 function changeRunner(i){if(phase!=='play')return;if(ball.owner&&team.includes(ball.owner))return;active=i??1-active;cursor=null;}
 function attemptPass(i){
  if(phase!=='play')return;
@@ -274,6 +279,8 @@ function defending(){return rivals.includes(ball.owner)||ball.flight==='rival-pa
  }
  function awayCarry(q,dt){
   defendingFor+=dt;
+  // Red can dribble, but cannot pass or shoot while Blue closes in.
+  if(awayKickoffTime>0){follow(q,-12,660,86,dt);return;}
   rivalDecision=Math.max(0,rivalDecision-dt);
   const closest=team.reduce((best,p)=>dist(p,q)<dist(best,q)?p:best);
   if(rivalDecision===0&&q.z>746){
@@ -293,9 +300,9 @@ function defending(){return rivals.includes(ball.owner)||ball.flight==='rival-pa
   awayGoals++;ball.x=xx;ball.z=homeGoal.z+11;ball.vx=ball.vz=ball.vh=0;phase='reset-goal';timer=1.75;kickoffSide='home';stats.combo=0;charging=false;charge=0;cursor=null;
   popup('AWAY GOAL','Ice Blue kicks off','#ffab93');fx('goal');blast(xx,homeGoal.z,'foul',33);status('Red scored. Your ball next.');
  }
- function nextKickoff(){if(!practice&&clock<=0){outcome(goals>awayGoals);return}position(kickoffSide);phase='play';banner=null;status(kickoffSide==='away'?'Red starts. Go get the ball.':'Your ball. Pass or shoot.');}
+ function nextKickoff(){if(!practice&&clock<=0){outcome(goals>awayGoals);return}position(kickoffSide);phase='play';banner=null;status(kickoffSide==='away'?'Red kicks off. Get close, then press F or tap Intercept.':'Your ball. Pass or shoot.');}
  function foul(r){
- const lost=Math.min(pts,2);fouls++;stats.fouls++;stats.combo=0;pts-=lost;phase='restart';timer=2.35;restartReason='foul';cursor=null;charging=false;charge=0;sprintSwitch(false);setOwner(r); fx('foul');blast(r.x,r.z,'foul',26);popup('FOUL','Defender’s ball'+(lost?'  /  −'+lost+' points':''),'#ff8c65');status('Foul. The other team takes possession.'+(lost?' You lost '+lost+' Orbit '+(lost===1?'point.':'points.') :''));
+ const lost=Math.min(pts,2);fouls++;stats.fouls++;stats.combo=0;pts-=lost;phase='restart';timer=2.35;restartReason='foul';awayKickoffTime=0;cursor=null;charging=false;charge=0;sprintSwitch(false);setOwner(r); fx('foul');blast(r.x,r.z,'foul',26);popup('FOUL','Defender’s ball'+(lost?'  /  −'+lost+' points':''),'#ff8c65');status('Foul. The other team takes possession.'+(lost?' You lost '+lost+' Orbit '+(lost===1?'point.':'points.') :''));
 }
 function turnover(reason,keep){
  phase='restart';timer=1.55;restartReason=reason;cursor=null;charging=false;charge=0;
@@ -391,7 +398,7 @@ function tick(dt){
   return
  }
  if(!practice){clock=Math.max(0,clock-dt);if(clock<=0){outcome(goals>awayGoals);return}}
-  takeTimer=Math.max(0,takeTimer-dt);
+  takeTimer=Math.max(0,takeTimer-dt);awayKickoffTime=Math.max(0,awayKickoffTime-dt);
  if(charging)charge=Math.min(1,charge+dt);
  const a=team[active], b=team[1-active], m=modes[round]; let dx=Number(input.has('ArrowRight'))-Number(input.has('ArrowLeft')),dz=Number(input.has('ArrowDown'))-Number(input.has('ArrowUp'));
  if(dx||dz){cursor=null;pointer=null} else if(cursor){dx=cursor.x-a.x;dz=cursor.z-a.z;let len=hyp(dx,dz);if(len<18){dx=dz=0;if(pointer==null)cursor=null;}else{dx/=len;dz/=len}}
