@@ -1,8 +1,6 @@
 /* Approved ring-card skin; existing deck content and player controls remain live DOM. */
 html[data-lmn-shell] #slidesScreen:has(.studyDeck),#slidesScreen:has(.studyDeck){
- background:#d88b3d linear-gradient(0deg,#f0952488,#f9ac5290);
- background-image:linear-gradient(0deg,#e67c3166,#f4a25388),url('/practice/sentence-builder/assets/desk-background.jpg');
- background-position:center;background-size:cover;
+ background:#c9823d url('/unit1-study5/wood-grain.webp') center / cover no-repeat;
 }
 html[data-lmn-shell] #slidesStage.studyDeck,#slidesStage.studyDeck{
  width:min(100%,1390px);padding:clamp(18px,3dvh,30px) clamp(22px,4.3vw,60px) 9px;
@@ -18,13 +16,13 @@ html[data-lmn-shell] #slidesStage.studyDeck,#slidesStage.studyDeck{
  border-radius:clamp(17px,3.3cqw,55px);pointer-events:none;
 }
 .studyDeck #practicePlayer::before{
- top:clamp(14px,2.55cqw,38px);width:clamp(27px,5.3cqw,78px);
- border:clamp(4px,.8cqw,11px) solid #a8a9a4;border-top-color:#ecede9;border-right-color:#555952;border-left-color:#c8c8c2;
- box-shadow:0 2px 6px #321b11a3,inset 0 2px 1px #231c17cf,inset 0 -1px #fff;
+ top:clamp(-16px,-1.05cqw,-5px);left:clamp(-61px,-5.2cqw,-20px);
+ transform:none;width:clamp(74px,15.15cqw,195px);aspect-ratio:225 / 236;
+ border:0;border-radius:0;box-shadow:none;background:url('/unit1-study5/silver-binding-ring.svg') center / contain no-repeat
 }
 .studyDeck #practicePlayer[data-orientation=tall]{grid-template-columns:minmax(0,1fr) minmax(0,1.38fr)}
 .studyDeck .l5head{justify-content:flex-start;gap:clamp(14px,3.5cqw,52px);padding-left:6px}
-.studyDeck #practicePlayer[data-orientation=wide] .l5head{padding-left:clamp(17px,3cqw,44px)}
+.studyDeck #practicePlayer[data-orientation=wide] .l5head{padding-left:clamp(44px,9.4cqw,125px)}
 .studyDeck .l5cardcount{font-size:clamp(16px,2.15cqw,29px);font-weight:900;color:#102244}
 .studyDeck [data-n=PREV]{width:clamp(46px,5.35cqw,68px);height:44px;border:2px solid #172b4f;color:#172b4f;background:#fff8ed}
 .studyDeck [data-n=NEXT]{width:clamp(46px,5.25cqw,68px);height:clamp(46px,5.25cqw,68px);background:linear-gradient(#38bd22,#048923);border:1px solid #0b791c;box-shadow:0 3px #145f19}
@@ -86,6 +84,8 @@ html[data-lmn-shell] #slidesScreen:has(.studyDeck) #studyDock #studyTools,#slide
  }
  .studyDeck #practicePlayer[data-orientation=tall] #phoneMedia,.studyDeck #practicePlayer[data-orientation=wide] #phoneMedia{width:100%;max-width:none}
  .studyDeck #practicePlayer[data-orientation=tall] #phraseBox,.studyDeck #phraseBox{font-size:clamp(22px,7cqw,36px)}
+ .studyDeck #practicePlayer::before{left:-18px;top:-8px;width:76px}
+ .studyDeck #practicePlayer .l5head,.studyDeck #practicePlayer[data-orientation=wide] .l5head{padding-left:45px}
  .studyDeck #practicePlayer[data-orientation=tall] .l5actions,.studyDeck .l5actions{grid-template-columns:repeat(3,minmax(0,1fr))}
  .studyDeck .l5footer{grid-template-columns:minmax(0,.8fr) minmax(0,1.16fr) minmax(0,.8fr) auto}
  #studyDock{padding-inline:17px}
