@@ -14,10 +14,13 @@ window.LmnStudyDeck=(()=>{
   const el=(tag,cls,text)=>{const n=d.createElement(tag);n.className=cls;if(text)n.textContent=text;return n;};
   const head=el('div','l5head'),sub=el('div','l5subtitle'),actions=el('div','l5actions'),rec=el('div','l5recordWrap'),footer=el('div','l5footer'),waves=el('div','l5waves');
   const prev=q('[data-n=PREV]'),next=q('[data-n=NEXT]'),count=el('span','l5cardcount');
-  prev.setAttribute('aria-label','Previous card');next.setAttribute('aria-label','Next card');prev.textContent='←';next.textContent='→';head.append(prev,count);
+  prev.setAttribute('aria-label','Previous card');next.setAttribute('aria-label','Next card');prev.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>';next.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7"/></svg>';head.append(prev,count);
   const [listen,record,compare]=['listen','record','compare'].map(k=>q('[data-player='+k+']'));
   for(const [b,label] of [[listen,'Listen'],[record,'Record'],[compare,'Play Together']])b.append(el('span','',label));
-  const xlate=q('#xlateBtn');xlate.replaceChildren(el('span','l5globe','🌐'),el('span','','Translate'));xlate.firstChild.setAttribute('aria-hidden','true');
+  listen.querySelector('svg').innerHTML='<path d="M3 9v6h4l5 4V5L7 9zm12-2v2.2c1.1.8 1.5 1.6 1.5 2.8s-.4 2-1.5 2.8V17a5.4 5.4 0 0 0 0-10zm3.1-2v2a7.1 7.1 0 0 1 0 10v2a9 9 0 0 0 0-14z"/>';
+  const xlate=q('#xlateBtn');xlate.replaceChildren();
+  xlate.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12"/><path d="M4 16h24M6.5 10.5h19M6.5 21.5h19"/></svg>');
+  xlate.append(el('span','','Translate'));
   sub.append(q('#transPanel'));rec.append(record,q('[data-player=count]'));actions.append(listen,rec,xlate);
   waves.append(q('[data-player=modelWave]'),q('[data-player=userWave]'));
   footer.append(waves,compare,q('[data-player=status]'),next);
@@ -50,5 +53,11 @@ window.LmnStudyDeck=(()=>{
   const span=d.createElement('strong');span.className='l5first';span.textContent=m[2].slice(0,prefix.length);
   el.replaceChildren(d.createTextNode(m[1]),span,d.createTextNode(token.slice(m[1].length+prefix.length)));
  }
- return {load,mount,set,fallback,size,highlight};
+ function feedback(el,good){
+  const cut='study-smiley-mask',box=good?'160 63 624 624':'986 63 624 624';
+  const centre=good?470:1298, badge=good?680:1507;
+  el.classList.add('lmn-pace-face');
+  el.innerHTML='<svg viewBox="'+box+'" aria-hidden="true" focusable="false"><defs><clipPath id="'+cut+'"><ellipse cx="'+centre+'" cy="374" rx="302" ry="307"/><circle cx="'+badge+'" cy="586" r="97"/></clipPath></defs><image href="/unit1-study5/feedback-faces.webp" width="1774" height="887" clip-path="url(#'+cut+')"/></svg>';
+ }
+ return {load,mount,set,fallback,size,highlight,feedback};
 })();

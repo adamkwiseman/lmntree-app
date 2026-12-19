@@ -311,8 +311,8 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 </style>
 <script src="/comic-lesson/pilot.js?v=lesson-order1"></script>
 <link rel="stylesheet" href="/unit1-study5/cards.css?v=2">
-<link rel="stylesheet" href="/unit1-study5/lesson-one-pilot.css?v=1">
-<script src="/unit1-study5/cards.js?v=2" defer></script>
+<link rel="stylesheet" href="/unit1-study5/ring-final.css?v=1">
+<script src="/unit1-study5/cards.js?v=3" defer></script>
 </head>
 
 <body><template id="lessonPanelDesign"><div class="lesson-panel-layer"><section class="lesson-panel-practice" aria-label="Practice It"><img src="./lesson-practice-art.jpg" alt="A student in a blue hoodie practising with word tiles."><span class="lesson-panel-step" aria-hidden="true">3</span><div class="lesson-panel-copy"><h2 aria-label="Practice It"><svg aria-hidden="true" viewBox="0 0 285 78"><text x="8" y="61" textLength="264" lengthAdjust="spacingAndGlyphs">Practice It</text></svg></h2><p>Try the activities.</p></div><span class="lesson-panel-play" aria-hidden="true">&#9654;</span></section><section class="lesson-panel-show" aria-label="Show What You Know"><div class="lesson-panel-copy"><h2 aria-label="Show What You Know"><svg aria-hidden="true" viewBox="0 0 510 78"><text x="8" y="61" textLength="486" lengthAdjust="spacingAndGlyphs">Show What You Know</text></svg></h2><p>Try a challenge.</p></div></section></div></template>
@@ -371,7 +371,7 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 
   <div class="screen artfull hidden" id="hubScreen"><div class="stage" id="hubStage"></div></div>
 
-  <div class="screen artfull hidden" id="slidesScreen"><div class="stage" id="slidesStage"></div><button type="button" id="studyDeskToggle">Classic desk</button><div id="studyTools"><span id="studyRecorded" role="status" hidden></span><button type="button" id="studyLangButton" onclick="openStudySetup()" aria-label="Change translation language" title="Change translation language">🌐</button><button type="button" id="studyMicMode" role="switch" aria-label="Speak and Record" aria-checked="true" onclick="toggleStudyMic()"><span class="mic-on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span><span class="mic-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6m4-1v2a7 7 0 0 1-.5 2.6M5 10v2a7 7 0 0 0 10.1 6.3M12 19v3m-4 0h8M3 3l18 18"/></svg></span></button></div><dialog id="studyStart" aria-labelledby="studyStartTitle"><h2 id="studyStartTitle">🌐 Translation language</h2><form onsubmit="saveStudyLanguage(event)"><label for="studyLanguage">Choose your language</label><select id="studyLanguage"></select><div class="study-actions"><button type="submit">✓ Save</button><button type="button" onclick="document.getElementById('studyStart').close()">Cancel</button></div></form></dialog></div>
+  <div class="screen artfull hidden" id="slidesScreen"><div class="stage" id="slidesStage"></div><button type="button" id="studyDeskToggle">Classic desk</button><div id="studyDock"><div id="studyTools"><span id="studyRecorded" role="status" hidden></span><button type="button" id="studyLangButton" onclick="openStudySetup()" aria-label="Change translation language" title="Change translation language">🌐</button><button type="button" id="studyMicMode" role="switch" aria-label="Speak and Record" aria-checked="true" onclick="toggleStudyMic()"><span class="mic-on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span><span class="mic-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6m4-1v2a7 7 0 0 1-.5 2.6M5 10v2a7 7 0 0 0 10.1 6.3M12 19v3m-4 0h8M3 3l18 18"/></svg></span></button></div><details id="studyDisclosure"><summary aria-label="Page shortcuts" title="Page shortcuts"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><rect x="19" y="5" width="8" height="8" rx="1.5"/><rect x="5" y="19" width="8" height="8" rx="1.5"/><rect x="19" y="19" width="8" height="8" rx="1.5"/></svg></summary></details></div><dialog id="studyStart" aria-labelledby="studyStartTitle"><h2 id="studyStartTitle">🌐 Translation language</h2><form onsubmit="saveStudyLanguage(event)"><label for="studyLanguage">Choose your language</label><select id="studyLanguage"></select><div class="study-actions"><button type="submit">✓ Save</button><button type="button" onclick="document.getElementById('studyStart').close()">Cancel</button></div></form></dialog></div>
 
   <div class="screen hidden" id="activityScreen"><iframe id="activityFrame" title="Lesson activity" allow="autoplay; microphone; fullscreen" allowfullscreen></iframe></div>
   <div id="toast"></div>
@@ -458,7 +458,9 @@ function check(mine){
   const pace=Math.min(100,Math.round(100*ratio/.85));
   ui('review','');const feedback=document.createElement('span');
   const close=pace>80;
-  feedback.className='lp-score';feedback.textContent=close?'👍':'👎';
+  feedback.className='lp-score';
+  if(window.LmnStudyDeck?.feedback&&root.closest('.studyDeck'))window.LmnStudyDeck.feedback(feedback,close);
+  else feedback.textContent=close?'👍':'👎';
   feedback.setAttribute('role','img');
   feedback.setAttribute('aria-label',close?'Good pace match':'Try again with the model pace');
   $('status').append(feedback);
@@ -559,6 +561,11 @@ ui('loading','');return api;
 
 
     const sharedShortcuts=document.getElementById('lessonNav');
+    const studyDisclosure=document.getElementById('studyDisclosure');
+    studyDisclosure.addEventListener('keydown',e=>{
+      if(e.key!=='Escape'||!studyDisclosure.open)return;
+      e.preventDefault();studyDisclosure.open=false;studyDisclosure.querySelector('summary').focus();
+    });
     function placeShortcuts(id,pickerView='home'){
       const screen=document.getElementById(id);
       let mount=screen,dock='classic',view;
@@ -570,9 +577,10 @@ ui('loading','');return api;
         const cork=document.querySelector('#unitStage .u2p-toolbar');
         if(cork){mount=cork;dock='cork';}
       }else if(id==='slidesScreen'){
-        mount=document.getElementById('slidesStage');dock='slides';
+        mount=document.getElementById('slidesStage').classList.contains('studyDeck')?studyDisclosure:document.getElementById('slidesStage');dock=mount===studyDisclosure?'study-disclosure':'slides';
       }else if(id==='activityScreen'){dock='activity';}
       else if(id==='hubScreen'){view='lesson';}
+      if(id!=='slidesScreen')studyDisclosure.open=false;
       sharedShortcuts.dataset.dock=dock;
       if(view==='home'||(id==='hubScreen'&&document.getElementById('hubStage').classList.contains('lmc-stage'))){
         sharedShortcuts.replaceChildren();sharedShortcuts.hidden=true;
@@ -580,7 +588,7 @@ ui('loading','');return api;
         LmnTiles.populate(sharedShortcuts,{view,context:shortcutContext(),go:goToTile});
       }
       if(mount!==sharedShortcuts.parentNode){
-        if(dock==='cork'||(dock==='slides'&&mount.classList.contains('studyDeckPilot')))mount.append(sharedShortcuts);
+        if(dock==='cork'||dock==='study-disclosure')mount.append(sharedShortcuts);
         else mount.prepend(sharedShortcuts);
       }
     }
@@ -1471,7 +1479,6 @@ ui('loading','');return api;
 
       document.getElementById("slidesStage").innerHTML=h;
       studyDeskStage.classList.toggle('studyDeck',Boolean(studyDeck));
-      studyDeskStage.classList.toggle('studyDeckPilot',Boolean(studyDeck)&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(currentLesson?.lesson_number)===1);
       studyDeskToggle.hidden=Boolean(studyDeck);
       studyDeck?.mount(studyDeskStage);
       if(!document.getElementById('slidesScreen').classList.contains('hidden'))placeShortcuts('slidesScreen');
