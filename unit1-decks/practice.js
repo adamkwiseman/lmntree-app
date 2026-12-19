@@ -1,0 +1,145 @@
+import {asset, spoken, visual, safeURL} from './media.js';
+const app=document.getElementById('app'),nav=document.getElementById('nav'),clip=document.getElementById('clip'),live=document.getElementById('announce');
+const qp=new URLSearchParams(location.search);
+const lesson=/^[1-5]$/.test(qp.get('lesson')||'')?Number(qp.get('lesson')):1;
+const cleanId=(x)=>typeof x==='string'&&/^[a-z0-9-]{1,55}$/i.test(x)?x:'';
+const deckID=cleanId(qp.get('deck')),actID=cleanId(qp.get('activity'));
+let lang=qp.get('lmnLang')||'';
+if(!lang){try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')||'';}catch{}}
+if(!/^[A-Za-z0-9_-]{1,35}$/.test(lang))lang='';
+const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
+const home='/?go=lesson&unit=1&lesson='+lesson+'&review=unit1-decks';
+document.getElementById('home').href=home;
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==null&&text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e;};
+const append=(parent,...children)=>{parent.append(...children);return parent;};
+const link=(text,url,cls)=>{const a=make('a',text,cls);a.href=url;return a;};
+const bt=(text,fn,cls)=>{const b=make('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;};
+nav.append(link('Lesson',home),link('Study cards',page('index.html')),link('Practice',page('practice.html')));
+const labels={
+  'word-picture': ['🎧','Listen and choose','Hear a word. Choose its picture.'],
+  substitute:['🔁','Hear the pattern','Listen. Say it. Choose what fits.'],
+  complete:['🧩','Finish the sentence','Choose the picture that finishes it.'],
+  hotspots:['📍','Find it in the picture','Tap to listen. Then find the spot.'],
+};
+const practiceList=(deck)=>Array.isArray(deck.practice)?deck.practice:deck.practice?[deck.practice]:[];
+const title=(a)=>a.title||labels[a.type]?.[1]||'Practice';
+const practiceId=(a,i)=>cleanId(a.id)||String(i+1);
+const safe=(s)=>typeof s==='string'&&s.length<=65536?safeURL(s):'';
+const row=(ref,word='')=>asset(ref,word)||{};
+const media=(ref,kind,word='')=>{if(typeof ref==='string')return safe(ref);const c=row(ref,word);return safe(kind==='audio'?(c.audio||spoken(word)):(c.image||visual(word,lesson)));};
+const picture=(src,alt,cls)=>{if(!src)return null;const img=make('img',null,cls);img.referrerPolicy='no-referrer';img.src=src;img.alt=alt||'';img.draggable=false;img.addEventListener('error',()=>img.remove(),{once:true});return img;};
+const common=(deck,ph,titleText)=>{app.setAttribute('aria-busy','false');app.classList.add('paper');app.replaceChildren(make('div',deck?'Lesson '+lesson+' · '+deck.title:'Unit 1 · Lesson '+lesson,'eyebrow'),make('h1',titleText));if(ph)app.append(make('p',ph));};
+const announce=(s)=>{live.textContent=s;};
+function tile(label,desc,url,icon,src){const a=link('',url,'btn tile');if(src){let img=picture(src,'');if(img)a.append(img);}else a.append(make('span',icon,'badge'));return append(a,make('span',label,'deck-label'),make('small',desc));}
+function catalog(data){common(null,'Find an activity','Practice');const grid=make('div',null,'tiles');grid.append(tile('Read & Listen','Hear the story and answer two questions.',page('',{},'/read-along/'),'📖'));for(const d of data.decks||[]){if(deckID&&deckID!==d.id)continue;practiceList(d).forEach((a,i)=>{if(!(a.items||[]).length)return;grid.append(tile(d.title+' · '+title(a),activityCue(a),page('practice.html',{deck:d.id,activity:practiceId(a,i)}),labels[a.type]?.[0]||'▶',media(a.scene?.image||a.scene?.art||a.exposure?.[0]?.art,'art')));});}app.append(grid,append(make('div',null,'row'),link('Back to study decks',page('index.html'),'btn'),link('Back to lesson',home,'btn')));}
+let generation=0,pending=null,transition=null;
+function stop(){generation++;clearTimeout(transition);clearTimeout(pending);clip.pause();clip.onended=null;clip.onerror=null;clip.removeAttribute('src');}
+function play(src,done,onfail){stop();const token=generation;if(!src){onfail?.();return;}let finished=false;const end=(fail)=>{if(token!==generation||finished)return;finished=true;clearTimeout(pending);if(fail){clip.pause();onfail?.();}else done?.();};clip.src=src;clip.onended=()=>end(false);clip.onerror=()=>end(true);pending=setTimeout(()=>end(true),14000);const result=clip.play();if(result&&typeof result.catch==='function')result.catch(()=>end(true));}
+window.addEventListener('pagehide',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();if(running){running=false;showExposure();}}});
+let act,running=false,ex=0,i=0,selected=null;let order=[];
+function activityCue(a){if(a.type==='word-picture'&&!(a.items||[]).some(q=>media(q.audio,'audio',q.listeningText||q.target||'')))return 'Look and choose. Recorded audio is not available for this set yet.';if(a.type==='substitute')return 'Say the examples. Then choose what fits.';if(a.type==='hotspots')return 'Explore the picture. Then find the right spot.';if(a.type==='complete')return 'Choose what fits in the blank.';return labels[a.type]?.[2]||'';}
+function tune(data,d,a){
+  act=a; common(d,activityCue(a),title(a));
+  const guide=spoken(a.type==='hotspots'?'Tap each spot':a.type==='word-picture'?'Listen and choose':a.type==='substitute'?'Your turn':'Choose the picture');
+  if(guide){app.append(bt('🔊 Hear what to do',()=>play(guide),'btn'));}
+  const stage=make('section',null,'stage center');stage.id='stage';app.append(stage,append(make('div',null,'row'),link('All practice',page('practice.html'),'btn'),link('Study cards',page('index.html',{deck:d.id}),'btn')));
+  append(stage,bt((a.exposure?.length||a.type==='hotspots')?'▶ Start':'▶ Try it',()=>{if(a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore();else if(a.exposure?.length){running=a.type==='word-picture';showExposure(true);}else enter(0,true);},'primary'));
+}
+const stage=()=>document.getElementById('stage');
+function moveFocus(target){target.tabIndex=-1;target.focus({preventScroll:false});}
+function showExposure(trigger=false){
+  const e=(act.exposure||[])[ex]; if(!e)return enter(0,trigger);
+  const root=stage(),img=picture(media(e.art,'art',e.text),e.text,'hero');
+  const q=make('p',e.text,'prompt'),note=make('p','','sound-note');
+  root.replaceChildren(make('div','Example '+(ex+1)+' of '+act.exposure.length,'meter'));
+  if(img)root.append(img);
+  root.append(q);
+  const prev=()=>{stop();if(ex>0){ex--;showExposure(true);}};
+  const next=()=>{stop();ex++;showExposure(true);};
+  const replay=()=>{if(!media(e.audio,'audio',e.text))return;play(media(e.audio,'audio',e.text),queue,()=>{note.textContent='Audio not available for this example.';queue();});};
+  const queue=()=>{if(!running)return;transition=setTimeout(next,media(e.audio,'audio',e.text)?850:2050);};
+  const control=make('div',null,'row');
+  if(ex>0)control.append(bt('← Back',prev));
+  if(media(e.audio,'audio',e.text))control.append(bt('🔊 Listen',replay));
+  if(act.type==='word-picture')control.append(bt(running?'Pause':'Auto-play',()=>{stop();running=!running;showExposure(running);}));
+  control.append(bt(ex+1===act.exposure.length?'Try it →':act.type==='substitute'?'I said it →':'Next →',next,'primary'));
+  root.append(control,note);
+  if(act.type==='substitute')root.append(make('p','Listen, then say it out loud.','muted'));
+  if(trigger){moveFocus(q);if(media(e.audio,'audio',e.text))replay();else{note.textContent='No recording yet.';queue();}}
+}
+function getScene(){return act.scene||null;}
+function sceneView(scene,onspot,explore=false) {
+  const src=media(scene?.image||scene?.art,'art');
+  const img=picture(src,scene?.alt||'Find the marked spots in the picture.');if(!img)return null;
+  const area=append(make('div',null,'scene'),img), group=make('div',null,'spot-list');
+  scene.spots.forEach((spot,j)=>{
+    if(Number.isFinite(spot.x)&&Number.isFinite(spot.y)&&spot.x>=6&&spot.x<=94&&spot.y>=6&&spot.y<=94){const b=bt(String(j+1),()=>onspot(j,b),'spot');b.style.left=spot.x+'%';b.style.top=spot.y+'%';b.dataset.spot=j;b.setAttribute('aria-label',explore&&spot.text?spot.text:'Spot '+(j+1));area.append(b);}
+    const b=bt(explore&&spot.text?spot.text:String(j+1),()=>onspot(j,b));b.dataset.spot=j;
+    if(!explore)b.setAttribute('aria-label','Spot '+(j+1));
+    group.append(b);
+  });img.addEventListener('error',()=>{area.remove();for(const [j,b] of [...group.children].entries()){const label=scene.spots[j].text||'Spot '+(j+1);b.textContent=label;b.setAttribute('aria-label',label);}}, {once:true});return [area,group];
+}
+function showExplore(){
+  const scene=getScene(),s=stage(),note=make('p','','feedback');
+  const prompt=make('p','Tap a spot to listen.','prompt');
+  const display=sceneView(scene,(j)=>{const spot=scene.spots[j];note.textContent=spot.text;announce(spot.text);const audio=media(spot.audio,'audio',spot.text);if(audio)play(audio,undefined,()=>{note.textContent=spot.text+' · Audio unavailable.';});else note.textContent=spot.text+' · No recording yet.';},true);
+  s.replaceChildren(prompt,...display,note,append(make('div',null,'row'),bt('Try it →',()=>enter(0,true),'primary')));moveFocus(prompt);
+}
+function shuffled(count){const xs=Array.from({length:count},(_,j)=>j);for(let k=count-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[xs[j],xs[k]]=[xs[k],xs[j]];}return xs;}
+function enter(index,playPrompt){stop();running=false;i=index;selected=null;order=[];if(i>=(act.items||[]).length){finish();return;}order=shuffled(act.items[i].choices?.length||0);question(playPrompt);}
+function question(playPrompt=false){
+  const s=stage(),item=act.items[i]||{},isSpot=act.type==='hotspots'&&getScene()?.spots?.length;
+  const choices=item.choices||[];
+  const expected=item.listeningText||item.target||'';
+  const inferAudio=expected||(/^(?:Find|Tap) .+/.test(item.prompt||'')?item.prompt:'');
+  const audio=media(item.audio,'audio',inferAudio);
+  const prompt=make('p',item.prompt||labels[act.type]?.[2]||'Choose one.','prompt');
+  if(expected&&!audio)prompt.textContent='Look for: '+expected;
+  const audioNote=make('p','','sound-note'),feedback=make('div','','feedback');
+  const rightCopy=expected||row(item.audio)?.text||item.prompt||'';
+  const replay=()=>play(audio,undefined,()=>{audioNote.textContent=rightCopy?'Audio unavailable. Look for: '+rightCopy:'This clip did not play. Try Listen again.';announce(audioNote.textContent);});
+  s.replaceChildren(make('p','Activity '+(i+1)+' of '+act.items.length,'meter'),prompt);
+  const art=picture(media(item.image||item.art,'art'),item.imageAlt||'','hero');if(art)s.append(art);
+  if(audio)s.append(append(make('div',null,'row'),bt('🔊 Listen',replay)));
+  s.append(audioNote);
+  const actionRow=make('div',null,'row');
+  const handle=(j,b)=>{
+    if(selected==='correct')return;
+    if(j!==item.answer){feedback.textContent='Try again.';announce('Try again.');if(spoken('Try again'))play(spoken('Try again'));b.classList.add('incorrect');selected='retry';return;}
+    selected='correct';
+    s.querySelectorAll('.choice-set button,.scene button,.spot-list button').forEach(el=>{el.disabled=true;if(el===b||el.dataset.spot===String(j)){el.classList.remove('incorrect');el.classList.add('correct');}});
+    feedback.textContent='✓ Well done!';announce('Well done!');if(spoken('Good job'))play(spoken('Good job'));
+    const next=bt(i+1===act.items.length?'Finish →':'Next →',()=>enter(i+1,true),'primary');actionRow.append(next);next.focus();
+  };
+  if(isSpot){const view=sceneView(getScene(),handle);if(view){s.append(...view);}else s.append(make('p','The picture did not load.','missing'));}
+  else {
+    const buttons=make('div',null,'choice-set');
+    for(const j of order){const raw=choices[j],c=typeof raw==='string'?{text:raw}:raw;
+      const b=bt('',()=>handle(j,b));b.setAttribute('aria-label',c.text||('Picture '+(j+1)));
+      const pic=picture(media(c.image||c.art,'art',c.text),'');const caption=make('span',c.text||('Picture '+(j+1)));
+      // Where a picture is the answer, its text is spoken by assistive tech, but not a reading cue.
+      if(pic){if(item.hideChoiceText!==false&&['word-picture','complete','hotspots'].includes(act.type))caption.className='sr';pic.addEventListener('error',()=>caption.classList.remove('sr'),{once:true});b.append(pic);}
+      b.append(caption);buttons.append(b);
+    }s.append(buttons);
+  }
+  s.append(feedback,actionRow);
+  if(!audio&&expected){audioNote.textContent='Reading practice · No recording yet.';}
+  if(!audio&&!expected&&item.prompt==='Listen. Pick the picture.'){prompt.textContent='Choose the picture.';audioNote.textContent='No recording yet.';}
+  moveFocus(prompt);if(playPrompt&&audio)replay();
+}
+function finish(){
+  const s=stage(),h=make('h2','✓ Nice work!');s.replaceChildren(h,make('p','You finished this activity.'),append(make('div',null,'row'),bt('Try again',()=>{ex=0;if(act.type==='hotspots'&&getScene()?.spots?.length&&media(getScene().image||getScene().art,'art'))showExplore();else if(act.exposure?.length){running=act.type==='word-picture';showExposure(true);}else enter(0,true);}),link('More practice',page('practice.html'),'btn primary'),link('Read & Listen',page('',{},'/read-along/'),'btn')));moveFocus(h);
+}
+async function fetchObject(url){const r=await fetch(url,{credentials:'same-origin'});if(!r.ok)throw new Error('Unavailable '+url);return r.json();}
+async function main(){
+  try{
+    const bundle=await fetchObject(new URL('./curriculum.json',location.href));
+    const data=Array.isArray(bundle)?bundle.find(e=>e.lesson===lesson):bundle.lessons?.[lesson]||bundle[lesson]||(bundle.lesson===lesson?bundle:null);
+    if(!data?.decks?.length)throw new Error('No activities');
+    const d=data.decks.find(x=>x.id===deckID);
+    const a=d&&practiceList(d).find((p,j)=>actID?practiceId(p,j)===actID:practiceList(d).length===1);
+    if(a?.items?.length)tune(data,d,a);else catalog(data);
+  }catch(e){common(null,'','Practice');app.append(make('p','The new activities could not open. Return to the lesson and try again.'),link('Back to lesson',home,'btn primary'));}
+}
+main();

@@ -1330,9 +1330,42 @@ ui('loading','');return api;
 
     let useClassicComic=new URLSearchParams(location.search).get('lessonLayout')==='classic';
     const publishedComicLesson=(u,l)=>Number.isInteger(l)&&l>=1&&(u===1?l<=15:u===2&&l<=12);
+    // Explicit, reversible curriculum review. Normal learner progression is untouched.
+    const newDeckReview=new URLSearchParams(location.search).get('review')==='unit1-decks';
+    function newDeckReviewPart(lesson=currentLesson){
+      const level=Number(currentUnit?.unit_number??currentUnit?.id),part=Number(lesson?.lesson_number);
+      return newDeckReview&&demoAccount()&&level===1&&Number.isInteger(part)&&part>=1&&part<=5?part:0;
+    }
+    async function openNewDeckReview(kind,lesson=currentLesson){
+      const part=newDeckReviewPart(lesson), learner=currentStudent;
+      if(!part||!['study','practice'].includes(kind))return;
+      const query=new URLSearchParams({lesson:String(part),review:'1'});
+      const language=readStudyLanguage()||currentLang;
+      if(language)query.set('lmnLang',language);
+      stopOtherAudio();
+      // Only public lesson content is handed through session storage; no learner data or tokens.
+      async function cacheDeck(part,lesson){
+        if(!lesson?.id)return;
+        const {data}=await db.from('cards').select('*').eq('lesson_id',lesson.id).order('card_order');
+        if(currentLesson!==baseLesson||currentStudent!==learner)return;
+        if(!Array.isArray(data))return;
+        const rows=data.slice(0,80).map(c=>{
+          const path=c.phone_media_url||'',type=String(c.phone_media_type||'');
+          const video=/video/i.test(type)||/\.(mp4|mov|m4v|webm)(?:$|[?#])/i.test(path);
+          return {text:String(c.phrase||'').slice(0,500),image:video?'':path,video:video?path:'',audio:firstAudioUrl(c)};
+        });
+        try{sessionStorage.setItem('lmn.u1-review-media.'+part,JSON.stringify(rows));}catch{}
+      }
+      const baseLesson=lesson;
+      try{await Promise.all([cacheDeck(part,lesson),...(part===3&&lessonsByNumber[1]?[cacheDeck(1,lessonsByNumber[1])]:[])]);}
+      catch{} // Static exact-match lesson assets remain available in standalone review.
+      if(currentLesson===lesson&&currentStudent===learner&&newDeckReviewPart(lesson))
+        location.assign('/unit1-decks/'+(kind==='practice'?'practice.html':'index.html')+'?'+query);
+    }
     function openLessonActivity(kind,lesson=currentLesson,demoGame=''){
       const u=Number(currentUnit?.unit_number??currentUnit?.id),l=Number(currentLesson?.lesson_number);
       if(currentLesson!==lesson||!publishedComicLesson(u,l)||!lessonTrack()[kind])return;
+      if(kind==='practice'&&newDeckReviewPart(lesson)){void openNewDeckReview('practice',lesson);return;}
       stopOtherAudio();
       const legacy=u===2&&l===1;
       const path=kind==='practice'?(legacy?'./practice/unit-2/lesson-1/':'./practice/sentence-builder/'):
@@ -1523,6 +1556,7 @@ ui('loading','');return api;
     async function openSlides(){
       const lesson=currentLesson,learner=currentStudent;
       if(!lesson||!lessonTrack().study)return;
+      if(newDeckReviewPart(lesson)){void openNewDeckReview('study',lesson);return;}
       const { data, error } = LMN_PREVIEW ? {data:previewCards,error:null} : await db.from("cards").select("*").eq("lesson_id",lesson.id).order("card_order");
       if(currentLesson!==lesson||currentStudent!==learner)return;
 
