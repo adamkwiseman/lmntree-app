@@ -57,7 +57,7 @@ html[data-lmn-shell] #slidesScreen:has(.studyDeck) #studyDock #studyTools,#slide
 #studyDock #studyTools button,#studyDisclosure summary{min-width:46px;height:clamp(46px,4.7vw,62px);border-radius:12px}
 #studyDock #studyTools #studyLangButton{width:clamp(46px,4.7vw,62px);font-size:clamp(22px,2.3vw,28px)}
 #studyDock #studyTools #studyMicMode{width:clamp(72px,6.5vw,93px)}
-#studyDisclosure{position:relative;flex:none}
+#studyDisclosure{position:relative;flex:none;--drawer-icon:clamp(92px,8.8vw,122px)}
 #studyDisclosure summary{
  list-style:none;display:grid;place-items:center;width:clamp(46px,4.7vw,62px);cursor:pointer;color:#173552;
  background:#fff3dd;border:1px solid #896b4a;box-shadow:0 2px 4px #462a165c;
@@ -66,15 +66,22 @@ html[data-lmn-shell] #slidesScreen:has(.studyDeck) #studyDock #studyTools,#slide
 #studyDisclosure summary svg{width:52%;height:52%;stroke:currentColor;fill:none;stroke-width:1.7}
 #studyDisclosure summary:focus-visible,#studyDisclosure #lessonNav a:focus-visible{outline:3px solid #0a496c;outline-offset:2px}
 #studyDisclosure #lessonNav[data-dock=study-disclosure]{
- position:absolute;inset:auto calc(100% + 9px) 0 auto;z-index:2;display:flex;align-items:center;justify-content:flex-start;width:max-content;max-width:none;gap:5px;padding:4px 8px;
+ position:absolute;inset:-3px calc(100% + 9px) auto auto;z-index:2;display:grid;grid-template-columns:repeat(4,var(--drawer-icon));align-items:center;width:max-content;max-width:none;gap:5px;padding:4px 8px;
  border:1px solid #bb945e;border-radius:13px;background:#fff4e0;box-shadow:0 3px 9px #452a176b
 }
 #studyDisclosure:not([open]) #lessonNav{display:none!important}
-#studyDisclosure #lessonNav a{width:clamp(46px,4.4vw,61px);height:clamp(46px,4.4vw,61px);border:0;border-radius:7px;background:transparent}
+#studyDisclosure #lessonNav a{width:var(--drawer-icon);height:var(--drawer-icon);border:0;border-radius:7px;background:transparent}
 #studyDisclosure #lessonNav a img{width:97%;height:97%}
-@media(max-width:740px){
- #studyDock:has(#studyDisclosure[open]){padding-bottom:70px}
+#studyDock:has(#studyDisclosure[open]){
+ padding-bottom:calc(clamp(92px,8.8vw,122px) - clamp(46px,4.7vw,62px) + 17px)
+}
+@media(max-width:840px){
+ #studyDock:has(#studyDisclosure[open]){padding-bottom:calc(clamp(92px,8.8vw,122px) + 26px)}
  #studyDisclosure #lessonNav[data-dock=study-disclosure]{inset:calc(100% + 7px) 0 auto auto}
+}
+@media(max-width:438px){
+ #studyDock:has(#studyDisclosure[open]){padding-bottom:215px}
+ #studyDisclosure #lessonNav[data-dock=study-disclosure]{grid-template-columns:repeat(2,var(--drawer-icon))}
 }
 @media(max-width:640px){
  html[data-lmn-shell] #slidesStage.studyDeck,#slidesStage.studyDeck{padding:15px 17px 10px}
