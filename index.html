@@ -444,9 +444,106 @@ async function play(kind,auto=false){if(!active())return;options.onAction?.();co
 
 function closeMic(){clearInterval(timer);cancelAnimationFrame(raf);if(micSource)micSource.disconnect();micSource=null;analyser=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('count').hidden=true;}
 
-async function record(auto=false){if(!active()||!options.recordEnabled()||auto&&!autoMic())return;if(phase==='playing'&&$('record').classList.contains('stop-face')){++token;stopPlayback();ui('review','Press the green/red button to compare.');return;}if(phase==='countdown'){token++;closeMic();ui('ready','Press the microphone when you are ready.');return;}if(phase==='recording'){finish();return;}options.onAction?.();const mine=++token;stopPlayback();ui('permission','Allow microphone access to begin.');try{await audioContext().resume();if(mine!==token)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('unsupported');const incoming=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(mine!==token||!active()||auto&&!autoMic()){incoming.getTracks().forEach(t=>t.stop());return;}if(!auto)options.micAllowed();stream=incoming;ui('countdown','Get ready…');let n=3;$('count').hidden=false;$('count').textContent=n;timer=setInterval(()=>{n--;if(n){$('count').textContent=n;}else{clearInterval(timer);$('count').hidden=true;capture(mine);}},500);}catch(e){if(mine!==token)return;closeMic();options.micUnavailable();ui('ready',e.name==='NotAllowedError'?'Please allow microphone access, then try again.':e.name==='NotFoundError'?'No microphone found. Connect one and try again.':'Microphone unavailable. Open this in Chrome or Edge, or on an HTTPS page.');}}
-
-function capture(mine){try{const supported=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(stream,supported?{mimeType:supported}:{});const takeRecorder=recorder;const chunks=[];cancelTake=false;user=null;userPeaks=[];let spoke=false,voiceFrames=0,lastVoice=0,noise=.003;const start=performance.now();recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onerror=()=>{cancelTake=true;finish();};recorder.onstop=async()=>{if(mine!==token)return;recorder=null;closeMic();if(cancelTake||!spoke){ui('ready',cancelTake?'Recording interrupted. Please try again.':'I didn’t hear your voice. Try again.');return;}ui('saving','Getting your recording ready…');try{const blob=new Blob(chunks,{type:takeRecorder.mimeType});const decoded=await audioContext().decodeAudioData(await blob.arrayBuffer());if(mine!==token)return;user=trim(decoded);userPeaks=peaks(user);redraw();options.checkpoint?.();await play(model?'both':'user');}catch{if(mine===token)ui('ready','Could not read the recording. Please try again.');}};micSource=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=2048;micSource.connect(analyser);const data=new Float32Array(analyser.fftSize);ui('recording','Speak now… Press the square to stop.');recorder.start(100);function tick(){if(phase!=='recording'||mine!==token)return;analyser.getFloatTimeDomainData(data);let sum=0;for(const v of data)sum+=v*v;const rms=Math.sqrt(sum/data.length),now=performance.now();if(now-start<220)noise=Math.min(.018,Math.max(.002,rms));const threshold=Math.max(.012,noise*2.8);if(rms>threshold){voiceFrames++;if(voiceFrames>=3)spoke=true;lastVoice=now;}else voiceFrames=0;userPeaks.push(Math.min(1,rms*9));if(userPeaks.length>110)userPeaks.shift();draw('userWave',userPeaks,'#dd3444');if((spoke&&now-lastVoice>1500)||(!spoke&&now-start>7000)||now-start>15000){finish();return;}raf=requestAnimationFrame(tick);}tick();}catch{closeMic();ui('ready','Could not start recording. Please try again.');}}
+// Speech-ending detection is local. Only a sustained voice-like level starts the quiet timer.
+function createStudyEndGate(text,baseline,start){
+  const words=String(text||'').trim().split(/\s+/u).filter(Boolean).length;
+  const silenceMs=words>2?1250:1050;
+  const floor=Math.max(0,Math.min(.075,baseline||0));
+  const enter=Math.max(.008,floor*1.65+.0025),hold=Math.max(.0055,floor*1.25+.0015);
+  let onset=null,lastVoice=null;
+  return {
+    sample(level,now){
+      if(level>=(onset===null?enter:hold)){
+        onset??=now;
+        if(now-onset>=65)lastVoice=now;
+      }else onset=null;
+      return now-start>=15000||(lastVoice===null?now-start>=7000:onset===null&&now-lastVoice>=silenceMs);
+    },
+    heard(){return lastVoice!==null;}
+  };
+}
+function attachStudyLevelMeter(){
+  micSource=ctx.createMediaStreamSource(stream);
+  analyser=ctx.createAnalyser();analyser.fftSize=2048;
+  micSource.connect(analyser);
+  const samples=new Float32Array(analyser.fftSize);
+  return ()=>{
+    analyser.getFloatTimeDomainData(samples);
+    let power=0;for(const v of samples)power+=v*v;
+    return Math.sqrt(power/samples.length);
+  };
+}
+async function record(auto=false){
+  if(!active()||!options.recordEnabled()||auto&&!autoMic())return;
+  if(phase==='playing'&&$('record').classList.contains('stop-face')){
+    ++token;stopPlayback();ui('review','Press the green/red button to compare.');return;
+  }
+  if(phase==='countdown'){token++;closeMic();ui('ready','Press the microphone when you are ready.');return;}
+  if(phase==='recording'){finish();return;}
+  options.onAction?.();const mine=++token;stopPlayback();ui('permission','Allow microphone access to begin.');
+  try{
+    await audioContext().resume();if(mine!==token)return;
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('unsupported');
+    const incoming=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    if(mine!==token||!active()||auto&&!autoMic()){incoming.getTracks().forEach(t=>t.stop());return;}
+    if(!auto)options.micAllowed();
+    stream=incoming;
+    const read=attachStudyLevelMeter(),noise=[];
+    ui('countdown','Get ready…');
+    let n=3;$('count').hidden=false;$('count').textContent=n;
+    const sampleRoom=()=>{
+      if(mine!==token||phase!=='countdown')return;
+      noise.push(read());raf=requestAnimationFrame(sampleRoom);
+    };
+    sampleRoom();
+    timer=setInterval(()=>{
+      n--;if(n){$('count').textContent=n;return;}
+      clearInterval(timer);cancelAnimationFrame(raf);$('count').hidden=true;
+      // Ignore brief sounds during the countdown when estimating steady room noise.
+      noise.sort((a,b)=>a-b);
+      capture(mine,read,noise[Math.floor(noise.length*.28)]||0);
+    },500);
+  }catch(e){
+    if(mine!==token)return;
+    closeMic();options.micUnavailable();
+    ui('ready',e.name==='NotAllowedError'?'Please allow microphone access, then try again.':e.name==='NotFoundError'?'No microphone found. Connect one and try again.':'Microphone unavailable. Open this in Chrome or Edge, or on an HTTPS page.');
+  }
+}
+function capture(mine,read,noise){
+  try{
+    const supported=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+    recorder=new MediaRecorder(stream,supported?{mimeType:supported}:{});
+    const takeRecorder=recorder,chunks=[];
+    cancelTake=false;user=null;userPeaks=[];
+    const gate=createStudyEndGate(text,noise,performance.now());
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    recorder.onerror=()=>{cancelTake=true;finish();};
+    recorder.onstop=async()=>{
+      if(mine!==token)return;
+      recorder=null;closeMic();
+      if(cancelTake||!gate.heard()){
+        ui('ready',cancelTake?'Recording interrupted. Please try again.':'I didn’t hear your voice. Try again.');return;
+      }
+      ui('saving','Getting your recording ready…');
+      try{
+        const blob=new Blob(chunks,{type:takeRecorder.mimeType});
+        const decoded=await audioContext().decodeAudioData(await blob.arrayBuffer());
+        if(mine!==token)return;
+        user=trim(decoded);userPeaks=peaks(user);redraw();options.checkpoint?.();await play(model?'both':'user');
+      }catch{if(mine===token)ui('ready','Could not read the recording. Please try again.');}
+    };
+    ui('recording','Speak now. Recording stops automatically.');
+    recorder.start(100);
+    function tick(){
+      if(phase!=='recording'||mine!==token)return;
+      const rms=read();
+      userPeaks.push(Math.min(1,rms*9));if(userPeaks.length>110)userPeaks.shift();draw('userWave',userPeaks,'#dd3444');
+      if(gate.sample(rms,performance.now())){finish();return;}
+      raf=requestAnimationFrame(tick);
+    }
+    tick();
+  }catch{closeMic();ui('ready','Could not start recording. Please try again.');}
+}
 
 function finish(){if(recorder?.state==='recording'){ui('saving','Finishing your recording…');recorder.stop();closeMic();}}
 
