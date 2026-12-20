@@ -174,7 +174,7 @@ function showExposure(trigger=false){
   const root=stage(),img=picture(media(e.art,'art',e.text),e.text,'hero');
   const q=make('p',e.text,'prompt'),note=make('p','','sound-note');
   root.replaceChildren(make('div','Example '+(ex+1)+' of '+act.exposure.length,'meter'));
-  if(img)root.append(img);
+  if(img){if(typeof e.art==='string')img.classList.add('anchored-example');root.append(img);}
   root.append(q);
   const prev=()=>{stop();if(ex>0){ex--;showExposure(true);}};
   const next=()=>{stop();ex++;showExposure(true);};
@@ -239,7 +239,7 @@ function question(playPrompt=false){
     const buttons=make('div',null,'choice-set');
     for(const j of order){const raw=choices[j],c=typeof raw==='string'?{text:raw}:raw;
       const b=bt('',()=>handle(j,b));b.setAttribute('aria-label',c.text||('Picture '+(j+1)));
-      const pic=picture(media(c.image||c.art,'art',c.text),'');const caption=make('span',c.text||('Picture '+(j+1)));
+      const pic=item.textChoices?null:picture(media(c.image||c.art,'art',c.text),'');const caption=make('span',c.text||('Picture '+(j+1)));
       // Where a picture is the answer, its text is spoken by assistive tech, but not a reading cue.
       if(pic){if(item.hideChoiceText!==false&&['word-picture','complete','hotspots'].includes(act.type))caption.className='sr';pic.addEventListener('error',()=>caption.classList.remove('sr'),{once:true});b.append(pic);}
       b.append(caption);buttons.append(b);
@@ -257,7 +257,7 @@ function finish(){
 async function fetchObject(url){const r=await fetch(url,{credentials:'same-origin'});if(!r.ok)throw new Error('Unavailable '+url);return r.json();}
 async function main(){
   try{
-    const bundle=await fetchObject(new URL('./curriculum.json',location.href));
+    const bundle=await fetchObject(new URL('./curriculum.json?v=unit1-pictures1',location.href));
     const data=Array.isArray(bundle)?bundle.find(e=>e.lesson===lesson):bundle.lessons?.[lesson]||bundle[lesson]||(bundle.lesson===lesson?bundle:null);
     if(!data?.decks?.length)throw new Error('No activities');
     const d=data.decks.find(x=>x.id===deckID);
