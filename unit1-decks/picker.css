@@ -83,3 +83,92 @@ body.has-picker-nav > .top{display:none}
  .desk-classroom{min-height:clamp(176px,16.65vw,238px)}
  .illustrated-picker .pile-cover{height:clamp(72px,7vw,105px)}
 }
+
+/* Wide picture-led stacks, with the real rings above the cover. */
+.illustrated-picker .pile-grid{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:clamp(1.05rem,2.1vw,1.8rem) clamp(.92rem,2.3vw,2.2rem);
+ padding-top:.65rem;padding-bottom:1.55rem;
+}
+.illustrated-picker .pile{
+ aspect-ratio:2 / 1;
+ box-sizing:border-box;
+ min-width:0;
+ padding:0;
+ isolation:isolate;
+ border-radius:clamp(.52rem,1.05vw,.85rem);
+ border:2px solid #e9d7bc;
+ background:#e6d0ae;
+ --loop:clamp(32px,5vw,70px);
+ box-shadow:0 3px 0 #ad967d,0 5px 0 #e9d6be,0 8px 0 #ad967d,0 10px 0 #e7d2b4,2px 14px 13px #40210f79;
+}
+.illustrated-picker .pile.active{
+ border-color:#86e7b6;
+ outline:2px solid #297c58;
+ box-shadow:0 3px 0 #277955,0 5px 0 #78cda1,0 8px 0 #277955,0 10px 0 #68be94,2px 14px 13px #40210f79;
+}
+.illustrated-picker .pile:focus-visible{outline:3px solid #2347a4;outline-offset:5px}
+.illustrated-picker .pile::after{left:calc(var(--loop)*-.33);top:calc(var(--loop)*-.13)}
+.illustrated-picker .pile::before{left:calc(var(--loop)*.49);top:calc(var(--loop)*.26)}
+.illustrated-picker .pile-cover{position:absolute;inset:3px;height:auto;border-radius:inherit}
+.illustrated-picker .pile-cover::before{
+ inset:0;
+ background:linear-gradient(180deg,#fff3,transparent 24%,transparent 43%,#12251c72 68%,#101915ed 100%);
+ z-index:1;
+}
+.illustrated-picker .pile-cover img{object-position:center 47%}
+.illustrated-picker .pile-cover .pile-art-label{transform:translateY(-8%);font-size:clamp(1.15rem,3.2vw,3rem)}
+.illustrated-picker .pile-number,.illustrated-picker .pile-glyph{
+ top:clamp(3px,.55vw,9px);bottom:auto;width:clamp(21px,2.7vw,36px);height:clamp(21px,2.7vw,36px);
+ font-size:clamp(.72rem,1.5vw,1.22rem);
+}
+.illustrated-picker .pile-number{left:calc(var(--loop)*.68);right:auto}
+.illustrated-picker .pile-glyph{right:clamp(4px,.55vw,10px)}
+.illustrated-picker .pile .pile-title{
+ position:absolute;z-index:2;left:clamp(7px,.8vw,13px);right:clamp(7px,.8vw,13px);
+ bottom:1.19rem;padding:0;color:#fff9ed;
+ font-size:clamp(.72rem,1.18vw,1.01rem);line-height:1.13;
+ text-shadow:0 1px 3px #090b09;pointer-events:none;
+}
+.illustrated-picker .pile small{
+ position:absolute;z-index:2;left:clamp(7px,.8vw,13px);bottom:.31rem;padding:0;
+ font-size:clamp(.57rem,.82vw,.72rem);line-height:1;color:#e9eee7;pointer-events:none;
+}
+.illustrated-picker .pile.locked{filter:grayscale(.9);opacity:.88}
+@media(max-width:850px){
+ .illustrated-picker .pile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .illustrated-picker .pile{--loop:clamp(31px,6vw,53px)}
+}
+@media(max-width:520px){
+ .illustrated-picker .pile-grid{gap:1.02rem .8rem}
+ .illustrated-picker .pile-cover{inset:2px}
+ .illustrated-picker .pile .pile-title{bottom:.96rem}
+ .illustrated-picker .pile small{bottom:.26rem}
+ .illustrated-picker .pile-cover::before{background:linear-gradient(180deg,transparent 32%,#111a156c 54%,#0c1512f4 96%)}
+}
+
+/* The opened cards use the same hardware as the visible stack. */
+main > .card{--card-loop:clamp(45px,8vw,69px)}
+main > .card::before{
+ width:var(--card-loop);height:var(--card-loop);left:clamp(-10px,-1vw,-4px);top:calc(var(--card-loop)*-.36);
+ transform:none;border:0;border-radius:0;box-shadow:none;
+ background:url("metal-ring.svg") left center/contain no-repeat;z-index:4;
+}
+main > .card::after{
+ content:"";position:absolute;left:calc(var(--card-loop)*.36);top:calc(var(--card-loop)*.02);
+ width:calc(var(--card-loop)*.14);height:calc(var(--card-loop)*.15);
+ border:2px solid #fff0dc;border-radius:43%;background:#38291e;
+ box-shadow:inset 0 1px 3px #000;transform:rotate(11deg);z-index:3;pointer-events:none;
+}
+@media(min-width:851px){
+ body.has-picker-nav main{margin-bottom:0}
+ .illustrated-picker{display:flex;flex-direction:column;min-height:100svh}
+ .illustrated-picker .desk-surface{flex:1;display:flex;flex-direction:column;justify-content:center}
+ .illustrated-picker .pile-grid{width:100%}
+ .illustrated-picker:has(.pile-grid > .pile:nth-child(4):last-child) .desk-classroom{
+   min-height:clamp(278px,49svh,450px);
+ }
+}
+@media(max-width:360px){
+ .illustrated-picker .pile-number,.illustrated-picker .pile-glyph{top:2px;width:18px;height:18px;font-size:.66rem}
+}
