@@ -219,3 +219,27 @@ body.has-open-study{
 body.has-open-study main>.open-study-card{
  box-shadow:0 5px 0 #f2e6d4,0 8px 0 #ccae86,0 13px 0 #e4c7a4,0 18px 27px #3d241957,0 31px 54px #40281440;
 }
+
+/* A landscape card even for short alphabet and counting slides. */
+@media(min-width:651px){
+ body.has-open-study main{
+  --study-card-height:clamp(330px,calc(var(--desk-visible-height,100svh) - 106px),690px);
+  width:min(88%,calc(var(--study-card-height) * 1.5));
+ }
+ main>.open-study-card{
+  --card-loop:clamp(75px,14cqw,138px);
+  aspect-ratio:3 / 2;display:flex;flex-direction:column;
+ }
+ .open-study-card .study-content,.open-study-card .study-content:has(.frame:empty){
+  flex:1 0 auto;min-height:0;
+ }
+ .open-study-card .study-content{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+ .open-study-card .study-content:has(.frame:empty){grid-template-columns:minmax(0,1fr)}
+ .open-study-card .frame img,.open-study-card .frame video{
+  max-height:clamp(170px,calc(var(--study-card-height) - 137px),510px);
+ }
+ .open-study-card .study-right .controls{margin-top:auto}
+ .open-study-card .study-right h1{margin:auto 0;font-size:clamp(1.5rem,min(3.9vw,5.7svh),3.65rem);overflow-wrap:anywhere}
+ .open-study-card .study-count-row{font-size:clamp(.93rem,2.25svh,1.45rem)}
+ .open-study-card .controls button{font-size:clamp(.96rem,min(2.05vw,3.35svh),1.48rem)}
+}
