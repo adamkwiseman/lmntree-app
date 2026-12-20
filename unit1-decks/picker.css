@@ -214,3 +214,14 @@ body.has-picker-nav .desk-picker-dock{
    max-width:min(100%,1100px);row-gap:1rem;padding-bottom:1.05rem
  }
 }
+
+/* The Lesson 3 picker is the whole classroom scene, not a panel on brown. */
+body.has-picker-nav.lesson3-picker-full-bleed main{
+ width:100%;max-width:none;margin:0;
+}
+body.has-picker-nav.lesson3-picker-full-bleed .illustrated-picker{
+ min-height:100svh;border-radius:0;box-shadow:none;
+}
+body.lesson3-picker-full-bleed .desk-surface{
+ width:100%;max-width:1440px;margin-inline:auto;background:none;
+}
