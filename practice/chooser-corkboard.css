@@ -1,3 +1,4 @@
+@import url("/navigation/activity-burst.css?v=gold1");
 /* Only Practice choose-a-card screens. Direct Sentence Builder decks keep their own player styles. */
 .practice-board{
   --pc-ink:#26364b;--pc-paper:#fff9e9;--pc-shadow:#43281369;
@@ -85,3 +86,21 @@
 @media(max-width:860px){.practice-board.pc-catalog .pc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.practice-board .pc-grid,.practice-board.pc-catalog .pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-board .pc-head{grid-template-columns:minmax(0,1fr) clamp(76px,26vw,120px)}}
 @media(max-width:359px){.practice-board{padding:9px}.practice-board .pc-head{padding:9px;gap:5px;grid-template-columns:minmax(0,1fr) 68px}.practice-board .pc-card{padding:5px;gap:5px}.practice-board .pc-grid{gap:12px 7px}.practice-board .pc-shelf h2{margin-bottom:10px}}
+/* A single available practice still gets the same picker; the player is not styled here. */
+.practice-board.pc-single .pc-grid{grid-template-columns:minmax(0,390px);justify-content:center}
+.practice-board.pc-single .pc-card{align-items:stretch;justify-content:center;text-align:left}
+.practice-board.pc-single .pc-head{display:block;background:none;border:0;box-shadow:none;padding:20px 12%;min-height:126px;margin-bottom:16px}
+.practice-board.pc-single .pc-head h1{color:#173148}
+@media(max-width:540px){.practice-board.pc-single .pc-head{min-height:0;padding:13px 9%}}
+.practice-board .pc-head{position:relative;isolation:isolate;display:block;background:none;border:0;box-shadow:none;text-align:center;min-height:126px;padding:19px 12% 16px}
+.practice-board .pc-head .pc-brand{display:none}
+.practice-board .pc-head h1{color:#173148;font-weight:900;letter-spacing:-.045em;text-shadow:2px 2px #eaa966}
+.practice-board .pc-head .pc-unit{display:inline-block;background:#1a4056;color:#fff5d8;padding:.2em .7em;border-radius:6px}
+.practice-board .pc-grid .pc-card{border:2px solid #293344;border-radius:9px;box-shadow:3px 4px #352516a0}
+@media(max-width:540px){.practice-board .pc-head{padding:13px 9%;min-height:0}}
+.practice-board.pc-single .pc-card::after{
+ content:"";position:absolute;right:12px;bottom:12px;width:2rem;aspect-ratio:1;border-radius:50%;background:#176866;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffedb7' d='M12 8l13 8-13 8z'/%3E%3C/svg%3E");
+}
+.practice-board.pc-single .pc-desc{padding-right:2rem}
+body:has(#sentence .pc-single) .sb-shortcut-dock{background:#fff1d4;border:1px solid #c3a475;border-radius:11px;max-width:1260px;margin-inline:auto}

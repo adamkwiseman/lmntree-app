@@ -1,0 +1,28 @@
+/* Gold comic-burst theme for the Unit 1 practice catalogs only. */
+.practice-cork-catalog #app{padding-top:6px;padding-inline:clamp(18px,4.4vw,64px)}
+.cork-title{isolation:isolate;position:relative;min-height:151px;display:grid;justify-items:center;align-content:center;gap:5px;color:#173148;text-shadow:none;padding:14px 0 18px;}
+.cork-title::before,.cork-title::after{content:"";position:absolute;z-index:-1;inset:0;margin:auto;width:min(780px,92%);height:100%;clip-path:polygon(0% 45%,9% 39%,5% 18%,20% 27%,20% 6%,32% 21%,40% 2%,49% 15%,59% 0%,65% 20%,79% 8%,79% 24%,94% 13%,90% 36%,100% 43%,91% 55%,98% 73%,83% 72%,87% 91%,71% 81%,64% 98%,52% 88%,43% 100%,35% 84%,19% 94%,21% 78%,6% 85%,11% 63%);}
+.cork-title::before{background:#172c41;transform:translate(5px,5px) scale(1.018);}
+.cork-title::after{background:radial-gradient(ellipse at 48% 51%,#fff8df 27%,#ffdf7b 68%,transparent 73%),repeating-conic-gradient(from 12deg at 49% 50%,#87c6dd 0deg 1.3deg,#ffedb6 1.4deg 13deg,#f4a67f 13.1deg 14deg,#ffedb6 14.1deg 22deg);}
+.cork-title h1{font-size:clamp(1.8rem,4.15vw,3.65rem);font-weight:900;letter-spacing:-.057em;line-height:.96;margin:1px 0 2px;transform:rotate(-2deg);paint-order:stroke fill;-webkit-text-stroke:3px #fffae5;text-shadow:2px 3px #eaa966;}
+.cork-title p{color:#693719;font-weight:850;margin:3px 0 0;}
+.cork-lesson-tag{background:#1a4056;color:#fff5d8;font-size:.67rem;box-shadow:0 2px #f18e66;}
+.cork-practice-grid{column-gap:clamp(10px,1.45vw,20px);row-gap:clamp(11px,1.45vw,20px)}
+.cork-practice-grid .cork-card{
+ --splash:#dbedfa;--accent:#19729c;position:relative;padding:5px 5px 0;border:2px solid #293344;border-radius:9px;background:var(--splash);
+ box-shadow:3px 4px #352516ad,0 8px 12px #35251650;
+}
+.cork-practice-grid .cork-card:nth-child(2n){--splash:#ffe9ad;--accent:#a05621;}
+.cork-practice-grid .cork-card:nth-child(3n){--splash:#fbe0e5;--accent:#83507e;}
+.cork-practice-grid .cork-card:nth-child(4n){--splash:#d4efda;--accent:#206854;}
+.cork-practice-grid .cork-card-art{border-radius:5px 5px 2px 2px;border:1px solid #293344;overflow:hidden}
+.cork-practice-grid .cork-card-art::after{position:absolute;inset:0;content:"";pointer-events:none;opacity:.75;background:repeating-conic-gradient(from 10deg at 50% 53%,transparent 0 15deg,#fffae9 15.3deg 15.9deg,transparent 16.1deg 23deg);mask-image:radial-gradient(ellipse,transparent 0 63%,#000 92%);}
+.cork-practice-grid .cork-card-caption{min-height:55px;background:radial-gradient(circle at 2px 2px,#283d5928 .9px,transparent 1.1px) left bottom/6px 6px repeat-x;background-color:var(--splash);padding-inline:9px;}
+.cork-practice-grid .cork-card-copy strong{color:#1c2f42;}
+.cork-practice-grid .cork-card-icon{background:var(--accent);border-color:#293344;color:white;box-shadow:1px 2px #27334b55;}
+.cork-story-label{display:inline-grid;place-self:flex-start;margin-bottom:9px;padding:.4em .75em;color:#fff7dc;background:#72405d;border:1px solid #553046;transform:rotate(-2deg);border-radius:3px;box-shadow:2px 2px #edbb82;}
+.cork-story-card{box-shadow:4px 5px #3d2f2b70,0 10px 20px #291c1744;}
+@media(max-width:500px){.cork-title{min-height:113px}.cork-title h1{font-size:1.83rem}}
+/* Clear the frame on long lesson names and short viewports. */
+@media(max-width:700px){.cork-title::before,.cork-title::after{width:100%}.cork-title h1{font-size:clamp(1.45rem,6.8vw,2.3rem);max-width:84%;text-wrap:balance;transform:none}}
+@media(max-height:670px) and (min-width:761px){.cork-title{min-height:108px;padding-block:10px}.cork-title h1{font-size:clamp(1.8rem,4.9vh,2.55rem)}}
