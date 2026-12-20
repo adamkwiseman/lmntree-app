@@ -205,3 +205,12 @@ body.has-picker-nav .desk-picker-dock{
  margin:0 0 .45rem;border:1px solid #a46d45;border-radius:.58rem;
  box-shadow:0 2px 7px #452a2166;
 }
+
+@media(min-width:851px) and (max-height:760px){
+ body.has-picker-nav .illustrated-picker .desk-classroom{
+   min-height:clamp(170px,33svh,248px)
+ }
+ body.has-picker-nav .illustrated-picker .pile-grid{
+   max-width:min(100%,1100px);row-gap:1rem;padding-bottom:1.05rem
+ }
+}
