@@ -81,10 +81,49 @@ function statusIcon(status){
   path.setAttribute('d',status==='locked'?'M8 10V7a4 4 0 0 1 8 0v3M6 10h12v10H6zM12 14v2':status==='done'?'M5 12l4 4L19 6':'M8 5l11 7-11 7z');
   if(status==='active')path.setAttribute('fill','currentColor');svg.append(path);holder.append(svg);return holder;
 }
+const deskHosts=[
+  ['Ahmed','ahmed'],['Noura','noura'],['Kyle','kyle'],['Amara','amara'],['Khaleed','khaleed']
+];
+function deskGlyph(path){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');
+  svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');p.setAttribute('d',path);
+  svg.append(p);return svg;
+}
+function deskNavigation(){
+  const foot=dom('footer','','desk-bottom-strip'),nav=dom('nav','','desk-link-icons');
+  nav.setAttribute('aria-label','LMN Tree shortcuts');
+  const treeUrl=(route)=>{const p=new URLSearchParams();if(route)p.set('go',route);if(route==='lessons')p.set('unit','1');if(lang)p.set('lmnLang',lang);return '/'+(p.size?'?'+p:'');};
+  for(const [label,href,asset] of [
+    ['LMN Tree home',treeUrl(''),'badge-home-tree.svg'],
+    ['Unit picker',treeUrl('units'),'badge-units.png'],
+    ['Lesson picker',treeUrl('lessons'),'badge-lessons.png'],
+    ['Lesson main page','/?'+classic,'badge-lesson.png'],
+    ['Practice',url('practice.html'),'']
+  ]){
+    const a=go('',href,'desk-shortcut');a.title=label;a.setAttribute('aria-label',label);
+    if(asset){const img=document.createElement('img');img.src='/navigation/'+asset;img.alt='';img.width=48;img.height=44;a.append(img);}
+    else a.append(deskGlyph('M8 5H5v16h14V5h-3M8 4V2h8v5H8zM8 12l2 2 4-4M8 17h8'));
+    nav.append(a);
+  }
+  const huddle=dom('details','','desk-huddle'),tab=dom('summary','','desk-huddle-toggle');
+  tab.title='Huddle: switch study decks by lesson';
+  tab.append(deskGlyph('M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM6.5 9a2 2 0 1 0-4 0 2 2 0 0 0 4 0zM21.5 9a2 2 0 1 0-4 0 2 2 0 0 0 4 0zM6 20v-2a6 6 0 0 1 12 0v2M1 18v-1a4 4 0 0 1 4-4m18 5v-1a4 4 0 0 0-4-4'),dom('span','Huddle'));
+  const tray=dom('nav','','desk-huddle-tray');tray.setAttribute('aria-label','Switch study deck lesson');
+  deskHosts.forEach(([name,slug],i)=>{
+    const number=i+1,a=go('',url('index.html',{},number),'desk-huddle-lesson'),img=document.createElement('img');
+    img.src='./hosts/'+slug+'.webp';img.alt='';img.width=50;img.height=50;
+    const label='Lesson '+number;a.setAttribute('aria-label',label+' · '+name);
+    if(number===lesson)a.setAttribute('aria-current','page');
+    a.append(img,dom('span',label));tray.append(a);
+  });
+  huddle.addEventListener('keydown',e=>{if(e.key==='Escape'&&huddle.open){e.preventDefault();huddle.open=false;tab.focus();}});
+  huddle.append(tab,tray);foot.append(nav,huddle);return foot;
+}
 function picker(data){
-  document.body.classList.add('has-desk');
-  const tabs=dom('nav','','lesson-switch');tabs.setAttribute('aria-label','Review lessons');
-  for(let i=1;i<=5;i++){const a=go('Lesson '+i,url('index.html',{},i));if(i===lesson)a.setAttribute('aria-current','page');tabs.append(a);}
+  document.body.classList.add('has-desk','has-picker-nav');
+  const [host,slug]=deskHosts[lesson-1];
   const scene=dom('section','','illustrated-picker'),top=dom('div','','desk-classroom'),bottom=dom('div','','desk-surface');
   const heading=dom('section','','heading'),controls=dom('div','','desk-controls'),note=dom('p','','desk-status');
   note.setAttribute('role','status');
@@ -107,7 +146,8 @@ function picker(data){
   },'translate');
   controls.append(globe);
   heading.append(dom('h1',data.title),controls,note);
-  top.append(heading);
+  const portrait=document.createElement('img');portrait.className='desk-host';portrait.src='./hosts/'+slug+'.webp';portrait.alt=host;portrait.width=240;portrait.height=470;
+  top.append(portrait,heading);
   const list=dom('section','','pile-grid'),foot=dom('div','','desk-review');
   list.setAttribute('aria-label','Study decks');
   list.style.setProperty('--deck-columns',data.decks.length>6?'4':data.decks.length>4?'3':'2');
@@ -138,10 +178,10 @@ function picker(data){
     stopSpeech();reviewAll(!all);picker(data);document.querySelector('.desk-review button')?.focus({preventScroll:true});
   });toggle.setAttribute('aria-pressed',String(all));
   foot.append(dom('p',all?'Review mode · All decks open':'Finish a deck to open the next.'),toggle);
-  bottom.append(tabs,list,foot);scene.append(top,bottom);main.replaceChildren(scene);
+  bottom.append(list,foot);scene.append(top,bottom,deskNavigation());main.replaceChildren(scene);
 }
 function card(data,deck,autoplay=false){
-  cleanup();
+  cleanup();document.body.classList.remove('has-picker-nav');
   const card=srcCard(deck.cards[page]);
   const letter=card.text?.toLowerCase();
   const word=deck.id.startsWith('letter-sounds-')?({a:'apple',b:'boy',c:'cookie',d:'door',e:'egg',f:'fish',g:'girl',h:'home',i:'igloo',j:'juice',k:'kite',l:'look',m:'Mom'})[letter]:null;
