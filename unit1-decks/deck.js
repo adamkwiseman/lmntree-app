@@ -41,10 +41,10 @@ function mediaImage(src,alt=''){
   img.onerror=()=>img.remove();
   return img;
 }
-let activeAudio=null,translationAbort=null,playVersion=0,timers=[],rec=null,stream=null,replay='',page=0;
+let activeAudio=null,parallelAudio=null,translationAbort=null,playVersion=0,timers=[],rec=null,stream=null,replay='',page=0;
 function stopSpeech(){
   playVersion++;timers.forEach(clearTimeout);timers=[];translationAbort?.abort();translationAbort=null;
-  activeAudio?.pause();activeAudio=null;
+  activeAudio?.pause();activeAudio=null;parallelAudio?.pause();parallelAudio=null;
 }
 function cancelRecording(){
   if(rec?.state==='recording')rec.stop();
@@ -52,7 +52,12 @@ function cancelRecording(){
 }
 function cleanup(){stopSpeech();cancelRecording();if(replay)URL.revokeObjectURL(replay);replay='';}
 window.addEventListener('pagehide',cleanup);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){cleanup();const b=main.querySelector('.mic');if(b){b.classList.remove('recording');b.textContent='● Record';b.disabled=false;}const r=main.querySelector('[data-replay]');if(r)r.hidden=true;}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){
+  cleanup();const b=main.querySelector('.mic');if(b){b.classList.remove('recording');b.textContent='● Record';b.disabled=b.dataset.muted==='true';}
+  const r=main.querySelector('[data-replay]');if(r)r.hidden=true;
+  const together=main.querySelector('.study-together');if(together)together.disabled=true;
+  main.querySelector('.study-wave.student path')?.removeAttribute('d');
+}});
 function play(src,status){
   if(!src)return false;
   activeAudio?.pause();const a=new Audio(src);activeAudio=a;
@@ -180,38 +185,75 @@ function picker(data){
   foot.append(dom('p',all?'Review mode · All decks open':'Finish a deck to open the next.'),toggle);
   bottom.append(list,foot);scene.append(top,bottom,deskNavigation());main.replaceChildren(scene);
 }
+function waveTrack(className,label){
+  const node=dom('div','','study-wave '+className);
+  node.setAttribute('role','img');node.setAttribute('aria-label',label);
+  const svg=deskGlyph('');svg.setAttribute('preserveAspectRatio','none');node.append(svg);return node;
+}
+async function paintWave(source,track){
+  if(!source||!globalThis.OfflineAudioContext)return;
+  try{
+    const file=await fetch(source);
+    if(!file.ok)return;
+    const bytes=await file.arrayBuffer();
+    if(bytes.byteLength>10000000||!track.isConnected)return;
+    const context=new OfflineAudioContext(1,1,22050);
+    const buffer=await context.decodeAudioData(bytes), samples=buffer.getChannelData(0);
+    if(!track.isConnected||!samples.length)return;
+    const bars=88,peak=[],hop=Math.max(1,Math.floor(samples.length/bars));
+    for(let i=0;i<bars;i++){
+      let a=0;const start=i*hop,end=Math.min(samples.length,start+hop);
+      for(let j=start;j<end;j+=4)a=Math.max(a,Math.abs(samples[j]));
+      peak.push(a);
+    }
+    const scale=Math.max(.12,...peak);
+    track.querySelector('path').setAttribute('d',peak.map((v,i)=>{
+      const x=(i+.5)*24/bars,y=Math.min(10,10*v/scale);
+      return `M${x.toFixed(2)} ${(12-y).toFixed(2)}v${(2*y+.3).toFixed(2)}`;
+    }).join(''));
+  }catch{} // A remote clip may play but not allow fetching waveform samples.
+}
 function card(data,deck,autoplay=false){
-  cleanup();document.body.classList.remove('has-picker-nav');
+  cleanup();document.body.classList.remove('has-picker-nav');document.body.classList.add('has-open-study');
   const card=srcCard(deck.cards[page]);
   const letter=card.text?.toLowerCase();
   const word=deck.id.startsWith('letter-sounds-')?({a:'apple',b:'boy',c:'cookie',d:'door',e:'egg',f:'fish',g:'girl',h:'home',i:'igloo',j:'juice',k:'kite',l:'look',m:'Mom'})[letter]:null;
   if(word){card.audio=phonicsAudio(letter);card.text=card.text+' · '+word;}
-  const panel=dom('article','','card'),frame=dom('div','','frame'),nav=dom('nav','','nav');
-  const status=dom('p','','status');status.setAttribute('role','status');
-  const completed=dom('div','Card '+(page+1)+' of '+deck.cards.length+' · '+deck.title,'progress');
+  const panel=dom('article','','card open-study-card'),frame=dom('div','','frame'),nav=dom('nav','','study-tools');
+  const content=dom('div','','study-content'),right=dom('section','','study-right'),footer=dom('footer','','study-footer');
+  const status=dom('p',card.beats?'':'Tap the red mic to record.','status');status.setAttribute('role','status');
+  const completed=dom('span',(page+1)+' / '+deck.cards.length,'study-count');completed.setAttribute('aria-label','Card '+(page+1)+' of '+deck.cards.length);
   const controls=dom('div','','controls');
   const sequence=Array.isArray(card.beats)&&card.beats.length;
   const marks=[];
-  let prev=btn('← Back',()=>{if(page>0){page--;cardView(true);}else location.href=url();},'secondary');
-  let next=btn('Next →',()=>{
+  let prev=btn('‹',()=>{if(page>0){page--;cardView(true);}else location.href=url();},'secondary');
+  let next=btn('➜',()=>{
     if(page===deck.cards.length-1){finish(data,deck);return;}
     page++;cardView(true);
   });
-  if(page===deck.cards.length-1)next.textContent='Finish deck →';
+  prev.setAttribute('aria-label',page>0?'Previous card':'All decks');
+  next.classList.add('study-next');next.setAttribute('aria-label',page===deck.cards.length-1?'Finish deck':'Next card');
   if(sequence){
     const line=dom('div','','beats');line.setAttribute('aria-label',card.beats.join(', '));
     for(const beat of card.beats){const el=dom('span',beat);el.setAttribute('aria-hidden','true');marks.push(el);line.append(el);}
-    panel.append(line);
+    right.append(line);panel.classList.add('study-sequence');
   }else{
     if(card.video){const v=dom('video');v.controls=true;v.playsInline=true;v.preload='none';v.src=card.video;if(card.image)v.poster=card.image;frame.append(v);}
     else {const img=mediaImage(card.image);if(img){img.loading='eager';frame.append(img);}}
-    panel.append(frame,letterColor(card.text||''));
+    right.append(letterColor(card.text||''));
   }
   const audioForBeat=sequence?card.beats.map(beatAudio):[];
-  const fullSequence=sequence&&audioForBeat.every(Boolean);
+  const fullSequence=sequence&&audioForBeat.every(Boolean),model=card.audio||(!word&&spoken(card.text));
+  const waves=dom('div','','study-waves'),modelWave=waveTrack('model','Model audio waveform'),studentWave=waveTrack('student','Your recording waveform');
+  waves.append(modelWave,studentWave);
+  const together=btn('⏩ Play Together',()=>{
+    if(!model||!replay)return;stopSpeech();
+    const a=new Audio(model),b=new Audio(replay);activeAudio=a;parallelAudio=b;
+    Promise.all([a.play(),b.play()]).catch(()=>{if(activeAudio===a){stopSpeech();status.textContent='Could not play both recordings.';}});
+  },'study-together');together.disabled=true;
   function listen(){
     stopSpeech();status.textContent='';
-    if(!sequence){if(!play(card.audio||(!word&&spoken(card.text)),status))status.textContent='English recording pending.';return;}
+    if(!sequence){if(!play(model,status))status.textContent='English recording pending.';return;}
     const version=playVersion;
     marks.forEach(m=>m.classList.remove('seen','active'));
     if(!fullSequence)status.textContent='Preview: say each letter or number as it appears.';
@@ -225,13 +267,15 @@ function card(data,deck,autoplay=false){
     };
     reveal(0);
   }
-  const speak=btn(sequence&&!fullSequence?'▷ Reveal one at a time':'▶ Listen',listen);
-  if(!sequence&&!card.audio&&(word||!spoken(card.text))) {speak.disabled=true;status.textContent='English recording pending.';}
+  const speak=btn(sequence&&!fullSequence?'▷ Reveal one at a time':'🔊 Listen',listen,'study-listen');
+  if(!sequence&&!model) {speak.disabled=true;status.textContent='English recording pending.';}
   else if(sequence&&!fullSequence)status.textContent='Preview: English recording pending.';
   controls.append(speak);
   if(!sequence){
+    let micOn=true;try{micOn=sessionStorage.getItem('lmn.deck-mic')!=='off';}catch{}
     const playTake=btn('▶ My recording',()=>{stopSpeech();if(replay)play(replay,status);},'secondary');playTake.hidden=true;playTake.dataset.replay='yes';
     const mic=btn('● Record',async()=>{
+      if(!micOn)return;
       if(rec?.state==='recording'){rec.stop();return;}
       if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='Recording isn’t available on this device.';return;}
       stopSpeech();
@@ -239,7 +283,7 @@ function card(data,deck,autoplay=false){
       try{
         const now=panel;
         const micStream=await navigator.mediaDevices.getUserMedia({audio:true});
-        if(!now.isConnected||document.hidden){micStream.getTracks().forEach(t=>t.stop());return;}
+        if(!micOn||!now.isConnected||document.hidden){micStream.getTracks().forEach(t=>t.stop());return;}
         stream=micStream;const recorder=new MediaRecorder(micStream);rec=recorder;const bits=[];
         const timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},12000);
         recorder.ondataavailable=e=>{if(e.data.size)bits.push(e.data);};
@@ -249,18 +293,31 @@ function card(data,deck,autoplay=false){
           rec=null;stream=null;mic.classList.remove('recording');mic.textContent='● Record again';
           status.textContent='Your recording stays on this device.';
           if(replay)URL.revokeObjectURL(replay);
-          if(bits.length){replay=URL.createObjectURL(new Blob(bits,{type:recorder.mimeType}));playTake.hidden=false;play(replay,status);}
+          if(bits.length){replay=URL.createObjectURL(new Blob(bits,{type:recorder.mimeType}));playTake.hidden=false;together.disabled=!model;paintWave(replay,studentWave);play(replay,status);}
         };
         recorder.start();mic.textContent='■ Stop';mic.classList.add('recording');status.textContent='Recording…';
       }catch{stream?.getTracks().forEach(t=>t.stop());stream=null;status.textContent='Microphone unavailable. You can still say it aloud.';}
-      finally{mic.disabled=false;}
+      finally{mic.disabled=!micOn;}
     },'mic');
-    controls.append(mic,playTake);
+    mic.disabled=!micOn;
+    const audioSwitch=btn(micOn?'🎙':'🔇',()=>{
+      micOn=!micOn;mic.dataset.muted=String(!micOn);mic.disabled=!micOn;
+      try{sessionStorage.setItem('lmn.deck-mic',micOn?'on':'off');}catch{}
+      audioSwitch.textContent=micOn?'🎙':'🔇';audioSwitch.setAttribute('aria-pressed',String(micOn));
+      audioSwitch.title=micOn?'Turn off recording':'Turn on recording';
+      if(!micOn){cancelRecording();mic.classList.remove('recording');mic.textContent='● Record';status.textContent='Recording is off.';}
+      else status.textContent='Tap the red mic to record.';
+    },'study-utility');
+    audioSwitch.setAttribute('aria-label','Recording');audioSwitch.setAttribute('aria-pressed',String(micOn));
+    audioSwitch.title=micOn?'Turn off recording':'Turn on recording';mic.dataset.muted=String(!micOn);
+    controls.append(mic);nav.append(audioSwitch,playTake);
   }
-  const strip=dom('p','','status');strip.hidden=true;
-  if(!sequence&&card.text.length>1&&lang&&lang!=='en'){
+  const strip=dom('p','','study-translation');strip.hidden=true;
+  if(!sequence){
     const trans=btn('🌐 Translate',async()=>{
       stopSpeech();
+      if(!lang){status.textContent='Choose a language in LMN Tree first.';return;}
+      if(lang==='en'){listen();return;}
       const ver=playVersion;status.textContent='Getting translation…';strip.hidden=true;
       try{
         translationAbort=new AbortController();
@@ -272,16 +329,22 @@ function card(data,deck,autoplay=false){
         if(!play(result.audio,status))throw Error();
         status.textContent='';
       }catch{if(ver===playVersion&&panel.isConnected)status.textContent='Spoken translation is not available for this card.';}
-    },'secondary');
+    },'study-translate');
     controls.append(trans);
   }
-  panel.append(strip,controls,status);
-  nav.append(prev,go('All decks',url(),'button secondary'),next);
-  main.replaceChildren(completed,panel,nav);
+  const countRow=dom('div','','study-count-row');countRow.append(prev,completed);right.prepend(countRow);
+  right.append(strip,controls);content.append(frame,right);
+  if(!sequence)footer.append(waves,together);
+  footer.append(status,next);panel.append(content,footer);
+  const decks=go('',url(),'study-utility study-return');decks.title='All decks';decks.setAttribute('aria-label','All decks');
+  decks.append(deskGlyph('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'));
+  nav.append(decks);
+  main.replaceChildren(panel,nav);
+  if(!sequence)paintWave(model,modelWave);
   if(autoplay&&(sequence||card.audio))listen();
 }
 function finish(data,deck){
-  cleanup();saveComplete(lesson,deck.id);
+  cleanup();document.body.classList.remove('has-open-study');saveComplete(lesson,deck.id);
   const panel=dom('section','','card');
   panel.append(dom('h1','✓ Deck complete'),dom('p',deck.title));
   const actions=dom('div','','controls cta');
