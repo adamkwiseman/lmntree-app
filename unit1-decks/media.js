@@ -31,8 +31,8 @@ export function asset(ref,text=''){
   const word=text||saved.text||'';
   const exact=!!word&&key(word)===key(saved.text);
   const found=match(word);
-  const mealArt=Number(ref?.[0])===3?meal[key(word)]:null;
-  return {text:word,image:safeURL(mealArt||saved.image||found.image||(Number(ref?.[0])===4?washroomOrder[key(word)]:null)),audio:safeURL(recent[key(word)]||(exact?saved.audio:'')||found.audio),video:mealArt?'':safeURL(saved.video)};
+  const restoredArt=Number(ref?.[0])===3?meal[key(word)]:Number(ref?.[0])===4?washroomOrder[key(word)]:null;
+  return {text:word,image:safeURL(restoredArt||saved.image||found.image),audio:safeURL(recent[key(word)]||(exact?saved.audio:'')||found.audio),video:restoredArt?'':safeURL(saved.video)};
 }
 export function beatAudio(text){
   // Letter names must not be substituted with phonics recordings.

@@ -299,6 +299,11 @@ mask-image:linear-gradient(105deg,#000 0%,transparent 27%,transparent 69%,#000 9
 .lesson-panel-show .lesson-panel-copy{align-content:center;transform:translateY(.35cqw)}.lesson-panel-show h2{width:26.6cqw}</style>
 
 <link rel="stylesheet" href="./navigation/tiles.css?v=page-art1">
+<style>
+html[data-lmn-shell] #activityScreen[data-lmn-surface="study-decks"]:not(.hidden){position:fixed;inset:0;width:100%;height:100dvh;min-height:0;max-height:100dvh;margin:0;padding:0;overflow:hidden;background:#a46738;z-index:20}
+html[data-lmn-shell] #activityScreen[data-lmn-surface="study-decks"]>#activityFrame{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;display:block}
+html[data-lmn-shell] #activityScreen[data-lmn-surface="study-decks"]>#lessonNav{display:none}
+</style>
 <script src="./navigation/tiles.js?v=tree-home1"></script>
 <script src="/private-demo/demo-signin.js?v=1"></script>
 <link rel="stylesheet" href="splash-v2.css?v=clean-header1">
@@ -945,7 +950,7 @@ ui('loading','');return api;
       if(!currentLesson||(!studyDecks&&(!optionalSteps.includes(kind)||!lessonTrack()[kind])))return;
       schoolyardObserver?.disconnect();schoolyardObserver=null;
       activityNavScreen.classList.remove('lmn-frame-docked');
-      activityNavScreen.dataset.lmnSurface=studyDecks||url.pathname.startsWith('/practice/')?'desk':'cork';
+      activityNavScreen.dataset.lmnSurface=studyDecks?'study-decks':url.pathname.startsWith('/practice/')?'desk':'cork';
       const frame=document.getElementById('activityFrame');
       activeActivity={lesson:currentLesson,learner:currentStudent,unit:Number(currentUnit?.unit_number??currentUnit?.id),part:Number(currentLesson?.lesson_number),kind};
       frame.title=label;
