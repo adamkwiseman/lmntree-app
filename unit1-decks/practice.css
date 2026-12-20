@@ -1,1 +1,68 @@
 :root{font:18px/1.45 system-ui,sans-serif;color:#152a3b;background:#f6ead7;color-scheme:light;--navy:#182f46;--blue:#215a86;--paper:#fffdf5;--line:#d4bd97}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#eed3a8,#c99c70);background-attachment:fixed}.bar{display:flex;justify-content:space-between;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.65rem max(1rem,calc((100% - 62rem)/2));color:white;background:var(--navy)}.brand{font-size:1.18rem;font-weight:800}.bar a{color:white}.bar nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem}a,button{touch-action:manipulation}button,a.btn{font:inherit;font-weight:700;border:2px solid var(--blue);border-radius:.65rem;background:white;color:var(--blue);padding:.5rem .75rem;min-height:48px;cursor:pointer;text-align:center;text-decoration:none;display:inline-grid;place-content:center}a.btn:hover,button:hover{background:#e7f2fb}a:focus-visible,button:focus-visible{outline:3px solid #993a07;outline-offset:4px}button[disabled]{cursor:default;opacity:.7}.primary,button.primary{background:var(--blue);color:white}.bar a{display:inline-flex;align-items:center;min-height:44px}.paper{width:min(100% - 1.1rem,59rem);margin:clamp(.55rem,3vw,2rem) auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 25px #3d281a33;border-radius:1.1rem;padding:clamp(.8rem,3vw,2rem)}h1,h2,h3,p{margin:.35em 0 .65em}h1{font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.13}.eyebrow{font-size:.83rem;text-transform:uppercase;font-weight:850;letter-spacing:.11em;color:#4b5b64}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.85rem}.tile{display:grid!important;align-content:start;text-align:left!important;justify-items:start!important;justify-content:stretch!important;gap:.35rem;background:#f7f1e3!important;border-color:var(--line)!important;padding:.85rem!important}.tile:hover{border-color:#245d87!important}.tile img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:.45rem;display:block}.tile small{color:#253e57}.deck-label{font-size:1.12rem;letter-spacing:.01em}.badge{font-size:1.45rem}.prompt{font-size:clamp(1.2rem,4vw,1.9rem);font-weight:750}.stage{min-height:3rem;max-width:42rem;margin:0 auto}.center{text-align:center}.stage img.hero{display:block;width:min(100%,30rem);height:min(46vh,23rem);object-fit:contain;margin:0 auto .8rem;background:#f5eee1;border-radius:.6rem}.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65rem;margin:.8rem 0}.choice-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.65rem}.choice-set button,.spot-list button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.3rem}.choice-set img{width:100%;height:clamp(6rem,20vw,11rem);object-fit:contain}.choice-set button.correct,.spot-list button.correct,.spot.correct{background:#c9efcd;border-color:#226136;color:#153d28}.choice-set button.incorrect,.spot-list button.incorrect,.spot.incorrect{background:#fbdebb;border-color:#8a4518;color:#623210}.feedback{min-height:1.5em;font-weight:800}.meter{font-size:.84rem;color:#465466}.muted{color:#495866;font-size:.85rem}.scene{position:relative;display:table;margin:auto;width:fit-content;max-width:100%;border-radius:.7rem;background:#eee4d1}.scene img{display:block;max-width:100%;max-height:55vh;width:auto;height:auto;border-radius:.7rem}.spot{position:absolute;transform:translate(-50%,-50%);width:2.8rem;min-height:2.8rem;padding:0;border-radius:50%;background:#fffad9;box-shadow:0 2px 8px #152a3b77}.spot-list{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-top:.6rem}.spot-list button{min-width:48px;padding:.25rem .5rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.sound-note{color:#66441e;font-weight:650;font-size:.85rem}main:focus{outline:none}.missing{border:2px dashed var(--line);border-radius:.5rem;padding:1rem}@media(max-width:440px){.bar{padding:.35rem .65rem}.bar a{min-height:44px}.brand{font-size:1rem}.choice-set{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-set button{padding:.35rem;font-size:.94rem}.spot{width:44px;min-height:44px}.row{gap:.4rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Storybook Spotlight: the frame encloses one board, including its shortcuts. */
+@font-face{font-family:PracticeLexend;src:url('/practice/sentence-builder/assets/sentence-lexend.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body.practice-cork-catalog{background:#615b50;color:#282016}
+.practice-cork-catalog>.bar{display:none}
+.practice-cork-catalog #app{
+ --rim:clamp(7px,.92vw,14px);--paper:#fff7e5;--shadow:#3f240b66;
+ min-height:100svh;margin:0;width:100%;max-width:none;padding:clamp(12px,1.18vw,22px) clamp(16px,4.1vw,70px) clamp(9px,.9vw,15px);
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,1vw,15px);
+ border:var(--rim) solid transparent;border-radius:clamp(8px,1.1vw,16px);
+ background:url('/unit2-picker/cork-grain.webp') center top/620px auto repeat padding-box,
+  repeating-linear-gradient(90deg,#fff2 0 1px,#0002 1px 2px,transparent 2px 4px) border-box,
+  linear-gradient(180deg,#525a5d 0,#e4ebeb 1%,#aab5ba 4%,#677378 52%,#b3bcc0 96%,#e0e7e6 99%,#626a6e 100%) border-box;
+ box-shadow:inset 0 0 0 1px #453d33,inset 0 0 12px #53321070,0 0 0 1px #3c4244;
+ font:450 15px/1.32 PracticeLexend,system-ui,sans-serif;
+}
+.cork-title,.cork-spotlight,.cork-bottom-nav{width:min(100%,1440px);margin-inline:auto}
+.cork-title{text-align:center;color:#fff8e8;padding:0 0 clamp(6px,.85vw,12px);text-shadow:0 2px 3px #3a220d}
+.cork-lesson-tag{display:inline-block;padding:.32em .86em;border-radius:7px;background:#262018;color:#f7ead0;text-transform:uppercase;letter-spacing:.15em;font-size:clamp(10px,.86vw,13px);text-shadow:none}
+.cork-title h1{margin:.15em 0 .03em;font-size:clamp(1.65rem,3.05vw,3.25rem);font-weight:850;line-height:1.08}
+.cork-title p{margin:.24em 0 0;font-size:clamp(.78rem,1.15vw,1.15rem);font-weight:700}
+.cork-spotlight{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.8fr);gap:clamp(12px,1.8vw,29px);min-width:0}
+.cork-practice-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(112px,1fr);gap:clamp(8px,1.05vw,16px);min-width:0}
+.cork-practice-grid>.cork-card{grid-column:span 2}
+.cork-practice-grid[data-count="5"]>.cork-card:nth-last-child(-n+2),
+.cork-practice-grid[data-count="8"]>.cork-card:nth-last-child(-n+2),
+.cork-practice-grid[data-count="7"]>.cork-card:nth-last-child(-n+4){grid-column:span 3}
+.cork-card{
+ color:#282016;background:var(--paper);border:1px solid #dec18e;border-radius:clamp(9px,1.02vw,16px);min-width:0;min-height:0;
+ overflow:hidden;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 4px 8px var(--shadow);
+}
+.cork-card:hover{outline:2px solid #f9dfa4;box-shadow:0 6px 12px #33200b99}
+.cork-card:focus-visible,.cork-shortcut:focus-visible{outline:3px solid #144f91;outline-offset:3px}
+.cork-card-art{background:linear-gradient(145deg,#397677,#1b474f);display:grid;place-items:center;flex:1 1 auto;min-height:75px;position:relative;overflow:hidden}
+.cork-card-art>img{width:100%;height:100%;inset:0;position:absolute;object-fit:cover;object-position:center}
+.cork-art-mark{color:#fff2d0;font-size:clamp(2rem,4.9vw,4.7rem);font-weight:900;text-shadow:0 2px 4px #10323c}
+.cork-card-caption{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:clamp(6px,.72vw,11px);min-height:51px}
+.cork-card-copy{display:grid;gap:.15rem;min-width:0}
+.cork-card-copy strong{font-size:clamp(.77rem,1.26vw,1.23rem);line-height:1.13;overflow-wrap:anywhere;font-weight:850}
+.cork-card-copy small{font-size:clamp(.61rem,.83vw,.83rem);color:#5f4b31;line-height:1.22}
+.cork-card-icon{display:grid;place-items:center;flex:none;width:clamp(23px,2.06vw,32px);aspect-ratio:1;background:#116964;color:#ffdf8e;border:1px solid #094a46;border-radius:50%;font-size:.83rem;line-height:1}
+.cork-story-card{padding:clamp(9px,.95vw,15px);background:#fbefd8;min-height:250px}
+.cork-story-label{color:#5b328b;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.63rem,.9vw,.85rem);font-weight:850;margin:0 0 clamp(8px,1.18vw,18px)}
+.cork-story-card .cork-card-art{border-radius:12px 12px 0 0;border:1px solid #d7af78;min-height:190px}
+.cork-story-card .cork-card-art img{object-position:49% center}
+.cork-story-card .cork-card-caption{border:1px solid #d7af78;border-top:0;border-radius:0 0 12px 12px;background:var(--paper);min-height:clamp(73px,6.9vw,115px);padding:clamp(9px,1.25vw,21px)}
+.cork-story-card .cork-card-copy strong{font-size:clamp(1.02rem,2.15vw,2rem)}
+.cork-story-card .cork-card-copy small{font-size:clamp(.68rem,1vw,.95rem)}
+.cork-story-card .cork-card-icon{background:#61349c;border-color:#49237a;color:#fff;width:34px}
+.cork-bottom-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(4px,1.75vw,27px);min-height:56px;padding:.24rem .42rem;background:linear-gradient(#fff2d8,#e9c99f);border:1px solid #d3b081;border-radius:12px;box-shadow:0 3px 7px var(--shadow)}
+.cork-shortcut{display:grid;place-items:center;min-width:clamp(50px,4.8vw,74px);min-height:46px;padding:.14rem;color:#2f2417;text-align:center;text-decoration:none;font-weight:750;font-size:clamp(.54rem,.76vw,.73rem);border-radius:7px}
+.cork-shortcut:hover{background:#fff4d5}
+.cork-shortcut img{width:clamp(29px,2.65vw,42px);height:clamp(29px,2.65vw,42px);object-fit:contain}
+@media(max-width:850px){
+ .cork-spotlight{grid-template-columns:minmax(0,1fr);gap:.72rem}
+ .cork-story-card{min-height:215px}.cork-story-card .cork-card-art{min-height:145px;max-height:36svh}
+ .cork-practice-grid{grid-auto-rows:minmax(118px,auto)}
+ .cork-card-art{min-height:95px}
+}
+@media(max-width:500px){
+ .practice-cork-catalog #app{padding-inline:8px;gap:8px}
+ .cork-practice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .cork-practice-grid>.cork-card,.cork-practice-grid[data-count]>.cork-card:nth-last-child(n){grid-column:span 1}
+ .cork-card-caption{min-height:54px;padding:.36rem}
+ .cork-card-icon{width:21px}
+ .cork-bottom-nav{gap:4px}
+}

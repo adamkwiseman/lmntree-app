@@ -1385,7 +1385,7 @@ ui('loading','');return api;
       const query=new URLSearchParams({lesson:String(part),review:'1'});
       if(!demoAccount())query.set('from','student');
       else if(!newDeckReview)query.set('from','demo');
-      query.set('layout',kind==='study'?'classroom-desks1':'practice-read1');
+      query.set('layout',kind==='study'?'classroom-desks1':'storybook-cork1');
       const language=readStudyLanguage()||currentLang;
       if(language)query.set('lmnLang',language);
       stopOtherAudio();
