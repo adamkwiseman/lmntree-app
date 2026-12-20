@@ -215,13 +215,13 @@ body.has-picker-nav .desk-picker-dock{
  }
 }
 
-/* The Lesson 3 picker is the whole classroom scene, not a panel on brown. */
-body.has-picker-nav.lesson3-picker-full-bleed main{
+/* Each deck picker fills the viewport with the classroom and wood desk. */
+body.has-desk.has-picker-nav main{
  width:100%;max-width:none;margin:0;
 }
-body.has-picker-nav.lesson3-picker-full-bleed .illustrated-picker{
+body.has-desk.has-picker-nav .illustrated-picker{
  min-height:100svh;border-radius:0;box-shadow:none;
 }
-body.lesson3-picker-full-bleed .desk-surface{
+body.has-desk.has-picker-nav .desk-surface{
  width:100%;max-width:1440px;margin-inline:auto;background:none;
 }

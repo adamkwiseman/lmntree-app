@@ -1,6 +1,12 @@
 /* Approved ring-card skin; existing deck content and player controls remain live DOM. */
 html[data-lmn-shell] #slidesScreen:has(.studyDeck),#slidesScreen:has(.studyDeck){
- background:#c9823d url('/unit1-study5/wood-grain.webp') center / cover no-repeat;
+ --room-height:min(32vw,53vh);
+ background-color:#af7448;
+ background-image:linear-gradient(125deg,#eadab521,transparent 42%,#3c291e20),url('/unit1-decks/classroom-whiteboard.webp'),url('/unit1-decks/desk-picker-wood.webp');
+ background-size:100% 100%,100% var(--room-height),cover;
+ background-position:top center,top center,center center;
+ background-repeat:no-repeat;
+ background-attachment:scroll;
 }
 html[data-lmn-shell] #slidesStage.studyDeck,#slidesStage.studyDeck{
  width:min(100%,1390px);padding:clamp(18px,3dvh,30px) clamp(22px,4.3vw,60px) 9px;
