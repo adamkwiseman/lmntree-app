@@ -195,3 +195,13 @@ body.has-picker-nav{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
    min-height:clamp(215px,calc(var(--desk-visible-height,100svh) * .46),450px)
  }
 }
+
+/* Keep navigation with the deck controls, not attached to the browser edge. */
+body.has-picker-nav{padding-bottom:0}
+body.has-picker-nav .illustrated-picker{display:block;min-height:0}
+body.has-picker-nav .desk-surface{display:block;padding-top:clamp(.8rem,2svh,1.2rem)}
+body.has-picker-nav .desk-picker-dock{
+ position:relative;z-index:8;min-height:52px;
+ margin:0 0 .45rem;border:1px solid #a46d45;border-radius:.58rem;
+ box-shadow:0 2px 7px #452a2166;
+}

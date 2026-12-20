@@ -170,3 +170,18 @@ body.has-open-study .study-tools{bottom:var(--desk-clipped-bottom,0px)}
    max-height:clamp(152px,calc(var(--desk-visible-height,100svh) - 255px),680px)
  }
 }
+
+/* Reserve desk space for the full row of shortcuts under the card. */
+body.has-open-study{padding-bottom:0}
+body.has-open-study .study-tools{
+ position:relative;left:auto;bottom:auto;transform:none;
+ width:100%;margin:.8rem 0 .25rem;border-radius:.6rem;
+}
+@media(min-width:651px){
+ .open-study-card .study-content,.open-study-card .study-content:has(.frame:empty){
+   min-height:clamp(205px,calc(var(--desk-visible-height,100svh) - 355px),650px)
+ }
+ .open-study-card .frame img,.open-study-card .frame video{
+   max-height:clamp(148px,calc(var(--desk-visible-height,100svh) - 380px),600px)
+ }
+}

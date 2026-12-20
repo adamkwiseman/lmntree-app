@@ -9,7 +9,7 @@ if(!lang)try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localSto
 if(!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(lang))lang='';
 const main=document.querySelector('main');
 const url=(dest='index.html',more={},l=lesson)=>{
-  const p=new URLSearchParams({lesson:l,review:'1',...(dest==='index.html'?{layout:'desk-nav2'}:{}),...more});
+  const p=new URLSearchParams({lesson:l,review:'1',...(dest==='index.html'?{layout:'desk-inline3'}:{}),...more});
   if(fromDemo)p.set('from','demo');
   if(lang)p.set('lmnLang',lang);
   return dest+'?'+p;
@@ -271,7 +271,9 @@ function picker(data){
     drills.forEach((a,i)=>follow.append(go(drills.length===1?'Try the matching practice':(a.title||'Practice '+(i+1)),url('practice.html',{deck:recent.id,activity:a.id||String(i+1)}),'button secondary')));
     bottom.append(list,follow,foot);
   }else bottom.append(list,foot);
-  scene.append(top,bottom,deskNavigation());main.replaceChildren(scene);notifyDocked();
+  const dock=deskNavigation();dock.classList.add('desk-picker-dock');
+  bottom.insertBefore(dock,foot);
+  scene.append(top,bottom);main.replaceChildren(scene);notifyDocked();
 }
 function waveTrack(className,label){
   const node=dom('div','','study-wave '+className);
