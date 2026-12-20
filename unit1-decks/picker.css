@@ -187,3 +187,11 @@ body.has-picker-nav{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
 @media(min-width:851px){
  .illustrated-picker{min-height:calc(100svh - 60px - env(safe-area-inset-bottom))}
 }
+
+.illustrated-picker > .desk-bottom-strip{bottom:var(--desk-clipped-bottom,0px)}
+@media(min-width:851px){
+ .illustrated-picker{min-height:calc(var(--desk-visible-height,100svh) - 60px - env(safe-area-inset-bottom))}
+ .illustrated-picker:has(.pile-grid > .pile:nth-child(4):last-child) .desk-classroom{
+   min-height:clamp(215px,calc(var(--desk-visible-height,100svh) * .46),450px)
+ }
+}

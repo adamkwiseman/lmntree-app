@@ -160,3 +160,13 @@ body.has-open-study .study-tools{
  .study-tools .study-utility{min-width:41px;height:44px}
  .study-tools [data-replay]{min-width:40px;padding:.2rem .45rem}
 }
+
+body.has-open-study .study-tools{bottom:var(--desk-clipped-bottom,0px)}
+@media(min-width:651px){
+ .open-study-card .study-content,.open-study-card .study-content:has(.frame:empty){
+   min-height:clamp(212px,calc(var(--desk-visible-height,100svh) - 233px),710px)
+ }
+ .open-study-card .frame img,.open-study-card .frame video{
+   max-height:clamp(152px,calc(var(--desk-visible-height,100svh) - 255px),680px)
+ }
+}

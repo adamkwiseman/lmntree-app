@@ -9,7 +9,7 @@ if(!lang)try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localSto
 if(!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(lang))lang='';
 const main=document.querySelector('main');
 const url=(dest='index.html',more={},l=lesson)=>{
-  const p=new URLSearchParams({lesson:l,review:'1',...more});
+  const p=new URLSearchParams({lesson:l,review:'1',...(dest==='index.html'?{layout:'desk-nav2'}:{}),...more});
   if(fromDemo)p.set('from','demo');
   if(lang)p.set('lmnLang',lang);
   return dest+'?'+p;
@@ -96,6 +96,68 @@ function deskGlyph(path){
   svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');p.setAttribute('d',path);
   svg.append(p);return svg;
 }
+// A previously loaded launcher can embed a taller frame than it displays.
+// Place controls in the visible slice of that frame, including in fullscreen/zoom.
+function sizeToVisibleDesk(){
+  const viewport=window.visualViewport;
+  const height=document.documentElement.clientHeight;
+  const top=viewport?.offsetTop||0;
+  let bottom=Math.min(height,top+(viewport?.height||height));
+  try{
+    const frame=window.frameElement;
+    if(frame){
+      const outer=parent.visualViewport;
+      const rect=frame.getBoundingClientRect();
+      const scale=rect.height/(frame.offsetHeight||1)||1;
+      let edge=outer?outer.offsetTop+outer.height:parent.innerHeight;
+      for(let el=frame.parentElement;el&&el!==parent.document.body;el=el.parentElement){
+        if(/^(auto|hidden|clip|scroll)$/.test(parent.getComputedStyle(el).overflowY)){
+          edge=Math.min(edge,el.getBoundingClientRect().bottom);
+        }
+      }
+      bottom=Math.min(bottom,(edge-rect.top)/scale-frame.clientTop);
+    }
+  }catch{} // Standalone and cross-origin views use their own viewport.
+  if(bottom-top<80)return; // The launcher can initially hide a frame during setup.
+  const root=document.documentElement;
+  root.style.setProperty('--desk-visible-height',Math.floor(bottom-top)+'px');
+  root.style.setProperty('--desk-clipped-bottom',Math.max(0,Math.ceil(height-bottom))+'px');
+}
+let deskResizeFrame=0;
+function queueDeskSize(){
+  if(deskResizeFrame)return;
+  deskResizeFrame=requestAnimationFrame(()=>{deskResizeFrame=0;sizeToVisibleDesk();});
+}
+window.addEventListener('resize',queueDeskSize);
+window.addEventListener('pageshow',queueDeskSize);
+window.visualViewport?.addEventListener('resize',queueDeskSize);
+window.visualViewport?.addEventListener('scroll',queueDeskSize);
+try{
+  if(window.frameElement){
+    const outside=parent,outsideViewport=outside.visualViewport;
+    const watch=new ResizeObserver(queueDeskSize);
+    const observe=()=>{
+      watch.observe(window.frameElement);
+      if(window.frameElement.parentElement)watch.observe(window.frameElement.parentElement);
+      outside.addEventListener('resize',queueDeskSize);
+      outside.addEventListener('scroll',queueDeskSize,true);
+      outside.document.addEventListener('fullscreenchange',queueDeskSize);
+      outsideViewport?.addEventListener('resize',queueDeskSize);
+      outsideViewport?.addEventListener('scroll',queueDeskSize);
+    };
+    observe();
+    window.addEventListener('pagehide',()=>{
+      watch.disconnect();
+      outside.removeEventListener('resize',queueDeskSize);
+      outside.removeEventListener('scroll',queueDeskSize,true);
+      outside.document.removeEventListener('fullscreenchange',queueDeskSize);
+      outsideViewport?.removeEventListener('resize',queueDeskSize);
+      outsideViewport?.removeEventListener('scroll',queueDeskSize);
+    });
+    window.addEventListener('pageshow',e=>{if(e.persisted)observe();});
+  }
+}catch{}
+queueDeskSize();
 function notifyDocked(){try{if(parent!==self)parent.LmnShortcutFrame?.ready(window);}catch{}}
 function deskNavigation(fromCard=false){
   const foot=dom('footer','','desk-bottom-strip'),nav=dom('nav','','desk-link-icons');
