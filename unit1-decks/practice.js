@@ -4,12 +4,13 @@ const qp=new URLSearchParams(location.search);
 const source=['demo','student'].includes(qp.get('from'))?qp.get('from'):'';
 const learnerMode=source==='student';
 const lesson=/^[1-5]$/.test(qp.get('lesson')||'')?Number(qp.get('lesson')):1;
+const trial=qp.get('look')==='trial'&&!learnerMode?({3:'oak',4:'credits'}[lesson]||''):'';
 const cleanId=(x)=>typeof x==='string'&&/^[a-z0-9-]{1,55}$/i.test(x)?x:'';
 const deckID=cleanId(qp.get('deck')),actID=cleanId(qp.get('activity'));
 let lang=qp.get('lmnLang')||'';
 if(!lang){try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')||'';}catch{}}
 if(!/^[A-Za-z0-9_-]{1,35}$/.test(lang))lang='';
-const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(source)url.searchParams.set('from',source);if(name==='practice.html')url.searchParams.set('layout','storybook-cork1');if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
+const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(source)url.searchParams.set('from',source);if(name==='practice.html'){url.searchParams.set('layout','storybook-cork1');if(trial)url.searchParams.set('look','trial');}if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
 const home='/?go=lesson&unit=1&lesson='+lesson+(source?'':'&review=unit1-decks');
 document.getElementById('home').href=home;
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==null&&text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e;};
@@ -114,12 +115,57 @@ window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();if(running){running=false;showExposure();}}});
 let act,running=false,ex=0,i=0,selected=null;let order=[];
 function activityCue(a){if(a.type==='word-picture'&&!(a.items||[]).some(q=>media(q.audio,'audio',q.listeningText||q.target||'')))return 'Look and choose. Recorded audio is not available for this set yet.';if(a.type==='substitute')return 'Say the examples. Then choose what fits.';if(a.type==='hotspots')return 'Explore the picture. Then find the right spot.';if(a.type==='complete')return 'Choose what fits in the blank.';return labels[a.type]?.[2]||'';}
+// The two review looks only change the presentation, not activity controls or results.
+function trialShell(data,d,a,guide,stage){
+ document.body.classList.add('practice-trial','trial-'+trial);
+ const title=app.querySelector('h1');
+ const shortTitle=lesson===3?mockup3[d.id+':'+(practiceList(d).indexOf(a)+1)]?.[0]:null;
+ if(shortTitle) title.textContent=shortTitle;
+ const top=append(make('div',null,'trial-top'),make('span','LMN TREE / PRACTICE & READ'),make('span','UNIT 1 · LESSON '+lesson));
+ const header=append(make('header',null,'trial-heading'),
+   make('div',trial==='credits'?'NOW SCREENING · EPISODE 04':'UNIT 1 / LESSON 3 / PRACTICE','trial-kicker'),
+   ...(trial==='credits'?[make('div',data.title,'trial-subtitle')]:[]),title);
+ const intro=make('p',activityCue(a),'trial-intro');
+ const footer=append(make('footer',null,'trial-footer'),link('‹ Practice and Read',page('practice.html')),boardNav(),link('Study cards',page('index.html',{deck:d.id})));
+ const notebook=append(make('div',null,'trial-notebook'),header,stage);
+ app.replaceChildren(...(trial==='credits'?[top]:[]),notebook,footer);
+ if(guide)guide.classList.add('trial-guide');
+ return {guide,intro};
+}
+let trialUI=null;
+function arrangeTrial(mode){
+ if(!trialUI)return;
+ const root=stage();
+ const nodes=[...root.children];
+ const rails=make('div',null,'trial-rail'),work=make('div',null,'trial-work'),spots=make('div',null,'trial-spots');
+ for(const el of nodes){
+  if(el.matches('.scene,.hero,.choice-set'))work.append(el);
+  else if(el.matches('.spot-list')||(mode==='explore'&&el.matches('.row')&&spots.childElementCount))spots.append(el);
+  else rails.append(el);
+ }
+ if(mode==='start') {
+   rails.prepend(trialUI.intro);
+   const copy=picture(media(act.scene?.image||act.scene?.art||act.exposure?.[0]?.art,'art')||storyImage(),'','hero');
+   if(copy)work.append(copy);
+ }
+ if(trialUI.guide&&(mode==='start'||mode==='explore')){
+  const prompt=rails.querySelector('.prompt,.trial-intro');
+  if(prompt)prompt.after(trialUI.guide);else rails.prepend(trialUI.guide);
+ }
+ if(mode==='explore')for(const [j,btn] of [...spots.querySelectorAll('.spot-list button')].entries()){
+  const badge=make('span',String(j+1),'trial-spot-index');badge.setAttribute('aria-hidden','true');btn.prepend(badge);
+ }
+ root.dataset.state=mode;
+ root.replaceChildren(rails,...(work.childElementCount?[work]:[]),...(spots.childElementCount?[spots]:[]));
+}
 function tune(data,d,a){
   act=a; common(d,activityCue(a),title(a));
   const guide=spoken(a.type==='hotspots'?'Tap each spot':a.type==='word-picture'?'Listen and choose':a.type==='substitute'?'Your turn':'Choose the picture');
-  if(guide){app.append(bt('🔊 Hear what to do',()=>play(guide),'btn'));}
+  const guideButton=guide?bt('🔊 Hear what to do',()=>play(guide),'btn'):null;
+  if(guideButton)app.append(guideButton);
   const stage=make('section',null,'stage center');stage.id='stage';app.append(stage,append(make('div',null,'row'),link('Practice and Read',page('practice.html'),'btn'),...(learnerMode?[]:[link('Study cards',page('index.html',{deck:d.id}),'btn')])));
   append(stage,bt((a.exposure?.length||a.type==='hotspots')?'▶ Start':'▶ Try it',()=>{if(a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore();else if(a.exposure?.length){running=a.type==='word-picture';showExposure(true);}else enter(0,true);},'primary'));
+  if(trial){trialUI=trialShell(data,d,a,guideButton,stage);if(a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore(false);else arrangeTrial('start');}
 }
 const stage=()=>document.getElementById('stage');
 function moveFocus(target){target.tabIndex=-1;target.focus({preventScroll:false});}
@@ -141,6 +187,7 @@ function showExposure(trigger=false){
   control.append(bt(ex+1===act.exposure.length?'Try it →':act.type==='substitute'?'I said it →':'Next →',next,'primary'));
   root.append(control,note);
   if(act.type==='substitute')root.append(make('p','Listen, then say it out loud.','muted'));
+  arrangeTrial('examples');
   if(trigger){moveFocus(q);if(media(e.audio,'audio',e.text))replay();else{note.textContent='No recording yet.';queue();}}
 }
 function getScene(){return act.scene||null;}
@@ -155,11 +202,11 @@ function sceneView(scene,onspot,explore=false) {
     group.append(b);
   });img.addEventListener('error',()=>{area.remove();for(const [j,b] of [...group.children].entries()){const label=scene.spots[j].text||'Spot '+(j+1);b.textContent=label;b.setAttribute('aria-label',label);}}, {once:true});return [area,group];
 }
-function showExplore(){
+function showExplore(focus=true){
   const scene=getScene(),s=stage(),note=make('p','','feedback');
   const prompt=make('p','Tap a spot to listen.','prompt');
   const display=sceneView(scene,(j)=>{const spot=scene.spots[j];note.textContent=spot.text;announce(spot.text);const audio=media(spot.audio,'audio',spot.text);if(audio)play(audio,undefined,()=>{note.textContent=spot.text+' · Audio unavailable.';});else note.textContent=spot.text+' · No recording yet.';},true);
-  s.replaceChildren(prompt,...display,note,append(make('div',null,'row'),bt('Try it →',()=>enter(0,true),'primary')));moveFocus(prompt);
+  s.replaceChildren(prompt,...display,note,append(make('div',null,'row'),bt('Try it →',()=>enter(0,true),'primary')));arrangeTrial('explore');if(focus)moveFocus(prompt);
 }
 function shuffled(count){const xs=Array.from({length:count},(_,j)=>j);for(let k=count-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[xs[j],xs[k]]=[xs[k],xs[j]];}return xs;}
 function enter(index,playPrompt){stop();running=false;i=index;selected=null;order=[];if(i>=(act.items||[]).length){finish();return;}order=shuffled(act.items[i].choices?.length||0);question(playPrompt);}
@@ -201,10 +248,11 @@ function question(playPrompt=false){
   s.append(feedback,actionRow);
   if(!audio&&expected){audioNote.textContent='Reading practice · No recording yet.';}
   if(!audio&&!expected&&item.prompt==='Listen. Pick the picture.'){prompt.textContent='Choose the picture.';audioNote.textContent='No recording yet.';}
+  arrangeTrial('question');
   moveFocus(prompt);if(playPrompt&&audio)replay();
 }
 function finish(){
-  const s=stage(),h=make('h2','✓ Nice work!');s.replaceChildren(h,make('p','You finished this activity.'),append(make('div',null,'row'),bt('Try again',()=>{ex=0;if(act.type==='hotspots'&&getScene()?.spots?.length&&media(getScene().image||getScene().art,'art'))showExplore();else if(act.exposure?.length){running=act.type==='word-picture';showExposure(true);}else enter(0,true);}),link('More practice',page('practice.html'),'btn primary'),link('Read & Listen',page('',{},'/read-along/'),'btn')));moveFocus(h);
+  const s=stage(),h=make('h2','✓ Nice work!');s.replaceChildren(h,make('p','You finished this activity.'),append(make('div',null,'row'),bt('Try again',()=>{ex=0;if(act.type==='hotspots'&&getScene()?.spots?.length&&media(getScene().image||getScene().art,'art'))showExplore();else if(act.exposure?.length){running=act.type==='word-picture';showExposure(true);}else enter(0,true);}),link('More practice',page('practice.html'),'btn primary'),link('Read & Listen',page('',{},'/read-along/'),'btn')));arrangeTrial('finish');moveFocus(h);
 }
 async function fetchObject(url){const r=await fetch(url,{credentials:'same-origin'});if(!r.ok)throw new Error('Unavailable '+url);return r.json();}
 async function main(){
