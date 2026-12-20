@@ -115,20 +115,23 @@ window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();if(running){running=false;showExposure();}}});
 let act,running=false,ex=0,i=0,selected=null;let order=[];
 function activityCue(a){if(a.type==='word-picture'&&!(a.items||[]).some(q=>media(q.audio,'audio',q.listeningText||q.target||'')))return 'Look and choose. Recorded audio is not available for this set yet.';if(a.type==='substitute')return 'Say the examples. Then choose what fits.';if(a.type==='hotspots')return 'Explore the picture. Then find the right spot.';if(a.type==='complete')return 'Choose what fits in the blank.';return labels[a.type]?.[2]||'';}
-// The two review looks only change the presentation, not activity controls or results.
+// Give each practice category a consistent visual identity; readers and pickers are separate.
 function trialShell(data,d,a,guide,stage){
- document.body.classList.add('practice-trial','trial-'+trial);
+ const colour={ 'word-picture':'blue',substitute:'purple',complete:'mustard',hotspots:'green' }[a.type]||'blue';
+ const layout=trial||'credits';
+ document.body.classList.add('practice-trial','trial-'+layout);
+ if(!trial)document.body.dataset.practiceTheme=colour;
  const title=app.querySelector('h1');
  const shortTitle=lesson===3?mockup3[d.id+':'+(practiceList(d).indexOf(a)+1)]?.[0]:null;
- if(shortTitle) title.textContent=shortTitle;
+ if(shortTitle&&trial) title.textContent=shortTitle;
  const top=append(make('div',null,'trial-top'),make('span','LMN TREE / PRACTICE & READ'),make('span','UNIT 1 · LESSON '+lesson));
  const header=append(make('header',null,'trial-heading'),
-   make('div',trial==='credits'?'NOW SCREENING · EPISODE 04':'UNIT 1 / LESSON 3 / PRACTICE','trial-kicker'),
-   ...(trial==='credits'?[make('div',data.title,'trial-subtitle')]:[]),title);
+   make('div',trial==='credits'?'NOW SCREENING · EPISODE 04':trial==='oak'?'UNIT 1 / LESSON 3 / PRACTICE':d.title,'trial-kicker'),
+   ...(layout==='credits'&&trial?[make('div',data.title,'trial-subtitle')]:[]),title);
  const intro=make('p',activityCue(a),'trial-intro');
- const footer=append(make('footer',null,'trial-footer'),link('‹ Practice and Read',page('practice.html')),boardNav(),link('Study cards',page('index.html',{deck:d.id})));
+ const footer=append(make('footer',null,'trial-footer'),link('‹ Practice and Read',page('practice.html')),boardNav(),...(learnerMode?[]:[link('Study cards',page('index.html',{deck:d.id}))]));
  const notebook=append(make('div',null,'trial-notebook'),header,stage);
- app.replaceChildren(...(trial==='credits'?[top]:[]),notebook,footer);
+ app.replaceChildren(...(layout==='credits'?[top]:[]),notebook,footer);
  if(guide)guide.classList.add('trial-guide');
  return {guide,intro};
 }
@@ -145,7 +148,8 @@ function arrangeTrial(mode){
  }
  if(mode==='start') {
    rails.prepend(trialUI.intro);
-   const copy=picture(media(act.scene?.image||act.scene?.art||act.exposure?.[0]?.art,'art')||storyImage(),'','hero');
+   const first=act.exposure?.[0];
+   const copy=picture(media(act.scene?.image||act.scene?.art||first?.art,'art',first?.text)||storyImage(),'','hero');
    if(copy)work.append(copy);
  }
  if(trialUI.guide&&(mode==='start'||mode==='explore')){
@@ -165,7 +169,9 @@ function tune(data,d,a){
   if(guideButton)app.append(guideButton);
   const stage=make('section',null,'stage center');stage.id='stage';app.append(stage,append(make('div',null,'row'),link('Practice and Read',page('practice.html'),'btn'),...(learnerMode?[]:[link('Study cards',page('index.html',{deck:d.id}),'btn')])));
   append(stage,bt((a.exposure?.length||a.type==='hotspots')?'▶ Start':'▶ Try it',()=>{if(a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore();else if(a.exposure?.length){running=a.type==='word-picture';showExposure(true);}else enter(0,true);},'primary'));
-  if(trial){trialUI=trialShell(data,d,a,guideButton,stage);if(a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore(false);else arrangeTrial('start');}
+  trialUI=trialShell(data,d,a,guideButton,stage);
+  if(trial&&a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore(false);
+  else arrangeTrial('start');
 }
 const stage=()=>document.getElementById('stage');
 function moveFocus(target){target.tabIndex=-1;target.focus({preventScroll:false});}
