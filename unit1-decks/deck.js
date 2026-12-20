@@ -305,6 +305,7 @@ async function paintWave(source,track){
 }
 function card(data,deck,autoplay=false){
   cleanup();document.body.classList.remove('has-picker-nav');document.body.classList.add('has-open-study');
+  document.body.classList.toggle('study-classroom-lesson3',lesson===3);
   const card=srcCard(deck.cards[page]);
   const letter=card.text?.toLowerCase();
   const word=deck.id.startsWith('letter-sounds-')?({a:'apple',b:'boy',c:'cookie',d:'door',e:'egg',f:'fish',g:'girl',h:'home',i:'igloo',j:'juice',k:'kite',l:'look',m:'Mom'})[letter]:null;
