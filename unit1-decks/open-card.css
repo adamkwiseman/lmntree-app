@@ -185,3 +185,21 @@ body.has-open-study .study-tools{
    max-height:clamp(148px,calc(var(--desk-visible-height,100svh) - 380px),600px)
  }
 }
+
+/* Size the module itself rather than leaving the lower desk outside the window. */
+body.has-open-study main{padding-top:clamp(.6rem,1.3svh,.9rem)}
+body.has-open-study .study-tools{margin-top:.62rem}
+@media(min-width:651px){
+ .open-study-card .study-content,.open-study-card .study-content:has(.frame:empty){
+   min-height:clamp(205px,42svh,330px)
+ }
+ .open-study-card .frame img,.open-study-card .frame video{max-height:clamp(150px,35svh,290px)}
+ .open-study-card .study-right{gap:.28rem}
+ .open-study-card .study-right h1{font-size:clamp(1.5rem,min(3.6vw,5.2svh),3.2rem);margin:.32rem 0 .16rem}
+ .open-study-card .controls button{min-height:42px;font-size:clamp(1.05rem,min(2.05vw,3.8svh),1.85rem)}
+ .open-study-card .study-footer{padding-block:.35rem}
+ .open-study-card .study-footer .study-next{width:clamp(44px,6.5svh,64px);height:clamp(44px,6.5svh,64px)}
+}
+@media(max-width:650px){
+ .open-study-card .frame img,.open-study-card .frame video{max-height:25svh}
+}
