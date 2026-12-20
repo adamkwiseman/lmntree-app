@@ -9,7 +9,7 @@ if(!lang)try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localSto
 if(!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(lang))lang='';
 const main=document.querySelector('main');
 const url=(dest='index.html',more={},l=lesson)=>{
-  const p=new URLSearchParams({lesson:l,review:'1',...(dest==='index.html'?{layout:'classroom-desks1'}:{}),...more});
+  const p=new URLSearchParams({lesson:l,review:'1',...(dest==='index.html'?{layout:'classroom-desks1'}:dest==='practice.html'?{layout:'storybook-cork1'}:{}),...more});
   if(fromDemo)p.set('from','demo');
   if(lang)p.set('lmnLang',lang);
   return dest+'?'+p;

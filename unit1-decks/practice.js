@@ -9,7 +9,7 @@ const deckID=cleanId(qp.get('deck')),actID=cleanId(qp.get('activity'));
 let lang=qp.get('lmnLang')||'';
 if(!lang){try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')||'';}catch{}}
 if(!/^[A-Za-z0-9_-]{1,35}$/.test(lang))lang='';
-const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(source)url.searchParams.set('from',source);if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
+const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(source)url.searchParams.set('from',source);if(name==='practice.html')url.searchParams.set('layout','storybook-cork1');if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
 const home='/?go=lesson&unit=1&lesson='+lesson+(source?'':'&review=unit1-decks');
 document.getElementById('home').href=home;
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==null&&text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e;};
@@ -43,8 +43,70 @@ const media=(ref,kind,word='')=>{if(typeof ref==='string')return safe(ref);const
 const picture=(src,alt,cls)=>{if(!src)return null;const img=make('img',null,cls);img.referrerPolicy='no-referrer';img.src=src;img.alt=alt||'';img.draggable=false;img.addEventListener('error',()=>img.remove(),{once:true});return img;};
 const common=(deck,ph,titleText)=>{app.setAttribute('aria-busy','false');app.classList.add('paper');app.replaceChildren(make('div',deck?'Lesson '+lesson+' · '+deck.title:'Unit 1 · Lesson '+lesson,'eyebrow'),make('h1',titleText));if(ph)app.append(make('p',ph));};
 const announce=(s)=>{live.textContent=s;};
-function tile(label,desc,url,icon,src){const a=link('',url,'btn tile');if(src){let img=picture(src,'');if(img)a.append(img);}else a.append(make('span',icon,'badge'));return append(a,make('span',label,'deck-label'),make('small',desc));}
-function catalog(data){common(null,'Practice and Read','Lesson '+lesson);const grid=make('div',null,'tiles');if(learnerMode)grid.append(tile('Complete required practice','Build and record sentences to unlock Show What You Know.','/practice/sentence-builder/?unit=1&lesson='+lesson+(lang?'&lmnLang='+encodeURIComponent(lang):''),'🎙'));grid.append(tile('Read & Listen','Hear the story and answer two questions.',page('',{},'/read-along/'),'📖'));for(const d of data.decks||[]){if(deckID&&deckID!==d.id)continue;practiceList(d).forEach((a,i)=>{if(!(a.items||[]).length)return;grid.append(tile(d.title+' · '+title(a),activityCue(a),page('practice.html',{deck:d.id,activity:practiceId(a,i)}),labels[a.type]?.[0]||'▶',media(a.scene?.image||a.scene?.art||a.exposure?.[0]?.art,'art')));});}app.append(grid,append(make('div',null,'row'),...(learnerMode?[]:[link('Back to study decks',page('index.html'),'btn')]),lessonLink('Back to lesson','btn')));}
+const storyCovers={1:'1-1',2:'2-1',3:'3-4',4:'4-3',5:'5-2'};
+const storyImage=()=>'/read-along/art/'+storyCovers[lesson]+'.webp';
+const mockup3={
+ 'food:1':['Choose the food','Listen and choose','/unit1-decks/covers/3-1.webp'],
+ 'drinks:1':['Choose the drink','Listen and choose','/unit1-decks/covers/3-2.webp'],
+ 'drinks:2':['Look at the meal trays','Find it in the picture','/read-along/art/3-4.webp'],
+ 'meal-choices:1':['Choose a reply','Something to eat or drink?','/unit1-decks/covers/3-2.webp'],
+ 'ask-for-food:1':['Ask politely','Can I have…?','/unit1-decks/covers/3-3.webp']
+};
+const graphicMarks={alphabet:'A–Z',letters:'N–Z','letter-sounds-a-d':'A–D','letter-sounds-e-h':'E–H','letter-sounds-i-m':'I–M',numbers:'1 2 3'};
+function boardCard({name,detail,href,src,mark,story=false}){
+ const a=link('',href,'cork-card'+(story?' cork-story-card':''));
+ if(story)a.append(make('span','Storybook','cork-story-label'));
+ const art=make('span',null,'cork-card-art');
+ const img=picture(src,'');if(img)art.append(img);
+ else art.append(make('span',mark||'▶','cork-art-mark'));
+ const copy=append(make('span',null,'cork-card-copy'),make('strong',name),make('small',detail));
+ const icon=make('span',story?'▤':'▶','cork-card-icon');icon.setAttribute('aria-hidden','true');
+ a.append(art,append(make('span',null,'cork-card-caption'),copy,icon));
+ return a;
+}
+function boardNav(){
+ const tray=make('nav',null,'cork-bottom-nav');tray.setAttribute('aria-label','Lesson navigation');tray.dataset.lmnFrameNav='';
+ const params=(route)=>{const q=new URLSearchParams();if(route!== 'home')q.set('go',route);if(route==='lessons')q.set('unit','1');if(lang)q.set('lmnLang',lang);return '/'+(q.size?'?'+q:'');};
+ for(const [route,label,art] of [
+   ['home','Home','badge-home-tree.svg'],['units','Levels','badge-units.png'],
+   ['lessons','Lessons','badge-lessons.png'],['lesson','Lesson page','badge-lesson.png']
+ ]){
+  const a=link('',route==='lesson'?home:params(route),'cork-shortcut');a.target='_top';
+  a.append(picture('/navigation/'+art,''),make('span',label));
+  a.addEventListener('click',event=>{
+   if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   try{
+    const shell=parent.LmnShortcutFrame;
+    if(parent===window||!shell?.context(window))return;
+    event.preventDefault();if(!shell.goFromStudyDeck?.(window,route))shell.go(window,route);
+   }catch{}
+  });
+  tray.append(a);
+ }
+ return tray;
+}
+function catalog(data){
+ document.body.classList.add('practice-cork-catalog');app.setAttribute('aria-busy','false');
+ const head=append(make('header',null,'cork-title'),make('span','Unit 1 · Lesson '+lesson,'cork-lesson-tag'),make('h1','Practice and Read'),make('p',data.title));
+ const grid=make('section',null,'cork-practice-grid');grid.setAttribute('aria-label','Practice activities');
+ if(learnerMode)grid.append(boardCard({name:'Complete required practice',detail:'Build and record sentences.',href:'/practice/sentence-builder/?unit=1&lesson='+lesson+(lang?'&lmnLang='+encodeURIComponent(lang):''),mark:'🎙'}));
+ for(const d of data.decks||[]){
+  if(deckID&&deckID!==d.id)continue;
+  practiceList(d).forEach((a,i)=>{
+   if(!(a.items||[]).length)return;
+   const id=practiceId(a,i),mark=d.id==='numbers'&&lesson===2?'10 11 12':graphicMarks[d.id],exact=lesson===3?mockup3[d.id+':'+id]:null;
+   const name=exact?.[0]||title(a);
+   const detail=exact?.[1]||d.title;
+   const ref=a.scene?.image||a.scene?.art||a.exposure?.[0]?.art||a.items?.[0]?.choices?.find(o=>o.art)?.art;
+   const src=exact?.[2]||(!mark?(media(ref,'art')||storyImage()):'');
+   grid.append(boardCard({name,detail,href:page('practice.html',{deck:d.id,activity:id}),src,mark}));
+  });
+ }
+ grid.dataset.count=String(grid.children.length);
+ const story=boardCard({name:'Read & Listen',detail:'Hear the story',href:page('',{},'/read-along/'),src:storyImage(),story:true});
+ const body=append(make('div',null,'cork-spotlight'),story,grid);
+ app.replaceChildren(head,body,boardNav());
+}
 let generation=0,pending=null,transition=null;
 function stop(){generation++;clearTimeout(transition);clearTimeout(pending);clip.pause();clip.onended=null;clip.onerror=null;clip.removeAttribute('src');}
 function play(src,done,onfail){stop();const token=generation;if(!src){onfail?.();return;}let finished=false;const end=(fail)=>{if(token!==generation||finished)return;finished=true;clearTimeout(pending);if(fail){clip.pause();onfail?.();}else done?.();};clip.src=src;clip.onended=()=>end(false);clip.onerror=()=>end(true);pending=setTimeout(()=>end(true),14000);const result=clip.play();if(result&&typeof result.catch==='function')result.catch(()=>end(true));}

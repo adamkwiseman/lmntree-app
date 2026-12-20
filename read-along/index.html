@@ -317,6 +317,7 @@ function backToPractice(){
  quiet();
  const practice=new URL('/unit1-decks/practice.html',location.origin);
  practice.searchParams.set('lesson',String(lesson+1));
+ practice.searchParams.set('layout','storybook-cork1');
  if(review)practice.searchParams.set('review','1');
  if(['demo','student'].includes(incoming.get('from')))practice.searchParams.set('from',incoming.get('from'));
  if(lang)practice.searchParams.set('lmnLang',lang);
