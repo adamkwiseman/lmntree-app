@@ -9,7 +9,7 @@ if(!lang)try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localSto
 if(!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(lang))lang='';
 const main=document.querySelector('main');
 const url=(dest='index.html',more={},l=lesson)=>{
-  const p=new URLSearchParams({lesson:l,review:'1',...(dest==='index.html'?{layout:'desk-inline3'}:{}),...more});
+  const p=new URLSearchParams({lesson:l,review:'1',...(dest==='index.html'?{layout:'classroom-desks1'}:{}),...more});
   if(fromDemo)p.set('from','demo');
   if(lang)p.set('lmnLang',lang);
   return dest+'?'+p;
@@ -208,7 +208,6 @@ function deskNavigation(fromCard=false){
 }
 function picker(data){
   document.body.classList.add('has-desk','has-picker-nav');
-  document.body.classList.toggle('lesson3-picker-full-bleed',lesson===3);
   const [host,slug]=deskHosts[lesson-1];
   const scene=dom('section','','illustrated-picker'),top=dom('div','','desk-classroom'),bottom=dom('div','','desk-surface');
   const heading=dom('section','','heading'),controls=dom('div','','desk-controls'),note=dom('p','','desk-status');
@@ -306,7 +305,6 @@ async function paintWave(source,track){
 }
 function card(data,deck,autoplay=false){
   cleanup();document.body.classList.remove('has-picker-nav');document.body.classList.add('has-open-study');
-  document.body.classList.toggle('study-classroom-lesson3',lesson===3);
   const card=srcCard(deck.cards[page]);
   const letter=card.text?.toLowerCase();
   const word=deck.id.startsWith('letter-sounds-')?({a:'apple',b:'boy',c:'cookie',d:'door',e:'egg',f:'fish',g:'girl',h:'home',i:'igloo',j:'juice',k:'kite',l:'look',m:'Mom'})[letter]:null;
