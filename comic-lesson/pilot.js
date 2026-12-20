@@ -202,16 +202,16 @@ function mount(stage,c){
   video.focus();void video.play().catch(()=>{});
  }
  poster.append(watch);
- function tile(key,label,actionText,handler,disabled=false,note='',done=false){
+ function tile(key,label,actionText,handler,disabled=false,note='',done=false,comingSoon=false){
    if(done&&!disabled)actionText='✓ Review';
-  const pane=make('section','lmc-panel lmc-'+key);
+  const pane=make('section','lmc-panel lmc-'+key+(comingSoon?' lmc-coming-soon':'')+(key==='practice'&&c.hasReading?' lmc-practice-read':''));
   const art=make('div','lmc-art');art.setAttribute('aria-hidden','true');
   const details=make('div','lmc-labels');
   const heading=make('h2','lmc-title',label);
   heading.id='lmc-'+key+'-title';pane.setAttribute('aria-labelledby',heading.id);
   const action=button(actionText,handler);
   action.disabled=disabled;action.setAttribute('aria-label',disabled?label+' — '+note:done?label+' · Complete. Review':label);
-  const status=make('span','lmc-status',disabled?'🔒 Locked':actionText);status.setAttribute('aria-hidden','true');
+  const status=make('span','lmc-status',comingSoon?'Coming soon':disabled?'🔒 Locked':actionText);status.setAttribute('aria-hidden','true');
   if(disabled){pane.classList.add('lmc-locked');pane.setAttribute('aria-disabled','true');}
   if(done&&!disabled)pane.classList.add('lmc-complete');
   if(note&&disabled){const p=make('p','lmc-tile-note',note);p.id='lmc-'+key+'-note';action.setAttribute('aria-describedby',p.id);details.append(heading,p,action);}else details.append(heading,action);
@@ -220,9 +220,9 @@ function mount(stage,c){
  }
  const access=c.access;
  tile('listen','2 · Listen & Speak','Start ▶︎',c.listen,!access.study,'Finish Watch first.',c.spoken);
- tile('practice','3 · Practice','Open ▶︎',()=>c.activity('practice'),!access.practice,'Finish Study Cards first.',c.extras?.practice);
- tile('play','4 · Play','Play ▶︎',()=>c.activity('play'),!access.play,'Finish Practice first.',c.extras?.play);
- tile('show','5 · Show What You Know','Open ▶︎',()=>c.activity('assessment'),!access.assessment,'Finish Play first.',c.extras?.assessment);
+ tile('practice',c.hasReading?'3 · Practice and Read':'3 · Practice','Open ▶︎',()=>c.activity('practice'),!access.practice,'Finish Study Cards first.',c.extras?.practice);
+ tile('play','4 · Play','Coming soon',()=>{},true,'Practice games are coming soon.',false,true);
+ tile('show','5 · Show What You Know','Open ▶︎',()=>c.activity('assessment'),!access.assessment,'Finish Practice first.',c.extras?.assessment);
  const progress=make('footer','lmc-header lmc-footer');progress.id='lmc-progress';progress.tabIndex=-1;
  const meter=make('progress');meter.max=c.total;meter.value=c.completed;meter.setAttribute('aria-label','Lesson activities completed');
  progress.append(make('span','',c.completed+' / '+c.total+' steps complete'),meter);

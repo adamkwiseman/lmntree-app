@@ -2,16 +2,18 @@
 (function(){
 'use strict';
 const root='/show-what-you-know/';
+const relayLegs=['vancouver','banff','iqaluit'];
 const list=Object.freeze([
  Object.freeze({id:'hoops',title:'Hoops',line:'Play basketball in the LMN Tree gym.',photo:'games/hoops/thumbnail.webp',path:'games/hoops/'}),
  Object.freeze({id:'orbit-cup',title:'Orbit Cup',line:'Pass and shoot in the space arena.',photo:'unit-2/lesson-1/previews/orbit-cup.jpg',path:'unit-2/lesson-1/orbit-cup/games/orbit.html?v=keys-faspace1'}),
- Object.freeze({id:'rio-run',title:'Rio Run',line:'Skate downhill through Rio.',photo:'games/rio-run/thumb.webp',path:'games/rio-run/'})
+ Object.freeze({id:'rio-run',title:'Rio Run',line:'Skate downhill through Rio.',photo:'games/rio-run/thumb.webp',path:'games/rio-run/'}),
+ Object.freeze({id:'northline-relay',title:'Northline Relay',line:'Race through Vancouver, Banff and the Arctic.',photo:'unit-2/lesson-1/northline-relay/assets/banff.jpg',path:'unit-2/lesson-1/northline-relay/games/'})
 ]);
 const roster=new Set(['ahmed','toshi','noura','nicole','mei','khaleed','nadia','arjan','marco']);
 const by=id=>list.find(g=>g.id===id)||null;
 function url(id,round,lang){
  const g=by(id);if(!g||![1,2,3].includes(round))throw new Error('Invalid game or break');
- const u=new URL(root+g.path,location.origin);
+ const u=new URL(root+g.path+(id==='northline-relay'?relayLegs[round-1]+'.html':''),location.origin);
  if(id==='hoops'){u.searchParams.set('embed','assessment');u.searchParams.set('period',round);}
  else if(id==='orbit-cup')u.searchParams.set('match',round);
  else u.searchParams.set('break',round);
@@ -46,6 +48,7 @@ function carryHoops(frame,period,carry){
 function ended(e,frame,id,round){
  if(!frame?.isConnected||e.origin!==location.origin||e.source!==frame.contentWindow)return null;
  const d=e.data;if(!d||typeof d!=='object')return null;
+ if(id==='northline-relay'&&d.type==='lmn-northline-finish'&&d.leg===relayLegs[round-1])return {};
  if(id==='orbit-cup'&&d.type==='lmn-orbit-finish'&&d.match===round)return {};
  if(id==='rio-run'&&d.type==='lmn-rio-run-finish'&&d.breakNumber===round)return {};
  if(id==='hoops'&&d.type==='lmn-hoops-period-complete'&&d.version===1&&d.period===round){

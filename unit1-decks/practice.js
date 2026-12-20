@@ -1,21 +1,33 @@
 import {asset, spoken, visual, safeURL} from './media.js?v=meal1';
 const app=document.getElementById('app'),nav=document.getElementById('nav'),clip=document.getElementById('clip'),live=document.getElementById('announce');
 const qp=new URLSearchParams(location.search);
-const fromDemo=qp.get('from')==='demo';
+const source=['demo','student'].includes(qp.get('from'))?qp.get('from'):'';
+const learnerMode=source==='student';
 const lesson=/^[1-5]$/.test(qp.get('lesson')||'')?Number(qp.get('lesson')):1;
 const cleanId=(x)=>typeof x==='string'&&/^[a-z0-9-]{1,55}$/i.test(x)?x:'';
 const deckID=cleanId(qp.get('deck')),actID=cleanId(qp.get('activity'));
 let lang=qp.get('lmnLang')||'';
 if(!lang){try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')||'';}catch{}}
 if(!/^[A-Za-z0-9_-]{1,35}$/.test(lang))lang='';
-const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(fromDemo)url.searchParams.set('from','demo');if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
-const home='/?go=lesson&unit=1&lesson='+lesson+(fromDemo?'':'&review=unit1-decks');
+const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(source)url.searchParams.set('from',source);if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
+const home='/?go=lesson&unit=1&lesson='+lesson+(source?'':'&review=unit1-decks');
 document.getElementById('home').href=home;
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==null&&text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e;};
 const append=(parent,...children)=>{parent.append(...children);return parent;};
 const link=(text,url,cls)=>{const a=make('a',text,cls);a.href=url;return a;};
 const bt=(text,fn,cls)=>{const b=make('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;};
-nav.append(link('Lesson',home),link('Study cards',page('index.html')),link('Practice',page('practice.html')));
+function lessonLink(text,cls){
+ const a=link(text,home,cls);a.target='_top';
+ a.addEventListener('click',event=>{
+  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  try{const shell=parent.LmnShortcutFrame;if(parent!==window&&shell?.context(window)){event.preventDefault();if(!shell.goFromStudyDeck?.(window,'lesson'))shell.go(window,'lesson');}}catch{}
+ });return a;
+}
+const homeBrand=document.getElementById('home');const topLesson=lessonLink('Lesson');
+homeBrand.target='_top';homeBrand.addEventListener('click',event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();topLesson.click();}});
+nav.dataset.lmnFrameNav='';
+try{if(parent!==window)parent.LmnShortcutFrame?.ready(window);}catch{}
+nav.append(topLesson,...(learnerMode?[]:[link('Study cards',page('index.html'))]),link('Practice and Read',page('practice.html')));
 const labels={
   'word-picture': ['🎧','Listen and choose','Hear a word. Choose its picture.'],
   substitute:['🔁','Hear the pattern','Listen. Say it. Choose what fits.'],
@@ -32,7 +44,7 @@ const picture=(src,alt,cls)=>{if(!src)return null;const img=make('img',null,cls)
 const common=(deck,ph,titleText)=>{app.setAttribute('aria-busy','false');app.classList.add('paper');app.replaceChildren(make('div',deck?'Lesson '+lesson+' · '+deck.title:'Unit 1 · Lesson '+lesson,'eyebrow'),make('h1',titleText));if(ph)app.append(make('p',ph));};
 const announce=(s)=>{live.textContent=s;};
 function tile(label,desc,url,icon,src){const a=link('',url,'btn tile');if(src){let img=picture(src,'');if(img)a.append(img);}else a.append(make('span',icon,'badge'));return append(a,make('span',label,'deck-label'),make('small',desc));}
-function catalog(data){common(null,'Find an activity','Practice');const grid=make('div',null,'tiles');grid.append(tile('Read & Listen','Hear the story and answer two questions.',page('',{},'/read-along/'),'📖'));for(const d of data.decks||[]){if(deckID&&deckID!==d.id)continue;practiceList(d).forEach((a,i)=>{if(!(a.items||[]).length)return;grid.append(tile(d.title+' · '+title(a),activityCue(a),page('practice.html',{deck:d.id,activity:practiceId(a,i)}),labels[a.type]?.[0]||'▶',media(a.scene?.image||a.scene?.art||a.exposure?.[0]?.art,'art')));});}app.append(grid,append(make('div',null,'row'),link('Back to study decks',page('index.html'),'btn'),link('Back to lesson',home,'btn')));}
+function catalog(data){common(null,'Practice and Read','Lesson '+lesson);const grid=make('div',null,'tiles');if(learnerMode)grid.append(tile('Complete required practice','Build and record sentences to unlock Show What You Know.','/practice/sentence-builder/?unit=1&lesson='+lesson+(lang?'&lmnLang='+encodeURIComponent(lang):''),'🎙'));grid.append(tile('Read & Listen','Hear the story and answer two questions.',page('',{},'/read-along/'),'📖'));for(const d of data.decks||[]){if(deckID&&deckID!==d.id)continue;practiceList(d).forEach((a,i)=>{if(!(a.items||[]).length)return;grid.append(tile(d.title+' · '+title(a),activityCue(a),page('practice.html',{deck:d.id,activity:practiceId(a,i)}),labels[a.type]?.[0]||'▶',media(a.scene?.image||a.scene?.art||a.exposure?.[0]?.art,'art')));});}app.append(grid,append(make('div',null,'row'),...(learnerMode?[]:[link('Back to study decks',page('index.html'),'btn')]),lessonLink('Back to lesson','btn')));}
 let generation=0,pending=null,transition=null;
 function stop(){generation++;clearTimeout(transition);clearTimeout(pending);clip.pause();clip.onended=null;clip.onerror=null;clip.removeAttribute('src');}
 function play(src,done,onfail){stop();const token=generation;if(!src){onfail?.();return;}let finished=false;const end=(fail)=>{if(token!==generation||finished)return;finished=true;clearTimeout(pending);if(fail){clip.pause();onfail?.();}else done?.();};clip.src=src;clip.onended=()=>end(false);clip.onerror=()=>end(true);pending=setTimeout(()=>end(true),14000);const result=clip.play();if(result&&typeof result.catch==='function')result.catch(()=>end(true));}
@@ -44,7 +56,7 @@ function tune(data,d,a){
   act=a; common(d,activityCue(a),title(a));
   const guide=spoken(a.type==='hotspots'?'Tap each spot':a.type==='word-picture'?'Listen and choose':a.type==='substitute'?'Your turn':'Choose the picture');
   if(guide){app.append(bt('🔊 Hear what to do',()=>play(guide),'btn'));}
-  const stage=make('section',null,'stage center');stage.id='stage';app.append(stage,append(make('div',null,'row'),link('All practice',page('practice.html'),'btn'),link('Study cards',page('index.html',{deck:d.id}),'btn')));
+  const stage=make('section',null,'stage center');stage.id='stage';app.append(stage,append(make('div',null,'row'),link('Practice and Read',page('practice.html'),'btn'),...(learnerMode?[]:[link('Study cards',page('index.html',{deck:d.id}),'btn')])));
   append(stage,bt((a.exposure?.length||a.type==='hotspots')?'▶ Start':'▶ Try it',()=>{if(a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore();else if(a.exposure?.length){running=a.type==='word-picture';showExposure(true);}else enter(0,true);},'primary'));
 }
 const stage=()=>document.getElementById('stage');

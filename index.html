@@ -309,12 +309,12 @@ html[data-lmn-shell] #activityScreen[data-lmn-surface="study-decks"]>#lessonNav{
 <link rel="stylesheet" href="splash-v2.css?v=clean-header1">
 <link rel="stylesheet" href="/unit2-picker/picker.css?v=fit-screen1">
 <script src="/unit2-picker/picker.js?v=clean-header1"></script>
-<link rel="stylesheet" href="/comic-lesson/pilot.css?v=lesson-order1">
+<link rel="stylesheet" href="/comic-lesson/pilot.css?v=practice-read1">
 <style>
 .zone[data-n]:is(.done,.locked){backdrop-filter:grayscale(1);background:#19191933}.zone[data-n]:is(.done,.locked)::after{content:"🔒";filter:grayscale(1);position:absolute;inset:auto 5% auto auto;top:4%;width:1.8em;height:1.8em;display:grid;place-items:center;border:1px solid white;border-radius:7px;background:#263343;color:white;font-size:clamp(12px,2.0vw,24px);text-shadow:none}.zone[data-n].done:hover{background:#fff2}
 .hub-muted{backdrop-filter:grayscale(1);background:#23304729}.activity-badge:is(.done,.locked){filter:grayscale(1)}.classic-panel-lock{position:absolute;top:6%;right:6%;padding:.26em .4em;border-radius:6px;background:#273549;color:#fff;filter:grayscale(1);pointer-events:none;font-size:clamp(11px,1.8vw,24px);z-index:2}.classic-muted-panel{filter:grayscale(1)}.hub-video-playing .classic-video-lock{display:none}
 </style>
-<script src="/comic-lesson/pilot.js?v=lesson-order1"></script>
+<script src="/comic-lesson/pilot.js?v=practice-read1"></script>
 <link rel="stylesheet" href="/unit1-study5/cards.css?v=2">
 <link rel="stylesheet" href="/unit1-study5/ring-final.css?v=3">
 <script src="/unit1-study5/cards.js?v=3" defer></script>
@@ -765,6 +765,7 @@ ui('loading','');return api;
     let activeActivity=null, schoolyardObserver=null;
     const activityMemory=new Map();
     const optionalSteps=['practice','play','assessment'];
+    const requiredLessonSteps=['practice','assessment']; // Play is reserved for future practice games.
     const optionalStorage=()=>LMN_PREVIEW||currentStudent?.mode==='code'?sessionStorage:localStorage;
     const optionalPrefix=()=> 'lmn.optional.v1.'+(LMN_PREVIEW?'preview':currentStudent?.mode==='code'?'code':('id-'+String(currentStudent?.id||'guest'))) +'.';
     // A marker means a take was made, not that audio or a score was uploaded.
@@ -817,14 +818,14 @@ ui('loading','');return api;
       }}catch{}
     }
     function lessonTrack(status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson?.video_url){
-      if(demoAccount())return {study:true,practice:true,play:true,assessment:true};
+      if(demoAccount())return {study:true,practice:true,play:false,assessment:true};
       const videoReady=!hasVideo||!!status.video;
       const allThroughPractice=videoReady&&!!status.speak&&!!extra.practice;
       return {
         study:!!status.speak||videoReady,
         practice:!!extra.practice||(videoReady&&!!status.speak),
-        play:!!extra.play||allThroughPractice,
-        assessment:!!extra.assessment||(allThroughPractice&&!!extra.play)
+        play:false,
+        assessment:!!extra.assessment||allThroughPractice
       };
     }
     async function recordActivity(launch,kind){
@@ -850,7 +851,7 @@ ui('loading','');return api;
       activityMemory.set(key,value);
       try{optionalStorage().setItem(key,JSON.stringify(value));}catch{}
       if(!document.getElementById('hubScreen').classList.contains('hidden'))buildHub();
-      toast(kind==='practice'?'Practice complete! Play is unlocked.':kind==='play'?'Play complete! Show What You Know is unlocked.':'Show What You Know complete!');
+      toast(kind==='practice'?'Practice complete! Show What You Know is unlocked.':kind==='play'?'Play complete! Show What You Know is unlocked.':'Show What You Know complete!');
     }
     window.addEventListener('message',event=>{
       const launch=activeActivity,frame=document.getElementById('activityFrame');
@@ -894,7 +895,7 @@ ui('loading','');return api;
       if(!demoAccount()||!ownsActivityShortcuts(child)||activeActivity.kind!=='study-decks')return null;
       try{
         const url=new URL(child.location.href);
-        return url.origin===location.origin&&/^\/unit1-decks\/(?:index\.html)?$/.test(url.pathname)?url:null;
+        return url.origin===location.origin&&/^\/unit1-decks\/(?:index\.html|practice\.html)?$/.test(url.pathname)?url:null;
       }catch{return null;}
     }
     const demoActivity=(child)=>demoAccount()&&ownsActivityShortcuts(child);
@@ -902,7 +903,7 @@ ui('loading','');return api;
       enabled(child){return demoActivity(child);},
       openGames(child,game=''){
         if(!demoActivity(child)||activeActivity.kind!=='assessment')return false;
-        openLessonActivity('play',currentLesson,game);return true;
+        return openLessonActivity('assessment',currentLesson,game||'choose');
       }
     });
     function ownsSentenceCheckpoint(child){
@@ -1358,11 +1359,11 @@ ui('loading','');return api;
 
     let useClassicComic=new URLSearchParams(location.search).get('lessonLayout')==='classic';
     const publishedComicLesson=(u,l)=>Number.isInteger(l)&&l>=1&&(u===1?l<=15:u===2&&l<=12);
-    // Standard Demo Listen & Speak uses the desk picker; Practice remains opt-in at the lesson hub.
+    // Keep learner Study Cards and recording requirements; share the new practice and reading catalog.
     const newDeckReview=new URLSearchParams(location.search).get('review')==='unit1-decks';
     function newDeckReviewPart(kind,lesson=currentLesson){
       const level=Number(currentUnit?.unit_number??currentUnit?.id),part=Number(lesson?.lesson_number);
-      return (newDeckReview||kind==='study')&&demoAccount()&&level===1&&Number.isInteger(part)&&part>=1&&part<=5?part:0;
+      return level===1&&Number.isInteger(part)&&part>=1&&part<=5&&(kind==='practice'||demoAccount())?part:0;
     }
     // Only these lessons' public media is cached, never learner data or auth.
     async function cacheNewDeckMedia(part,lesson,isCurrent,useCache=false){
@@ -1382,7 +1383,9 @@ ui('loading','');return api;
       const part=newDeckReviewPart(kind,lesson), learner=currentStudent;
       if(!part||!['study','practice'].includes(kind))return;
       const query=new URLSearchParams({lesson:String(part),review:'1'});
-      if(!newDeckReview)query.set('from','demo');
+      if(!demoAccount())query.set('from','student');
+      else if(!newDeckReview)query.set('from','demo');
+      query.set('layout','practice-read1');
       const language=readStudyLanguage()||currentLang;
       if(language)query.set('lmnLang',language);
       stopOtherAudio();
@@ -1392,7 +1395,7 @@ ui('loading','');return api;
       if(currentLesson===lesson&&currentStudent===learner&&newDeckReviewPart(kind,lesson)){
         const target=new URL('/unit1-decks/'+(kind==='practice'?'practice.html':'index.html')+'?'+query,location.origin);
         if(kind==='study')launchActivity(target,'Listen & Speak','study-decks');
-        else location.assign(target.href);
+        else launchActivity(target,'Practice and Read','practice');
       }
     }
     function openLessonActivity(kind,lesson=currentLesson,demoGame=''){
@@ -1402,17 +1405,18 @@ ui('loading','');return api;
       stopOtherAudio();
       const legacy=u===2&&l===1;
       const path=kind==='practice'?(legacy?'./practice/unit-2/lesson-1/':'./practice/sentence-builder/'):
-        kind==='assessment'&&legacy?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/';
+        kind==='assessment'&&legacy&&!demoGame?'./show-what-you-know/unit-2/lesson-1/':'./show-what-you-know/lesson-assessments/';
       const url=new URL(path,location.href);
       url.searchParams.set('unit',String(u));url.searchParams.set('lesson',String(l));
       url.searchParams.set('release','demo-access1');
-      if(kind==='play'){
-        url.searchParams.set('entry','lesson-play');
-        if(demoAccount()&&['hoops','orbit-cup','rio-run'].includes(demoGame))url.searchParams.set('demoGame',demoGame);
+      if(kind==='assessment'&&demoAccount()&&['choose','hoops','orbit-cup','rio-run','northline-relay'].includes(demoGame)){
+        url.searchParams.set('entry','assessment-game-preview');
+        if(demoGame!=='choose')url.searchParams.set('demoGame',demoGame);
       }
       if(currentLang)url.searchParams.set('lmnLang',currentLang);
       if(LMN_PREVIEW)url.searchParams.set('preview','1');
-      launchActivity(url,kind==='practice'?'Practice':kind==='play'?'Play':'Show What You Know',kind);
+      launchActivity(url,kind==='practice'?'Practice':'Show What You Know',kind);
+      return true;
     }
     function buildComicLesson(stage,status,hasVideo){
       const u=Number(currentUnit?.unit_number??currentUnit?.id), l=Number(currentLesson?.lesson_number);
@@ -1423,7 +1427,8 @@ ui('loading','');return api;
         level:u,part:l,title:lesson.title?.trim(),preview:LMN_PREVIEW,video:lesson.video_url||'',
         poster:'/unit'+u+'-picker/part-'+l+'.webp'+(u===2&&l===1?'?v=26s':''),
         watchFirst:hasVideo&&!status.video&&!status.speak,watched:!!status.video,spoken:!!status.speak,extras,access,
-        completed:(hasVideo&&status.video?1:0)+(status.speak?1:0)+optionalSteps.filter(k=>extras[k]).length,total:hasVideo?5:4,
+        hasReading:!!newDeckReviewPart('practice',lesson),
+        completed:(hasVideo&&status.video?1:0)+(status.speak?1:0)+requiredLessonSteps.filter(k=>extras[k]).length,total:hasVideo?4:3,
         language:currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
         languageChanged(value){stopOtherAudio();currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
         async translate(text,lang,signal){
@@ -1491,7 +1496,7 @@ ui('loading','');return api;
 
 
       const published=publishedComicLesson(Number(currentUnit?.unit_number??currentUnit?.id),Number(currentLesson?.lesson_number));
-      const available=(hasVideo?2:1)+(published?3:0),completed=(hasVideo&&status.video?1:0)+(status.speak?1:0)+(published?optionalSteps.filter(k=>extra[k]).length:0);const progress=document.createElement('div');progress.className='hub-progress';progress.textContent=completed+' / '+available+' completed';stage.append(progress);
+      const available=(hasVideo?2:1)+(published?2:0),completed=(hasVideo&&status.video?1:0)+(status.speak?1:0)+(published?requiredLessonSteps.filter(k=>extra[k]).length:0);const progress=document.createElement('div');progress.className='hub-progress';progress.textContent=completed+' / '+available+' completed';stage.append(progress);
 
       if(hasVideo){
 
@@ -1512,7 +1517,12 @@ ui('loading','');return api;
       const assessmentReady=publishedComicLesson(unitNumber,lessonNumber);
       const newPanels=document.getElementById('lessonPanelDesign').content.cloneNode(true);
       newPanels.querySelector('.lesson-panel-play').hidden=true;
-      for(const [selector,key,title] of [['practice','practice','Practice'],['show','assessment','Show What You Know']]){
+      const readTitle=newDeckReviewPart('practice')?'Practice and Read':'Practice';
+      const practicePanel=newPanels.querySelector('.lesson-panel-practice');
+      practicePanel.querySelector('h2').setAttribute('aria-label',readTitle);
+      practicePanel.querySelector('h2 text').textContent=readTitle;
+      practicePanel.setAttribute('aria-label',readTitle);
+      for(const [selector,key,title] of [['practice','practice',readTitle],['show','assessment','Show What You Know']]){
         const card=newPanels.querySelector('.lesson-panel-'+selector);
         if(!card||!assessmentReady||(access[key]&&!extra[key]))continue;
         card.classList.add('classic-muted-panel');card.setAttribute('aria-label',title+(access[key]?' · Complete':' · Locked'));
@@ -1521,11 +1531,11 @@ ui('loading','');return api;
       stage.append(newPanels);
       if(assessmentReady){
         const lesson=currentLesson;
-        const practiceButton=hubButton(stage,'practice',HUB.read,access.practice?(extra.practice?'Practice · Complete. Review':'Practice'):'Practice — finish Study Cards first',()=>openLessonActivity('practice',lesson),!access.practice);
+        const practiceButton=hubButton(stage,'practice',HUB.read,access.practice?(extra.practice?readTitle+' · Complete. Review':readTitle):readTitle+' — finish Study Cards first',()=>openLessonActivity('practice',lesson),!access.practice);
         practiceButton.classList.add('lesson-practice-action');
-        const gameButton=hubButton(stage,'play',{left:90,top:61,width:8,height:8},access.play?(extra.play?'Play · Complete. Review':'Play'):'Play — finish Practice first',()=>openLessonActivity('play',lesson),!access.play);
-        gameButton.classList.add('classic-play-action');gameButton.textContent=access.play?'Play ▶':'🔒 Play';
-        const showButton=hubButton(stage,'show',HUB.games,access.assessment?(extra.assessment?'Show What You Know · Complete. Review':'Show What You Know'):'Show What You Know — finish Play first',()=>openLessonActivity('assessment',lesson),!access.assessment);
+        const gameButton=hubButton(stage,'play',{left:90,top:61,width:8,height:8},'Play — practice games coming soon',()=>{},true);
+        gameButton.classList.add('classic-play-action');gameButton.textContent='Play · Coming soon';
+        const showButton=hubButton(stage,'show',HUB.games,access.assessment?(extra.assessment?'Show What You Know · Complete. Review':'Show What You Know'):'Show What You Know — finish Practice first',()=>openLessonActivity('assessment',lesson),!access.assessment);
         showButton.classList.add('lesson-practice-action');
       }
 
