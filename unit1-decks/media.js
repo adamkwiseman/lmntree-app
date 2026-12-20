@@ -1,5 +1,6 @@
 import original from './media-existing.js';
 import recent from './media-new.js';
+import meal,{washroomOrder} from './meal-pictures.js';
 const key=s=>String(s??'').trim().replaceAll('’',"'").toLowerCase().replace(/[.?!,;:]+$/,'').trim();
 const storage=new Map();
 export function safeURL(src){
@@ -24,13 +25,14 @@ function local(ref){
 export function spoken(text){
   return safeURL(recent[key(text)]||(/^\d+$/.test(text)?recent['beat:'+key(text)]:null)||match(text).audio);
 }
-export function visual(text){return safeURL(match(text).image)}
+export function visual(text){return safeURL(match(text).image||meal[key(text)])}
 export function asset(ref,text=''){
   const saved=local(ref);
   const word=text||saved.text||'';
   const exact=!!word&&key(word)===key(saved.text);
   const found=match(word);
-  return {text:word,image:safeURL(saved.image||found.image),audio:safeURL(recent[key(word)]||(exact?saved.audio:'')||found.audio),video:safeURL(saved.video)};
+  const mealArt=Number(ref?.[0])===3?meal[key(word)]:null;
+  return {text:word,image:safeURL(mealArt||saved.image||found.image||(Number(ref?.[0])===4?washroomOrder[key(word)]:null)),audio:safeURL(recent[key(word)]||(exact?saved.audio:'')||found.audio),video:mealArt?'':safeURL(saved.video)};
 }
 export function beatAudio(text){
   // Letter names must not be substituted with phonics recordings.
