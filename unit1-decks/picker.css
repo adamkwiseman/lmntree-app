@@ -175,3 +175,15 @@ main > .card::after{
 .desk-follow-up{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.42rem;margin:0 0 .5rem}
 .desk-follow-up p{margin:0;color:#fff;border-radius:.32rem;background:#244839;padding:.35rem .6rem}
 .desk-follow-up .button{min-height:42px;padding:.3rem .65rem;font-size:.82rem}
+
+/* This is navigation, not another row of deck content. Keep it within view. */
+body.has-picker-nav{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.illustrated-picker > .desk-bottom-strip{
+ position:fixed;z-index:35;left:50%;right:auto;bottom:0;transform:translateX(-50%);
+ width:min(100%,1440px);min-height:54px;
+ border-radius:.55rem .55rem 0 0;box-shadow:0 -2px 10px #5538194d;
+}
+.illustrated-picker .desk-huddle-tray{z-index:40}
+@media(min-width:851px){
+ .illustrated-picker{min-height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+}

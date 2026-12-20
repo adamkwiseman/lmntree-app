@@ -28,5 +28,11 @@ export const washroomOrder={
   "i'm finished": "/unit1-decks/meal-art/u1l04-22.webp",
   "i'm tired": "/unit1-decks/meal-art/u1l04-23.webp",
   "first i close the door. then i lock it": "/unit1-decks/meal-art/u1l04-28.webp",
-  "first i wash my hands. then i dry my hands": "/unit1-decks/meal-art/u1l04-29.webp"
+  "first i wash my hands. then i dry my hands": "/unit1-decks/meal-art/u1l04-29.webp",
+  "the bathroom": "/unit1-decks/meal-art/u1l04-01.webp",
+  "the door": "/unit1-decks/meal-art/u1l04-02.webp",
+  "the sink": "/unit1-decks/meal-art/u1l04-03.webp",
+  "garbage": "/unit1-decks/meal-art/u1l04-04.webp",
+  "water": "/unit1-decks/meal-art/u1l04-05.webp",
+  "your hands": "/unit1-decks/meal-art/u1l04-17.webp"
 };

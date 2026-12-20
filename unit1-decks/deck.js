@@ -1,5 +1,5 @@
 import inventory from './inventory.js';
-import {asset,safeURL,spoken,beatAudio,phonicsAudio} from './media.js?v=meal1';
+import {asset,safeURL,spoken,beatAudio,phonicsAudio} from './media.js?v=deskart2';
 const q=new URLSearchParams(location.search);
 const fromDemo=q.get('from')==='demo';
 const n=Number(q.get('lesson')||1);
@@ -299,7 +299,7 @@ function card(data,deck,autoplay=false){
   controls.append(speak);
   if(!sequence){
     let micOn=true;try{micOn=sessionStorage.getItem('lmn.deck-mic')!=='off';}catch{}
-    const playTake=btn('▶ My recording',()=>{stopSpeech();if(replay)play(replay,status);},'secondary');playTake.hidden=true;playTake.dataset.replay='yes';
+    const playTake=btn('▶',()=>{stopSpeech();if(replay)play(replay,status);},'secondary');playTake.hidden=true;playTake.dataset.replay='yes';playTake.title='Play my recording';playTake.setAttribute('aria-label','Play my recording');
     const mic=btn('● Record',async()=>{
       if(!micOn)return;
       if(rec?.state==='recording'){rec.stop();return;}
@@ -367,7 +367,10 @@ function card(data,deck,autoplay=false){
   decks.append(deskGlyph('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'));
   drawer.append(decks,deskNavigation(true));
   drawer.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.open&&!e.defaultPrevented){e.preventDefault();drawer.open=false;decks.focus();}});
-  nav.append(drawer);
+  const quick=deskNavigation().querySelector('.desk-link-icons');
+  quick.classList.add('study-quick-links');quick.setAttribute('aria-label','Study Card shortcuts');
+  quick.querySelector('[aria-label="Practice"]')?.remove();
+  nav.append(quick,drawer);
   main.replaceChildren(panel,nav);notifyDocked();
   if(!sequence)paintWave(model,modelWave);
   if(autoplay&&(sequence||card.audio))listen();
