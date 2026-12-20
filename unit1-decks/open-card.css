@@ -203,3 +203,19 @@ body.has-open-study .study-tools{margin-top:.62rem}
 @media(max-width:650px){
  .open-study-card .frame img,.open-study-card .frame video{max-height:25svh}
 }
+
+/* Lesson 3 only: classroom behind the compact card and wood below its dock. */
+html:has(body.study-classroom-lesson3){min-height:100vh}
+body.has-open-study.study-classroom-lesson3{
+ min-height:100vh;
+ --room-height:min(32vw,53vh);
+ background-color:#af7448;
+ background-image:linear-gradient(125deg,#eadab521,transparent 42%,#3c291e20),url("classroom-whiteboard.webp"),url("desk-picker-wood.webp");
+ background-size:100% 100%,100% var(--room-height),cover;
+ background-position:top center,top center,center center;
+ background-repeat:no-repeat;
+ background-attachment:scroll;
+}
+body.study-classroom-lesson3 main>.open-study-card{
+ box-shadow:0 5px 0 #f2e6d4,0 8px 0 #ccae86,0 13px 0 #e4c7a4,0 18px 27px #3d241957,0 31px 54px #40281440;
+}
