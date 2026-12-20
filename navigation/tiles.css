@@ -61,3 +61,20 @@ header>.lmn-nav-standalone{margin:0}
   #lessonNav[data-dock="slides"]{top:0;right:1.4%}
 }
 .lmn-nav[data-surface="exercise"],.lmn-nav[data-surface="game"]{margin-left:clamp(8px,2vw,26px)}
+
+/* Green scene-finder edition: only the legacy schoolyard practice has this root. */
+body:has(#word-object .wo-player){
+ background:#0e2a28;color:#fff8e2;
+}
+#word-object .wo-player{
+ --wo-background:#112e2b!important;--wo-panel:#1c4840!important;
+ --wo-text:#fff8e2!important;--wo-tile:#d9f5dc!important;--wo-tileText:#153b33!important;
+ --wo-accent:#c6f58a!important;
+ background:repeating-linear-gradient(152deg,transparent 0 106px,#80dcc321 107px,transparent 108px),linear-gradient(120deg,#1c4840,#091e22)!important;
+}
+#word-object .wo-player .wo-bg{display:none}
+#word-object .wo-stage{background:transparent;border-radius:0}
+#word-object :is(.wo-photo-wrap,.wo-hero){border-color:#a7e1bb;box-shadow:0 10px 22px #04171388}
+#word-object :is(.wo-shelf,.wo-board){border-color:#91d8ba;background-color:#15372f}
+#word-object .wo-title{color:#fff8e2;text-shadow:0 3px 0 #001d19;font-weight:900}
+body:has(#word-object .wo-player) .lmn-nav{background:#0a2421;margin-inline:auto}
