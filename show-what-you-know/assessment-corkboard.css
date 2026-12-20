@@ -1,3 +1,4 @@
+@import url("/navigation/activity-burst.css?v=gold1");
 /* Shared presentation for the existing assessment templates. No behavior or gate overrides. */
 body.lmn-assessment-corkboard {
  --cork-paper:#fff8e6;--cork-ink:#251c16;--cork-muted:#523d2b;--cork-line:#9b6b42;
@@ -123,3 +124,7 @@ body.lmn-assessment-corkboard .translateBar{background:#fff3dc;border-color:#a98
  border:7px solid #e9b757;border-radius:50%;background:#fff1ce;
  color:#2e2420;box-shadow:inset 0 0 0 2px #9b7142;
 }
+.lmn-assessment-corkboard #app .cover[data-cork-phase="break"]:has(>.lmn-game-options){
+ display:block;min-height:0;padding:clamp(12px,2vw,26px);background:none;border:0;box-shadow:none
+}
+.lmn-assessment-corkboard #app .cover[data-cork-phase="break"]:has(>.lmn-game-options)::after{display:none}

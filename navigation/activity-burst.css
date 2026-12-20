@@ -1,0 +1,61 @@
+/* Shared gold title and comic tiles. Applies only to activity chooser markup. */
+:where(.practice-board,.lmn-legacy-game-cover,.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)){
+ --activity-burst:polygon(0% 45%,9% 39%,5% 18%,20% 27%,20% 6%,32% 21%,40% 2%,49% 15%,59% 0%,65% 20%,79% 8%,79% 24%,94% 13%,90% 36%,100% 43%,91% 55%,98% 73%,83% 72%,87% 91%,71% 81%,64% 98%,52% 88%,43% 100%,35% 84%,19% 94%,21% 78%,6% 85%,11% 63%);
+ --activity-burst-colour:radial-gradient(ellipse at 48% 51%,#fff8df 27%,#ffdf7b 68%,transparent 73%),repeating-conic-gradient(from 12deg at 49% 50%,#87c6dd 0deg 1.3deg,#ffedb6 1.4deg 13deg,#f4a67f 13.1deg 14deg,#ffedb6 14.1deg 22deg);
+}
+.practice-board .pc-head,.lmn-legacy-game-cover .lmn-legacy-head{
+ position:relative;isolation:isolate;border:0;box-shadow:none;text-align:center;background:none;
+ display:block;min-height:126px;padding:19px 12% 16px;
+}
+.practice-board .pc-head .pc-brand{display:none}
+.practice-board .pc-head::before,.practice-board .pc-head::after,
+.lmn-legacy-game-cover .lmn-legacy-head::before,.lmn-legacy-game-cover .lmn-legacy-head::after,
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)>:is(h1,h2)::before,
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)>:is(h1,h2)::after{
+ content:"";position:absolute;z-index:-1;inset:0;margin:auto;width:min(780px,100%);clip-path:var(--activity-burst);pointer-events:none;background:var(--activity-burst-colour);
+}
+.practice-board .pc-head::before,.lmn-legacy-game-cover .lmn-legacy-head::before,
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)>:is(h1,h2)::before{
+ background:#172c41;transform:translate(4px,4px) scale(1.008);
+}
+.practice-board .pc-head h1,.lmn-legacy-game-cover .lmn-legacy-head h1,
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)>:is(h1,h2){
+ color:#173148;font-weight:900;letter-spacing:-.045em;text-wrap:balance;text-shadow:2px 2px #eaa966;
+}
+.practice-board .pc-head .pc-unit{display:inline-block;background:#1a4056;color:#fff5d8;padding:.2em .7em;border-radius:6px;font-weight:850;}
+.practice-board .pc-grid .pc-card,.lmn-game-options .lmn-game-card{
+ --tile-paper:#dbedfa;--tile-ink:#1c2f42;
+ background:var(--tile-paper)!important;color:var(--tile-ink)!important;
+ border:2px solid #293344;border-radius:9px;box-shadow:3px 4px #352516a0;position:relative;
+}
+.practice-board .pc-grid :is(.pc-card:nth-child(2n),li:nth-child(2n) .pc-card),.lmn-game-options .lmn-game-card:nth-child(2n){--tile-paper:#ffe9ad}
+.practice-board .pc-grid :is(.pc-card:nth-child(3n),li:nth-child(3n) .pc-card),.lmn-game-options .lmn-game-card:nth-child(3n){--tile-paper:#fbe0e5}
+.practice-board .pc-grid :is(.pc-card:nth-child(4n),li:nth-child(4n) .pc-card),.lmn-game-options .lmn-game-card:nth-child(4n){--tile-paper:#d4efda}
+.practice-board .pc-art{position:relative;border-color:#293344}
+.practice-board .pc-art::after{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.63;
+ background:repeating-conic-gradient(from 10deg at 50% 53%,transparent 0 15deg,#fffae9 15.3deg 15.9deg,transparent 16.1deg 23deg);
+ mask-image:radial-gradient(ellipse,transparent 0 63%,#000 92%);
+}
+.practice-board .pc-grid .pc-card:focus-visible,.lmn-game-options .lmn-game-card:focus-visible{outline:3px solid #095284;outline-offset:3px}
+.practice-board .pc-card:not(:disabled):hover,.lmn-game-options .lmn-game-card:not(:disabled):hover{filter:brightness(1.06)}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options){
+ padding:clamp(12px,2vw,26px);display:block;min-height:0;background:none;border:0;box-shadow:none;text-align:center;
+}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)::before,.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)::after{display:none}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)>:is(h1,h2){position:relative;isolation:isolate;padding:22px 11%;margin:4px 0 9px}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)>:is(p,.eyebrow){
+ display:table;margin:4px auto 8px;padding:.28em .6em;border-radius:6px;background:#fff5dd;color:#412b1c;
+}
+.lmn-legacy-game-cover .lmn-legacy-head :is(p,a){color:#233747}
+@media(max-width:540px){
+ .practice-board .pc-head,.lmn-legacy-game-cover .lmn-legacy-head{padding:13px 8%;min-height:0}
+ .lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)>:is(h1,h2){padding-block:16px}
+}
+@font-face{font-family:ActivityBurstLexend;src:url('/practice/sentence-builder/assets/sentence-lexend.woff2') format('woff2');font-weight:100 900;font-display:swap}
+.practice-board .pc-head,.practice-board .pc-title,.lmn-legacy-game-cover .lmn-legacy-head,
+.lmn-assessment-corkboard #app .cover:has(>.lmn-game-options)>:is(h1,h2),
+.lmn-game-options .lmn-game-card strong{font-family:ActivityBurstLexend,system-ui,sans-serif}
+.lmn-assessment-corkboard #app:has(>.cover>.lmn-game-options){border:10px solid #abb3b7;border-image:url('/unit2-picker/metal-frame.webp') 32 stretch}
+@media(min-width:521px){:is(.lmn-legacy-game-cover,.lmn-assessment-corkboard #app) .lmn-game-options{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:auto}}
+@media(min-width:850px){:is(.lmn-legacy-game-cover,.lmn-assessment-corkboard #app) .lmn-game-options{grid-template-columns:repeat(4,minmax(0,1fr))}}

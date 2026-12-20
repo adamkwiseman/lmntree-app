@@ -33,6 +33,17 @@ function showLibrary(catalog){
  }
  root.replaceChildren(board);
 }
+function showLessonPicker(lesson,open){
+ const board=node('section',null,'practice-board pc-single'),head=node('header',null,'pc-head'),copy=node('div',null,'pc-contents');
+ copy.append(node('span','Unit '+lesson.unit+' · Lesson '+lesson.lesson,'pc-unit'),node('h1','Practice'),node('p',lesson.title));
+ head.append(copy);
+ const grid=node('div',null,'pc-grid'),tile=node('button',null,'pc-card'),art=node('span',null,'pc-art'),image=node('img');
+ tile.type='button';image.alt='';image.src='/unit'+lesson.unit+'-picker/part-'+lesson.lesson+'.webp';
+ image.addEventListener('error',()=>art.remove(),{once:true});art.append(image);
+ tile.append(art,node('strong','Build a Sentence','pc-title'),node('span','Move the words into order. Then say the sentence.','pc-desc'));
+ tile.addEventListener('click',()=>{open();requestAnimationFrame(()=>root.querySelector('button:not([disabled])')?.focus({preventScroll:true}));},{once:true});
+ grid.setAttribute('aria-label','Practice activities');grid.append(tile);board.append(head,grid);root.replaceChildren(board);
+}
 async function start(){
  const index=await json('./catalog.json');
  if(!u&&!l){showLibrary(index);return;}
@@ -48,7 +59,8 @@ async function start(){
  all.href=localLink('./');all.hidden=false;
  // Keep the existing language choice available to the translated directions.
  if(lang&&!params.get('lmnLang'))try{localStorage.setItem('lmnLang',lang);}catch{}
- mountSentencePlayer(root,{...settings,...deck,label,corkboard:true});
+ const open=()=>mountSentencePlayer(root,{...settings,...deck,label,corkboard:true});
+ if(params.get('release')==='demo-access1')showLessonPicker(lesson,open);else open();
 }
 start().catch(()=>{
  const section=node('section',null,'sb-library'),back=node('a','Choose a lesson');
