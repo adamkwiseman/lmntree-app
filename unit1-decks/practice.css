@@ -89,3 +89,7 @@ body.practice-cork-catalog{background:#615b50;color:#282016}
  body:not(.practice-trial) .stage:has(> .anchored-example) .sound-note:empty{display:none}
  body:not(.practice-trial) .stage:has(> .anchored-example) .prompt{margin:.2em 0 .4em}
 }
+@media(min-width:900px) and (max-height:670px){
+ body:not(.practice-trial) .stage:has(> .anchored-example)>.row{gap:.35rem}
+ body:not(.practice-trial) .stage:has(> .anchored-example)>.row button{padding-inline:.52rem;font-size:.94rem}
+}
