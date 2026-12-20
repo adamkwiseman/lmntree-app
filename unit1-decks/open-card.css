@@ -111,3 +111,32 @@ main>.open-study-card::after{left:calc(var(--card-loop)*.5);top:calc(var(--card-
  .study-drawer .desk-bottom-strip{gap:.12rem;padding-inline:.25rem;width:min(88vw,278px)}
  .study-drawer .desk-link-icons{gap:0}
 }
+
+/* Reserve room for the actual navigation dock in the available browser area. */
+@media(min-width:651px){
+ body.has-open-study main{padding-top:clamp(.62rem,1.8svh,1.45rem);padding-bottom:.55rem}
+ main>.open-study-card{padding:clamp(.65rem,1.35svh,1.25rem) clamp(.75rem,1.4vw,1.5rem)}
+ .open-study-card .study-content{min-height:clamp(235px,calc(100svh - 205px),710px)}
+ .open-study-card .study-content:has(.frame:empty){min-height:clamp(235px,calc(100svh - 205px),710px)}
+ .open-study-card .frame img,.open-study-card .frame video{
+   max-height:clamp(190px,calc(100svh - 232px),680px)
+ }
+ .open-study-card .study-right{gap:clamp(.28rem,.8svh,.5rem)}
+ .open-study-card .study-right h1{
+   margin:clamp(.24rem,1.55svh,1.15rem) 0 .1rem;
+   font-size:clamp(1.55rem,min(4.2vw,7.1svh),4.4rem);
+ }
+ .open-study-card .study-right .controls{gap:clamp(.32rem,1svh,.48rem)}
+ .open-study-card .study-footer{padding-block:clamp(.38rem,.95svh,.7rem)}
+ .open-study-card .study-footer .study-next{
+   width:clamp(47px,7.6svh,76px);height:clamp(47px,7.6svh,76px);
+ }
+ .study-tools{min-height:48px;margin-top:clamp(.62rem,1.65svh,.95rem)}
+ .open-study-card .study-translation{max-height:4.2em;overflow:auto}
+}
+@media(min-width:651px) and (max-height:620px){
+ .open-study-card .study-count-row{font-size:clamp(.95rem,2.7svh,1.13rem);padding-top:0}
+ .open-study-card .study-right h1{font-size:clamp(1.4rem,min(3.4vw,6svh),2.6rem)}
+ .open-study-card .controls button{font-size:clamp(1rem,min(2.1vw,4.2svh),1.42rem);min-height:44px}
+ .open-study-card .study-translation{max-height:2.9em}
+}
