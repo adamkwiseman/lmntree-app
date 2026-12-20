@@ -208,6 +208,7 @@ function deskNavigation(fromCard=false){
 }
 function picker(data){
   document.body.classList.add('has-desk','has-picker-nav');
+  document.body.classList.toggle('lesson3-picker-full-bleed',lesson===3);
   const [host,slug]=deskHosts[lesson-1];
   const scene=dom('section','','illustrated-picker'),top=dom('div','','desk-classroom'),bottom=dom('div','','desk-surface');
   const heading=dom('section','','heading'),controls=dom('div','','desk-controls'),note=dom('p','','desk-status');
