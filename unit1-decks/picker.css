@@ -172,3 +172,6 @@ main > .card::after{
 @media(max-width:360px){
  .illustrated-picker .pile-number,.illustrated-picker .pile-glyph{top:2px;width:18px;height:18px;font-size:.66rem}
 }
+.desk-follow-up{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.42rem;margin:0 0 .5rem}
+.desk-follow-up p{margin:0;color:#fff;border-radius:.32rem;background:#244839;padding:.35rem .6rem}
+.desk-follow-up .button{min-height:42px;padding:.3rem .65rem;font-size:.82rem}

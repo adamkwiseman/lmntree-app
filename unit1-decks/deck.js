@@ -1,5 +1,5 @@
 import inventory from './inventory.js';
-import {asset,safeURL,spoken,beatAudio,phonicsAudio} from './media.js';
+import {asset,safeURL,spoken,beatAudio,phonicsAudio} from './media.js?v=meal1';
 const q=new URLSearchParams(location.search);
 const fromDemo=q.get('from')==='demo';
 const n=Number(q.get('lesson')||1);
@@ -96,20 +96,30 @@ function deskGlyph(path){
   svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');p.setAttribute('d',path);
   svg.append(p);return svg;
 }
-function deskNavigation(){
+function notifyDocked(){try{if(parent!==self)parent.LmnShortcutFrame?.ready(window);}catch{}}
+function deskNavigation(fromCard=false){
   const foot=dom('footer','','desk-bottom-strip'),nav=dom('nav','','desk-link-icons');
-  nav.setAttribute('aria-label','LMN Tree shortcuts');
+  nav.setAttribute('aria-label','LMN Tree shortcuts');nav.dataset.lmnFrameNav='';
   const treeUrl=(route)=>{const p=new URLSearchParams();if(route)p.set('go',route);if(route==='lessons')p.set('unit','1');if(lang)p.set('lmnLang',lang);return '/'+(p.size?'?'+p:'');};
-  for(const [label,href,asset] of [
-    ['LMN Tree home',treeUrl(''),'badge-home-tree.svg'],
-    ['Unit picker',treeUrl('units'),'badge-units.png'],
-    ['Lesson picker',treeUrl('lessons'),'badge-lessons.png'],
-    ['Lesson main page','/?'+classic,'badge-lesson.png'],
-    ['Practice',url('practice.html'),'']
+  for(const [label,href,asset,route] of [
+    ['LMN Tree home',treeUrl(''),'badge-home-tree.svg','home'],
+    ['Unit picker',treeUrl('units'),'badge-units.png','units'],
+    ['Lesson picker',treeUrl('lessons'),'badge-lessons.png','lessons'],
+    ['Lesson main page','/?'+classic,'badge-lesson.png','lesson'],
+    ...(fromCard?[['Deck picker',url('index.html'),'','decks']]:[]),
+    ['Practice',url('practice.html'),'','practice']
   ]){
     const a=go('',href,'desk-shortcut');a.title=label;a.setAttribute('aria-label',label);
     if(asset){const img=document.createElement('img');img.src='/navigation/'+asset;img.alt='';img.width=48;img.height=44;a.append(img);}
-    else a.append(deskGlyph('M8 5H5v16h14V5h-3M8 4V2h8v5H8zM8 12l2 2 4-4M8 17h8'));
+    else a.append(deskGlyph(route==='decks'?'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z':'M8 5H5v16h14V5h-3M8 4V2h8v5H8zM8 12l2 2 4-4M8 17h8'));
+    if(['home','units','lessons','lesson'].includes(route)){
+      // In Demo, these go back through the active lesson shell without a new login.
+      a.target='_top';
+      a.addEventListener('click',e=>{
+        if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        try{if(parent!==self&&parent.LmnShortcutFrame?.goFromStudyDeck(window,route))e.preventDefault();}catch{}
+      });
+    }
     nav.append(a);
   }
   const huddle=dom('details','','desk-huddle'),tab=dom('summary','','desk-huddle-toggle');
@@ -121,6 +131,14 @@ function deskNavigation(){
     img.src='./hosts/'+slug+'.webp';img.alt='';img.width=50;img.height=50;
     const label='Lesson '+number;a.setAttribute('aria-label',label+' · '+name);
     if(number===lesson)a.setAttribute('aria-current','page');
+    else a.addEventListener('click',async e=>{
+      if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||parent===self)return;
+      let bridge;try{bridge=parent.LmnShortcutFrame;}catch{return;}
+      if(!bridge?.warmStudyDeck)return;
+      e.preventDefault();if(a.dataset.loading)return;a.dataset.loading='true';a.setAttribute('aria-busy','true');
+      let timer;try{await Promise.race([bridge.warmStudyDeck(window,number),new Promise(resolve=>{timer=setTimeout(resolve,2600);})]);}
+      catch{}finally{clearTimeout(timer);if(a.isConnected)location.assign(a.href);}
+    });
     a.append(img,dom('span',label));tray.append(a);
   });
   huddle.addEventListener('keydown',e=>{if(e.key==='Escape'&&huddle.open){e.preventDefault();huddle.open=false;tab.focus();}});
@@ -183,7 +201,15 @@ function picker(data){
     stopSpeech();reviewAll(!all);picker(data);document.querySelector('.desk-review button')?.focus({preventScroll:true});
   });toggle.setAttribute('aria-pressed',String(all));
   foot.append(dom('p',all?'Review mode · All decks open':'Finish a deck to open the next.'),toggle);
-  bottom.append(list,foot);scene.append(top,bottom,deskNavigation());main.replaceChildren(scene);
+  const last=q.get('finished');
+  const recent=last&&completed.has(last)?data.decks.find(d=>d.id===last):null;
+  if(recent){
+    const drills=Array.isArray(recent.practice)?recent.practice:recent.practice?[recent.practice]:[];
+    const follow=dom('section','','desk-follow-up');follow.append(dom('p',recent.title+' complete'));
+    drills.forEach((a,i)=>follow.append(go(drills.length===1?'Try the matching practice':(a.title||'Practice '+(i+1)),url('practice.html',{deck:recent.id,activity:a.id||String(i+1)}),'button secondary')));
+    bottom.append(list,follow,foot);
+  }else bottom.append(list,foot);
+  scene.append(top,bottom,deskNavigation());main.replaceChildren(scene);notifyDocked();
 }
 function waveTrack(className,label){
   const node=dom('div','','study-wave '+className);
@@ -336,24 +362,20 @@ function card(data,deck,autoplay=false){
   right.append(strip,controls);content.append(frame,right);
   if(!sequence)footer.append(waves,together);
   footer.append(status,next);panel.append(content,footer);
-  const decks=go('',url(),'study-utility study-return');decks.title='All decks';decks.setAttribute('aria-label','All decks');
+  const drawer=dom('details','','study-drawer'),decks=dom('summary','','study-utility study-return');
+  decks.title='Navigation shortcuts';decks.setAttribute('aria-label','Navigation shortcuts');
   decks.append(deskGlyph('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'));
-  nav.append(decks);
-  main.replaceChildren(panel,nav);
+  drawer.append(decks,deskNavigation(true));
+  drawer.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.open&&!e.defaultPrevented){e.preventDefault();drawer.open=false;decks.focus();}});
+  nav.append(drawer);
+  main.replaceChildren(panel,nav);notifyDocked();
   if(!sequence)paintWave(model,modelWave);
   if(autoplay&&(sequence||card.audio))listen();
 }
 function finish(data,deck){
-  cleanup();document.body.classList.remove('has-open-study');saveComplete(lesson,deck.id);
-  const panel=dom('section','','card');
-  panel.append(dom('h1','✓ Deck complete'),dom('p',deck.title));
-  const actions=dom('div','','controls cta');
-  const next=data.decks[data.decks.indexOf(deck)+1];
-  const drills=Array.isArray(deck.practice)?deck.practice:deck.practice?[deck.practice]:[];
-  drills.forEach((drill,i)=>actions.append(go(drills.length===1?'Try this practice →':(drill.title||'Practice '+(i+1))+' →',url('practice.html',{deck:deck.id,activity:drill.id||String(i+1)}),'button')));
-  if(next)actions.append(go('Next deck →',url('index.html',{deck:next.id}),'button secondary'));
-  actions.append(go('All decks',url(),'button secondary'));
-  panel.append(actions);main.replaceChildren(panel);
+  cleanup();saveComplete(lesson,deck.id);
+  const items=Array.isArray(deck.practice)?deck.practice:deck.practice?[deck.practice]:[];
+  location.replace(url('index.html',items.length?{finished:deck.id}:{}));
 }
 let cardView=()=>{};
 try{

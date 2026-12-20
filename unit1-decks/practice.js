@@ -1,4 +1,4 @@
-import {asset, spoken, visual, safeURL} from './media.js';
+import {asset, spoken, visual, safeURL} from './media.js?v=meal1';
 const app=document.getElementById('app'),nav=document.getElementById('nav'),clip=document.getElementById('clip'),live=document.getElementById('announce');
 const qp=new URLSearchParams(location.search);
 const fromDemo=qp.get('from')==='demo';
