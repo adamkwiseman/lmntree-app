@@ -2,7 +2,7 @@
 body.has-desk{background:#a46738}
 body.has-desk main{width:min(100%,1440px);margin:0 auto 2rem;padding:0}
 .illustrated-picker{position:relative;isolation:isolate;background:#b67948 url("desk-picker-wood.webp") repeat-y center top/100% auto;overflow:hidden;border-radius:0 0 1rem 1rem;box-shadow:0 .75rem 2rem #43271f55;color:#fff8e9}
-.desk-classroom{position:relative;min-height:clamp(175px,24vw,325px);display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:1.15rem clamp(1.2rem,8vw,8.5rem) 1.7rem 46%;background:#204a43 url("teacher-picker.webp") center top/100% auto no-repeat}
+.desk-classroom{position:relative;min-height:clamp(175px,24vw,325px);display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:1.15rem clamp(1.2rem,8vw,8.5rem) 1.7rem 46%;background:#204a43 url("teacher-picker-jackson.webp") center top/100% auto no-repeat}
 .desk-classroom .heading{width:min(520px,100%);margin:0;color:#fff8ec;text-shadow:0 2px 8px #102923;line-height:1.25}
 .desk-classroom h1{font-size:clamp(1.32rem,3.5vw,2.6rem);line-height:1.15;margin:0 0 .45rem}
 .desk-classroom p{font-size:clamp(.8rem,1.35vw,1rem);margin:.4rem 0 0}
