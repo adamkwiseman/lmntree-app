@@ -830,13 +830,27 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(v){const m=el("video");m.src=v;m.controls=true;m.preload="none";m.playsInline=true;m.setAttribute("aria-label","Video instructions");d.append(m);}
     return d;
   }
+  let lessonTwoDirectionsPending=lessonTwoWhiteboard;
   function openNext(){
     clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;recordNote="";matchResult=null;silence();
     if(!queue.length){phase="done";item=null;unwrapMic();status("");render();focus("section-title");return;}
     item=by.get(queue.shift());phase="build";attempts=0;hint=-1;built=[];cells=Array(item.pieces.length).fill(null);selected=null;resultText="";showModelText=false;
     bank=shuffled(item.pieces.map(p=>p.key));
     if(bank.length>1&&bank.every((k,i)=>getPiece(k).text===item.pieces[i].text))bank.push(bank.shift());
-    status("");render();focus("section-title");cueVisibleBank();
+    status("");render();focus("section-title");
+    if(!lessonTwoDirectionsPending){cueVisibleBank();return;}
+    lessonTwoDirectionsPending=false;
+    const launchItem=item;
+    const directions=source(project?.instructions?.corkBuildAudio,"audio");
+    if(!directions||doc.hidden)return;
+    // The lesson launch cue takes priority over the automatic word bank.
+    // A button action or navigation cancels this cue through silence(), so
+    // the word bank cannot start afterward if the learner has moved on.
+    play(directions,"",ok=>{
+      if(disposed||doc.hidden||phase!=="build"||item!==launchItem||recording)return;
+      if(ok)cueVisibleBank();
+      else status("Tap the speaker to hear the directions.");
+    });
   }
   function reset(){
     clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;silence();clearRecorder();
