@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>We Sit Together | LMN Tree</title>
-<link rel="stylesheet" href="./practice-manga.css?v=1">
+<link rel="stylesheet" href="./practice-manga.css?v=opening-art1">
 <link rel="stylesheet" href="./sequence.css?v=1">
 <link rel="stylesheet" href="./window.css?v=1"></head>
 <body><header class="site-band"><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 29h3v-9c7 1 11-3 10-9-4-1-7 1-9 3 1-6-1-10-5-12-4 4-5 8-2 13-3-2-7-3-10-2 0 6 5 9 13 8z" fill="currentColor"/></svg> LMN TREE ENGLISH</strong><span>UNIT 1 <i></i> LESSON 2</span></header>
@@ -8,6 +8,7 @@
 import {resolveTranslation} from "../translate.js";
 import {decorateSequence} from "./sequence.js?v=1";
 import {decorateWindow} from "./window.js?v=1";
+import {openingArt,exampleArt,promptArt} from "./practice-art.js?v=1";
 'use strict';
 const m=JSON.parse(document.getElementById('data').textContent), aud=new Map(m.audio.map(x=>[x.id,x])), byAct=new Map(m.practice.map(x=>[x.id,x]));
 const v=document.getElementById('view'),track=document.getElementById('track');
@@ -44,17 +45,37 @@ function div(cls,...children){const node=el('div',undefined,cls);node.append(...
 
 function stop(){gen++;globeAbort?.abort();globeAbort=null;clearTimeout(timeout);track.pause();track.onended=track.onerror=track.onplaying=track.onpause=null;track.removeAttribute('src')}
 function replace(node){stop();v.replaceChildren(node);}
-function say(id,status,after){
+function say(id,status,after,options={}){
   stop();const token=gen,a=aud.get(id);
   if(!a?.previewSrc){if(status)status.textContent='This recording is not available.';return;}
   if(status)status.textContent='Playing recorded audio…';
   track.src=a.previewSrc;let ended=false;
   function done(ok){if(ended||gen!==token)return;ended=true;if(status)status.textContent=ok?'':'This recording could not play. Tap Listen to retry.';if(ok)after?.();}
-  track.onended=()=>done(true);track.onerror=()=>done(false);track.play().catch(()=>done(false));
+  track.onended=()=>done(true);track.onerror=()=>done(false);
+  track.play().catch(error=>{
+    if(options.auto&&error?.name==='NotAllowedError'&&token===gen&&!ended){
+      ended=true;
+      if(status)status.textContent='Tap Directions to hear the instructions.';
+      return;
+    }
+    done(false);
+  });
 }
 function saySeries(ids,status){const here=v.firstElementChild;let i=0;function loop(){if(here!==v.firstElementChild||i>=ids.length)return;const id=ids[i++];if(!id){timeout=setTimeout(loop,525);return}say(id,status,()=>{timeout=setTimeout(loop,180)})}loop()}
 function speakButton(id,status,label='🔊 Listen'){const a=aud.get(id);const b=button(a?.previewSrc?label:'🎙 '+label.replace('🔊 ','')+' pending',()=>say(id,status),'speak');if(!a?.previewSrc){b.disabled=true;b.title='No recorded clip yet'}return b}
-function photo(key,alt){if(!m.images[key])return ['you','me'].includes(key)?el('p','', 'bare-card'):el('p','Artwork pending.','blank');const img=el('img');img.src=m.images[key];img.alt=alt||'';return div('art',img)}
+const artRoot=new URL('./media/art/',location.href);
+function photo(key,alt){
+  const src=m.images[key]||(/^[a-z0-9-]+$/.test(key||'')?new URL(key+'.webp',artRoot).href:'');
+  if(!src)return null;
+  const img=el('img');img.alt=alt??m.alt?.[key]??'';img.loading='eager';img.decoding='async';img.width=960;img.height=540;
+  const frame=div('art',img);
+  img.onerror=()=>{frame.hidden=true;};
+  img.src=src;return frame;
+}
+function contextArt(key,cls='question-art'){
+  if(!key)return null;
+  const frame=photo(key);frame?.classList.add(cls);return frame;
+}
 function status(){const n=el('p','','status');n.setAttribute('role','status');return n}
 const ICONS={
   sound:'<path d="M4 9v6h4l5 4V5L8 9H4m12-1c2 2 2 6 0 8m2-10c4 4 4 8 0 12"/>',
@@ -94,11 +115,14 @@ function activity(a,phase,index){
  function launch(){if(a.type==='hotspots')activity(a,'explore',0);else if(a.examples.length)activity(a,'example',0);else activity(a,'question',0);}
  if(phase==='intro'){
    loc.append(tools,el('p',a.direction,'prompt intro-prompt'));
-   if(a.type==='hotspots')loc.append(photo(a.scene,'Airplane with Ahmed, Yasmin, Mom, and two other passengers.'));
+   const context=contextArt(openingArt[a.id],a.type==='hotspots'?'intro-scene':'question-art');
+   if(context)loc.append(context);
    loc.append(div('row action-row',button('Start →',launch,'primary')),s);
  }else if(phase==='example'){
    const e=a.examples[index];
-   loc.append(tools,div('sentence-line',promptWords(e.text)),div('row action-row',speakButton(e.audio,s),button('Next →',()=>index+1<a.examples.length?activity(a,'example',index+1):activity(a,'question',0),'next')),s);
+   loc.append(tools);
+   const context=contextArt(exampleArt[a.id]?.[index]);if(context)loc.append(context);
+   loc.append(div('sentence-line',promptWords(e.text)),div('row action-row',speakButton(e.audio,s),button('Next →',()=>index+1<a.examples.length?activity(a,'example',index+1):activity(a,'question',0),'next')),s);
  }else if(phase==='explore'){
    loc.append(tools,div('sentence-line',promptWords('Explore the picture.')),spots(a,null,(_,b,t)=>{s.textContent=t.text;if(aud.get(t.audio)?.previewSrc)say(t.audio,s);}),div('row action-row',button('Try it →',()=>activity(a,'question',0),'primary')),s);
  }else if(phase==='complete'){
@@ -125,7 +149,7 @@ function activity(a,phase,index){
      footer.append(next);next.focus();
    };
    loc.append(tools);
-   if(q.image){const context=photo(q.image,m.alt?.[q.image]||'');context.classList.add('question-art');loc.append(context);}
+   const context=contextArt(q.image||promptArt[a.id]?.[index]);if(context)loc.append(context);
    loc.append(prompt);
    if(a.type==='hotspots')loc.append(spots(a,q,grade));
    else{
@@ -150,6 +174,7 @@ function activity(a,phase,index){
  decorateSequence(a.id,phase,loc);
  if(a.id==='window')decorateWindow(phase,loc);
  replace(loc);
+ if(phase==='intro'&&!document.hidden)say(a.directionAudio,s,undefined,{auto:true});
 }
 const coords=[[8,34],[49,58],[46,29],[65,70],[74.8,18],[91.5,21],[25.5,29],[34.6,38]];
 function spots(a,q,click){const area=photo(a.scene,'The airplane cabin.');area.classList.add('hot');

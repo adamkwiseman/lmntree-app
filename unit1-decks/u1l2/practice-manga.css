@@ -115,3 +115,27 @@ button svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke
 .question-art{width:min(100%,clamp(156px,34vh,274px));margin-inline:auto}
 .question-art img{object-fit:cover}
 @media(max-width:600px){.question-art{width:min(100%,187px)}}
+
+/* Different settings for the different language goals; Look and Say stays in the plane. */
+body[data-activity="find-place"]{
+ background-image:
+  linear-gradient(112deg,#0f193bd4 12%,#20284691 57%,#172950c9),
+  conic-gradient(from 78deg at 19% 4%,transparent 0deg,#ffe1a25e 6deg,transparent 13deg,transparent 26deg,#edca9055 30deg,transparent 39deg),
+  url('../u1l1-practice/book-media/6c5275cbdd95430b38.webp');
+}
+body[data-activity="ask-answer"]{
+ background-image:
+  linear-gradient(145deg,#1a23428c,#27204b65 50%,#10152fbb),
+  conic-gradient(from 77deg at 3% 0%,#ffe3b582 2deg,transparent 14deg,transparent 24deg,#ffcf9391 28deg,transparent 38deg),
+  url('../classroom-whiteboard.webp');
+}
+body[data-activity="describe"]{
+ background-image:
+  linear-gradient(135deg,#132034c8,#21182b91 63%,#1d1d34d9),
+  conic-gradient(from 72deg at 4% 5%,#fff1bdb2 2deg,transparent 15deg,transparent 27deg,#ffc88a88 32deg,transparent 40deg),
+  url('./media/art/desk.webp');
+}
+.question-art{aspect-ratio:16/9}
+@media(min-width:720px) and (max-height:660px){
+ body[data-activity="window"] .window-board .intro-scene.art{width:min(100%,360px);margin-inline:auto}
+}
