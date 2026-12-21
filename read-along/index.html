@@ -98,12 +98,12 @@ const SILENCE="data:audio/wav;base64,UklGRowBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAA
 const audioCache=new Map();
 const acceptLanguage=v=>typeof v==='string'&&Object.hasOwn(LMN_LANGUAGES,v)?v:'';
 const incoming=new URLSearchParams(location.search);
-function openUpdatedLessonTwo(){
- const target=new URL('/unit1-decks/u1l2/activity.html',location.origin);
+function openMangaBook(n){
+ const target=new URL('/unit1-decks/'+(n===1?'u1l1-practice':'u1l2')+'/read-and-listen.html',location.origin);
  for(const key of ['from','lmnLang'])if(incoming.has(key))target.searchParams.set(key,incoming.get(key));
- target.searchParams.set('lesson','2');target.searchParams.set('activity','story');location.replace(target.href);
+ target.searchParams.set('lesson',String(n));location.replace(target.href);
 }
-if(incoming.get('lesson')==='2')openUpdatedLessonTwo();
+if(['1','2'].includes(incoming.get('lesson')))openMangaBook(Number(incoming.get('lesson')));
 const review=incoming.get('review')==='1';
 const requestedLesson=Number(incoming.get('lesson'));if(Number.isInteger(requestedLesson)&&requestedLesson>=1&&requestedLesson<=stories.length)lesson=requestedLesson-1;
 const mediaPacks=new Map();
@@ -342,14 +342,16 @@ $('back').innerHTML=icon('left')+'<span>Back</span>';$('back').onclick=()=>turn(
 $('next').onclick=()=>{if(!turning){if(idx===5)shelf();else turn(idx+1)}};
 if(!review)stories.forEach((s,k)=>{
  const b=document.createElement('button'),note=document.createElement('small'),title=document.createElement('strong');
- b.className='story';b.type='button';note.textContent='Story '+(k+1);title.textContent=s.title;b.append(note,title);b.onclick=async()=>{if(k===1){openUpdatedLessonTwo();return;}if(!(await loadPack(k)))return;quiet();lesson=k;idx=0;answers=[];$('shelf').hidden=true;$('reader').hidden=false;render();$('story-title').focus({preventScroll:true});void startAudio()};$('shelfgrid').append(b)
+ b.className='story';b.type='button';note.textContent='Story '+(k+1);title.textContent=s.title;b.append(note,title);b.onclick=async()=>{if(k<2){openMangaBook(k+1);return;}if(!(await loadPack(k)))return;quiet();lesson=k;idx=0;answers=[];$('shelf').hidden=true;$('reader').hidden=false;render();$('story-title').focus({preventScroll:true});void startAudio()};$('shelfgrid').append(b)
 });
 document.addEventListener('keydown',e=>{if($('reader').hidden||e.altKey||e.metaKey||e.ctrlKey||e.target?.matches('input,select,textarea'))return;if(e.key==='ArrowLeft'&&idx>0){e.preventDefault();turn(idx-1)}else if(e.key==='ArrowRight'&&idx<5){e.preventDefault();turn(idx+1)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!media.paused)media.pause();if(translationPending||!translatedAudio.paused)stopTranslation()}});
 translationState();
 $('listen').disabled=$('translate').disabled=$('next').disabled=true;
 $('audio-status').textContent='Loading story…';
-loadPack(lesson).then(ok=>{
+if(!incoming.has('lesson')&&!review)shelf();
+else if(lesson<2)openMangaBook(lesson+1);
+else loadPack(lesson).then(ok=>{
  if(!ok){$('audio-status').textContent='The story did not load. Refresh to try again.';return;}
  $('listen').disabled=$('translate').disabled=$('next').disabled=false;
  render();

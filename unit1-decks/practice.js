@@ -46,7 +46,7 @@ const picture=(src,alt,cls)=>{if(!src)return null;const img=make('img',null,cls)
 const common=(deck,ph,titleText)=>{app.setAttribute('aria-busy','false');app.classList.add('paper');app.replaceChildren(make('div',deck?'Lesson '+lesson+' · '+deck.title:'Unit 1 · Lesson '+lesson,'eyebrow'),make('h1',titleText));if(ph)app.append(make('p',ph));};
 const announce=(s)=>{live.textContent=s;};
 const updatedNames={alphabet:'Alphabet Sort','letter-sounds-a-d':'Initial Sounds','letter-sounds-e-h':'Initial Sounds','letter-sounds-i-m':'Initial Sounds',numbers:'Find Your Seat','people-and-things':'Find It on the Plane','this-is':'Find the Missing Word'};
-const storyLink=()=>lesson===2?page('activity.html',{activity:'story'},'./u1l2/'):lesson===1?page('read-and-listen.html',{},'./u1l1-practice/'):page('',{},'/read-along/');
+const storyLink=()=>lesson===2?page('read-and-listen.html',{},'./u1l2/'):lesson===1?page('read-and-listen.html',{},'./u1l1-practice/'):page('',{},'/read-along/');
 const secondRoute=(id)=>id==='builder'?page('',{unit:1},'/practice/sentence-builder/'):page('activity.html',{activity:id},'./u1l2/');
 const newRoute=(deck,act)=>lessonOnePracticeURL(lesson,deck,act,page('practice.html'));
 const storyCovers={1:'1-1',2:'2-1',3:'3-4',4:'4-3',5:'5-2'};
@@ -115,7 +115,10 @@ function catalog(data){
   });
  }
  grid.dataset.count=String(grid.children.length);
- const story=boardCard({name:'Read & Listen',detail:'Hear the story',href:storyLink(),src:storyImage(),story:true});
+ const manga=lesson===1||lesson===2;
+ const cover=manga?(lesson===1?'/unit1-decks/u1l1-practice/book-media/0fea6c5d626bfc1b6a.webp':'/unit1-decks/u1l2/media/art/manga-cover.webp'):storyImage();
+ const story=boardCard({name:'Read & Listen',detail:manga?(lesson===1?'We Sit Where?':'We Sit Together'):'Hear the story',href:storyLink(),src:cover,story:true});
+ if(manga)story.classList.add('cork-manga-cover');
  const body=append(make('div',null,'cork-spotlight'),story,grid);
  app.replaceChildren(head,body,boardNav());
 }
