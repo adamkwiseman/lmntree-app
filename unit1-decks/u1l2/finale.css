@@ -1,0 +1,50 @@
+/* A brief, non-blocking effect. No whole-screen flash or input overlay. */
+.stage[data-finale] .completion {
+  position:relative;
+  isolation:isolate;
+  min-height:156px;
+  margin:.6rem 0 .35rem;
+  padding:1rem clamp(.75rem,3vw,1.65rem);
+  overflow:hidden;
+  border-radius:12px;
+  border:1px solid #f1d192a8;
+  background:radial-gradient(ellipse at 50% 56%,#69578e58,transparent 72%);
+  color:var(--paper,#fff4d5);
+}
+.stage[data-finale] .completion > :not(.l2-finale-layer){position:relative;z-index:2;}
+.stage.window-board[data-finale] .completion{
+  color:#231944;background:radial-gradient(ellipse at 50% 40%,#f8daffaa,#fef2cc);
+}
+.u1l2-sequence[data-finale]:not(.u1l2-sequence--numbers) .completion{
+  color:#191f4a;background:radial-gradient(ellipse at center,#f7dc8b,#fff7c7);
+}
+.l2-finale-layer{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.l2-finale-piece{
+  position:absolute;left:var(--party-x);top:var(--party-y);
+  width:7px;height:7px;border-radius:50%;background:var(--party-color);
+  opacity:0;animation:party-fall 1.55s var(--party-delay) cubic-bezier(.19,.55,.29,1) both;
+}
+[data-finale=confetti] .l2-finale-piece{width:8px;height:13px;border-radius:1px;}
+[data-finale=ribbon] .l2-finale-piece{animation-duration:1.65s;border-radius:1px;}
+[data-finale=ribbon] .l2-finale-ribbon{width:6px;height:27px;border-radius:1px 5px 1px 5px;}
+[data-finale=burst] .l2-finale-piece,[data-finale=fireworks] .l2-finale-piece{
+  width:5px;height:10px;animation:party-burst 1.28s var(--party-delay) cubic-bezier(.14,.63,.29,1) both;
+  box-shadow:0 0 6px color-mix(in srgb,var(--party-color) 65%,transparent);
+}
+[data-finale=burst] .l2-finale-spark{
+  width:13px;height:13px;border-radius:0;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+}
+@keyframes party-fall{
+  0%{opacity:0;transform:translate(0,0) rotate(0)}
+  20%{opacity:.92}
+  70%{opacity:.8}
+  100%{opacity:0;transform:translate(var(--party-dx),var(--party-dy)) rotate(var(--party-rot))}
+}
+@keyframes party-burst{
+  0%{opacity:0;transform:translate(0,0) rotate(var(--party-rot)) scale(.45)}
+  18%{opacity:.92}
+  64%{opacity:.62}
+  100%{opacity:0;transform:translate(var(--party-dx),var(--party-dy)) rotate(var(--party-rot)) scale(.5)}
+}
+.l2-finale-still{background:radial-gradient(ellipse at 53% 60%,#fff0b82e,transparent 68%)}
+@media(prefers-reduced-motion:reduce){.l2-finale-piece{display:none;animation:none!important}}

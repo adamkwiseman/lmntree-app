@@ -278,6 +278,14 @@
 .story-response .paper-listen{min-width:42px}
 .story-response .answer-choice{flex:1}
 [data-story-page="4"] .words-sheet p,[data-story-page="5"] .words-sheet p{font-size:clamp(18px,min(2.43vw,4.35svh),40px)}
+
+/* A small, paper-colour celebration only after the last correct answer. */
+.story-finale{display:grid;place-items:center;margin:.34rem 0 .55rem;padding:.38rem .7rem;border:1px solid #7d5a27;border-radius:4px;background:#efe1b9;color:#284730;font-weight:850;font-size:clamp(.84rem,2.5vw,1.08rem);text-align:center}
+.story-finale[hidden]{display:none!important}
+.story-finale-sparks{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:paint}
+.story-finale-sparks b{position:absolute;left:50%;top:69%;width:9px;height:9px;background:var(--ink-chip);transform:rotate(45deg);opacity:0;animation:story-finale-paper 1.18s ease-out var(--delay) both}
+@keyframes story-finale-paper{0%{transform:translate(0,0) rotate(45deg) scale(.1);opacity:.15}18%{opacity:1}63%{transform:translate(var(--x),var(--y)) rotate(var(--spin)) scale(1);opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 29px)) rotate(calc(var(--spin) + 110deg)) scale(.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){.story-finale-sparks{display:none}}
 </style></head><body>
 <div class="desk" aria-hidden="true"><span class="light-rays"><i class="light-beam light-a"></i><i class="light-beam light-b"></i><i class="light-beam light-c"></i><i class="light-beam light-d"></i></span></div><div class="rays"></div>
 <svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true" focusable="false"><defs><filter id="pencil-open-colours" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".96 .013 .006 0 .018   .009 .992 .011 0 .012   .001 .020 1.035 0 .010   0 0 0 1 0"/></filter></defs></svg><main class="app intro-pending">
@@ -300,6 +308,7 @@
  <div class="paper-clip" aria-hidden="true"></div>
  <header class="paper-head"><h2 id="question-title" tabindex="-1">After the story</h2></header>
  <div id="printed-questions"></div>
+ <p class="story-finale" id="story-finale" role="status" hidden></p>
  <footer class="paper-foot"><button id="reread">↶ Read again</button><button class="primary" id="finish-paper" disabled>Done ✓</button></footer>
 </section><div id="announce" class="live" aria-live="polite"></div></main>
 <audio id="speech" preload="auto"></audio><script>
@@ -480,7 +489,7 @@ function phraseLanguage(live){
 }
 async function readPhrase(i,key){
  if(!paperOpen)return;
- const same=playingKey===key;stopPhrase();stopQuestion();if(same)return;
+ const same=playingKey===key;stopFinaleSound();stopPhrase();stopQuestion();if(same)return;
  const phrase=questionPhrases[i],live=location.origin==='https://app.lmntree-english.com';
  const lang=phraseLanguage(live),base=lang.toLowerCase().split(/[-_]/)[0];
  const tell=(s)=>{$('announce').textContent=s;};
@@ -505,11 +514,62 @@ async function readPhrase(i,key){
 }
 
 const paper=$('question-paper'),app=document.querySelector('.app'),done=new Set();
+
+const finaleBadge=$('story-finale');let finaleBurst=null,finaleTimer=0,finaleContext=null,finaleNodes=[],finaleEpoch=0;
+function stopFinaleSound(){
+ finaleEpoch++;for(const n of finaleNodes){try{n.stop();}catch{}}finaleNodes=[];
+ if(finaleContext){const c=finaleContext;finaleContext=null;void c.close().catch(()=>{});}
+}
+function clearStoryFinale(resetBadge=false){
+ stopFinaleSound();clearTimeout(finaleTimer);finaleBurst?.remove();finaleBurst=null;
+ if(resetBadge){finaleBadge.hidden=true;finaleBadge.textContent='';}
+}
+function playStoryFinale(){
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx||document.hidden)return;
+ try{
+  const activeSpeech=[questionAudio,phraseAudio].filter(media=>media&&!media.paused&&!media.ended);
+  const c=finaleContext=new AudioCtx(),epoch=++finaleEpoch;
+  const speechEnded=Promise.all(activeSpeech.map(media=>new Promise(resolve=>{
+   const finish=()=>{clearTimeout(timer);for(const name of ['ended','pause','error'])media.removeEventListener(name,finish);resolve();};
+   const timer=setTimeout(finish,2800);
+   for(const name of ['ended','pause','error'])media.addEventListener(name,finish,{once:true});
+  })));
+  void Promise.all([c.resume(),speechEnded]).then(()=>{
+   if(epoch!==finaleEpoch||c!==finaleContext||!paperOpen||document.hidden)return;
+   if(activeSpeech.some(media=>!media.paused&&!media.ended)){stopFinaleSound();return;}
+   // Soft three-note resolution, generated locally. No TTS or network request.
+   [440,554.37,659.25].forEach((frequency,i)=>{
+    const note=c.createOscillator(), gain=c.createGain(), t=c.currentTime+.012+i*.105;
+    note.type='sine';note.frequency.value=frequency;gain.gain.value=0;
+    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.032,t+.028);gain.gain.exponentialRampToValueAtTime(.001,t+.24);
+    note.connect(gain);gain.connect(c.destination);finaleNodes.push(note);note.start(t);note.stop(t+.255);
+    if(i===2)note.addEventListener('ended',()=>{if(c===finaleContext)stopFinaleSound();},{once:true});
+   });
+  }).catch(()=>{if(c===finaleContext)stopFinaleSound();});
+ }catch{stopFinaleSound();}
+}
+function celebrateStory(){
+ if(!finaleBadge.hidden)return;
+ finaleBadge.hidden=false;finaleBadge.textContent='Story complete! ✓';
+ if(!reduce.matches){
+  const sparks=finaleBurst=e('div','story-finale-sparks');sparks.setAttribute('aria-hidden','true');
+  const colors=['#f4b74d','#527d77','#823857','#597daf','#bd6836'];
+  for(let i=0;i<24;i++){
+   const chip=e('b');const angle=Math.PI*2*i/24;const reach=48+(i%5)*15;
+   chip.style.setProperty('--x',Math.cos(angle)*reach+'px');chip.style.setProperty('--y',Math.sin(angle)*reach*.64-22+'px');
+   chip.style.setProperty('--ink-chip',colors[i%colors.length]);chip.style.setProperty('--spin',(i*81%360)+'deg');chip.style.setProperty('--delay',(i%4)*22+'ms');
+   sparks.append(chip);
+  }
+  paper.append(sparks);finaleTimer=setTimeout(()=>{sparks.remove();if(finaleBurst===sparks)finaleBurst=null;},1350);
+ }
+ playStoryFinale();
+}
+
 const questionPhrases=['What','Who'];
 const phrasePreview={};
 function stopQuestion(){if(questionAudio){questionAudio.pause();questionAudio=null}}
 function readQuestion(q,button){
- stopPhrase();
+ stopFinaleSound();stopPhrase();
  const repeat=questionAudio&&!questionAudio.paused&&questionAudio.src===new URL(q.clip,document.baseURI).href;
  stopQuestion();if(repeat)return;const voice=questionAudio=new Audio(q.clip);
  voice.onplay=()=>{button.textContent='❚❚ Pause'};
@@ -517,7 +577,7 @@ function readQuestion(q,button){
  voice.play().catch(()=>{button.textContent='🔊 Listen'});
 }
 function fillQuestions(){
- const list=$('printed-questions');list.replaceChildren();done.clear();$('finish-paper').disabled=true;
+ const list=$('printed-questions');list.replaceChildren();done.clear();clearStoryFinale(true);$('finish-paper').disabled=true;
  story.quiz.forEach((q,i)=>{
  const row=e('section','paper-row'),head=e('div','q-head'),prompt=e('h3'),phrase=questionPhrases[i];
  if(phrase&&q.prompt.startsWith(phrase)){
@@ -535,6 +595,7 @@ function fillQuestions(){
  if(j===q.correct){done.add(i);btn.className='answer-choice correct';feedback.textContent='You got it!';
  for(const other of opts.querySelectorAll('.answer-choice'))if(other!==btn)other.disabled=true;
  $('finish-paper').disabled=done.size!==story.quiz.length;
+ if(done.size===story.quiz.length)celebrateStory();
  }else{btn.className='answer-choice wrong';feedback.textContent='Try again.';}
  };btn.className='answer-choice';wrap.append(btn);const hear=e('button','paper-listen','🔊');hear.type='button';hear.setAttribute('aria-label','Hear '+label);hear.onclick=()=>readQuestion({clip:q.choiceClips[j]},hear);wrap.append(hear);opts.append(wrap);});row.append(head,opts,feedback);list.append(row);
  });
@@ -549,7 +610,7 @@ function showQuestions(){
  },reduce.matches?25:790);
 }
 function leavePaper(reopen){
- if(!paperOpen||busy)return;stopQuestion();stopPhrase();busy=true;paper.classList.remove('visible');app.classList.remove('paper-mode');
+ if(!paperOpen||busy)return;clearStoryFinale(true);stopQuestion();stopPhrase();busy=true;paper.classList.remove('visible');app.classList.remove('paper-mode');
  setTimeout(()=>{paperOpen=false;paper.hidden=true;stage.inert=false;busy=false;idx=0;render();if(reopen)start();else $('cover-open').focus({preventScroll:true});},reduce.matches?25:550);
 }
 $('finish-paper').onclick=()=>leavePaper(false);$('reread').onclick=()=>leavePaper(true);
@@ -616,7 +677,7 @@ function zoomQuestions(){
    app.classList.remove('closing-for-questions');app.classList.add('paper-mode');
    outro.classList.add('fade');
    requestAnimationFrame(()=>requestAnimationFrame(()=>{paper.classList.add('visible');$('question-title').focus({preventScroll:true});}));
-   setTimeout(()=>{outro.hidden=true;busy=false;outroReady=false;outroMoving=false;if(paperOpen&&!phraseAudio&&!phraseRequest&&!questionAudio)$('printed-questions').querySelector('.paper-listen')?.click();},reduce.matches?70:545);
+   setTimeout(()=>{outro.hidden=true;busy=false;outroReady=false;outroMoving=false;if(paperOpen&&!done.size&&!phraseAudio&&!phraseRequest&&!questionAudio)$('printed-questions').querySelector('.paper-listen')?.click();},reduce.matches?70:545);
  },reduce.matches?20:860);
 }
 wideSheet.onclick=zoomQuestions;
@@ -662,7 +723,7 @@ async function translateStoryPage(){
  finally{if(storyTranslationRequest===req)storyTranslationRequest=null;}
 }
 $('story-globe').onclick=translateStoryPage;
-const storyCleanup=()=>{quiet();stopQuestion();stopPhrase();coverVoice.pause();outroVoice.pause()};
+const storyCleanup=()=>{clearStoryFinale();quiet();stopQuestion();stopPhrase();coverVoice.pause();outroVoice.pause()};
 window.addEventListener('pagehide',storyCleanup);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)storyCleanup()});
 for(const p of story.pages){for(const path of new Set([p.art,...p.panels])){const img=new Image();img.src=path;}}

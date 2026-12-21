@@ -47,7 +47,7 @@ const common=(deck,ph,titleText)=>{app.setAttribute('aria-busy','false');app.cla
 const announce=(s)=>{live.textContent=s;};
 const updatedNames={alphabet:'Alphabet Sort','letter-sounds-a-d':'Initial Sounds','letter-sounds-e-h':'Initial Sounds','letter-sounds-i-m':'Initial Sounds',numbers:'Find Your Seat','people-and-things':'Find It on the Plane','this-is':'Find the Missing Word'};
 const storyLink=()=>lesson===2?page('read-and-listen.html',{},'./u1l2/'):lesson===1?page('read-and-listen.html',{},'./u1l1-practice/'):page('',{},'/read-along/');
-const secondRoute=(id)=>id==='builder'?page('',{unit:1},'/practice/sentence-builder/'):page('activity.html',{activity:id,edition:'manga-opening-art'},'./u1l2/');
+const secondRoute=(id)=>id==='builder'?page('',{unit:1},'/practice/sentence-builder/'):page('activity.html',{activity:id,edition:'lesson-two-finales'},'./u1l2/');
 const newRoute=(deck,act)=>lessonOnePracticeURL(lesson,deck,act,page('practice.html'));
 const storyCovers={1:'1-1',2:'2-1',3:'3-4',4:'4-3',5:'5-2'};
 const storyImage=()=>lesson===2?'/unit1-decks/u1l2/media/art/story-1.webp':'/read-along/art/'+storyCovers[lesson]+'.webp';

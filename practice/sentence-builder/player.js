@@ -831,9 +831,14 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     return d;
   }
   let lessonTwoDirectionsPending=lessonTwoWhiteboard;
-  function openNext(){
+  function openNext(fromSuccess=false){
     clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;recordNote="";matchResult=null;silence();
-    if(!queue.length){phase="done";item=null;unwrapMic();status("");render();focus("section-title");return;}
+    if(!queue.length){
+      const finale=lessonTwoWhiteboard&&fromSuccess&&items.length>0&&completed.size===items.length&&!doc.hidden;
+      phase="done";item=null;unwrapMic();status("");render(false,finale);focus("section-title");
+      if(finale)play(lessonTwoFinaleChime(),"",()=>{},1,2200);
+      return;
+    }
     item=by.get(queue.shift());phase="build";attempts=0;hint=-1;built=[];cells=Array(item.pieces.length).fill(null);selected=null;resultText="";showModelText=false;
     bank=shuffled(item.pieces.map(p=>p.key));
     if(bank.length>1&&bank.every((k,i)=>getPiece(k).text===item.pieces[i].text))bank.push(bank.shift());
@@ -1046,7 +1051,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(recordingRequired&&!recorded.has(checkpointKey(item))){status("Record this sentence before continuing.");return;}
     silence();clearRecorder();phase="leaving";wrap.dataset.phase=phase;page.classList.add("sp-leaving");
     const control=seek("next");if(control)control.disabled=true;
-    slideTimer=setTimeout(()=>{page.classList.remove("sp-leaving");openNext();},win.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?0:280);
+    slideTimer=setTimeout(()=>{page.classList.remove("sp-leaving");openNext(true);},win.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?0:280);
   }
 
   function burst(){
@@ -1070,7 +1075,47 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     burstOverlay.append(svg,el("strong","sp-burst-word",resultText));
     stage.append(burstOverlay);
   }
-  function render(flash=false){
+  let finaleChime="";
+  function lessonTwoFinaleChime(){
+    if(finaleChime)return finaleChime;
+    // Soft original four-note mallet cadence, separate from the per-answer chime.
+    const sr=16000,n=Math.round(sr*.95),v=new DataView(new ArrayBuffer(44+n*2));
+    for(const [offset,label] of [[0,"RIFF"],[8,"WAVE"],[12,"fmt "],[36,"data"]])
+      for(let j=0;j<4;j++)v.setUint8(offset+j,label.charCodeAt(j));
+    v.setUint32(4,36+n*2,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);v.setUint32(40,n*2,true);
+    const notes=[[0,523.25],[.11,659.25],[.22,783.99],[.37,1046.50]];
+    for(let i=0;i<n;i++){
+      let sample=0;
+      for(const [offset,f] of notes){
+        const t=i/sr-offset;if(t<0||t>.49)continue;
+        const env=Math.min(1,t/.007)*Math.exp(-12*t)*Math.min(1,(.49-t)/.04);
+        sample+=env*(Math.sin(t*f*2*Math.PI)+.22*Math.sin(t*f*4*Math.PI)*Math.exp(-14*t));
+      }
+      v.setInt16(44+i*2,Math.round(1700*sample),true);
+    }
+    return finaleChime="data:audio/wav;base64,"+win.btoa(String.fromCharCode(...new Uint8Array(v.buffer)));
+  }
+  function lessonTwoFinale(title,animate){
+    const card=el("div","sb-l2-finale"),art=el("div","sb-l2-fireworks");
+    art.setAttribute("aria-hidden","true");
+    for(let k=0;k<3;k++){
+      const burst=el("span","sb-l2-firework");burst.style.setProperty("--wave",String(k));
+      burst.style.setProperty("--x",[17,82,53][k]+"%");burst.style.setProperty("--y",[50,43,72][k]+"%");
+      for(let j=0;j<10;j++){
+        const bit=el("i",""),angle=(j/10+k/24)*Math.PI*2,r=36+(j%3)*8+k*3;
+        bit.style.setProperty("--dx",(Math.cos(angle)*r).toFixed(1)+"px");
+        bit.style.setProperty("--dy",(Math.sin(angle)*r).toFixed(1)+"px");
+        bit.style.setProperty("--spark",["#eaa52f","#3ba79d","#db637e","#6a85dc"][(k+j)%4]);
+        burst.append(bit);
+      }
+      art.append(burst);
+    }
+    if(animate)art.classList.add("sb-l2-fireworks-live");
+    const trophy=el("span","sb-l2-finale-medal","★");trophy.setAttribute("aria-hidden","true");
+    card.append(art,trophy,title,el("p","sp-summary","You put all "+items.length+" sentences together."));
+    return card;
+  }
+  function render(flash=false,finish=false){
     if(bankRead||bankObserver||bankTimer)silence();
     if(cork)closeCorkTranslation?.(false,false);
     voiceNotice.hidden=true;voiceNotice.textContent="";
@@ -1101,7 +1146,10 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(!items.length){page.append(titleFor("Add a sentence to get started"));return;}
     footer.append(button("Start over",reset,"reset","quiet"));if(cork&&help&&phase!=="build")footer.append(help);
     if(phase==="done"){
-      page.append(titleFor("Sentence practice complete"),el("p","sp-summary","You put all "+items.length+" sentences together."));return;
+      const doneTitle=titleFor("Sentence practice complete");
+      if(lessonTwoWhiteboard&&completed.size===items.length)page.append(lessonTwoFinale(doneTitle,finish));
+      else page.append(doneTitle,el("p","sp-summary","You put all "+items.length+" sentences together."));
+      return;
     }
     if(phase==="build"){
       const label=titleFor("Build the sentence");label.classList.add("sb-sr");page.append(label);
