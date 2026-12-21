@@ -86,7 +86,7 @@ function photo(key,alt){if(!m.images[key])return ['you','me'].includes(key)?el('
 function status(){const n=el('p','','status');n.setAttribute('role','status');return n}
 function cardInfo(left,right){return div('meta',el('span',left,'mark'),el('span',right,'chip'))}
 function feedbackAudio(line,s){say(m.shared[line],s);}
-function begin(a){if(a.type==='story'){cover(a);return}activity(a,'intro',0)}
+function begin(a){if(a.type==='story'){location.replace(lessonURL('read-and-listen.html'));return}activity(a,'intro',0)}
 function activity(a,phase,index){
  const loc=el('article',undefined,'stage practice '+a.type),s=status();
  loc.append(cardInfo(a.title,phase==='question'?(index+1)+' / '+a.rounds.length:'Practice'));
@@ -174,7 +174,7 @@ document.getElementById('lesson').onclick=()=>{try{if(parent!==window&&parent.Lm
 document.getElementById('decks').hidden=source==='student';
 document.getElementById('decks').onclick=()=>location.assign(lessonURL('../index.html'));
 document.getElementById('practice').onclick=backPractice;
-document.getElementById('read').onclick=()=>cover(byAct.get('story'));
+document.getElementById('read').onclick=()=>begin(byAct.get('story'));
 const selected=byAct.get(incoming.get('activity')||'story');
 if(!selected)backPractice();
 else if(selected.type==='builder')location.replace(lessonURL('/practice/sentence-builder/',{unit:1}));

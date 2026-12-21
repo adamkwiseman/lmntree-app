@@ -1404,6 +1404,7 @@ ui('loading','');return api;
       const part=newDeckReviewPart(kind,lesson), learner=currentStudent;
       if(!part||!['study','practice'].includes(kind))return;
       const query=new URLSearchParams({lesson:String(part),review:'1'});
+      if(kind==='practice'&&part<=2)query.set('edition','manga');
       if(!demoAccount())query.set('from','student');
       else if(!newDeckReview)query.set('from','demo');
       query.set('layout',kind==='study'?'classroom-desks1':'storybook-cork1');
