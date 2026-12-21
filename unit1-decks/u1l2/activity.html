@@ -1,20 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>We Sit Together | LMN Tree</title>
-<style>
-:root{color-scheme:light;--ink:#1b2638;--paper:#fffaf0;--navy:#122a47;--gold:#ffd47d;--border:#716449;--cream:#fdf4df}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 5% 8%,#fff2be 0%,transparent 54%),repeating-linear-gradient(4deg,#a36431 0,#c48749 3px,#d7a268 9px,#e4b47d 17px,#c38a50 27px);color:var(--ink);font:16px/1.45 system-ui,sans-serif;min-height:100dvh}header{background:linear-gradient(120deg,#132e4e,#203c57 75%,#1a4c59);color:white;padding:13px max(16px,calc((100vw - 1040px)/2));box-shadow:0 4px 12px #34281235;}header p{margin:0;opacity:.93;font-size:.88rem}h1,h2,h3,p{margin:.25em 0 .5em}h1{font-size:clamp(1.5rem,5vw,2.4rem);letter-spacing:-.035em}h2{font-size:clamp(1.2rem,4vw,1.9rem);line-height:1.16}button,summary{font:inherit}button{background:#fff9eb;color:var(--ink);border:1px solid var(--border);min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:650}button:hover{background:#ffebae}button:focus-visible,summary:focus-visible{outline:3px solid #016f86;outline-offset:3px}button:disabled{cursor:default;opacity:.55}button.primary,button[aria-current=true]{color:white;background:#155d58;border-color:#155d58}button.next{background:#19354d;color:white}.nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:13px}.nav button{border:1px solid #603a1b40}.chip{display:inline-block;border-radius:30px;background:#495d7740;padding:2px 8px;font-size:.77rem;letter-spacing:.04em;text-transform:uppercase;font-weight:780}.main{max-width:1040px;margin:auto;padding:13px 15px 25px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}.tile{display:block;text-align:left;padding:14px 13px 12px;box-shadow:0 5px 0 #dec7a0,0 12px 13px #44291935;position:relative;min-height:82px;background:#fff9ea}.tile b{display:block}.tile small{color:#52606d}.tile:before{content:'';width:16px;height:10px;border:3px solid #929b9f;border-radius:50%;position:absolute;top:-7px;left:12px;box-shadow:inset 0 0 1px white;background:transparent}.stage{max-width:790px;margin:auto;background:var(--paper);border:1px solid #b9986e;padding:12px 15px 10px;border-radius:14px;box-shadow:0 8px 0 #e1c7a3,0 13px 30px #4b2d1466;position:relative}.stage.cover{max-width:550px;text-align:center;margin:16px auto;background:#ede2c9}.cover img{border:5px solid #19354d}.stage.practice{border-top:6px solid #295791}.stage.practice.sequence,.stage.practice.builder{border-top-color:#a87817}.stage.practice.hotspots{border-top-color:#367751}.meta{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap}.mark{font-weight:800;letter-spacing:.05em;color:#4a5a71;font-size:.8rem}.art{margin:0 auto;width:min(100%,620px);aspect-ratio:16/9;position:relative;border-radius:7px;overflow:hidden;background:#eee6d7}.art img{width:100%;height:100%;display:block;object-fit:contain;position:relative}.art video{width:100%;height:100%;object-fit:contain}.art img[hidden]{display:none}.bare-card{height:75px}.art.hot img{object-fit:cover}.blank{display:grid;place-items:center;min-height:90px;border:1px dashed #968367;border-radius:8px;color:#6e624f}.caption{font-size:clamp(1.32rem,5vw,2rem);font-weight:790;text-align:center;margin:.2em .1em .35em}.caption em{font-style:normal;color:#b31f29}.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px 0}.row.left{justify-content:flex-start}.status{min-height:1.35em;text-align:center;font-size:.94rem;margin:.3em 0 .1em;color:#4e5967}.number-strip{position:absolute;inset:31% 40% 35% 4%;display:flex;justify-content:center;align-items:center;gap:9%;pointer-events:none}.number-strip.chorus{right:65%}.number-strip b{color:#14345f;font-size:clamp(1.35rem,8vw,4.3rem);font-weight:900;text-shadow:0 2px #fff}.number-strip b:nth-child(2){color:#a31c3d}.number-strip b:nth-child(3){color:#11645f}.number-strip b[hidden]{display:none}.prompt{font-size:clamp(1.2rem,4vw,1.75rem);font-weight:760;text-align:center}.choice{display:flex;align-items:center;gap:4px;border:1px solid #b4a486;border-radius:8px;background:#fff9ec}.choice button{border:0;background:transparent}.choice .art{width:min(160px,32vw);margin-bottom:4px}.choice.good{border:2px solid #08734b;background:#d6f5d6}.choice.bad{border:2px solid #a52d2d;background:#ffe1de}.coach{max-width:650px;margin:7px auto;font-size:.87rem;text-align:center}.story{border:1px solid #b5a98f;box-shadow:inset 13px 0 16px -14px #32224a90,0 7px 19px #5f422646}.story .art{border:2px solid #34352d;border-radius:2px}.story .caption{background:#fffefa;border:1px solid #524b48;padding:7px 8px;font-size:clamp(1.15rem,4vw,1.55rem);max-width:620px;margin:10px auto}.story.turn{animation:pagein .3s ease-out}@keyframes pagein{from{transform:translateX(12px) perspective(1250px) rotateY(-8deg);opacity:.65}to{transform:none;opacity:1}}
-.hotspot{position:absolute;transform:translate(-50%,-50%);min-height:33px;min-width:33px;padding:0;border-radius:999px;background:#fff7d6e8;border:2px solid #17384b;box-shadow:0 2px 5px #1124}.hotspot.good{background:#d5f5da}.hotspot.bad{background:#ffc2ba}.tile-word{font-size:1.12rem;box-shadow:0 2px 3px #3444}.tile-word[aria-pressed=true]{background:#bce2df;border-color:#08736f}.slot{min-width:72px;background:#ece9dfa0;border:1px dashed #637183}.review-note{margin-top:12px;font-size:.9rem}.shell-note{margin:.1em 0 .8em;background:#fff4d8;padding:7px 11px;border-radius:8px}.speak[disabled]{opacity:.65}audio{display:none}.w-anim{animation:walk .8s steps(1) infinite;transform-origin:center bottom}@keyframes walk{0%,100%{transform:translateX(-2px) rotate(-2deg)}50%{transform:translateX(2px) rotate(2deg)}}.yo-anim{animation:yo 1.7s ease-in-out}@keyframes yo{25%,65%{translate:0 7%}}@media (prefers-reduced-motion:reduce){*,*:after,*:before{animation-duration:.01ms!important}}@media(max-width:460px){.main{padding-inline:8px}.stage{padding:8px}.hotspot{min-width:28px;min-height:28px}.nav button{padding-inline:8px}.caption{margin-top:.4em}}@media(max-height:660px) and (min-width:600px){.art{max-width:480px}}
-
-.number-strip .awaiting-number{visibility:hidden}
-.caption .story-token{border-radius:.2em;box-decoration-break:clone}
-.caption .story-token.current-word{background:#ffd47d;color:#15263f;box-shadow:0 0 0 2px #ffd47d}
-.choice .answer-pick{display:grid;justify-items:center;gap:.35rem}.choice .answer-pick .art{width:min(220px,34vw);aspect-ratio:16/9;overflow:hidden}.choice .answer-pick img{display:block;width:100%}</style></head>
-<body><header><p>LMN TREE ENGLISH · UNIT 1 / LESSON 2</p><h1>We Sit Together</h1></header><div class="main"><nav class="nav" aria-label="Lesson navigation"><button id="lesson">Lesson</button><button id="decks">Study cards</button><button id="practice">Practice</button><button id="read">Read & Listen</button></nav><main id="view"></main></div><audio id="track" preload="none"></audio>
+<link rel="stylesheet" href="./practice-manga.css?v=1">
+<link rel="stylesheet" href="./sequence.css?v=1">
+<link rel="stylesheet" href="./window.css?v=1"></head>
+<body><header class="site-band"><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 29h3v-9c7 1 11-3 10-9-4-1-7 1-9 3 1-6-1-10-5-12-4 4-5 8-2 13-3-2-7-3-10-2 0 6 5 9 13 8z" fill="currentColor"/></svg> LMN TREE ENGLISH</strong><span>UNIT 1 <i></i> LESSON 2</span></header>
+<div class="main"><main id="view"></main><nav class="nav" aria-label="Lesson navigation" data-lmn-frame-nav><button id="lesson">Lesson</button><button id="decks">Study cards</button><button id="practice">Practice &amp; Read</button><button id="read">Storybook</button></nav></div><audio id="track" preload="none"></audio>
 <script type="application/json" id="data">{"title":"We Sit Together","practice":[{"id":"letter-next","title":"Which letter comes next?","direction":"Listen. Tap the next letter.","directionAudio":"L2-043","type":"sequence","examples":[],"rounds":[{"prompt":"N, O, ___","clipSequence":["L2-044","L2-045"],"choices":["Q","P","R"],"answer":1},{"prompt":"Q, R, ___","clipSequence":["L2-046","L2-047"],"choices":["T","U","S"],"answer":2},{"prompt":"T, U, ___","clipSequence":["L2-048","L2-049"],"choices":["V","W","X"],"answer":0},{"prompt":"W, ___","clipSequence":["L2-050"],"choices":["Y","X","Z"],"answer":1},{"prompt":"Y, ___","clipSequence":["L2-051"],"choices":["X","Y","Z"],"answer":2}],"replayAudio":{"N":"L2-044","O":"L2-045","P":"L2-052","Q":"L2-046","R":"L2-047","S":"L2-053","T":"L2-048","U":"L2-049","V":"L2-054","W":"L2-050","X":"L2-055","Y":"L2-051","Z":"L2-056"}},{"id":"count-next","title":"Finish the count","direction":"Listen. Tap the missing number.","directionAudio":"L2-057","type":"sequence","examples":[],"rounds":[{"prompt":"10, 11, ___","clipSequence":["L2-058","L2-059",null],"choices":["13","12","10"],"answer":1},{"prompt":"13, ___, 15","clipSequence":["L2-061",null,"L2-063"],"choices":["14","12","16"],"answer":0},{"prompt":"15, ___, 17","clipSequence":["L2-063",null,"L2-065"],"choices":["18","14","16"],"answer":2},{"prompt":"17, 18, ___","clipSequence":["L2-065","L2-066",null],"choices":["19","17","16"],"answer":0},{"prompt":"18, 19, ___","clipSequence":["L2-066","L2-067",null],"choices":["17","19","20"],"answer":2}],"replayAudio":{"10":"L2-058","11":"L2-059","12":"L2-060","13":"L2-061","14":"L2-062","15":"L2-063","16":"L2-064","17":"L2-065","18":"L2-066","19":"L2-067","20":"L2-068"}},{"id":"find-place","title":"Listen and find the place","direction":"Listen. Choose the picture or word.","directionAudio":"L2-069","type":"choice","examples":[],"rounds":[{"prompt":"Which place has planes?","audio":"L2-070","choices":["a house","the airport"],"answer":1,"image":null,"choiceAudio":["L2-025","L2-024"]},{"prompt":"Which word means where I live?","audio":"L2-071","choices":["home","airport"],"answer":0,"image":null,"choiceAudio":["L2-026","L2-134"]},{"prompt":"Ahmed, Mom and Yasmin speak together. “___ are here.”","audio":"L2-072","choices":["You","We","Me"],"answer":1,"image":null,"choiceAudio":["L2-135","L2-136","L2-137"]}]},{"id":"look-say","title":"Look and say","direction":"Listen, then say it out loud.","directionAudio":"L2-073","type":"choice","examples":[{"text":"Look!","audio":"L2-018"},{"text":"I see the plane.","audio":"L2-074"},{"text":"I can’t see.","audio":"L2-021"},{"text":"Put on your seat belt.","audio":"L2-030"},{"text":"The plane is going up.","audio":"L2-031"}],"rounds":[{"prompt":"The plane is not going down. It’s going ___.","audio":"L2-075","choices":["up","home"],"answer":0,"image":"plane-up","choiceAudio":["L2-138","L2-026"]},{"prompt":"What does Mom put on?","audio":"L2-076","choices":["A hat","A seat belt"],"answer":1,"image":"seat-belt","choiceAudio":["L2-139","L2-140"]},{"prompt":"They sit next to each other. They sit ___.","audio":"L2-077","choices":["fast","together"],"answer":1,"image":"together","choiceAudio":["L2-041","L2-042"]}]},{"id":"window","title":"Find it by the window","direction":"Tap a spot to listen. Then find what you hear.","directionAudio":"L2-078","type":"hotspots","examples":[],"rounds":[{"prompt":"Find the seat belt.","audio":"L2-087","choices":["the window","the seat belt","Mom","the seat","the man","the woman","the boy","the girl"],"answer":1,"image":null},{"prompt":"Find the window.","audio":"L2-088","choices":["the window","the seat belt","Mom","the seat","the man","the woman","the boy","the girl"],"answer":0,"image":null},{"prompt":"Find Mom.","audio":"L2-089","choices":["the window","the seat belt","Mom","the seat","the man","the woman","the boy","the girl"],"answer":2,"image":null},{"prompt":"Find the seat.","audio":"L2-090","choices":["the window","the seat belt","Mom","the seat","the man","the woman","the boy","the girl"],"answer":3,"image":null},{"prompt":"Find the man.","audio":"L2-091","choices":["the window","the seat belt","Mom","the seat","the man","the woman","the boy","the girl"],"answer":4,"image":null},{"prompt":"Find the woman.","audio":"L2-092","choices":["the window","the seat belt","Mom","the seat","the man","the woman","the boy","the girl"],"answer":5,"image":null},{"prompt":"Find the boy.","audio":"L2-093","choices":["the window","the seat belt","Mom","the seat","the man","the woman","the boy","the girl"],"answer":6,"image":null},{"prompt":"Find the girl.","audio":"L2-094","choices":["the window","the seat belt","Mom","the seat","the man","the woman","the boy","the girl"],"answer":7,"image":null}],"scene":"window-hotspots","spots":[{"text":"the window","audio":"L2-079"},{"text":"the seat belt","audio":"L2-080"},{"text":"Mom","audio":"L2-081"},{"text":"the seat","audio":"L2-082"},{"text":"the man","audio":"L2-083"},{"text":"the woman","audio":"L2-084"},{"text":"the boy","audio":"L2-085"},{"text":"the girl","audio":"L2-086"}]},{"id":"ask-answer","title":"Ask and answer","direction":"Listen and say it. Then choose an answer.","directionAudio":"L2-095","type":"choice","examples":[{"text":"What?","audio":"L2-036"},{"text":"What is it?","audio":"L2-037"},{"text":"It is a plane.","audio":"L2-038"},{"text":"It is a house.","audio":"L2-096"},{"text":"The airport is here.","audio":"L2-097"},{"text":"We are together.","audio":"L2-032"}],"rounds":[{"prompt":"Look at the plane. What is it?","audio":"L2-098","choices":["It is a plane.","It is a house."],"answer":0,"image":"it-is-plane","choiceAudio":["L2-141","L2-142"]},{"prompt":"Put it on, ___.","audio":"L2-099","choices":["please","together"],"answer":0,"image":null,"choiceAudio":["L2-143","L2-042"]},{"prompt":"It ___ a house.","audio":"L2-100","choices":["are","is"],"answer":1,"image":null,"choiceAudio":["L2-144","L2-145"]}]},{"id":"describe","title":"Choose the describing word","direction":"Listen. Choose the word that fits.","directionAudio":"L2-101","type":"choice","examples":[],"rounds":[{"prompt":"The plane goes ___.","audio":"L2-102","choices":["together","fast"],"answer":1,"image":"fast","choiceAudio":["L2-042","L2-041"]},{"prompt":"Ahmed, Mom and Yasmin sit ___.","audio":"L2-103","choices":["sad","together"],"answer":1,"image":"together","choiceAudio":["L2-040","L2-042"]},{"prompt":"She feels like crying. She feels ___.","audio":"L2-104","choices":["sad","fast"],"answer":0,"image":"sad","choiceAudio":["L2-040","L2-041"]}]},{"id":"builder","title":"Build a Sentence","direction":"Put the words in order. Make a sentence.","directionAudio":"L2-105","type":"builder","examples":[],"rounds":[{"prompt":"The airport.","words":["The","airport."],"audio":"L2-106","tileTake":"L2-107","tiles":["L2-107-tile-1","L2-107-tile-2"]},{"prompt":"We are together.","words":["We","are","together."],"audio":"L2-108","tileTake":"L2-109","tiles":["L2-109-tile-1","L2-109-tile-2","L2-109-tile-3"]},{"prompt":"I am sad.","words":["I","am","sad."],"audio":"L2-110","tileTake":"L2-111","tiles":["L2-111-tile-1","L2-111-tile-2","L2-111-tile-3"]},{"prompt":"I see our house!","words":["I","see","our","house!"],"audio":"L2-112","tileTake":"L2-113","tiles":["L2-113-tile-1","L2-113-tile-2","L2-113-tile-3","L2-113-tile-4"]},{"prompt":"We’re going up!","words":["We’re","going","up!"],"audio":"L2-114","tileTake":"L2-115","tiles":["L2-115-tile-1","L2-115-tile-2","L2-115-tile-3"]},{"prompt":"Put on your seat belts.","words":["Put","on","your","seat","belts."],"audio":"L2-116","tileTake":"L2-117","tiles":["L2-117-tile-1","L2-117-tile-2","L2-117-tile-3","L2-117-tile-4","L2-117-tile-5"]}]},{"id":"story","title":"Read & Listen: We Sit Together","direction":"Open the book and read it.","directionAudio":"L2-120","type":"story","examples":[],"rounds":[{"prompt":"What does Mom have?","audio":"L2-127","choices":["A hat","A seat belt"],"answer":1,"image":null,"choiceAudio":["L2-139","L2-140"]},{"prompt":"Who talks to his sister?","audio":"L2-128","choices":["Ahmed","Mom"],"answer":0,"image":null,"choiceAudio":["L2-146","L2-081"]}],"pages":[{"text":"Ahmed, Yasmin and Mom sit together.","image":"story-1","audio":"L2-121","wordStarts":[0.15,1.05,1.86,2.1,2.64,3.24]},{"text":"Mom has one seat belt. She puts it on.","image":"story-2","audio":"L2-122","wordStarts":[0.15,0.69,1.08,1.56,1.89,2.79,3.09,3.42,3.57]},{"text":"The plane goes up.","image":"story-3","audio":"L2-123","wordStarts":[0.24,0.36,0.93,1.29]},{"text":"Ahmed talks to his sister.","image":"story-4","audio":"L2-124","wordStarts":[0.15,1.05,1.53,1.68,1.86]},{"text":"Ahmed says, “It’s OK.”","image":"story-5","audio":"L2-125","wordStarts":[0.15,0.7,2.07,2.37]}],"worksheetAudio":"L2-126"}],"audio":[{"id":"L2-018","previewSrc":"/unit1-decks/u1l2/media/voice/L2-018.mp3"},{"id":"L2-021","previewSrc":"/unit1-decks/u1l2/media/voice/L2-021.mp3"},{"id":"L2-024","previewSrc":"/unit1-decks/u1l2/media/voice/L2-024.mp3"},{"id":"L2-025","previewSrc":"/unit1-decks/u1l2/media/voice/L2-025.mp3"},{"id":"L2-026","previewSrc":"/unit1-decks/u1l2/media/voice/L2-026.mp3"},{"id":"L2-030","previewSrc":"/unit1-decks/u1l2/media/voice/L2-030.mp3"},{"id":"L2-031","previewSrc":"/unit1-decks/u1l2/media/voice/L2-031.mp3"},{"id":"L2-032","previewSrc":"/unit1-decks/u1l2/media/voice/L2-032.mp3"},{"id":"L2-036","previewSrc":"/unit1-decks/u1l2/media/voice/L2-036.mp3"},{"id":"L2-037","previewSrc":"/unit1-decks/u1l2/media/voice/L2-037.mp3"},{"id":"L2-038","previewSrc":"/unit1-decks/u1l2/media/voice/L2-038.mp3"},{"id":"L2-040","previewSrc":"/unit1-decks/u1l2/media/voice/L2-040.mp3"},{"id":"L2-041","previewSrc":"/unit1-decks/u1l2/media/voice/L2-041.mp3"},{"id":"L2-042","previewSrc":"/unit1-decks/u1l2/media/voice/L2-042.mp3"},{"id":"L2-043","previewSrc":"/unit1-decks/u1l2/media/voice/L2-043.mp3"},{"id":"L2-044","previewSrc":"/unit1-decks/u1l2/media/voice/L2-044.mp3"},{"id":"L2-045","previewSrc":"/unit1-decks/u1l2/media/voice/L2-045.mp3"},{"id":"L2-046","previewSrc":"/unit1-decks/u1l2/media/voice/L2-046.mp3"},{"id":"L2-047","previewSrc":"/unit1-decks/u1l2/media/voice/L2-047.mp3"},{"id":"L2-048","previewSrc":"/unit1-decks/u1l2/media/voice/L2-048.mp3"},{"id":"L2-049","previewSrc":"/unit1-decks/u1l2/media/voice/L2-049.mp3"},{"id":"L2-050","previewSrc":"/unit1-decks/u1l2/media/voice/L2-050.mp3"},{"id":"L2-051","previewSrc":"/unit1-decks/u1l2/media/voice/L2-051.mp3"},{"id":"L2-052","previewSrc":"/unit1-decks/u1l2/media/voice/L2-052.mp3"},{"id":"L2-053","previewSrc":"/unit1-decks/u1l2/media/voice/L2-053.mp3"},{"id":"L2-054","previewSrc":"/unit1-decks/u1l2/media/voice/L2-054.mp3"},{"id":"L2-055","previewSrc":"/unit1-decks/u1l2/media/voice/L2-055.mp3"},{"id":"L2-056","previewSrc":"/unit1-decks/u1l2/media/voice/L2-056.mp3"},{"id":"L2-057","previewSrc":"/unit1-decks/u1l2/media/voice/L2-057.mp3"},{"id":"L2-058","previewSrc":"/unit1-decks/u1l2/media/voice/L2-058.mp3"},{"id":"L2-059","previewSrc":"/unit1-decks/u1l2/media/voice/L2-059.mp3"},{"id":"L2-060","previewSrc":"/unit1-decks/u1l2/media/voice/L2-060.mp3"},{"id":"L2-061","previewSrc":"/unit1-decks/u1l2/media/voice/L2-061.mp3"},{"id":"L2-062","previewSrc":"/unit1-decks/u1l2/media/voice/L2-062.mp3"},{"id":"L2-063","previewSrc":"/unit1-decks/u1l2/media/voice/L2-063.mp3"},{"id":"L2-064","previewSrc":"/unit1-decks/u1l2/media/voice/L2-064.mp3"},{"id":"L2-065","previewSrc":"/unit1-decks/u1l2/media/voice/L2-065.mp3"},{"id":"L2-066","previewSrc":"/unit1-decks/u1l2/media/voice/L2-066.mp3"},{"id":"L2-067","previewSrc":"/unit1-decks/u1l2/media/voice/L2-067.mp3"},{"id":"L2-068","previewSrc":"/unit1-decks/u1l2/media/voice/L2-068.mp3"},{"id":"L2-069","previewSrc":"/unit1-decks/u1l2/media/voice/L2-069.mp3"},{"id":"L2-070","previewSrc":"/unit1-decks/u1l2/media/voice/L2-070.mp3"},{"id":"L2-071","previewSrc":"/unit1-decks/u1l2/media/voice/L2-071.mp3"},{"id":"L2-072","previewSrc":"/unit1-decks/u1l2/media/voice/L2-072.mp3"},{"id":"L2-073","previewSrc":"/unit1-decks/u1l2/media/voice/L2-073.mp3"},{"id":"L2-074","previewSrc":"/unit1-decks/u1l2/media/voice/L2-074.mp3"},{"id":"L2-075","previewSrc":"/unit1-decks/u1l2/media/voice/L2-075.mp3"},{"id":"L2-076","previewSrc":"/unit1-decks/u1l2/media/voice/L2-076.mp3"},{"id":"L2-077","previewSrc":"/unit1-decks/u1l2/media/voice/L2-077.mp3"},{"id":"L2-078","previewSrc":"/unit1-decks/u1l2/media/voice/L2-078.mp3"},{"id":"L2-079","previewSrc":"/unit1-decks/u1l2/media/voice/L2-079.mp3"},{"id":"L2-080","previewSrc":"/unit1-decks/u1l2/media/voice/L2-080.mp3"},{"id":"L2-081","previewSrc":"/unit1-decks/u1l2/media/voice/L2-081.mp3"},{"id":"L2-082","previewSrc":"/unit1-decks/u1l2/media/voice/L2-082.mp3"},{"id":"L2-083","previewSrc":"/unit1-decks/u1l2/media/voice/L2-083.mp3"},{"id":"L2-084","previewSrc":"/unit1-decks/u1l2/media/voice/L2-084.mp3"},{"id":"L2-085","previewSrc":"/unit1-decks/u1l2/media/voice/L2-085.mp3"},{"id":"L2-086","previewSrc":"/unit1-decks/u1l2/media/voice/L2-086.mp3"},{"id":"L2-087","previewSrc":"/unit1-decks/u1l2/media/voice/L2-087.mp3"},{"id":"L2-088","previewSrc":"/unit1-decks/u1l2/media/voice/L2-088.mp3"},{"id":"L2-089","previewSrc":"/unit1-decks/u1l2/media/voice/L2-089.mp3"},{"id":"L2-090","previewSrc":"/unit1-decks/u1l2/media/voice/L2-090.mp3"},{"id":"L2-091","previewSrc":"/unit1-decks/u1l2/media/voice/L2-091.mp3"},{"id":"L2-092","previewSrc":"/unit1-decks/u1l2/media/voice/L2-092.mp3"},{"id":"L2-093","previewSrc":"/unit1-decks/u1l2/media/voice/L2-093.mp3"},{"id":"L2-094","previewSrc":"/unit1-decks/u1l2/media/voice/L2-094.mp3"},{"id":"L2-095","previewSrc":"/unit1-decks/u1l2/media/voice/L2-095.mp3"},{"id":"L2-096","previewSrc":"/unit1-decks/u1l2/media/voice/L2-096.mp3"},{"id":"L2-097","previewSrc":"/unit1-decks/u1l2/media/voice/L2-097.mp3"},{"id":"L2-098","previewSrc":"/unit1-decks/u1l2/media/voice/L2-098.mp3"},{"id":"L2-099","previewSrc":"/unit1-decks/u1l2/media/voice/L2-099.mp3"},{"id":"L2-100","previewSrc":"/unit1-decks/u1l2/media/voice/L2-100.mp3"},{"id":"L2-101","previewSrc":"/unit1-decks/u1l2/media/voice/L2-101.mp3"},{"id":"L2-102","previewSrc":"/unit1-decks/u1l2/media/voice/L2-102.mp3"},{"id":"L2-103","previewSrc":"/unit1-decks/u1l2/media/voice/L2-103.mp3"},{"id":"L2-104","previewSrc":"/unit1-decks/u1l2/media/voice/L2-104.mp3"},{"id":"L2-105","previewSrc":"/unit1-decks/u1l2/media/voice/L2-105.mp3"},{"id":"L2-106","previewSrc":"/unit1-decks/u1l2/media/voice/L2-106.mp3"},{"id":"L2-107","previewSrc":"/unit1-decks/u1l2/media/voice/L2-107.mp3"},{"id":"L2-108","previewSrc":"/unit1-decks/u1l2/media/voice/L2-108.mp3"},{"id":"L2-109","previewSrc":"/unit1-decks/u1l2/media/voice/L2-109.mp3"},{"id":"L2-110","previewSrc":"/unit1-decks/u1l2/media/voice/L2-110.mp3"},{"id":"L2-111","previewSrc":"/unit1-decks/u1l2/media/voice/L2-111.mp3"},{"id":"L2-112","previewSrc":"/unit1-decks/u1l2/media/voice/L2-112.mp3"},{"id":"L2-113","previewSrc":"/unit1-decks/u1l2/media/voice/L2-113.mp3"},{"id":"L2-114","previewSrc":"/unit1-decks/u1l2/media/voice/L2-114.mp3"},{"id":"L2-115","previewSrc":"/unit1-decks/u1l2/media/voice/L2-115.mp3"},{"id":"L2-116","previewSrc":"/unit1-decks/u1l2/media/voice/L2-116.mp3"},{"id":"L2-117","previewSrc":"/unit1-decks/u1l2/media/voice/L2-117.mp3"},{"id":"L2-120","previewSrc":"/unit1-decks/u1l2/media/voice/L2-120.mp3"},{"id":"L2-121","previewSrc":"/unit1-decks/u1l2/media/voice/L2-121.mp3"},{"id":"L2-122","previewSrc":"/unit1-decks/u1l2/media/voice/L2-122.mp3"},{"id":"L2-123","previewSrc":"/unit1-decks/u1l2/media/voice/L2-123.mp3"},{"id":"L2-124","previewSrc":"/unit1-decks/u1l2/media/voice/L2-124.mp3"},{"id":"L2-125","previewSrc":"/unit1-decks/u1l2/media/voice/L2-125.mp3"},{"id":"L2-126","previewSrc":"/unit1-decks/u1l2/media/voice/L2-126.mp3"},{"id":"L2-127","previewSrc":"/unit1-decks/u1l2/media/voice/L2-127.mp3"},{"id":"L2-128","previewSrc":"/unit1-decks/u1l2/media/voice/L2-128.mp3"},{"id":"L2-129","previewSrc":"/unit1-decks/u1l2/media/voice/L2-129.mp3"},{"id":"L2-130","previewSrc":"/unit1-decks/u1l2/media/voice/L2-130.mp3"},{"id":"L2-131","previewSrc":"/unit1-decks/u1l2/media/voice/L2-131.mp3"},{"id":"L2-132","previewSrc":"/unit1-decks/u1l2/media/voice/L2-132.mp3"},{"id":"L2-133","previewSrc":"/unit1-decks/u1l2/media/voice/L2-133.mp3"},{"id":"L2-134","previewSrc":"/unit1-decks/u1l2/media/voice/L2-134.mp3"},{"id":"L2-135","previewSrc":"/unit1-decks/u1l2/media/voice/L2-135.mp3"},{"id":"L2-136","previewSrc":"/unit1-decks/u1l2/media/voice/L2-136.mp3"},{"id":"L2-137","previewSrc":"/unit1-decks/u1l2/media/voice/L2-137.mp3"},{"id":"L2-138","previewSrc":"/unit1-decks/u1l2/media/voice/L2-138.m4a"},{"id":"L2-139","previewSrc":"/unit1-decks/u1l2/media/voice/L2-139.mp3"},{"id":"L2-140","previewSrc":"/unit1-decks/u1l2/media/voice/L2-140.mp3"},{"id":"L2-141","previewSrc":"/unit1-decks/u1l2/media/voice/L2-141.mp3"},{"id":"L2-142","previewSrc":"/unit1-decks/u1l2/media/voice/L2-142.mp3"},{"id":"L2-143","previewSrc":"/unit1-decks/u1l2/media/voice/L2-143.mp3"},{"id":"L2-144","previewSrc":"/unit1-decks/u1l2/media/voice/L2-144.mp3"},{"id":"L2-145","previewSrc":"/unit1-decks/u1l2/media/voice/L2-145.mp3"},{"id":"L2-146","previewSrc":"/unit1-decks/u1l2/media/voice/L2-146.mp3"}],"shared":{"Listen. Then say it.":"L2-129","Listen and repeat.":"L2-130","Your turn.":"L2-131","Try again.":"L2-132","Great work!":"L2-133"},"images":{"it-is-plane":"/unit1-decks/u1l2/media/art/it-is-plane.webp","airport":"/unit1-decks/u1l2/media/art/airport.webp","house":"/unit1-decks/u1l2/media/art/house.webp","home":"/unit1-decks/u1l2/media/art/home.webp","seat-belt":"/unit1-decks/u1l2/media/art/seat-belt.webp","plane-up":"/unit1-decks/u1l2/media/art/plane-up.webp","sad":"/unit1-decks/u1l2/media/art/sad.webp","fast":"/unit1-decks/u1l2/media/art/fast.webp","together":"/unit1-decks/u1l2/media/art/together.webp","story-1":"/unit1-decks/u1l2/media/art/story-1.webp","story-2":"/unit1-decks/u1l2/media/art/story-2.webp","story-3":"/unit1-decks/u1l2/media/art/story-3.webp","story-4":"/unit1-decks/u1l2/media/art/story-4.webp","story-5":"/unit1-decks/u1l2/media/art/story-5.webp","window-hotspots":"/unit1-decks/u1l2/media/art/window-hotspots.webp","desk":"/unit1-decks/u1l2/media/art/desk.webp"},"alt":{"night":"Night seen through a navy N-shaped cabin window, with crescent moon and clouds.","octopus":"An orange octopus curls around a circular opening in deep blue water.","pencil":"Two yellow pencils form a capital P; the upright pencil has its pink eraser at the top.","queen":"A queen’s deep teal robe and train form a capital Q.","rabbit":"A brown rabbit in a springing side pose, upright ears and paws visible.","snake":"An olive-green snake winds into a capital S.","table":"The flat top and central base of a wooden table form capital T.","up":"A sky-blue U shape ends in an arrow pointing up.","walk":"An amber W has two walking legs and navy sneakers.","box":"An open cardboard box with its four crossed flaps. Model the final /ks/, not a beginning sound.","yoyo":"A red wooden yo-yo lowers and rises on a taut string.","zipper":"A brass zipper with dark blue denim forms a capital Z.","toshi":"Toshi in front of the classroom whiteboard.","noura":"Noura in front of the classroom whiteboard.","momo":"Momo in front of the classroom whiteboard.","danny":"Danny in front of the classroom whiteboard.","chorus":"Chorus in front of the classroom whiteboard.","look-exclaim":"Ahmed points at his eyes; the arrows show where he is looking.","i-see":"Ahmed points at his eyes; the arrows show where he is looking.","i-see-plane":"Ahmed sees a parked airplane through his window.","cant-see":"Yasmin cannot see out from her middle seat.","what-is-it":"Yasmin points and wonders what it is.","it-is-plane":"Ahmed points to an airplane on the tarmac.","airport":"A passenger terminal with an airplane and jet bridge.","house":"A house with a front door and a yard.","home":"Ahmed, Yasmin and Mom stand outside their home.","it-is-airport":"Ahmed points to an airport terminal.","i-see-house":"Mom looks out a car window at a house.","seat-belt":"An airplane lap belt with a silver buckle.","buckle":"An attendant shows Yasmin how to buckle her seat belt.","plane-up":"An airplane climbs above the runway.","we-together":"Ahmed, Yasmin and Mom stand close together.","what-ahmed":"Ahmed scratches his head and points to an unknown object.","it-is-plane-yasmin":"Yasmin points to a passenger airplane.","family-hug":"Ahmed, Yasmin and Mom put their arms around one another.","please":"Yasmin clasps her hands as she asks Mom for a toy.","sad":"Yasmin looks sad.","fast":"A plane and a race car move fast.","together":"Ahmed, Yasmin and Mom stand close together.","story-4":"Ahmed turns to talk to his younger sister, Yasmin, with Mom beside them.","story-5":"Ahmed speaks gently and Yasmin smiles at him.","we":"Ahmed, Yasmin and Mom together.","window-hotspots":"Cabin scene with a window, a seat belt, an empty seat, Mom, Ahmed, Yasmin and two other passengers."}}</script><script type="module">
 import {resolveTranslation} from "../translate.js";
+import {decorateSequence} from "./sequence.js?v=1";
+import {decorateWindow} from "./window.js?v=1";
 'use strict';
 const m=JSON.parse(document.getElementById('data').textContent), aud=new Map(m.audio.map(x=>[x.id,x])), byAct=new Map(m.practice.map(x=>[x.id,x]));
 const v=document.getElementById('view'),track=document.getElementById('track');
-let gen=0,timeout=0,instance=0,highlightFrame=0,resetReadHighlight=null,globeAbort;const incoming=new URLSearchParams(location.search);
+let gen=0,timeout=0,globeAbort;const incoming=new URLSearchParams(location.search);
 let language=incoming.get('lmnLang')||'';
 if(!language)try{language=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')||''}catch{}
 if(!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(language))language='';
@@ -44,131 +41,121 @@ try{if(parent!==window)parent.LmnShortcutFrame?.ready(window)}catch{}
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function button(label,fn,cls){const e=el('button',label,cls);e.type='button';e.addEventListener('click',fn);return e}
 function div(cls,...children){const node=el('div',undefined,cls);node.append(...children.filter(Boolean));return node}
-document.body.style.backgroundImage='linear-gradient(140deg,#fff5d22b,transparent 48%),url('+m.images.desk+')';document.body.style.backgroundSize='cover';document.body.style.backgroundAttachment='fixed';
-function stop(){gen++;globeAbort?.abort();globeAbort=null;clearTimeout(timeout);track.pause();track.onended=track.onerror=track.onplaying=track.onpause=null;clearReadHighlight();track.removeAttribute('src')}
-function replace(node,nav){stop();instance++;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',String(x.id===nav)));v.replaceChildren(node)}
-function clearReadHighlight(){
-  cancelAnimationFrame(highlightFrame);highlightFrame=0;
-  if(resetReadHighlight){resetReadHighlight();resetReadHighlight=null}
-}
-function say(id,status,after,highlight){
+
+function stop(){gen++;globeAbort?.abort();globeAbort=null;clearTimeout(timeout);track.pause();track.onended=track.onerror=track.onplaying=track.onpause=null;track.removeAttribute('src')}
+function replace(node){stop();v.replaceChildren(node);}
+function say(id,status,after){
   stop();const token=gen,a=aud.get(id);
-  if(!a?.previewSrc){if(status)status.textContent='This voice conversion is pending.';return}
+  if(!a?.previewSrc){if(status)status.textContent='This recording is not available.';return;}
   if(status)status.textContent='Playing recorded audio…';
   track.src=a.previewSrc;let ended=false;
-  function done(ok){if(ended||gen!==token)return;ended=true;clearReadHighlight();if(status)status.textContent=ok?'':'This recording could not play. Tap Listen to retry.';if(ok)after?.()}
-  
-  track.onended=()=>done(true);track.onerror=()=>done(false);
-  if(highlight){
-    const {spans,starts,reveal}=highlight;
-    let active=-1;
-    const mark=i=>{
-      if(active===i)return;
-      if(reveal)spans.forEach((span,j)=>span.classList.toggle('awaiting-number',j>i));
-      else{spans[active]?.classList.remove('current-word');spans[i]?.classList.add('current-word');}
-      active=i;
-    };
-    if(reveal)spans.forEach(span=>span.classList.add('awaiting-number'));
-    resetReadHighlight=()=>mark(reveal?spans.length-1:-1);
-    const tick=()=>{
-      if(gen!==token||ended||track.paused||!spans[0]?.isConnected)return;
-      let i=-1;while(i+1<starts.length&&starts[i+1]<=track.currentTime)i++;
-      mark(i);highlightFrame=requestAnimationFrame(tick);
-    };
-    track.onplaying=()=>{cancelAnimationFrame(highlightFrame);tick()};
-    track.onpause=()=>{cancelAnimationFrame(highlightFrame);highlightFrame=0};
-  }
-  track.play().catch(()=>done(false))
+  function done(ok){if(ended||gen!==token)return;ended=true;if(status)status.textContent=ok?'':'This recording could not play. Tap Listen to retry.';if(ok)after?.();}
+  track.onended=()=>done(true);track.onerror=()=>done(false);track.play().catch(()=>done(false));
 }
-function saySeries(ids,status){const here=instance;let i=0;function loop(){if(here!==instance||i>=ids.length)return;const id=ids[i++];if(!id){timeout=setTimeout(loop,525);return}say(id,status,()=>{timeout=setTimeout(loop,180)})}loop()}
+function saySeries(ids,status){const here=v.firstElementChild;let i=0;function loop(){if(here!==v.firstElementChild||i>=ids.length)return;const id=ids[i++];if(!id){timeout=setTimeout(loop,525);return}say(id,status,()=>{timeout=setTimeout(loop,180)})}loop()}
 function speakButton(id,status,label='🔊 Listen'){const a=aud.get(id);const b=button(a?.previewSrc?label:'🎙 '+label.replace('🔊 ','')+' pending',()=>say(id,status),'speak');if(!a?.previewSrc){b.disabled=true;b.title='No recorded clip yet'}return b}
 function photo(key,alt){if(!m.images[key])return ['you','me'].includes(key)?el('p','', 'bare-card'):el('p','Artwork pending.','blank');const img=el('img');img.src=m.images[key];img.alt=alt||'';return div('art',img)}
 function status(){const n=el('p','','status');n.setAttribute('role','status');return n}
-function cardInfo(left,right){return div('meta',el('span',left,'mark'),el('span',right,'chip'))}
+const ICONS={
+  sound:'<path d="M4 9v6h4l5 4V5L8 9H4m12-1c2 2 2 6 0 8m2-10c4 4 4 8 0 12"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'
+};
+function icon(key){
+  const n=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  n.setAttribute('viewBox','0 0 24 24');n.setAttribute('aria-hidden','true');n.innerHTML=ICONS[key];return n;
+}
+function directions(a,s){
+  const hear=speakButton(a.directionAudio,s,'Directions');hear.prepend(icon('sound'));
+  hear.setAttribute('aria-label','Hear the directions');
+  const translate=globe(a.direction,s,()=>say(a.directionAudio,s),'Translate directions');
+  translate.replaceChildren(icon('globe'));
+  return div('row tools',hear,translate);
+}
+function promptWords(text){
+  const p=el('p',undefined,'prompt');
+  for(const token of text.split(/(_{2,})/)){
+    if(!token)continue;
+    if(/^_{2,}$/.test(token)){
+      const blank=el('span','___','sentence-gap');blank.setAttribute('aria-label','blank');p.append(blank);
+    }else p.append(token);
+  }
+  return p;
+}
 function feedbackAudio(line,s){say(m.shared[line],s);}
-function begin(a){if(a.type==='story'){location.replace(lessonURL('read-and-listen.html'));return}activity(a,'intro',0)}
+function begin(a){if(a.type==='story'){location.replace(lessonURL('read-and-listen.html'));return}activity(a,'intro',0);}
 function activity(a,phase,index){
  const loc=el('article',undefined,'stage practice '+a.type),s=status();
- loc.append(cardInfo(a.title,phase==='question'?(index+1)+' / '+a.rounds.length:'Practice'));
- function launch(){if(a.type==='hotspots')activity(a,'explore',0);else if(a.examples.length)activity(a,'example',0);else activity(a,'question',0)}
+ document.body.dataset.activity=a.id;
+ loc.dataset.phase=phase;
+ const heading=el('h1',a.title,'headline');
+ const count=phase==='question'?'QUESTION '+(index+1)+' / '+a.rounds.length:phase==='example'?'EXAMPLE '+(index+1)+' / '+a.examples.length:phase==='explore'?'LOOK & LISTEN':phase==='complete'?'COMPLETE':'PRACTICE';
+ const meta=div('meta',heading,el('span',count,'chip'));loc.append(meta);
+ const tools=directions(a,s);
+ function launch(){if(a.type==='hotspots')activity(a,'explore',0);else if(a.examples.length)activity(a,'example',0);else activity(a,'question',0);}
  if(phase==='intro'){
-   loc.append(el('h2',a.title),el('p',a.direction,'prompt'));
+   loc.append(tools,el('p',a.direction,'prompt intro-prompt'));
    if(a.type==='hotspots')loc.append(photo(a.scene,'Airplane with Ahmed, Yasmin, Mom, and two other passengers.'));
-   loc.append(div('row',button('← Practice',backPractice),speakButton(a.directionAudio,s,'🔊 Instructions'),globe(a.direction,s,()=>say(a.directionAudio,s),'Translate directions'),button('Start →',launch,'primary')),s);
+   loc.append(div('row action-row',button('Start →',launch,'primary')),s);
  }else if(phase==='example'){
-   const e=a.examples[index];loc.append(el('p',e.text,'prompt'),div('row',speakButton(e.audio,s),button('Next →',()=>index+1<a.examples.length?activity(a,'example',index+1):activity(a,'question',0),'next')),s)
+   const e=a.examples[index];
+   loc.append(tools,div('sentence-line',promptWords(e.text)),div('row action-row',speakButton(e.audio,s),button('Next →',()=>index+1<a.examples.length?activity(a,'example',index+1):activity(a,'question',0),'next')),s);
  }else if(phase==='explore'){
-   loc.append(el('p','Explore the picture.','prompt'),spots(a,null,(_,b,t)=>{s.textContent=t.text;if(aud.get(t.audio)?.previewSrc)say(t.audio,s)}),div('row',button('Try it →',()=>activity(a,'question',0),'primary')),s)
+   loc.append(tools,div('sentence-line',promptWords('Explore the picture.')),spots(a,null,(_,b,t)=>{s.textContent=t.text;if(aud.get(t.audio)?.previewSrc)say(t.audio,s);}),div('row action-row',button('Try it →',()=>activity(a,'question',0),'primary')),s);
  }else if(phase==='complete'){
-   loc.append(el('h2','Great work!'),div('row',speakButton(m.shared['Great work!'],s),button('Back to Practice',backPractice,'primary')),s)
- }else {
+   loc.append(div('completion',el('span','✦','completion-star'),el('h2','Great work!')),
+     div('row action-row',speakButton(m.shared['Great work!'],s),button('Back to Practice',backPractice,'primary')),s);
+ }else{
    const q=a.rounds[index];let answered=false;
-   loc.append(el('p',q.prompt,'prompt'));if(q.image)loc.append(photo(q.image,m.alt?.[q.image]||''));
-   const feedback=el('p','','status');feedback.setAttribute('role','status');const footer=div('row',button('← Practice',backPractice));
-   const grade=(k,chip)=>{if(answered)return;chip.classList.remove('bad');if(k!==q.answer){chip.classList.add('bad');feedback.textContent='Try again.';feedbackAudio('Try again.',s);return}stop();s.textContent='';answered=true;chip.classList.add('good');feedback.textContent='✓ You got it!';say(m.shared['Great work!'],null);const next=button(index+1<a.rounds.length?'Next →':'Finish →',()=>activity(a,index+1<a.rounds.length?'question':'complete',index+1),'next');footer.append(next);next.focus()};
-   if(q.clipSequence){
-     const enabled=q.clipSequence.filter(Boolean).every(id=>aud.get(id)?.previewSrc);
-     const play=button(enabled?'🔊 Listen':'🎙 Listen pending',()=>saySeries(q.clipSequence,s),'speak');play.disabled=!enabled;loc.append(div('row',play))
-   }else loc.append(div('row',speakButton(q.audio,s)));
+   const questionAudio=()=>{if(q.clipSequence)saySeries(q.clipSequence,s);else say(q.audio,s);};
+   const translate=globe(q.prompt,s,questionAudio,'Translate this question');
+   translate.replaceChildren(icon('globe'));
+   const prompt=div('sentence-line',promptWords(q.prompt),translate);
+   const listen=button('Listen',questionAudio,'speak question-listen');listen.prepend(icon('sound'));
+   listen.disabled=q.clipSequence?!q.clipSequence.filter(Boolean).every(id=>aud.get(id)?.previewSrc):!aud.get(q.audio)?.previewSrc;
+   const feedback=el('p','','feedback');feedback.setAttribute('role','status');
+   const footer=div('row action-row',listen,feedback);
+   const grade=(k,chip)=>{
+     if(answered)return;
+     loc.querySelectorAll('.bad').forEach(b=>b.classList.remove('bad'));
+     if(k!==q.answer){chip.classList.add('bad');feedback.dataset.result='retry';feedback.textContent='Try again.';feedbackAudio('Try again.',s);return;}
+     stop();s.textContent='';answered=true;chip.classList.add('good');
+     feedback.dataset.result='yes';feedback.textContent='✓ You got it!';
+     say(m.shared['Great work!'],null);
+     const next=button(index+1<a.rounds.length?'Next →':'Finish →',()=>activity(a,index+1<a.rounds.length?'question':'complete',index+1),'next');
+     footer.append(next);next.focus();
+   };
+   loc.append(tools);
+   if(q.image){const context=photo(q.image,m.alt?.[q.image]||'');context.classList.add('question-art');loc.append(context);}
+   loc.append(prompt);
    if(a.type==='hotspots')loc.append(spots(a,q,grade));
-   else{const choices=div('row');q.choices.forEach((t,i)=>{const clip=q.choiceAudio?.[i]??a.replayAudio?.[t];const ch=div('choice');const pick=button(t,()=>grade(i,ch));pick.setAttribute("aria-label","Choose "+t); const key=a.id==='find-place'?({'a house':'house','the airport':'airport','home':'home','airport':'airport'}[t]):null;
-   if(key)pick.prepend(photo(key,''));pick.classList.add('answer-pick');
-   ch.append(pick);if(clip&&aud.get(clip)?.previewSrc)ch.append(button('🔊',()=>say(clip,s)));choices.append(ch)});loc.append(choices)}
-   const promptTranslation=globe(q.prompt,s,()=>{if(q.clipSequence)saySeries(q.clipSequence,s);else say(q.audio,s);},'Translate this question');
-   loc.insertBefore(div('row',promptTranslation),loc.lastElementChild);
-   loc.append(feedback,s,footer)
+   else{
+     const choices=div('row options');
+     q.choices.forEach((t,i)=>{
+       const clip=q.choiceAudio?.[i]??a.replayAudio?.[t];
+       const ch=div('choice'),pick=button(t,()=>grade(i,ch),'answer-pick');
+       pick.setAttribute('aria-label','Choose '+t);
+       const key=a.id==='find-place'?({'a house':'house','the airport':'airport','home':'home','airport':'airport'}[t]):null;
+       if(key)pick.prepend(photo(key,''));
+       ch.append(pick);
+       if(clip&&aud.get(clip)?.previewSrc){
+         const hear=button('',()=>say(clip,s),'answer-voice');hear.prepend(icon('sound'));hear.setAttribute('aria-label','Hear '+t);
+         ch.append(hear);
+       }
+       choices.append(ch);
+     });
+     loc.append(choices);
+   }
+   loc.append(footer,s);
  }
- replace(loc,'practice')
+ decorateSequence(a.id,phase,loc);
+ if(a.id==='window')decorateWindow(phase,loc);
+ replace(loc);
 }
 const coords=[[8,34],[49,58],[46,29],[65,70],[74.8,18],[91.5,21],[25.5,29],[34.6,38]];
 function spots(a,q,click){const area=photo(a.scene,'The airplane cabin.');area.classList.add('hot');
  const list=div('row');
  a.spots.forEach((t,i)=>{const [x,y]=coords[i];const b=button(String(i+1),()=>click(i,b,t),'hotspot');b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',q?'Spot '+(i+1):t.text);area.append(b);const listButton=button(q?'Spot '+(i+1):t.text,()=>click(i,listButton,t));list.append(listButton)});
  return div('scene',area,list)
-}
-function cover(a){
- const loc=el('article',undefined,'stage cover story'),s=status();
- loc.append(cardInfo('Read & Listen','Cover'),el('h2','We Sit Together'),photo('story-1','Ahmed, Yasmin and Mom sit together by the plane window.'),div('row',speakButton(a.directionAudio,s,'🔊 Instructions'),globe(a.direction,s,()=>say(a.directionAudio,s),'Translate directions'),button('Open the book →',()=>page(a,0),'primary')),s);replace(loc,'read')
-}
-function page(a,i){
- const p=a.pages[i],loc=el('article',undefined,'stage story turn'),s=status();
- const caption=el('p',p.text,'caption');
- const ready=Boolean(aud.get(p.audio)?.previewSrc), starts=p.wordStarts||[], spans=[];
- if(starts.length){
-   caption.replaceChildren();
-   for(const part of p.text.split(/(\s+)/u)){
-    if(!part)continue;
-    if(/^\s+$/u.test(part)){caption.append(part);continue}
-    const span=el('span',part,'story-token');spans.push(span);caption.append(span);
-   }
- }
- const play=()=>say(p.audio,s,null,spans.length===starts.length&&starts.length?{spans,starts}:null);
- const listen=button(ready?'🔊 Listen':'🎙 Listen pending',play,'speak');
- listen.disabled=!ready;
- if(!ready)listen.title='No recorded clip yet';
- loc.append(cardInfo('Read & Listen','Page '+(i+1)+' / '+a.pages.length),photo(p.image,m.alt?.[p.image]||p.text),caption,div('row',button(i?'← Back':'← Cover',()=>i?page(a,i-1):cover(a)),listen,globe(p.text,s,()=>listen.click(),'Translate this page'),button(i+1<a.pages.length?'Turn the page →':'Close the book →',()=>i+1<a.pages.length?page(a,i+1):worksheet(a),'next')),s);replace(loc,'read');
- if(ready){const shown=instance;timeout=setTimeout(()=>{if(shown===instance)play()},350)}
-}
-function worksheet(a){
- const loc=el('article',undefined,'stage story'),s=status();
- loc.append(cardInfo('Read & Listen','Question sheet'),el('h2','Now answer the questions.'),div('row',speakButton(a.worksheetAudio,s,'🔊 Instructions'),globe('Now answer the questions.',s,()=>say(a.worksheetAudio,s),'Translate directions')));
- a.rounds.forEach((q,i)=>{
-   const f=status();
-   const opts=q.choices.map((o,j)=>{
-     const choose=button(o,()=>{
-       const right=j===q.answer;
-       f.textContent=right?'✓ You got it!':'Try again.';
-       if(!right)feedbackAudio('Try again.',s);else{stop();s.textContent=''}
-     });
-     const clip=q.choiceAudio?.[j];
-     if(!aud.get(clip)?.previewSrc)return choose;
-     const replay=button('🔊',()=>say(clip,s));
-     replay.setAttribute('aria-label','Hear '+o);
-     return div('choice',choose,replay)
-   });
-   loc.append(el('p',(i+1)+'. '+q.prompt,'prompt'),div('row',speakButton(q.audio,s),globe(q.prompt,s,()=>say(q.audio,s),'Translate question'),...opts),f);
- });
- loc.append(div('row',button('← Reread',()=>cover(a)),button('Done →',backPractice,'primary')),s);replace(loc,'read')
 }
 document.getElementById('lesson').onclick=()=>{try{if(parent!==window&&parent.LmnShortcutFrame?.context(window)){parent.LmnShortcutFrame.go(window,'lesson');return;}}catch{}location.assign('/?go=lesson&unit=1&lesson=2');};
 document.getElementById('decks').hidden=source==='student';
@@ -178,5 +165,5 @@ document.getElementById('read').onclick=()=>begin(byAct.get('story'));
 const selected=byAct.get(incoming.get('activity')||'story');
 if(!selected)backPractice();
 else if(selected.type==='builder')location.replace(lessonURL('/practice/sentence-builder/',{unit:1}));
-else begin(selected);
+else {if(selected.type!=='story')document.title=selected.title+' | LMN Tree';begin(selected);}
 </script></body></html>
