@@ -1,0 +1,551 @@
+{
+  "lesson": 2,
+  "title": "We Sit Together",
+  "decks": [
+    {
+      "id": "letter-sounds",
+      "title": "N–Z letter sounds",
+      "cards": [
+        {
+          "id": "u1l2-letter-sounds-1",
+          "text": "N · Night",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-001.mp3",
+          "image": "/unit1-decks/u1l2/media/art/night.webp",
+          "alt": "Night seen through a navy N-shaped cabin window, with crescent moon and clouds.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-2",
+          "text": "O · Octopus",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-002.mp3",
+          "image": "/unit1-decks/u1l2/media/art/octopus.webp",
+          "alt": "An orange octopus curls around a circular opening in deep blue water.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-3",
+          "text": "P · Pencil",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-003.mp3",
+          "image": "/unit1-decks/u1l2/media/art/pencil.webp",
+          "alt": "Two yellow pencils form a capital P; the upright pencil has its pink eraser at the top.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-4",
+          "text": "Q · Queen",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-004.mp3",
+          "image": "/unit1-decks/u1l2/media/art/queen.webp",
+          "alt": "A queen’s deep teal robe and train form a capital Q.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-5",
+          "text": "R · Rabbit",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-005.mp3",
+          "image": "/unit1-decks/u1l2/media/art/rabbit.webp",
+          "alt": "A brown rabbit in a springing side pose, upright ears and paws visible.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-6",
+          "text": "S · Snake",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-006.mp3",
+          "image": "/unit1-decks/u1l2/media/art/snake.webp",
+          "alt": "An olive-green snake winds into a capital S.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-7",
+          "text": "T · Table",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-007.mp3",
+          "image": "/unit1-decks/u1l2/media/art/table.webp",
+          "alt": "The flat top and central base of a wooden table form capital T.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-8",
+          "text": "U · Up",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-008.mp3",
+          "image": "/unit1-decks/u1l2/media/art/up.webp",
+          "alt": "A sky-blue U shape ends in an arrow pointing up.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-9",
+          "text": "W · Walk",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-009.mp3",
+          "image": "/unit1-decks/u1l2/media/art/walk.webp",
+          "alt": "An amber W has two walking legs and navy sneakers.",
+          "phonics": true,
+          "skipTranslate": true,
+          "motion": "/unit1-decks/u1l2/media/motion/walk.mp4"
+        },
+        {
+          "id": "u1l2-letter-sounds-10",
+          "text": "X · Box",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-010.mp3",
+          "image": "/unit1-decks/u1l2/media/art/box.webp",
+          "alt": "An open cardboard box with its four crossed flaps. Model the final /ks/, not a beginning sound.",
+          "phonics": true,
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-letter-sounds-11",
+          "text": "Y · Yo-yo",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-011.mp3",
+          "image": "/unit1-decks/u1l2/media/art/yoyo.webp",
+          "alt": "A red wooden yo-yo lowers and rises on a taut string.",
+          "phonics": true,
+          "skipTranslate": true,
+          "motion": "/unit1-decks/u1l2/media/motion/yoyo.mp4"
+        },
+        {
+          "id": "u1l2-letter-sounds-12",
+          "text": "Z · Zipper",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-012.mp3",
+          "image": "/unit1-decks/u1l2/media/art/zipper.webp",
+          "alt": "A brass zipper with dark blue denim forms a capital Z.",
+          "phonics": true,
+          "skipTranslate": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "1",
+          "title": "Which letter comes next?",
+          "u1l2": "letter-next",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Count from 10 to 20",
+      "cards": [
+        {
+          "id": "u1l2-numbers-1",
+          "text": "10 · 11 · 12",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-013.mp3",
+          "image": "/unit1-decks/u1l2/media/art/toshi.webp",
+          "alt": "Toshi in front of the classroom whiteboard.",
+          "numberStarts": [
+            0.27,
+            1.44,
+            2.91
+          ],
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-numbers-2",
+          "text": "13 · 14 · 15",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-014.mp3",
+          "image": "/unit1-decks/u1l2/media/art/noura.webp",
+          "alt": "Noura in front of the classroom whiteboard.",
+          "numberStarts": [
+            0.18,
+            1.56,
+            3.06
+          ],
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-numbers-3",
+          "text": "16 · 17",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-015.mp3",
+          "image": "/unit1-decks/u1l2/media/art/momo.webp",
+          "alt": "Momo in front of the classroom whiteboard.",
+          "numberStarts": [
+            0.12,
+            1.65
+          ],
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-numbers-4",
+          "text": "18 · 19",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-016.mp3",
+          "image": "/unit1-decks/u1l2/media/art/danny.webp",
+          "alt": "Danny in front of the classroom whiteboard.",
+          "numberStarts": [
+            0.18,
+            1.8
+          ],
+          "skipTranslate": true
+        },
+        {
+          "id": "u1l2-numbers-5",
+          "text": "20!",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-017.mp3",
+          "image": "/unit1-decks/u1l2/media/art/chorus.webp",
+          "alt": "Chorus in front of the classroom whiteboard.",
+          "numberStarts": [
+            0.16
+          ],
+          "skipTranslate": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "1",
+          "title": "Finish the count",
+          "u1l2": "count-next",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "look-and-see",
+      "title": "Look out the window",
+      "cards": [
+        {
+          "id": "u1l2-look-and-see-1",
+          "text": "Look!",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-018.mp3",
+          "image": "/unit1-decks/u1l2/media/art/look-exclaim.webp",
+          "alt": "Ahmed points at his eyes; the arrows show where he is looking."
+        },
+        {
+          "id": "u1l2-look-and-see-2",
+          "text": "I see…",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-019.mp3",
+          "image": "/unit1-decks/u1l2/media/art/i-see.webp",
+          "alt": "Ahmed points at his eyes; the arrows show where he is looking."
+        },
+        {
+          "id": "u1l2-look-and-see-3",
+          "text": "I see a plane.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-020.mp3",
+          "image": "/unit1-decks/u1l2/media/art/i-see-plane.webp",
+          "alt": "Ahmed sees a parked airplane through his window."
+        },
+        {
+          "id": "u1l2-look-and-see-4",
+          "text": "I can’t see.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-021.mp3",
+          "image": "/unit1-decks/u1l2/media/art/cant-see.webp",
+          "alt": "Yasmin cannot see out from her middle seat."
+        },
+        {
+          "id": "u1l2-look-and-see-5",
+          "text": "What is it?",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-022.mp3",
+          "image": "/unit1-decks/u1l2/media/art/what-is-it.webp",
+          "alt": "Yasmin points and wonders what it is."
+        },
+        {
+          "id": "u1l2-look-and-see-6",
+          "text": "It is a plane.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-023.mp3",
+          "image": "/unit1-decks/u1l2/media/art/it-is-plane.webp",
+          "alt": "Ahmed points to an airplane on the tarmac."
+        }
+      ],
+      "practice": [
+        {
+          "id": "1",
+          "title": "Look and say",
+          "u1l2": "look-say",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": "/unit1-decks/u1l2/media/art/plane-up.webp"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Find it by the window",
+          "u1l2": "window",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": "/unit1-decks/u1l2/media/art/window-hotspots.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Places we see",
+      "cards": [
+        {
+          "id": "u1l2-places-1",
+          "text": "the airport",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-024.mp3",
+          "image": "/unit1-decks/u1l2/media/art/airport.webp",
+          "alt": "A passenger terminal with an airplane and jet bridge."
+        },
+        {
+          "id": "u1l2-places-2",
+          "text": "a house",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-025.mp3",
+          "image": "/unit1-decks/u1l2/media/art/house.webp",
+          "alt": "A house with a front door and a yard."
+        },
+        {
+          "id": "u1l2-places-3",
+          "text": "home",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-026.mp3",
+          "image": "/unit1-decks/u1l2/media/art/home.webp",
+          "alt": "Ahmed, Yasmin and Mom stand outside their home."
+        },
+        {
+          "id": "u1l2-places-4",
+          "text": "It is the airport.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-027.mp3",
+          "image": "/unit1-decks/u1l2/media/art/it-is-airport.webp",
+          "alt": "Ahmed points to an airport terminal."
+        },
+        {
+          "id": "u1l2-places-5",
+          "text": "I see a house.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-028.mp3",
+          "image": "/unit1-decks/u1l2/media/art/i-see-house.webp",
+          "alt": "Mom looks out a car window at a house."
+        }
+      ],
+      "practice": [
+        {
+          "id": "1",
+          "title": "Listen and find the place",
+          "u1l2": "find-place",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": "/unit1-decks/u1l2/media/art/airport.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "title": "Buckle up and go up",
+      "cards": [
+        {
+          "id": "u1l2-ready-1",
+          "text": "a seat belt",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-029.mp3",
+          "image": "/unit1-decks/u1l2/media/art/seat-belt.webp",
+          "alt": "An airplane lap belt with a silver buckle."
+        },
+        {
+          "id": "u1l2-ready-2",
+          "text": "Put on your seat belt.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-030.mp3",
+          "image": "/unit1-decks/u1l2/media/art/buckle.webp",
+          "alt": "An attendant shows Yasmin how to buckle her seat belt."
+        },
+        {
+          "id": "u1l2-ready-3",
+          "text": "The plane is going up.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-031.mp3",
+          "image": "/unit1-decks/u1l2/media/art/plane-up.webp",
+          "alt": "An airplane climbs above the runway."
+        },
+        {
+          "id": "u1l2-ready-4",
+          "text": "We are together.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-032.mp3",
+          "image": "/unit1-decks/u1l2/media/art/we-together.webp",
+          "alt": "Ahmed, Yasmin and Mom stand close together."
+        }
+      ],
+      "practice": [
+        {
+          "id": "1",
+          "title": "Look and say",
+          "u1l2": "look-say",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": "/unit1-decks/u1l2/media/art/plane-up.webp"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Build a Sentence",
+          "u1l2": "builder",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "People words",
+      "cards": [
+        {
+          "id": "u1l2-people-1",
+          "text": "you",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-033.mp3",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "id": "u1l2-people-2",
+          "text": "me",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-034.mp3",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "id": "u1l2-people-3",
+          "text": "we",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-035.mp3",
+          "image": "/unit1-decks/u1l2/media/art/we.webp",
+          "alt": "Ahmed, Yasmin and Mom together."
+        }
+      ],
+      "practice": [
+        {
+          "id": "1",
+          "title": "Listen and find the place",
+          "u1l2": "find-place",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": "/unit1-decks/u1l2/media/art/airport.webp"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Find it by the window",
+          "u1l2": "window",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": "/unit1-decks/u1l2/media/art/window-hotspots.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "What is it?",
+      "cards": [
+        {
+          "id": "u1l2-patterns-1",
+          "text": "What?",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-036.mp3",
+          "image": "/unit1-decks/u1l2/media/art/what-ahmed.webp",
+          "alt": "Ahmed scratches his head and points to an unknown object."
+        },
+        {
+          "id": "u1l2-patterns-2",
+          "text": "What is it?",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-037.mp3",
+          "image": "/unit1-decks/u1l2/media/art/what-ahmed.webp",
+          "alt": "Ahmed scratches his head and points to an unknown object."
+        },
+        {
+          "id": "u1l2-patterns-3",
+          "text": "It is a plane.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-038.mp3",
+          "image": "/unit1-decks/u1l2/media/art/it-is-plane-yasmin.webp",
+          "alt": "Yasmin points to a passenger airplane."
+        },
+        {
+          "id": "u1l2-patterns-4",
+          "text": "It is the airport.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-027.mp3",
+          "image": "/unit1-decks/u1l2/media/art/it-is-airport.webp",
+          "alt": "Ahmed points to an airport terminal."
+        },
+        {
+          "id": "u1l2-patterns-5",
+          "text": "We are together.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-032.mp3",
+          "image": "/unit1-decks/u1l2/media/art/family-hug.webp",
+          "alt": "Ahmed, Yasmin and Mom put their arms around one another."
+        },
+        {
+          "id": "u1l2-patterns-6",
+          "text": "please",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-039.mp3",
+          "image": "/unit1-decks/u1l2/media/art/please.webp",
+          "alt": "Yasmin clasps her hands as she asks Mom for a toy."
+        }
+      ],
+      "practice": [
+        {
+          "id": "1",
+          "title": "Ask and answer",
+          "u1l2": "ask-answer",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": "/unit1-decks/u1l2/media/art/it-is-plane.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "describing",
+      "title": "Sad, fast and together",
+      "cards": [
+        {
+          "id": "u1l2-describing-1",
+          "text": "sad",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-040.mp3",
+          "image": "/unit1-decks/u1l2/media/art/sad.webp",
+          "alt": "Yasmin looks sad."
+        },
+        {
+          "id": "u1l2-describing-2",
+          "text": "fast",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-041.mp3",
+          "image": "/unit1-decks/u1l2/media/art/fast.webp",
+          "alt": "A plane and a race car move fast."
+        },
+        {
+          "id": "u1l2-describing-3",
+          "text": "together",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-042.mp3",
+          "image": "/unit1-decks/u1l2/media/art/together.webp",
+          "alt": "Ahmed, Yasmin and Mom stand close together."
+        }
+      ],
+      "practice": [
+        {
+          "id": "1",
+          "title": "Choose the describing word",
+          "u1l2": "describe",
+          "items": [
+            {}
+          ],
+          "scene": {
+            "image": "/unit1-decks/u1l2/media/art/fast.webp"
+          }
+        }
+      ]
+    }
+  ]
+}

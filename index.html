@@ -891,7 +891,7 @@ ui('loading','');return api;
         return true;
       },
       async warmStudyDeck(child,part){
-        if(!studyDeckFrameURL(child)||(!demoAccount()&&part!==1)||!Number.isInteger(part)||part<1||part>5||!lessonsByNumber[part])return;
+        if(!studyDeckFrameURL(child)||(!demoAccount()&&part!==1&&part!==2)||!Number.isInteger(part)||part<1||part>5||!lessonsByNumber[part])return;
         const active=activeActivity;
         await Promise.all([part,...(part===3?[1]:[])].map(n=>cacheNewDeckMedia(n,lessonsByNumber[n],()=>activeActivity===active&&ownsActivityShortcuts(child),true)));
       },
@@ -907,7 +907,7 @@ ui('loading','');return api;
       }
     });
     function studentStudyDeck(lesson=currentLesson){
-      return recordsRequired()&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(lesson?.lesson_number)===1;
+      return recordsRequired()&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&[1,2].includes(Number(lesson?.lesson_number));
     }
     function studyDeckFrameURL(child){
       if(!ownsActivityShortcuts(child)||activeActivity.kind!=='study-decks')return null;
@@ -915,8 +915,8 @@ ui('loading','');return api;
         const url=new URL(child.location.href);
         if(url.origin!==location.origin)return null;
         if(demoAccount())return /^\/unit1-decks\/(?:index\.html|practice\.html)?$/.test(url.pathname)?url:null;
-        return studentStudyDeck()&&activeActivity.unit===1&&activeActivity.part===1&&
-          /^\/unit1-decks\/(?:index\.html)?$/.test(url.pathname)&&url.searchParams.get('lesson')==='1'&&url.searchParams.get('from')==='student'?url:null;
+        return studentStudyDeck()&&activeActivity.unit===1&&[1,2].includes(activeActivity.part)&&
+          /^\/unit1-decks\/(?:index\.html)?$/.test(url.pathname)&&url.searchParams.get('lesson')===String(activeActivity.part)&&url.searchParams.get('from')==='student'?url:null;
       }catch{return null;}
     }
     const demoActivity=(child)=>demoAccount()&&ownsActivityShortcuts(child);

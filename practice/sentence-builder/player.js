@@ -4,7 +4,8 @@ function mountSentencePlayer(root,project){
   const cork=project?.corkboard===true;
   const lessonWhiteboard=cork&&project.unit===1&&project.lesson===1&&project.u1l1Whiteboard===true;
   const buildDirections="The words are not in order. Move them around to make a sentence.";
-  const directionText=lessonWhiteboard?project.instructions.corkBuildTranscript:buildDirections;
+  const lessonTwo=project.unit===1&&project.lesson===2;
+  const directionText=project?.instructions?.corkBuildTranscript||buildDirections;
   const directionTranslations={so:"Erayadu si sax ah uma kala horreeyaan. Isku hagaaji si aad jumlad u samayso.",es:"Las palabras no están en orden. Muévelas para formar una oración.",fr:"Les mots ne sont pas dans le bon ordre. Déplace-les pour former une phrase."};
   const globeSvg='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>';
   const speakerSvg='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>';
@@ -19,7 +20,7 @@ function mountSentencePlayer(root,project){
     let h=2166136261;
     const words=x.pieces.map(p=>p.text);
     // The shorter final sentence represents the same activity slot. Keep previously earned credit.
-    const existing=lessonWhiteboard&&x.id==="U1L01-SB06"&&x.key===5&&words.join(" ")==="This is K."?["Yes.","Here.","This","is","K."]:words;
+    const existing=lessonTwo&&Array.isArray(x.priorCheckpointWords)?x.priorCheckpointWords:lessonWhiteboard&&x.id==="U1L01-SB06"&&x.key===5&&words.join(" ")==="This is K."?["Yes.","Here.","This","is","K."]:words;
     for(const c of existing.join("\u001f"))h=Math.imul(h^c.codePointAt(0),16777619);
     return "sb1:"+x.key+":"+(h>>>0).toString(16);
   }
@@ -31,7 +32,7 @@ function mountSentencePlayer(root,project){
   const el=(tag,cls,text)=>{const x=doc.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;};
   const num=(v,min,max,def)=>v==null||v===""||!isFinite(Number(v))?def:Math.min(max,Math.max(min,Number(v)));
   const colour=(v,def)=>typeof v==="string"&&/^#[0-9A-F]{6}$/i.test(v)?v:def;
-  const source=(v,kind)=>typeof v==="string"&&(/^(?:https:|blob:)/i.test(v)||/^\/(?:practice|show-what-you-know)\/[A-Za-z0-9_./-]+\.(?:webp|jpe?g|png|mp3|wav)$/i.test(v)||new RegExp("^data:"+kind+"/","i").test(v))?v:"";
+  const source=(v,kind)=>typeof v==="string"&&(/^(?:https:|blob:)/i.test(v)||/^\/(?:practice|show-what-you-know|unit1-decks\/u1l2)\/[A-Za-z0-9_./-]+\.(?:webp|jpe?g|png|mp3|wav)$/i.test(v)||new RegExp("^data:"+kind+"/","i").test(v))?v:"";
   const wrap=el("div","sp-player");
   wrap.dataset.look="desk";wrap.classList.add("sb-modern");if(cork)wrap.classList.add("sb-corkboard");if(lessonWhiteboard)wrap.classList.add("sb-u1l1-whiteboard");
   const css=(key,value)=>wrap.style.setProperty("--sp-"+key,value);
@@ -1067,7 +1068,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       headerSpeaker.replaceChildren();headerGlobe.replaceChildren();headerTranslation.replaceChildren();
       directionBlock.hidden=phase!=="build"||!item;
       if(phase==="build"&&item){
-        const approved=source(project?.instructions?.corkBuildAudio,"audio")||"/practice/sentence-builder/assets/voices/en/noura/build-words.mp3";
+        const approved=source(project?.instructions?.corkBuildAudio,"audio")||(lessonTwo?"":"/practice/sentence-builder/assets/voices/en/noura/build-words.mp3");
         const directions=button("",()=>{
           if(approved)play(approved,directionText);
           else status("Read the directions below, or tap the banner globe for a translation.");
@@ -1076,7 +1077,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         directions.title=approved?"Hear the directions":"Directions audio is not ready. Read or translate the directions.";
         directions.innerHTML=speakerSvg;
         headerSpeaker.append(directions);
-        instructionTranslate(buildDirections,headerGlobe,{kind:"directions",panelHost:headerTranslation});
+        instructionTranslate(directionText,headerGlobe,{kind:"directions",panelHost:headerTranslation});
       }
     }
     const instructions=guide();

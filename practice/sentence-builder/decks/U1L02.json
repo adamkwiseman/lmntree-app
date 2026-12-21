@@ -5,169 +5,203 @@
   "items": [
     {
       "id": "U1L02-SB01",
-      "alt": "The family on the airplane, with the airport as the topic.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/92001.webp",
+      "alt": "A passenger terminal with an airplane and jet bridge.",
+      "image": "/unit1-decks/u1l2/media/art/airport.webp",
       "pieces": [
         {
           "text": "The",
-          "audio": "/practice/sentence-builder/assets/recast-english/2f18d4aee9d5-6f46e3065a61.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-107-tile-1.mp3"
         },
         {
           "text": "airport.",
-          "audio": "/practice/sentence-builder/assets/recast-english/1d197b31f593-2c852e50747c.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-107-tile-2.mp3"
         }
       ],
       "model": {
         "text": "The airport.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92001.mp3"
-      }
+        "audio": "/unit1-decks/u1l2/media/voice/L2-106.mp3"
+      },
+      "priorCheckpointWords": [
+        "The",
+        "airport."
+      ]
     },
     {
       "id": "U1L02-SB02",
-      "alt": "The family sits together on the plane.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/92006.webp",
+      "alt": "Ahmed, Yasmin and Mom put their arms around one another.",
+      "image": "/unit1-decks/u1l2/media/art/family-hug.webp",
       "pieces": [
         {
           "text": "We",
-          "audio": "/practice/sentence-builder/assets/recast-english/33894611bea5-32f46068ad41.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-109-tile-1.mp3"
         },
         {
           "text": "are",
-          "audio": "/practice/sentence-builder/assets/recast-english/bf85b0cf632f-cf7237a66d6d.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-109-tile-2.mp3"
         },
         {
           "text": "together.",
-          "audio": "/practice/sentence-builder/assets/recast-english/07e090aa9864-ab531ffe1ad6.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-109-tile-3.mp3"
         }
       ],
       "model": {
         "text": "We are together.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92006.mp3"
-      }
+        "audio": "/unit1-decks/u1l2/media/voice/L2-108.mp3"
+      },
+      "priorCheckpointWords": [
+        "We",
+        "are",
+        "together."
+      ]
     },
     {
       "id": "U1L02-SB03",
-      "alt": "Yasmin talks about her feelings.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/92005.webp",
-      "pieces": [
-        {
-          "text": "I’m",
-          "audio": "/practice/sentence-builder/assets/recast-english/ccb5519dedb4-19fd289bec39.mp3"
-        },
-        {
-          "text": "sad",
-          "audio": "/practice/sentence-builder/assets/recast-english/05a9d30de720-bd05cde88622.mp3"
-        },
-        {
-          "text": "and",
-          "audio": "/practice/sentence-builder/assets/recast-english/45188aaca05e-26606d29a2a1.mp3"
-        },
-        {
-          "text": "nervous.",
-          "audio": "/practice/sentence-builder/assets/recast-english/b508a9acf68c-ec46a2316a31.mp3"
-        }
-      ],
-      "model": {
-        "text": "I’m sad and nervous.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92005.mp3"
-      }
-    },
-    {
-      "id": "U1L02-SB04",
-      "alt": "Ahmed looks down through the plane window.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/92004.webp",
+      "alt": "Yasmin looks sad.",
+      "image": "/unit1-decks/u1l2/media/art/sad.webp",
       "pieces": [
         {
           "text": "I",
-          "audio": "/practice/sentence-builder/assets/recast-english/b4f1812ad535-d9409339115c.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-111-tile-1.mp3"
+        },
+        {
+          "text": "am",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-111-tile-2.mp3"
+        },
+        {
+          "text": "sad.",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-111-tile-3.mp3"
+        }
+      ],
+      "model": {
+        "text": "I am sad.",
+        "audio": "/unit1-decks/u1l2/media/voice/L2-110.mp3"
+      },
+      "priorCheckpointWords": [
+        "I’m",
+        "sad",
+        "and",
+        "nervous."
+      ]
+    },
+    {
+      "id": "U1L02-SB04",
+      "alt": "Mom looks out a car window at a house.",
+      "image": "/unit1-decks/u1l2/media/art/i-see-house.webp",
+      "pieces": [
+        {
+          "text": "I",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-113-tile-1.mp3"
         },
         {
           "text": "see",
-          "audio": "/practice/sentence-builder/assets/recast-english/02e1bc77bca4-10e4a2d8ad51.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-113-tile-2.mp3"
         },
         {
           "text": "our",
-          "audio": "/practice/sentence-builder/assets/recast-english/d347aa0ba7e2-2fe4917cbe91.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-113-tile-3.mp3"
         },
         {
           "text": "house!",
-          "audio": "/practice/sentence-builder/assets/recast-english/3553530830f3-4521879af2f2.mp3"
-        },
-        {
-          "text": "Look!",
-          "audio": "/practice/sentence-builder/assets/recast-english/c05512f0dbe4-94b81dfaa5fa.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-113-tile-4.mp3"
         }
       ],
       "model": {
-        "text": "I see our house! Look!",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92004.mp3"
-      }
+        "text": "I see our house!",
+        "audio": "/unit1-decks/u1l2/media/voice/L2-112.mp3"
+      },
+      "priorCheckpointWords": [
+        "I",
+        "see",
+        "our",
+        "house!",
+        "Look!"
+      ]
     },
     {
       "id": "U1L02-SB05",
-      "alt": "Ahmed notices that the plane is going up.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/92003.webp",
+      "alt": "An airplane climbs above the runway.",
+      "image": "/unit1-decks/u1l2/media/art/plane-up.webp",
       "pieces": [
         {
-          "text": "Look,",
-          "audio": "/practice/sentence-builder/assets/recast-english/affb820441fc-d17b4c817f95.mp3"
-        },
-        {
-          "text": "Mom.",
-          "audio": "/practice/sentence-builder/assets/recast-english/cf7f6c1c2379-dd431494a67e.mp3"
-        },
-        {
           "text": "We’re",
-          "audio": "/practice/sentence-builder/assets/recast-english/389a5d4699d3-ce28978f3f38.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-115-tile-1.mp3"
         },
         {
           "text": "going",
-          "audio": "/practice/sentence-builder/assets/recast-english/2983364e6840-8eea1a63fbea.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-115-tile-2.mp3"
         },
         {
           "text": "up!",
-          "audio": "/practice/sentence-builder/assets/recast-english/edd813e4000a-0ef82711ffd1.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-115-tile-3.mp3"
         }
       ],
       "model": {
-        "text": "Look, Mom. We’re going up!",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92003.mp3"
-      }
+        "text": "We’re going up!",
+        "audio": "/unit1-decks/u1l2/media/voice/L2-114.mp3"
+      },
+      "priorCheckpointWords": [
+        "Look,",
+        "Mom.",
+        "We’re",
+        "going",
+        "up!"
+      ]
     },
     {
       "id": "U1L02-SB06",
-      "alt": "The flight attendant gives a safety instruction.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/92002.webp",
+      "alt": "An attendant shows Yasmin how to buckle her seat belt.",
+      "image": "/unit1-decks/u1l2/media/art/buckle.webp",
       "pieces": [
         {
-          "text": "Please",
-          "audio": "/practice/sentence-builder/assets/recast-english/0a61ebe6e008-be763a582f6a.mp3"
-        },
-        {
-          "text": "put",
-          "audio": "/practice/sentence-builder/assets/recast-english/0a2c68be1164-9563f10cb515.mp3"
+          "text": "Put",
+          "audio": "/unit1-decks/u1l2/media/voice/L2-117-tile-1.mp3"
         },
         {
           "text": "on",
-          "audio": "/practice/sentence-builder/assets/recast-english/fb004f82f73d-66c1d183b844.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-117-tile-2.mp3"
         },
         {
           "text": "your",
-          "audio": "/practice/sentence-builder/assets/recast-english/6df558080497-7a676c07abb1.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-117-tile-3.mp3"
         },
         {
           "text": "seat",
-          "audio": "/practice/sentence-builder/assets/recast-english/9a973f7a196d-95acb8f947d3.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-117-tile-4.mp3"
         },
         {
           "text": "belts.",
-          "audio": "/practice/sentence-builder/assets/recast-english/931f6239f9f8-c5253347adb2.mp3"
+          "audio": "/unit1-decks/u1l2/media/voice/L2-117-tile-5.mp3"
         }
       ],
       "model": {
-        "text": "Please put on your seat belts.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/92002.mp3"
-      }
+        "text": "Put on your seat belts.",
+        "audio": "/unit1-decks/u1l2/media/voice/L2-116.mp3"
+      },
+      "priorCheckpointWords": [
+        "Please",
+        "put",
+        "on",
+        "your",
+        "seat",
+        "belts."
+      ]
     }
-  ]
+  ],
+  "instructions": {
+    "corkBuildAudio": "/unit1-decks/u1l2/media/voice/L2-105.mp3",
+    "corkBuildTranscript": "Put the words in order. Make a sentence.",
+    "recordAudio": "/unit1-decks/u1l2/media/voice/L2-131.mp3"
+  },
+  "feedback": {
+    "success": [
+      {
+        "text": "Great work!",
+        "voice": "/unit1-decks/u1l2/media/voice/L2-133.mp3"
+      }
+    ],
+    "incorrect": {
+      "text": "Try again.",
+      "voice": "/unit1-decks/u1l2/media/voice/L2-132.mp3"
+    }
+  }
 }

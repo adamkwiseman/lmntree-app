@@ -50,7 +50,7 @@ function redraw(){draw('modelWave',modelPeaks,'#168d55');draw('userWave',userPea
 
 const observer=new ResizeObserver(redraw);observer.observe(root);
 
-function stopPlayback(){playbackKind=null;syncStopControls();sources.forEach(s=>{s.onended=null;try{s.stop();}catch{}});sources=[];cancelAnimationFrame(raf);redraw();}
+function stopPlayback(){if(playbackKind==='model'||playbackKind==='both')options.onModelStop?.();playbackKind=null;syncStopControls();sources.forEach(s=>{s.onended=null;try{s.stop();}catch{}});sources=[];cancelAnimationFrame(raf);redraw();}
 
 // Align model and take on a sustained speech onset; keep a little context for soft consonants.
 function trim(buffer,measuredNoise=0){
@@ -89,7 +89,7 @@ function trim(buffer,measuredNoise=0){
   return out;
 }
 
-async function play(kind,auto=false){if(!active())return;options.onAction?.();const mine=++token;stopPlayback();try{await audioContext().resume();if(mine!==token)return;const list=kind==='model'?[model]:kind==='user'?[user]:[model,user];if(list.some(x=>!x))return;playbackKind=kind;ui('playing',kind==='model'?'Listen to the model…':kind==='user'?'Listen to your voice…':'Listen to both voices…');const start=ctx.currentTime+.06,duration=Math.max(...list.map(b=>b.duration));let pending=list.length;for(const b of list){const s=ctx.createBufferSource(),gain=ctx.createGain();s.buffer=b;gain.gain.value=list.length===2?.5:1;s.connect(gain).connect(ctx.destination);s.onended=()=>{gain.disconnect();if(--pending===0&&mine===token){sources=[];cancelAnimationFrame(raf);redraw();if(kind==='model'){heard=true;ui('ready',autoMic()?'Your turn!':options.recordEnabled()&&!user?'Tap the red mic to record.':'');if(auto&&autoMic())void record(true);}else if(kind==='both')check(mine);else ui('review',model?'Press the green/red button to compare.':'Recorded on this device. Model timing is unavailable.');}};sources.push(s);s.start(start);}function tick(){const t=Math.max(0,ctx.currentTime-start);draw('modelWave',modelPeaks,'#168d55',kind==='user'?0:Math.min(1,t/model.duration));draw('userWave',userPeaks,'#dd3444',kind==='model'?0:Math.min(1,t/user.duration));if(t<duration)raf=requestAnimationFrame(tick);}tick();}catch(e){if(mine===token)ui(user?'review':'ready','Playback unavailable. Please try again.');}}
+async function play(kind,auto=false){if(!active())return;options.onAction?.();const mine=++token;stopPlayback();try{await audioContext().resume();if(mine!==token)return;const list=kind==='model'?[model]:kind==='user'?[user]:[model,user];if(list.some(x=>!x))return;playbackKind=kind;ui('playing',kind==='model'?'Listen to the model…':kind==='user'?'Listen to your voice…':'Listen to both voices…');const start=ctx.currentTime+.06,duration=Math.max(...list.map(b=>b.duration));let pending=list.length;for(const b of list){const s=ctx.createBufferSource(),gain=ctx.createGain();s.buffer=b;gain.gain.value=list.length===2?.5:1;s.connect(gain).connect(ctx.destination);s.onended=()=>{gain.disconnect();if(--pending===0&&mine===token){sources=[];cancelAnimationFrame(raf);redraw();if(kind!=='user')options.onModelStop?.();if(kind==='model'){heard=true;ui('ready',autoMic()?'Your turn!':options.recordEnabled()&&!user?'Tap the red mic to record.':'');if(auto&&autoMic())void record(true);}else if(kind==='both')check(mine);else ui('review',model?'Press the green/red button to compare.':'Recorded on this device. Model timing is unavailable.');}};sources.push(s);s.start(start);}function tick(){const t=Math.max(0,ctx.currentTime-start);if(kind!=='user')options.onModelTime?.(t);draw('modelWave',modelPeaks,'#168d55',kind==='user'?0:Math.min(1,t/model.duration));draw('userWave',userPeaks,'#dd3444',kind==='model'?0:Math.min(1,t/user.duration));if(t<duration)raf=requestAnimationFrame(tick);}tick();}catch(e){if(mine===token)ui(user?'review':'ready','Playback unavailable. Please try again.');}}
 
 function closeMic(){clearInterval(timer);cancelAnimationFrame(raf);if(micSource)micSource.disconnect();micSource=null;analyser=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('count').hidden=true;}
 
@@ -241,7 +241,7 @@ async function setLesson(lesson){
 
     const b=await audioContext().decodeAudioData(await response.arrayBuffer());if(mine!==token)return;
 
-    model=trim(b);modelPeaks=peaks(model);ui('ready','');redraw();if(autoQueued&&options.autoplay()&&active())void play('model',true);
+    model=options.preserveModelTiming?b:trim(b);modelPeaks=peaks(model);ui('ready','');redraw();if(autoQueued&&options.autoplay()&&active())void play('model',true);
 
   }catch(e){if(mine===token&&e.name!=='AbortError'){modelMissing=options.recordWithoutModel?.()===true;ui(modelMissing?'ready':'loading',modelMissing?'Model audio unavailable. You can still record this card.':'Audio unavailable. Try reopening this slide.');}}
 
