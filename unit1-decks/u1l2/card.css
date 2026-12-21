@@ -1,0 +1,7 @@
+/* The number cues sit on the left of the illustrated whiteboard. */
+.approved-study-card .frame:has(.l2-number-strip){position:relative}
+.l2-number-strip{position:absolute;inset:33% 39% auto 9%;display:flex;gap:.36em;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(19px,5vw,60px);color:#172e54;text-shadow:1px 1px 0 #fff;font-weight:950;white-space:nowrap}
+.l2-number-strip.chorus{inset:18% 28% auto;justify-content:center}
+.l2-number-strip span[hidden]{visibility:hidden;display:inline}
+.approved-study-card .frame:has(img):has(video){position:relative}
+.approved-study-card .frame>img+video{position:absolute;inset:0;background:#18243b}

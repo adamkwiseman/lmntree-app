@@ -46,10 +46,11 @@ const picture=(src,alt,cls)=>{if(!src)return null;const img=make('img',null,cls)
 const common=(deck,ph,titleText)=>{app.setAttribute('aria-busy','false');app.classList.add('paper');app.replaceChildren(make('div',deck?'Lesson '+lesson+' · '+deck.title:'Unit 1 · Lesson '+lesson,'eyebrow'),make('h1',titleText));if(ph)app.append(make('p',ph));};
 const announce=(s)=>{live.textContent=s;};
 const updatedNames={alphabet:'Alphabet Sort','letter-sounds-a-d':'Initial Sounds','letter-sounds-e-h':'Initial Sounds','letter-sounds-i-m':'Initial Sounds',numbers:'Find Your Seat','people-and-things':'Find It on the Plane','this-is':'Find the Missing Word'};
-const storyLink=()=>lesson===1?page('read-and-listen.html',{},'./u1l1-practice/'):page('',{},'/read-along/');
+const storyLink=()=>lesson===2?page('activity.html',{activity:'story'},'./u1l2/'):lesson===1?page('read-and-listen.html',{},'./u1l1-practice/'):page('',{},'/read-along/');
+const secondRoute=(id)=>id==='builder'?page('',{unit:1},'/practice/sentence-builder/'):page('activity.html',{activity:id},'./u1l2/');
 const newRoute=(deck,act)=>lessonOnePracticeURL(lesson,deck,act,page('practice.html'));
 const storyCovers={1:'1-1',2:'2-1',3:'3-4',4:'4-3',5:'5-2'};
-const storyImage=()=>'/read-along/art/'+storyCovers[lesson]+'.webp';
+const storyImage=()=>lesson===2?'/unit1-decks/u1l2/media/art/story-1.webp':'/read-along/art/'+storyCovers[lesson]+'.webp';
 const mockup3={
  'food:1':['Choose the food','Listen and choose','/unit1-decks/covers/3-1.webp'],
  'drinks:1':['Choose the drink','Listen and choose','/unit1-decks/covers/3-2.webp'],
@@ -94,15 +95,17 @@ function catalog(data){
  document.body.classList.add('practice-cork-catalog');app.setAttribute('aria-busy','false');
  const head=append(make('header',null,'cork-title'),make('span','Unit 1 · Lesson '+lesson,'cork-lesson-tag'),make('h1','Practice and Read'),make('p',data.title));
  const grid=make('section',null,'cork-practice-grid');grid.setAttribute('aria-label','Practice activities');
- if(learnerMode||lesson===1)grid.append(boardCard({name:learnerMode?'Complete required practice':'Sentence Builder',detail:'Build and record sentences.',href:'/practice/sentence-builder/?unit=1&lesson='+lesson+(lang?'&lmnLang='+encodeURIComponent(lang):''),mark:'🎙'}));
+ if(lesson!==2&&(learnerMode||lesson===1))grid.append(boardCard({name:learnerMode?'Complete required practice':'Sentence Builder',detail:'Build and record sentences.',href:'/practice/sentence-builder/?unit=1&lesson='+lesson+(lang?'&lmnLang='+encodeURIComponent(lang):''),mark:'🎙'}));
+ const seen=new Set();
  for(const d of data.decks||[]){
   if(deckID&&deckID!==d.id)continue;
   if(lesson===1&&!deckID&&['letter-sounds-e-h','letter-sounds-i-m'].includes(d.id))continue;
   practiceList(d).forEach((a,i)=>{
-   if(!(a.items||[]).length)return;
+   if(!(a.items||[]).length||(!deckID&&a.u1l2&&seen.has(a.u1l2)))return;
+   if(a.u1l2)seen.add(a.u1l2);
    const id=practiceId(a,i),mark=d.id==='numbers'&&lesson===2?'10 11 12':graphicMarks[d.id],exact=lesson===3?mockup3[d.id+':'+id]:null;
-   const href=newRoute(d.id,id);
-   const name=(href&&updatedNames[d.id])||exact?.[0]||title(a);
+   const href=a.u1l2?secondRoute(a.u1l2):newRoute(d.id,id);
+   const name=(lesson===1&&href&&updatedNames[d.id])||exact?.[0]||title(a);
    const detail=exact?.[1]||d.title;
    const ref=a.scene?.image||a.scene?.art||a.exposure?.[0]?.art||a.items?.[0]?.choices?.find(o=>o.art)?.art;
    const src=exact?.[2]||(!mark?(media(ref,'art')||storyImage()):'');
@@ -271,12 +274,12 @@ function finish(){
 async function fetchObject(url){const r=await fetch(url,{credentials:'same-origin'});if(!r.ok)throw new Error('Unavailable '+url);return r.json();}
 async function main(){
   try{
-    const bundle=await fetchObject(new URL('./curriculum.json?v=unit1-pictures1',location.href));
+    const bundle=await fetchObject(new URL(lesson===2?'./lesson2-curriculum.json?v=approved1':'./curriculum.json?v=unit1-pictures1',location.href));
     const data=Array.isArray(bundle)?bundle.find(e=>e.lesson===lesson):bundle.lessons?.[lesson]||bundle[lesson]||(bundle.lesson===lesson?bundle:null);
     if(!data?.decks?.length)throw new Error('No activities');
     const d=data.decks.find(x=>x.id===deckID);
     const a=d&&practiceList(d).find((p,j)=>actID?practiceId(p,j)===actID:practiceList(d).length===1);
-    const upgrade=a&&d&&newRoute(d.id,practiceId(a,practiceList(d).indexOf(a)));
+    const upgrade=a?.u1l2?secondRoute(a.u1l2):a&&d&&newRoute(d.id,practiceId(a,practiceList(d).indexOf(a)));
     if(upgrade){location.replace(upgrade);return;}
     if(a?.items?.length)tune(data,d,a);else catalog(data);
   }catch(e){common(null,'','Practice');app.append(make('p','The new activities could not open. Return to the lesson and try again.'),link('Back to lesson',home,'btn primary'));}
