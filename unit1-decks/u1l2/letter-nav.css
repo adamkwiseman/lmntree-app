@@ -1,0 +1,28 @@
+/* Site badges, rather than a second set of lesson-specific symbols. */
+body:is([data-activity="letter-next"],[data-activity="count-next"]) .nav.sequence-link-tray{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;
+  padding:7px 0 0;overflow:visible;
+}
+.sequence-link-tray .sequence-link-badges,.sequence-link-tray .sequence-secondary-links{
+  display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;
+}
+.sequence-link-tray .sequence-link-badge{
+  display:grid;place-items:center;width:47px;height:46px;border-radius:10px;
+  color:#fff0d1;text-decoration:none;flex:none;
+}
+.sequence-link-tray .sequence-link-badge img{
+  width:42px;height:42px;margin:0;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 2px #101622b0);
+}
+.sequence-link-tray .sequence-link-badge:hover{background:#ffdb9b38}
+.sequence-link-tray .sequence-link-badge:focus-visible,.sequence-link-tray .sequence-secondary-links button:focus-visible{
+  outline:3px solid #ffda74;outline-offset:1px;
+}
+.sequence-link-tray .sequence-secondary-links button{
+  min-height:44px;padding:3px 8px;font-size:clamp(.72rem,2.8vw,.83rem);
+}
+.sequence-link-tray .sequence-secondary-links button[hidden]{display:none!important}
+@media(min-width:631px) and (max-height:630px){
+  body:is([data-activity="letter-next"],[data-activity="count-next"]) .nav.sequence-link-tray{padding-top:4px}
+  .sequence-link-tray .sequence-link-badge{height:44px}
+}
