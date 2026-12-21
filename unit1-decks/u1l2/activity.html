@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="./sequence.css?v=1">
 <link rel="stylesheet" href="./sequence-panel.css?v=1">
 <link rel="stylesheet" href="./letter-nav.css?v=1">
-<link rel="stylesheet" href="./window.css?v=1">
+<link rel="stylesheet" href="./window.css?v=letter-spacing1">
 <link rel="stylesheet" href="./finale.css?v=1"></head>
 <body><header class="site-band"><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 29h3v-9c7 1 11-3 10-9-4-1-7 1-9 3 1-6-1-10-5-12-4 4-5 8-2 13-3-2-7-3-10-2 0 6 5 9 13 8z" fill="currentColor"/></svg> LMN TREE ENGLISH</strong><span>UNIT 1 <i></i> LESSON 2</span></header>
 <div class="main"><main id="view"></main><nav class="nav" aria-label="Lesson navigation" data-lmn-frame-nav><button id="lesson">Lesson</button><button id="decks">Study cards</button><button id="practice">Practice &amp; Read</button><button id="read">Storybook</button></nav></div><audio id="track" preload="none"></audio>
@@ -11,7 +11,7 @@
 import {resolveTranslation} from "../translate.js";
 import {decorateSequence} from "./sequence.js?v=roomier1";
 import {enhanceSequenceNav} from "./letter-nav.js?v=1";
-import {decorateWindow} from "./window.js?v=1";
+import {decorateWindow} from "./window.js?v=letter-spacing1";
 import {openingArt,exampleArt,promptArt} from "./practice-art.js?v=1";
 import {playActivityFinale} from "./finale.js?v=1";
 'use strict';
@@ -52,21 +52,21 @@ function stop(){disposeFinale?.();disposeFinale=null;gen++;globeAbort?.abort();g
 function replace(node){stop();v.replaceChildren(node);}
 function say(id,status,after,options={}){
   stop();const token=gen,a=aud.get(id);
-  if(!a?.previewSrc){if(status)status.textContent='This recording is not available.';return;}
+  if(!a?.previewSrc){if(status)status.textContent='This recording is not available.';options.onFailure?.();return;}
   if(status)status.textContent='Playing recorded audio…';
   track.src=a.previewSrc;let ended=false;
-  function done(ok){if(ended||gen!==token)return;ended=true;if(status)status.textContent=ok?'':'This recording could not play. Tap Listen to retry.';if(ok)after?.();}
+  function done(ok){if(ended||gen!==token)return;ended=true;if(status)status.textContent=ok?'':'This recording could not play. Use the speaker button to retry.';if(ok)after?.();else options.onFailure?.();}
   track.onended=()=>done(true);track.onerror=()=>done(false);
   track.play().catch(error=>{
     if(options.auto&&error?.name==='NotAllowedError'&&token===gen&&!ended){
       ended=true;
-      if(status)status.textContent='Tap Directions to hear the instructions.';
+      if(status)status.textContent=options.blockedMessage||'Tap Replay to hear the prompt.';
       return;
     }
     done(false);
   });
 }
-function saySeries(ids,status){const here=v.firstElementChild;let i=0;function loop(){if(here!==v.firstElementChild||i>=ids.length)return;const id=ids[i++];if(!id){timeout=setTimeout(loop,525);return}say(id,status,()=>{timeout=setTimeout(loop,180)})}loop()}
+function saySeries(ids,status,options={}){const here=v.firstElementChild;let i=0;function loop(){if(here!==v.firstElementChild||i>=ids.length)return;const id=ids[i++];if(!id){timeout=setTimeout(loop,525);return}say(id,status,()=>{timeout=setTimeout(loop,180)},options)}loop()}
 function speakButton(id,status,label='🔊 Listen'){const a=aud.get(id);const b=button(a?.previewSrc?label:'🎙 '+label.replace('🔊 ','')+' pending',()=>say(id,status),'speak');if(!a?.previewSrc){b.disabled=true;b.title='No recorded clip yet'}return b}
 const artRoot=new URL('./media/art/',location.href);
 function photo(key,alt){
@@ -117,17 +117,24 @@ function activity(a,phase,index){
  const count=phase==='question'?'QUESTION '+(index+1)+' / '+a.rounds.length:phase==='example'?'EXAMPLE '+(index+1)+' / '+a.examples.length:phase==='explore'?'LOOK & LISTEN':phase==='complete'?'COMPLETE':'PRACTICE';
  const meta=div('meta',heading,el('span',count,'chip'));loc.append(meta);
  const tools=directions(a,s);
+ let autoCue;
  function launch(){if(a.type==='hotspots')activity(a,'explore',0);else if(a.examples.length)activity(a,'example',0);else activity(a,'question',0);}
  if(phase==='intro'){
+   autoCue=()=>say(a.directionAudio,s,undefined,{auto:true,blockedMessage:'Select Start to hear the directions and begin.'});
+   const start=()=>{
+     if(s.textContent==='Select Start to hear the directions and begin.')say(a.directionAudio,s,launch,{onFailure:launch});
+     else launch();
+   };
    loc.append(tools,el('p',a.direction,'prompt intro-prompt'));
    const context=contextArt(openingArt[a.id],a.type==='hotspots'?'intro-scene':'question-art');
    if(context)loc.append(context);
-   loc.append(div('row action-row',button('Start →',launch,'primary')),s);
+   loc.append(div('row action-row',button('Start →',start,'primary')),s);
  }else if(phase==='example'){
    const e=a.examples[index];
+   if(aud.get(e.audio)?.previewSrc)autoCue=()=>say(e.audio,s,undefined,{auto:true});
    loc.append(tools);
    const context=contextArt(exampleArt[a.id]?.[index]);if(context)loc.append(context);
-   loc.append(div('sentence-line',promptWords(e.text)),div('row action-row',speakButton(e.audio,s),button('Next →',()=>index+1<a.examples.length?activity(a,'example',index+1):activity(a,'question',0),'next')),s);
+   loc.append(div('sentence-line',promptWords(e.text)),div('row action-row',speakButton(e.audio,s,'🔊 Replay'),button('Next →',()=>index+1<a.examples.length?activity(a,'example',index+1):activity(a,'question',0),'next')),s);
  }else if(phase==='explore'){
    loc.append(tools,div('sentence-line',promptWords('Explore the picture.')),spots(a,null,(_,b,t)=>{s.textContent=t.text;if(aud.get(t.audio)?.previewSrc)say(t.audio,s);}),div('row action-row',button('Try it →',()=>activity(a,'question',0),'primary')),s);
  }else if(phase==='complete'){
@@ -135,12 +142,13 @@ function activity(a,phase,index){
      div('row action-row',speakButton(m.shared['Great work!'],s),button('Back to Practice',backPractice,'primary')),s);
  }else{
    const q=a.rounds[index];let answered=false;
-   const questionAudio=()=>{if(q.clipSequence)saySeries(q.clipSequence,s);else say(q.audio,s);};
+   const questionAudio=(options={})=>{if(q.clipSequence)saySeries(q.clipSequence,s,options);else say(q.audio,s,undefined,options);};
    const translate=globe(q.prompt,s,questionAudio,'Translate this question');
    translate.replaceChildren(icon('globe'));
    const prompt=div('sentence-line',promptWords(q.prompt),translate);
-   const listen=button('Listen',questionAudio,'speak question-listen');listen.prepend(icon('sound'));
+   const listen=button('Replay',()=>questionAudio(),'speak question-listen');listen.prepend(icon('sound'));
    listen.disabled=q.clipSequence?!q.clipSequence.filter(Boolean).every(id=>aud.get(id)?.previewSrc):!aud.get(q.audio)?.previewSrc;
+   if(!listen.disabled)autoCue=()=>questionAudio({auto:true});
    const feedback=el('p','','feedback');feedback.setAttribute('role','status');
    const footer=div('row action-row',listen,feedback);
    const grade=(k,chip)=>{
@@ -180,7 +188,7 @@ function activity(a,phase,index){
  if(a.id==='window')decorateWindow(phase,loc);
  replace(loc);
  if(phase==='complete'){disposeFinale=playActivityFinale(a.id,loc);loc.querySelector('.completion h2')?.focus({preventScroll:true});}
- if(phase==='intro'&&!document.hidden)say(a.directionAudio,s,undefined,{auto:true});
+ if(!document.hidden)autoCue?.();
 }
 const coords=[[8,34],[49,58],[46,29],[65,70],[74.8,18],[91.5,21],[25.5,29],[34.6,38]];
 function spots(a,q,click){const area=photo(a.scene,'The airplane cabin.');area.classList.add('hot');

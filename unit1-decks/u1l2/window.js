@@ -11,9 +11,13 @@ export function decorateWindow(phase, section) {
       if (phase === 'explore') rail.querySelectorAll('button').forEach(button => {
         const value = button.textContent, onset = value.match(/^(the )?(sh|ch|th|wh|.)(.*)$/i);
         if (!onset) return;
-        const first = document.createElement('b');
+        // Keep the entire label in one flex item so its highlighted first
+        // sound stays attached to the word, not spaced out by the button gap.
+        const word = document.createElement('span'), first = document.createElement('b');
+        word.className = 'window-spot-word';
         first.textContent = onset[2];
-        button.replaceChildren(onset[1] || '', first, onset[3]);
+        word.append(onset[1] || '', first, onset[3]);
+        button.replaceChildren(word);
         button.setAttribute('aria-label', value);
       });
     }

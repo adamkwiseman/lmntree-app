@@ -20,7 +20,7 @@
     const url=new URL('/',location.origin);
     if(route!=='home')url.searchParams.set('go',route);
     if(route==='lessons'||route==='lesson')url.searchParams.set('unit','1');
-    const part=cleanLesson(knownLesson||document.body.dataset.readerLesson||q.get('lesson')||context?.lesson);
+    const part=[knownLesson,document.body.dataset.readerLesson,q.get('lesson'),context?.lesson].map(cleanLesson).find(Boolean)||'1';
     if(route==='lesson'&&part)url.searchParams.set('lesson',part);
     if(['student','demo'].includes(from))url.searchParams.set('from',from);
     if(route!=='home'&&(context?.preview||q.get('preview')==='1'))url.searchParams.set('preview','1');
