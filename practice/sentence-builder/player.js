@@ -1028,7 +1028,17 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
         celebrationTimer=setTimeout(()=>{
           if(disposed||phase!=="record"||item.key!==key)return;
           celebrating=false;status("");render();focus(canRecord?"record":"model");
-          const directions=instructionClip("recordAudio");if(canRecord&&directions&&!heardSpeakingDirections){heardSpeakingDirections=true;play(directions);}
+          const speakDirections=()=>{
+            const directions=instructionClip("recordAudio");
+            if(canRecord&&directions&&!heardSpeakingDirections){heardSpeakingDirections=true;play(directions);}
+          };
+          // Lesson 2 reads the checked sentence once, then gives the speaking cue.
+          // Subsequent audio is learner-controlled; silence() cancels this chain.
+          if(lessonTwoWhiteboard&&!doc.hidden&&modelSrc(item)){
+            play(modelSrc(item),modelLine(item),ok=>{
+              if(ok&&!disposed&&!doc.hidden&&phase==="record"&&item?.key===key&&!recording)speakDirections();
+            });
+          }else speakDirections();
         },Math.max(0,1380-(win.performance.now()-begin)));
       });
       status(resultText,"success");render(true);focus("section-title");return;
@@ -1042,7 +1052,10 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       return;
     }
     phase="reveal";queue.push(item.key);
-    resultText=feedbackPhrase(false,()=>{if(!cork&&phase==="reveal")hearModel();});
+    const revealed=item.key;
+    resultText=feedbackPhrase(false,()=>{
+      if((!cork||lessonTwoWhiteboard)&&!doc.hidden&&phase==="reveal"&&item?.key===revealed)hearModel();
+    });
     status(resultText+" Here is the sentence. It will come back after the other cards.","error");render();focus("section-title");
   }
   function nextSuccess(){

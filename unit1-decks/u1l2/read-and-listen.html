@@ -489,7 +489,7 @@ function phraseLanguage(live){
 }
 async function readPhrase(i,key){
  if(!paperOpen)return;
- const same=playingKey===key;stopFinaleSound();stopPhrase();stopQuestion();if(same)return;
+ const same=playingKey===key;cancelQuestionAutoplay();stopFinaleSound();stopPhrase();stopQuestion();if(same)return;
  const phrase=questionPhrases[i],live=location.origin==='https://app.lmntree-english.com';
  const lang=phraseLanguage(live),base=lang.toLowerCase().split(/[-_]/)[0];
  const tell=(s)=>{$('announce').textContent=s;};
@@ -568,16 +568,30 @@ function celebrateStory(){
 const questionPhrases=['What','Who'];
 const phrasePreview={};
 function stopQuestion(){if(questionAudio){questionAudio.pause();questionAudio=null}}
-function readQuestion(q,button){
- stopFinaleSound();stopPhrase();
+let questionAutoplay=0;
+const questionSpeakers=[];
+function cancelQuestionAutoplay(){clearTimeout(questionAutoplay);questionAutoplay=0;}
+function autoReadNextQuestion(delay=200){
+ cancelQuestionAutoplay();
+ questionAutoplay=setTimeout(()=>{
+  questionAutoplay=0;
+  if(!paperOpen||paper.hidden||document.hidden||phraseAudio||phraseRequest)return;
+  const i=story.quiz.findIndex((_,j)=>!done.has(j));
+  if(i<0||!questionSpeakers[i]?.isConnected)return;
+  readQuestion(story.quiz[i],questionSpeakers[i],false);
+ },delay);
+}
+function readQuestion(q,button,manual=true){
+ cancelQuestionAutoplay();stopFinaleSound();stopPhrase();
  const repeat=questionAudio&&!questionAudio.paused&&questionAudio.src===new URL(q.clip,document.baseURI).href;
+ if(repeat&&!manual)return;
  stopQuestion();if(repeat)return;const voice=questionAudio=new Audio(q.clip);
  voice.onplay=()=>{button.textContent='❚❚ Pause'};
  voice.onpause=voice.onended=voice.onerror=()=>{button.textContent='🔊 Listen'};
  voice.play().catch(()=>{button.textContent='🔊 Listen'});
 }
 function fillQuestions(){
- const list=$('printed-questions');list.replaceChildren();done.clear();clearStoryFinale(true);$('finish-paper').disabled=true;
+ const list=$('printed-questions');list.replaceChildren();done.clear();questionSpeakers.length=0;cancelQuestionAutoplay();clearStoryFinale(true);$('finish-paper').disabled=true;
  story.quiz.forEach((q,i)=>{
  const row=e('section','paper-row'),head=e('div','q-head'),prompt=e('h3'),phrase=questionPhrases[i];
  if(phrase&&q.prompt.startsWith(phrase)){
@@ -588,14 +602,15 @@ function fillQuestions(){
    key.append(button);prompt.append(String(i+1)+'. ',key,q.prompt.slice(phrase.length));
  }else{prompt.textContent=String(i+1)+'. '+q.prompt;}
  prompt.id='printed-prompt-'+i;row.setAttribute('aria-labelledby',prompt.id);
- const speaker=e('button','paper-listen','🔊 Listen');speaker.setAttribute('aria-label','Listen to question '+(i+1));speaker.onclick=()=>readQuestion(q,speaker);head.append(prompt,speaker);
+ const speaker=e('button','paper-listen','🔊 Listen');speaker.setAttribute('aria-label','Listen to question '+(i+1));speaker.onclick=()=>readQuestion(q,speaker);questionSpeakers[i]=speaker;head.append(prompt,speaker);
  const opts=e('div','paper-list'),feedback=e('div','paper-feedback');feedback.setAttribute('role','status');
  q.choices.forEach((label,j)=>{const wrap=e('div','story-response');const btn=e('button','',label);btn.onclick=()=>{
  if(done.has(i))return;for(const b of opts.querySelectorAll('.answer-choice'))b.className='answer-choice';
  if(j===q.correct){done.add(i);btn.className='answer-choice correct';feedback.textContent='You got it!';
  for(const other of opts.querySelectorAll('.answer-choice'))if(other!==btn)other.disabled=true;
  $('finish-paper').disabled=done.size!==story.quiz.length;
- if(done.size===story.quiz.length)celebrateStory();
+ if(done.size===story.quiz.length){cancelQuestionAutoplay();celebrateStory();}
+ else autoReadNextQuestion();
  }else{btn.className='answer-choice wrong';feedback.textContent='Try again.';}
  };btn.className='answer-choice';wrap.append(btn);const hear=e('button','paper-listen','🔊');hear.type='button';hear.setAttribute('aria-label','Hear '+label);hear.onclick=()=>readQuestion({clip:q.choiceClips[j]},hear);wrap.append(hear);opts.append(wrap);});row.append(head,opts,feedback);list.append(row);
  });
@@ -610,7 +625,7 @@ function showQuestions(){
  },reduce.matches?25:790);
 }
 function leavePaper(reopen){
- if(!paperOpen||busy)return;clearStoryFinale(true);stopQuestion();stopPhrase();busy=true;paper.classList.remove('visible');app.classList.remove('paper-mode');
+ if(!paperOpen||busy)return;cancelQuestionAutoplay();clearStoryFinale(true);stopQuestion();stopPhrase();busy=true;paper.classList.remove('visible');app.classList.remove('paper-mode');
  setTimeout(()=>{paperOpen=false;paper.hidden=true;stage.inert=false;busy=false;idx=0;render();if(reopen)start();else $('cover-open').focus({preventScroll:true});},reduce.matches?25:550);
 }
 $('finish-paper').onclick=()=>leavePaper(false);$('reread').onclick=()=>leavePaper(true);
@@ -677,7 +692,7 @@ function zoomQuestions(){
    app.classList.remove('closing-for-questions');app.classList.add('paper-mode');
    outro.classList.add('fade');
    requestAnimationFrame(()=>requestAnimationFrame(()=>{paper.classList.add('visible');$('question-title').focus({preventScroll:true});}));
-   setTimeout(()=>{outro.hidden=true;busy=false;outroReady=false;outroMoving=false;if(paperOpen&&!done.size&&!phraseAudio&&!phraseRequest&&!questionAudio)$('printed-questions').querySelector('.paper-listen')?.click();},reduce.matches?70:545);
+   setTimeout(()=>{outro.hidden=true;busy=false;outroReady=false;outroMoving=false;if(paperOpen&&!done.size&&!phraseAudio&&!phraseRequest&&!questionAudio)autoReadNextQuestion(0);},reduce.matches?70:545);
  },reduce.matches?20:860);
 }
 wideSheet.onclick=zoomQuestions;
@@ -723,7 +738,7 @@ async function translateStoryPage(){
  finally{if(storyTranslationRequest===req)storyTranslationRequest=null;}
 }
 $('story-globe').onclick=translateStoryPage;
-const storyCleanup=()=>{clearStoryFinale();quiet();stopQuestion();stopPhrase();coverVoice.pause();outroVoice.pause()};
+const storyCleanup=()=>{cancelQuestionAutoplay();clearStoryFinale();quiet();stopQuestion();stopPhrase();coverVoice.pause();outroVoice.pause()};
 window.addEventListener('pagehide',storyCleanup);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)storyCleanup()});
 for(const p of story.pages){for(const path of new Set([p.art,...p.panels])){const img=new Image();img.src=path;}}
