@@ -2,7 +2,9 @@
 function mountSentencePlayer(root,project){
   const doc=root.ownerDocument, win=doc.defaultView, t=project?.theme||{}, feedback=project?.feedback||{};
   const cork=project?.corkboard===true;
-  const lessonWhiteboard=cork&&project.unit===1&&project.lesson===1&&project.u1l1Whiteboard===true;
+  const lessonOneWhiteboard=cork&&project.unit===1&&project.lesson===1&&project.u1l1Whiteboard===true;
+  const lessonTwoWhiteboard=cork&&project.unit===1&&project.lesson===2&&project.u1l2Whiteboard===true;
+  const lessonWhiteboard=lessonOneWhiteboard||lessonTwoWhiteboard;
   const buildDirections="The words are not in order. Move them around to make a sentence.";
   const lessonTwo=project.unit===1&&project.lesson===2;
   const directionText=project?.instructions?.corkBuildTranscript||buildDirections;
@@ -20,7 +22,7 @@ function mountSentencePlayer(root,project){
     let h=2166136261;
     const words=x.pieces.map(p=>p.text);
     // The shorter final sentence represents the same activity slot. Keep previously earned credit.
-    const existing=lessonTwo&&Array.isArray(x.priorCheckpointWords)?x.priorCheckpointWords:lessonWhiteboard&&x.id==="U1L01-SB06"&&x.key===5&&words.join(" ")==="This is K."?["Yes.","Here.","This","is","K."]:words;
+    const existing=lessonTwo&&Array.isArray(x.priorCheckpointWords)?x.priorCheckpointWords:lessonOneWhiteboard&&x.id==="U1L01-SB06"&&x.key===5&&words.join(" ")==="This is K."?["Yes.","Here.","This","is","K."]:words;
     for(const c of existing.join("\u001f"))h=Math.imul(h^c.codePointAt(0),16777619);
     return "sb1:"+x.key+":"+(h>>>0).toString(16);
   }
@@ -66,8 +68,8 @@ function mountSentencePlayer(root,project){
   const voiceNotice=el("p","sp-help");voiceNotice.hidden=true;voiceNotice.dataset.voiceNotice="";voiceNotice.setAttribute("role","status");
   const stage=el("div","sp-stage"), head=el("header","sp-header"), stepper=el("div","sp-steps"), page=el("section","sp-page"), live=el("p","sp-live"), footer=el("footer","sp-footer");
   const title=el("h2","sp-title","Sentence Builder"),titleRow=el("div","sb-title-row");
-  const demo=lessonWhiteboard?project.instructions.silentDemo:null;
-  const help=win.sentenceBuilderVideoButton?.(doc,()=>silence(),demo?{
+  const demo=lessonOneWhiteboard?project.instructions.silentDemo:null;
+  const help=lessonTwoWhiteboard?null:win.sentenceBuilderVideoButton?.(doc,()=>silence(),demo?{
     label:"Watch demo",video:demo.video,poster:demo.poster,muted:true,
     spoken:()=>play(source(project.instructions.corkBuildAudio,"audio"),directionText),
     transcript:"Tap or drag the words into the blank slots in order. Then select Check."
@@ -1091,7 +1093,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const label=titleFor("Build the sentence");label.classList.add("sb-sr");page.append(label);
       const layout=el("div","sb-layout"),picture=el("div","sb-prompt-pane"),actions=el("div","sb-action-pane");
       if(cork){const frame=el("div","sb-cork-picture-frame");frame.append(illustration());picture.append(frame);}else picture.append(illustration());
-      const controls=el("div","sb-prompt-tools");if(!lessonWhiteboard)controls.append(buildDemo());if(cork&&help)controls.append(help);
+      const controls=el("div","sb-prompt-tools");if(!lessonOneWhiteboard)controls.append(buildDemo());if(cork&&help)controls.append(help);
       const directions=instructionClip("audio");
       if(!cork&&directions&&!project?.instructions?.text&&!project?.instructions?.video){
         const row=el("div","sp-instruction-pair");row.append(howToButton(directions,"build-instructions","Hear build instructions"));instructionTranslate(project?.instructions?.buildTranscript,row);controls.append(row);
@@ -1195,7 +1197,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   doc.addEventListener("visibilitychange",visibility);
   win.addEventListener?.("pagehide",pagehide);win.addEventListener?.("pageshow",pageshow);
   reset();
-  if(lessonWhiteboard&&help&&item?.key===items[0]?.key){
+  if(lessonOneWhiteboard&&help&&item?.key===items[0]?.key){
     let shown=false;try{shown=win.sessionStorage.getItem("lmn.sb.u1l1.demo")==="1";}catch{}
     if(!shown)win.requestAnimationFrame(()=>{
       if(disposed||!help.isConnected||phase!=="build"||completed.size)return;
