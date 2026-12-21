@@ -195,7 +195,8 @@ function activity(a,phase,index){
  if(phase==='complete'){disposeFinale=playActivityFinale(a.id,loc);loc.querySelector('.completion h2')?.focus({preventScroll:true});}
  if(!document.hidden)autoCue?.();
 }
-const coords=[[8,34],[49,58],[46,29],[65,70],[74.8,18],[91.5,21],[25.5,29],[34.6,38]];
+// Put person markers on clothing, without moving the window, belt, or seat.
+const coords=[[8,34],[49,58],[54.8,43.8],[65,70],[74.8,37.7],[89.8,41],[22.6,52.4],[36.8,57.5]];
 function spots(a,q,click){const area=photo(a.scene,'The airplane cabin.');area.classList.add('hot');
  const list=div('row');
  a.spots.forEach((t,i)=>{const [x,y]=coords[i];const b=button(String(i+1),()=>click(i,b,t),'hotspot');b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',q?'Spot '+(i+1):t.text);area.append(b);const listButton=button(q?'Spot '+(i+1):t.text,()=>click(i,listButton,t));list.append(listButton)});
