@@ -137,5 +137,5 @@ body[data-activity="describe"]{
 }
 .question-art{aspect-ratio:16/9}
 @media(min-width:720px) and (max-height:660px){
- body[data-activity="window"] .window-board .intro-scene.art{width:min(100%,360px);margin-inline:auto}
+ body[data-activity="window"] .main .window-board .intro-scene.art{max-width:360px;margin-inline:auto}
 }
