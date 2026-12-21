@@ -2,7 +2,9 @@
 function mountSentencePlayer(root,project){
   const doc=root.ownerDocument, win=doc.defaultView, t=project?.theme||{}, feedback=project?.feedback||{};
   const cork=project?.corkboard===true;
+  const lessonWhiteboard=cork&&project.unit===1&&project.lesson===1&&project.u1l1Whiteboard===true;
   const buildDirections="The words are not in order. Move them around to make a sentence.";
+  const directionText=lessonWhiteboard?project.instructions.corkBuildTranscript:buildDirections;
   const directionTranslations={so:"Erayadu si sax ah uma kala horreeyaan. Isku hagaaji si aad jumlad u samayso.",es:"Las palabras no están en orden. Muévelas para formar una oración.",fr:"Les mots ne sont pas dans le bon ordre. Déplace-les pour former une phrase."};
   const globeSvg='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>';
   const speakerSvg='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>';
@@ -15,7 +17,10 @@ function mountSentencePlayer(root,project){
   const recorded=new Set(recordingRequired?saved:[]);
   function checkpointKey(x){
     let h=2166136261;
-    for(const c of x.pieces.map(p=>p.text).join("\u001f"))h=Math.imul(h^c.codePointAt(0),16777619);
+    const words=x.pieces.map(p=>p.text);
+    // The shorter final sentence represents the same activity slot. Keep previously earned credit.
+    const existing=lessonWhiteboard&&x.id==="U1L01-SB06"&&x.key===5&&words.join(" ")==="This is K."?["Yes.","Here.","This","is","K."]:words;
+    for(const c of existing.join("\u001f"))h=Math.imul(h^c.codePointAt(0),16777619);
     return "sb1:"+x.key+":"+(h>>>0).toString(16);
   }
   function signalPractice(){
@@ -28,7 +33,7 @@ function mountSentencePlayer(root,project){
   const colour=(v,def)=>typeof v==="string"&&/^#[0-9A-F]{6}$/i.test(v)?v:def;
   const source=(v,kind)=>typeof v==="string"&&(/^(?:https:|blob:)/i.test(v)||/^\/(?:practice|show-what-you-know)\/[A-Za-z0-9_./-]+\.(?:webp|jpe?g|png|mp3|wav)$/i.test(v)||new RegExp("^data:"+kind+"/","i").test(v))?v:"";
   const wrap=el("div","sp-player");
-  wrap.dataset.look="desk";wrap.classList.add("sb-modern");if(cork)wrap.classList.add("sb-corkboard");
+  wrap.dataset.look="desk";wrap.classList.add("sb-modern");if(cork)wrap.classList.add("sb-corkboard");if(lessonWhiteboard)wrap.classList.add("sb-u1l1-whiteboard");
   const css=(key,value)=>wrap.style.setProperty("--sp-"+key,value);
   const colours={background:"#151d37",panel:"#243455",text:"#ffffff",accent:"#ffac59",accentText:"#15213b",tile:"#f1fbff",tileText:"#14213b",stageColor:"#101a31",frameColor:"#101a31",success:"#92f2cd",placedTile:"#e5fdf0",errorColor:"#ffb4ad",checkColor:t.accent||"#ffac59",checkText:t.accentText||"#15213b",trayBorder:"#101a39"};
   for(const [k,v] of Object.entries(colours))css(k,colour(t[k],v));
@@ -60,14 +65,19 @@ function mountSentencePlayer(root,project){
   const voiceNotice=el("p","sp-help");voiceNotice.hidden=true;voiceNotice.dataset.voiceNotice="";voiceNotice.setAttribute("role","status");
   const stage=el("div","sp-stage"), head=el("header","sp-header"), stepper=el("div","sp-steps"), page=el("section","sp-page"), live=el("p","sp-live"), footer=el("footer","sp-footer");
   const title=el("h2","sp-title","Sentence Builder"),titleRow=el("div","sb-title-row");
-  const help=win.sentenceBuilderVideoButton?.(doc,()=>silence());
+  const demo=lessonWhiteboard?project.instructions.silentDemo:null;
+  const help=win.sentenceBuilderVideoButton?.(doc,()=>silence(),demo?{
+    label:"Watch demo",video:demo.video,poster:demo.poster,muted:true,
+    spoken:()=>play(source(project.instructions.corkBuildAudio,"audio"),directionText),
+    transcript:"Tap or drag the words into the blank slots in order. Then select Check."
+  }:null);
   const headerGlobe=el("div","sb-cork-directions-globe"),headerSpeaker=el("div","sb-cork-speaker");
   const directionBlock=el("div","sb-cork-direction-block"),directionLine=el("p","sb-cork-direction");
   const headerTranslation=el("div","sb-cork-header-translation");
   const kicker=el("span","sp-kicker",(project?.label||"LMN TREE / SENTENCE LAB").replace(/^UNIT (\d+) · LESSON (\d+)$/,"LEVEL $1 · PART $2"));
   if(cork){
     titleRow.append(kicker,title);head.append(headerSpeaker,titleRow,headerGlobe);
-    directionLine.append(el("strong","","Directions"),doc.createTextNode(" "+buildDirections));directionBlock.append(directionLine,headerTranslation);
+    directionLine.append(el("strong","","Directions"),doc.createTextNode(" "+directionText));directionBlock.append(directionLine,headerTranslation);
     stage.append(head,directionBlock,page,live,voiceNotice,footer,stepper);
   }else{
     if(help)titleRow.append(help);titleRow.append(title);head.append(kicker,titleRow,stepper);stage.append(head,page,live,voiceNotice,footer);
@@ -1059,7 +1069,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       if(phase==="build"&&item){
         const approved=source(project?.instructions?.corkBuildAudio,"audio")||"/practice/sentence-builder/assets/voices/en/noura/build-words.mp3";
         const directions=button("",()=>{
-          if(approved)play(approved,buildDirections);
+          if(approved)play(approved,directionText);
           else status("Read the directions below, or tap the banner globe for a translation.");
         },"build-instructions","quiet sb-cork-directions-speaker");
         directions.setAttribute("aria-label","Hear the directions");
@@ -1080,7 +1090,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       const label=titleFor("Build the sentence");label.classList.add("sb-sr");page.append(label);
       const layout=el("div","sb-layout"),picture=el("div","sb-prompt-pane"),actions=el("div","sb-action-pane");
       if(cork){const frame=el("div","sb-cork-picture-frame");frame.append(illustration());picture.append(frame);}else picture.append(illustration());
-      const controls=el("div","sb-prompt-tools");controls.append(buildDemo());if(cork&&help)controls.append(help);
+      const controls=el("div","sb-prompt-tools");if(!lessonWhiteboard)controls.append(buildDemo());if(cork&&help)controls.append(help);
       const directions=instructionClip("audio");
       if(!cork&&directions&&!project?.instructions?.text&&!project?.instructions?.video){
         const row=el("div","sp-instruction-pair");row.append(howToButton(directions,"build-instructions","Hear build instructions"));instructionTranslate(project?.instructions?.buildTranscript,row);controls.append(row);
@@ -1150,6 +1160,11 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       page.append(note);
       if(!celebrating){
         const model=modelPlayIcon("quiet");model.disabled=Boolean(recording);controls.append(model);
+        if(lessonWhiteboard&&!recording){
+          const translation=el("div","sb-u1l1-record-meaning");
+          instructionTranslate(modelText(),translation,{kind:"sentence"});
+          controls.append(translation);
+        }
         if(canRecord){
           const spoken=instructionClip("recordAudio");if(spoken&&!recording){const hear=howToButton(spoken,"speaking-instructions","Hear speaking instructions");hear.setAttribute("aria-label","Hear speaking instructions");hear.title="Hear speaking instructions";const row=el("div","sp-instruction-pair");row.append(hear);instructionTranslate(project?.instructions?.recordTranscript,row);controls.append(row);}
           if(p==="pending"||p==="model"||p==="countdown")controls.append(button("Cancel",cancelRecording,"cancel-record","quiet"));
@@ -1179,5 +1194,13 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   doc.addEventListener("visibilitychange",visibility);
   win.addEventListener?.("pagehide",pagehide);win.addEventListener?.("pageshow",pageshow);
   reset();
+  if(lessonWhiteboard&&help&&item?.key===items[0]?.key){
+    let shown=false;try{shown=win.sessionStorage.getItem("lmn.sb.u1l1.demo")==="1";}catch{}
+    if(!shown)win.requestAnimationFrame(()=>{
+      if(disposed||!help.isConnected||phase!=="build"||completed.size)return;
+      try{win.sessionStorage.setItem("lmn.sb.u1l1.demo","1");}catch{}
+      help.click();
+    });
+  }
   return()=>{disposed=true;doc.removeEventListener("visibilitychange",visibility);win.removeEventListener?.("pagehide",pagehide);win.removeEventListener?.("pageshow",pageshow);pagehide();if(translationContext){void translationContext.close().catch(()=>{});translationContext=null;}if(fontFace&&doc.fonts)doc.fonts.delete(fontFace);if(wrap.parentNode===root)wrap.remove();};
 }

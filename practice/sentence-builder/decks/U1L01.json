@@ -6,152 +6,153 @@
     {
       "id": "U1L01-SB01",
       "alt": "The flight attendant lifts a bag into the overhead bin.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/91004.webp",
+      "image": "/practice/sentence-builder/assets/u1l1-whiteboard/01-scene.webp",
       "pieces": [
         {
           "text": "Up",
-          "audio": "/practice/sentence-builder/assets/recast-english/e9542f0d6038-5e048d099c7b.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/01-word-01-up.mp3"
         },
         {
           "text": "here,",
-          "audio": "/practice/sentence-builder/assets/recast-english/f178a1080cb7-446ae575e413.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/01-word-02-here.mp3"
         },
         {
           "text": "please.",
-          "audio": "/practice/sentence-builder/assets/recast-english/0a61ebe6e008-be763a582f6a.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/01-word-03-please.mp3"
         }
       ],
       "model": {
         "text": "Up here, please.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91004.mp3"
+        "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/01-model.mp3"
       }
     },
     {
       "id": "U1L01-SB02",
       "alt": "A polite response to help on the airplane.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/91005.webp",
+      "image": "/practice/sentence-builder/assets/u1l1-whiteboard/02-scene.webp",
       "pieces": [
         {
           "text": "Thank",
-          "audio": "/practice/sentence-builder/assets/tile-voice/thank.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/02-word-01-thank.mp3"
         },
         {
           "text": "you.",
-          "audio": "/practice/sentence-builder/assets/recast-english/2070e2b6d0c5-547b7eae0db6.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/02-word-02-you.mp3"
         }
       ],
       "model": {
         "text": "Thank you.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91005.mp3"
+        "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/02-model.mp3"
       }
     },
     {
       "id": "U1L01-SB03",
-      "alt": "Ahmed’s juice on the airplane.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/38.webp",
+      "alt": "Ahmed holding an orange drink against a light background.",
+      "image": "/practice/sentence-builder/assets/u1l1-whiteboard/03-scene.webp",
       "pieces": [
         {
           "text": "My",
-          "audio": "/practice/sentence-builder/assets/recast-english/2e92547e7c7a-6f1a1cf1f212.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/03-word-01-my.mp3"
         },
         {
           "text": "juice.",
-          "audio": "/practice/sentence-builder/assets/recast-english/92f6eff35789-ed00481ebed3.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/03-word-02-juice.mp3"
         }
       ],
       "model": {
         "text": "My juice.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/38.mp3"
+        "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/03-model.mp3"
       }
     },
     {
       "id": "U1L01-SB04",
       "alt": "Ahmed identifies his airplane seat.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/91003.webp",
+      "image": "/practice/sentence-builder/assets/u1l1-whiteboard/04-scene.webp",
       "pieces": [
         {
           "text": "This",
-          "audio": "/practice/sentence-builder/assets/recast-english/2f2035a74e91-8ecf274c6f0c.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/04-word-01-this.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/recast-english/b669a30d6516-ac7f0bebc7b7.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/04-word-02-is.mp3"
         },
         {
           "text": "my",
-          "audio": "/practice/sentence-builder/assets/recast-english/2e92547e7c7a-6f1a1cf1f212.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/04-word-03-my.mp3"
         },
         {
           "text": "seat.",
-          "audio": "/practice/sentence-builder/assets/recast-english/2cbf1aa05735-fc2dca3536a6.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/04-word-04-seat.mp3"
         }
       ],
       "model": {
         "text": "This is my seat.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91003.mp3"
+        "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/04-model.mp3"
       }
     },
     {
       "id": "U1L01-SB05",
-      "alt": "Ahmed shows Yasmin where she will sit.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/91007.webp",
+      "alt": "Yasmin beside the aisle with Ahmed seated nearby.",
+      "image": "/practice/sentence-builder/assets/u1l1-whiteboard/05-scene.webp",
       "pieces": [
         {
           "text": "That",
-          "audio": "/practice/sentence-builder/assets/recast-english/672f6a15db9a-c8c8aa0b498f.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/05-word-01-that.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/recast-english/0fc4ce154564-10f761a456a9.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/05-word-02-is.mp3"
         },
         {
           "text": "your",
-          "audio": "/practice/sentence-builder/assets/recast-english/6df558080497-7a676c07abb1.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/05-word-03-your.mp3"
         },
         {
           "text": "seat,",
-          "audio": "/practice/sentence-builder/assets/recast-english/9a973f7a196d-95acb8f947d3.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/05-word-04-seat.mp3"
         },
         {
           "text": "Yasmin.",
-          "audio": "/practice/sentence-builder/assets/tile-voice/yasmin.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/05-word-05-yasmin.mp3"
         }
       ],
       "model": {
         "text": "That is your seat, Yasmin.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91007.mp3"
+        "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/05-model.mp3"
       }
     },
     {
       "id": "U1L01-SB06",
-      "alt": "The flight attendant confirms the seat letter.",
-      "image": "/show-what-you-know/lesson-assessments/assets/img/91002.webp",
+      "alt": "The capital letter K, drawn on the whiteboard.",
+      "image": "/practice/sentence-builder/assets/u1l1-whiteboard/06-scene.webp",
       "pieces": [
         {
-          "text": "Yes.",
-          "audio": "/practice/sentence-builder/assets/recast-english/e727b0e80049-f7cd70f249b7.mp3"
-        },
-        {
-          "text": "Here.",
-          "audio": "/practice/sentence-builder/assets/recast-english/f178a1080cb7-446ae575e413.mp3"
-        },
-        {
           "text": "This",
-          "audio": "/practice/sentence-builder/assets/recast-english/b189854d94dd-8a0cf493d7b2.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/06-word-01-this.mp3"
         },
         {
           "text": "is",
-          "audio": "/practice/sentence-builder/assets/recast-english/0fc4ce154564-10f761a456a9.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/06-word-02-is.mp3"
         },
         {
           "text": "K.",
-          "audio": "/show-what-you-know/lesson-assessments/assets/audio/19.mp3"
+          "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/06-word-03-k.mp3"
         }
       ],
       "model": {
-        "text": "Yes. Here. This is K.",
-        "audio": "/show-what-you-know/lesson-assessments/assets/audio/91002.mp3"
+        "text": "This is K.",
+        "audio": "/practice/sentence-builder/assets/u1l1-whiteboard/06-model.mp3"
       }
     }
-  ]
+  ],
+  "u1l1Whiteboard": true,
+  "instructions": {
+    "corkBuildAudio": "/practice/sentence-builder/assets/u1l1-whiteboard/directions.mp3",
+    "corkBuildTranscript": "Drag the words to build your sentence.",
+    "silentDemo": {
+      "video": "/practice/sentence-builder/assets/u1l1-whiteboard/tutorial.mp4",
+      "poster": "/practice/sentence-builder/assets/u1l1-whiteboard/tutorial-poster.webp"
+    }
+  }
 }

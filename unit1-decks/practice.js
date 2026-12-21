@@ -1,3 +1,4 @@
+import {lessonOnePracticeURL} from './u1l1-practice/routes.mjs?v=1';
 import {asset, spoken, visual, safeURL} from './media.js?v=meal1';
 const app=document.getElementById('app'),nav=document.getElementById('nav'),clip=document.getElementById('clip'),live=document.getElementById('announce');
 const qp=new URLSearchParams(location.search);
@@ -44,6 +45,9 @@ const media=(ref,kind,word='')=>{if(typeof ref==='string')return safe(ref);const
 const picture=(src,alt,cls)=>{if(!src)return null;const img=make('img',null,cls);img.referrerPolicy='no-referrer';img.src=src;img.alt=alt||'';img.draggable=false;img.addEventListener('error',()=>img.remove(),{once:true});return img;};
 const common=(deck,ph,titleText)=>{app.setAttribute('aria-busy','false');app.classList.add('paper');app.replaceChildren(make('div',deck?'Lesson '+lesson+' · '+deck.title:'Unit 1 · Lesson '+lesson,'eyebrow'),make('h1',titleText));if(ph)app.append(make('p',ph));};
 const announce=(s)=>{live.textContent=s;};
+const updatedNames={alphabet:'Alphabet Sort','letter-sounds-a-d':'Initial Sounds','letter-sounds-e-h':'Initial Sounds','letter-sounds-i-m':'Initial Sounds',numbers:'Find Your Seat','people-and-things':'Find It on the Plane','this-is':'Find the Missing Word'};
+const storyLink=()=>lesson===1?page('read-and-listen.html',{},'./u1l1-practice/'):page('',{},'/read-along/');
+const newRoute=(deck,act)=>lessonOnePracticeURL(lesson,deck,act,page('practice.html'));
 const storyCovers={1:'1-1',2:'2-1',3:'3-4',4:'4-3',5:'5-2'};
 const storyImage=()=>'/read-along/art/'+storyCovers[lesson]+'.webp';
 const mockup3={
@@ -90,21 +94,25 @@ function catalog(data){
  document.body.classList.add('practice-cork-catalog');app.setAttribute('aria-busy','false');
  const head=append(make('header',null,'cork-title'),make('span','Unit 1 · Lesson '+lesson,'cork-lesson-tag'),make('h1','Practice and Read'),make('p',data.title));
  const grid=make('section',null,'cork-practice-grid');grid.setAttribute('aria-label','Practice activities');
- if(learnerMode)grid.append(boardCard({name:'Complete required practice',detail:'Build and record sentences.',href:'/practice/sentence-builder/?unit=1&lesson='+lesson+(lang?'&lmnLang='+encodeURIComponent(lang):''),mark:'🎙'}));
+ if(learnerMode||lesson===1)grid.append(boardCard({name:learnerMode?'Complete required practice':'Sentence Builder',detail:'Build and record sentences.',href:'/practice/sentence-builder/?unit=1&lesson='+lesson+(lang?'&lmnLang='+encodeURIComponent(lang):''),mark:'🎙'}));
  for(const d of data.decks||[]){
   if(deckID&&deckID!==d.id)continue;
+  if(lesson===1&&!deckID&&['letter-sounds-e-h','letter-sounds-i-m'].includes(d.id))continue;
   practiceList(d).forEach((a,i)=>{
    if(!(a.items||[]).length)return;
    const id=practiceId(a,i),mark=d.id==='numbers'&&lesson===2?'10 11 12':graphicMarks[d.id],exact=lesson===3?mockup3[d.id+':'+id]:null;
-   const name=exact?.[0]||title(a);
+   const href=newRoute(d.id,id);
+   const name=(href&&updatedNames[d.id])||exact?.[0]||title(a);
    const detail=exact?.[1]||d.title;
    const ref=a.scene?.image||a.scene?.art||a.exposure?.[0]?.art||a.items?.[0]?.choices?.find(o=>o.art)?.art;
    const src=exact?.[2]||(!mark?(media(ref,'art')||storyImage()):'');
-   grid.append(boardCard({name,detail,href:page('practice.html',{deck:d.id,activity:id}),src,mark}));
+   const target=href?new URL(href):null;
+   if(target&&d.id==='letter-sounds-a-d'&&!deckID)target.searchParams.delete('group');
+   grid.append(boardCard({name,detail:target&&d.id==='letter-sounds-a-d'&&!deckID?'Letter sounds: A–M':detail,href:target?.href||page('practice.html',{deck:d.id,activity:id}),src,mark:target&&d.id==='letter-sounds-a-d'&&!deckID?'A–M':mark}));
   });
  }
  grid.dataset.count=String(grid.children.length);
- const story=boardCard({name:'Read & Listen',detail:'Hear the story',href:page('',{},'/read-along/'),src:storyImage(),story:true});
+ const story=boardCard({name:'Read & Listen',detail:'Hear the story',href:storyLink(),src:storyImage(),story:true});
  const body=append(make('div',null,'cork-spotlight'),story,grid);
  app.replaceChildren(head,body,boardNav());
 }
@@ -258,7 +266,7 @@ function question(playPrompt=false){
   moveFocus(prompt);if(playPrompt&&audio)replay();
 }
 function finish(){
-  const s=stage(),h=make('h2','✓ Nice work!');s.replaceChildren(h,make('p','You finished this activity.'),append(make('div',null,'row'),bt('Try again',()=>{ex=0;if(act.type==='hotspots'&&getScene()?.spots?.length&&media(getScene().image||getScene().art,'art'))showExplore();else if(act.exposure?.length){running=act.type==='word-picture';showExposure(true);}else enter(0,true);}),link('More practice',page('practice.html'),'btn primary'),link('Read & Listen',page('',{},'/read-along/'),'btn')));arrangeTrial('finish');moveFocus(h);
+  const s=stage(),h=make('h2','✓ Nice work!');s.replaceChildren(h,make('p','You finished this activity.'),append(make('div',null,'row'),bt('Try again',()=>{ex=0;if(act.type==='hotspots'&&getScene()?.spots?.length&&media(getScene().image||getScene().art,'art'))showExplore();else if(act.exposure?.length){running=act.type==='word-picture';showExposure(true);}else enter(0,true);}),link('More practice',page('practice.html'),'btn primary'),link('Read & Listen',storyLink(),'btn')));arrangeTrial('finish');moveFocus(h);
 }
 async function fetchObject(url){const r=await fetch(url,{credentials:'same-origin'});if(!r.ok)throw new Error('Unavailable '+url);return r.json();}
 async function main(){
@@ -268,6 +276,8 @@ async function main(){
     if(!data?.decks?.length)throw new Error('No activities');
     const d=data.decks.find(x=>x.id===deckID);
     const a=d&&practiceList(d).find((p,j)=>actID?practiceId(p,j)===actID:practiceList(d).length===1);
+    const upgrade=a&&d&&newRoute(d.id,practiceId(a,practiceList(d).indexOf(a)));
+    if(upgrade){location.replace(upgrade);return;}
     if(a?.items?.length)tune(data,d,a);else catalog(data);
   }catch(e){common(null,'','Practice');app.append(make('p','The new activities could not open. Return to the lesson and try again.'),link('Back to lesson',home,'btn primary'));}
 }
