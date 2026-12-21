@@ -2,6 +2,7 @@ import inventory from './inventory.js';
 import {asset,safeURL,spoken,beatAudio,phonicsAudio} from './media.js?v=deskart2';
 const q=new URLSearchParams(location.search);
 const fromDemo=q.get('from')==='demo';
+const fromStudent=q.get('from')==='student'&&q.get('lesson')==='1';
 const n=Number(q.get('lesson')||1);
 const lesson=Number.isInteger(n)&&n>=1&&n<=5?n:1;
 let lang=q.get('lmnLang')||'';
@@ -10,19 +11,33 @@ if(!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(lang))lang='';
 const main=document.querySelector('main');
 const url=(dest='index.html',more={},l=lesson)=>{
   const p=new URLSearchParams({lesson:l,review:'1',...(dest==='index.html'?{layout:'classroom-desks1'}:dest==='practice.html'?{layout:'storybook-cork1'}:{}),...more});
-  if(fromDemo)p.set('from','demo');
+  if(fromDemo||fromStudent)p.set('from',fromDemo?'demo':'student');
   if(lang)p.set('lmnLang',lang);
   return dest+'?'+p;
 };
 const classic=new URLSearchParams({go:'lesson',unit:1,lesson});
-if(!fromDemo)classic.set('review','unit1-decks');
+if(!fromDemo&&!fromStudent)classic.set('review','unit1-decks');
 if(lang)classic.set('lmnLang',lang);
 document.querySelector('#back').href='/?'+classic;
 document.querySelector('#practice').href=url('practice.html');
+const practiceAccess=()=>{try{return parent!==self&&parent.LmnShortcutFrame?.canOpenStudyPractice(window)===true;}catch{return false;}};
+function openStudentPractice(deck='',activity){try{if(parent!==self)return parent.LmnShortcutFrame?.openStudyPractice(window,deck,activity)===true;}catch{}return false;}
+function requiredRecordings(note){
+  return btn('Complete required recordings',()=>{
+    try{if(parent!==self&&parent.LmnShortcutFrame?.openRequiredStudy(window)===true)return;}catch{}
+    note.textContent='Open Study Cards from the lesson to reach required recordings.';
+  },'button study-required');
+}
+if(fromStudent){
+  const practice=document.querySelector('#practice');
+  practice.hidden=!practiceAccess();
+  practice.addEventListener('click',event=>{event.preventDefault();openStudentPractice();});
+}
 const dom=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text||'',className:cls||''});
 const go=(label,href,cls)=>Object.assign(dom('a',label,cls),{href});
 const btn=(label,click,cls)=>Object.assign(dom('button',label,cls),{type:'button',onclick:click});
 function srcCard(c){
+  if(lesson===1&&c.id)return {...c,image:safeURL(c.image),audio:safeURL(c.audio),video:safeURL(c.video),modelAudio:safeURL(c.modelAudio)};
   const s=asset(c.ref||c.art,c.text||inventory[c.ref?.[0]]?.[c.ref?.[1]]);
   return {...c,...s,text:c.text||s.text,image:safeURL(c.image)||s.image,audio:safeURL(c.audio)||s.audio};
 }
@@ -41,18 +56,19 @@ function mediaImage(src,alt=''){
   img.onerror=()=>img.remove();
   return img;
 }
-let activeAudio=null,parallelAudio=null,translationAbort=null,playVersion=0,timers=[],rec=null,stream=null,replay='',page=0;
+let activeAudio=null,parallelAudio=null,translationAbort=null,playVersion=0,timers=[],rec=null,stream=null,replay='',page=0,studyRecorder=null;
 function stopSpeech(){
   playVersion++;timers.forEach(clearTimeout);timers=[];translationAbort?.abort();translationAbort=null;
-  activeAudio?.pause();activeAudio=null;parallelAudio?.pause();parallelAudio=null;
+  activeAudio?.pause();activeAudio=null;parallelAudio?.pause();parallelAudio=null;main.querySelector('video')?.pause();
 }
 function cancelRecording(){
   if(rec?.state==='recording')rec.stop();
   stream?.getTracks().forEach(t=>t.stop());rec=null;stream=null;
 }
-function cleanup(){stopSpeech();cancelRecording();if(replay)URL.revokeObjectURL(replay);replay='';}
+function cleanup(){stopSpeech();cancelRecording();studyRecorder?.destroy();studyRecorder=null;if(replay)URL.revokeObjectURL(replay);replay='';}
 window.addEventListener('pagehide',cleanup);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){
+  if(studyRecorder){stopSpeech();studyRecorder.pause();return;}
   cleanup();const b=main.querySelector('.mic');if(b){b.classList.remove('recording');b.textContent='● Record';b.disabled=b.dataset.muted==='true';}
   const r=main.querySelector('[data-replay]');if(r)r.hidden=true;
   const together=main.querySelector('.study-together');if(together)together.disabled=true;
@@ -171,7 +187,9 @@ function deskNavigation(fromCard=false){
     ...(fromCard?[['Deck picker',url('index.html'),'','decks']]:[]),
     ['Practice',url('practice.html'),'','practice']
   ]){
+    if(fromStudent&&route==='practice'&&!practiceAccess())continue;
     const a=go('',href,'desk-shortcut');a.title=label;a.setAttribute('aria-label',label);
+    if(fromStudent&&route==='practice')a.addEventListener('click',e=>{e.preventDefault();openStudentPractice();});
     if(asset){const img=document.createElement('img');img.src='/navigation/'+asset;img.alt='';img.width=48;img.height=44;a.append(img);}
     else a.append(deskGlyph(route==='decks'?'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z':'M8 5H5v16h14V5h-3M8 4V2h8v5H8zM8 12l2 2 4-4M8 17h8'));
     if(['home','units','lessons','lesson'].includes(route)){
@@ -184,6 +202,7 @@ function deskNavigation(fromCard=false){
     }
     nav.append(a);
   }
+  if(fromStudent){foot.append(nav);return foot;}
   const huddle=dom('details','','desk-huddle'),tab=dom('summary','','desk-huddle-toggle');
   tab.title='Huddle: switch study decks by lesson';
   tab.append(deskGlyph('M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM6.5 9a2 2 0 1 0-4 0 2 2 0 0 0 4 0zM21.5 9a2 2 0 1 0-4 0 2 2 0 0 0 4 0zM6 20v-2a6 6 0 0 1 12 0v2M1 18v-1a4 4 0 0 1 4-4m18 5v-1a4 4 0 0 0-4-4'),dom('span','Huddle'));
@@ -236,7 +255,8 @@ function picker(data){
   const list=dom('section','','pile-grid'),foot=dom('div','','desk-review');
   list.setAttribute('aria-label','Study decks');
   list.style.setProperty('--deck-columns',data.decks.length>6?'4':data.decks.length>4?'3':'2');
-  const completed=completeStored(lesson),all=reviewAll();
+  if(fromStudent){controls.append(requiredRecordings(note));note.textContent='Practise any deck. Use Complete required recordings to save lesson progress.';}
+  const completed=fromStudent?new Set():completeStored(lesson),all=fromStudent||reviewAll();
   const first=data.decks.findIndex(d=>!completed.has(d.id));
   data.decks.forEach((deck,i)=>{
     const covers={1:{numbers:'1-3','people-and-things':'1-2','mine-and-yours':'1-2','this-is':'1-3'},2:{'people-and-places':'5-2','look-and-move':'2-2','short-patterns':'2-3',describing:'2-1'},3:{food:'3-1',drinks:'3-2','meal-choices':'3-4','ask-for-food':'3-3'},4:{'washroom-things':'4-3',permission:'4-2','washroom-actions':'4-3','washroom-order':'4-4'},5:{'airport-things':'5-2','name-and-family':'5-1','airport-and-home':'5-2','passport-exchange':'5-4','airport-help':'5-3'}};
@@ -262,13 +282,20 @@ function picker(data){
   const toggle=btn(all?'Show unlock order':'Review all decks',()=>{
     stopSpeech();reviewAll(!all);picker(data);document.querySelector('.desk-review button')?.focus({preventScroll:true});
   });toggle.setAttribute('aria-pressed',String(all));
-  foot.append(dom('p',all?'Review mode · All decks open':'Finish a deck to open the next.'),toggle);
+  if(!fromStudent)foot.append(dom('p',all?'Review mode · All decks open':'Finish a deck to open the next.'),toggle);
   const last=q.get('finished');
-  const recent=last&&completed.has(last)?data.decks.find(d=>d.id===last):null;
+  const recent=last&&(fromStudent||completed.has(last))?data.decks.find(d=>d.id===last):null;
   if(recent){
     const drills=Array.isArray(recent.practice)?recent.practice:recent.practice?[recent.practice]:[];
-    const follow=dom('section','','desk-follow-up');follow.append(dom('p',recent.title+' complete'));
-    drills.forEach((a,i)=>follow.append(go(drills.length===1?'Try the matching practice':(a.title||'Practice '+(i+1)),url('practice.html',{deck:recent.id,activity:a.id||String(i+1)}),'button secondary')));
+    const follow=dom('section','','desk-follow-up');
+    follow.append(dom('p',fromStudent?'You reached the end of '+recent.title+'.':recent.title+' complete'));
+    if(fromStudent){
+      if(practiceAccess()){
+        drills.forEach((a,i)=>follow.append(btn(drills.length===1?'Try the matching practice':(a.title||'Practice '+(i+1)),()=>openStudentPractice(recent.id,i+1),'button secondary')));
+      }else follow.append(requiredRecordings(note));
+    }else{
+      drills.forEach((a,i)=>follow.append(go(drills.length===1?'Try the matching practice':(a.title||'Practice '+(i+1)),url('practice.html',{deck:recent.id,activity:a.id||String(i+1)}),'button secondary')));
+    }
     bottom.append(list,follow,foot);
   }else bottom.append(list,foot);
   const dock=deskNavigation();dock.classList.add('desk-picker-dock');
@@ -303,9 +330,107 @@ async function paintWave(source,track){
     }).join(''));
   }catch{} // A remote clip may play but not allow fetching waveform samples.
 }
+// Unit 1 Lesson 1 approved clips, with the same local-only timing player as the main Study Cards.
+async function approvedLessonOneCard(data,deck,card,autoplay){
+  const panel=dom('article','','card open-study-card approved-study-card studyDeck'),frame=dom('div','','frame'),nav=dom('nav','','study-tools');
+  const content=dom('div','','study-content'),right=dom('section','','study-right'),footer=dom('footer','','study-footer');
+  const status=dom('p','','status'),strip=dom('p','','study-translation');strip.hidden=true;status.setAttribute('role','status');
+  const completed=dom('span',(page+1)+' / '+deck.cards.length,'study-count');completed.setAttribute('aria-label','Card '+(page+1)+' of '+deck.cards.length);
+  const countRow=dom('div','','study-count-row');
+  const prev=btn('‹',()=>{if(page>0){page--;cardView(true);}else location.href=url();},'secondary');
+  const isLast=page===deck.cards.length-1;
+  const next=btn('➜',()=>{if(isLast){finish(data,deck);return;}page++;cardView(true);},'study-next');
+  prev.setAttribute('aria-label',page>0?'Previous card':'All decks');next.setAttribute('aria-label',isLast?'Finish deck':'Next card');
+  countRow.append(prev,completed);right.append(countRow,letterColor(card.text||''));
+  const controls=dom('div','','controls'),player=dom('div','','u1-pace-controls'),bar=dom('div','','u1-pace-actions');
+  const pb=(txt,key,cl)=>{const b=btn(txt,()=>{},cl);b.dataset.player=key;return b;};
+  const listen=pb('🔊 Listen','listen','study-listen'),record=pb('● Record','record','mic'),compare=pb('⏩ Play Both','compare','study-together');
+  bar.append(listen,record,compare);player.append(bar);
+  let video=null,videoListen=null;
+  if(card.video){
+    video=dom('video');video.controls=true;video.playsInline=true;video.preload='metadata';
+    video.src=card.video;video.setAttribute('aria-label','Model: '+card.text);
+    if(card.image)video.poster=card.image;frame.append(video);
+    if(card.videoOwnsAudio){
+      listen.hidden=true;
+      const v=video;
+      videoListen=btn('🔊 Listen and watch',()=>{
+        if(!v.paused){v.pause();return;}
+        stopSpeech();studyRecorder?.pause();v.currentTime=0;
+        v.play().catch(()=>{status.textContent='Tap Play on the video to try again.';});
+      },'study-listen');
+      v.addEventListener('play',()=>{studyRecorder?.pause();if(activeAudio)activeAudio.pause();videoListen.textContent='■ Stop';});
+      v.addEventListener('pause',()=>{videoListen.textContent='🔊 Listen and watch';});
+      bar.prepend(videoListen);
+    }
+  }else if(card.image){const pic=mediaImage(card.image,'Lesson illustration for '+card.text);if(pic){pic.loading='eager';frame.append(pic);}}
+  else frame.classList.add('approved-no-picture');
+  const loading=dom('p','Loading the model…','status');loading.dataset.player='status';loading.setAttribute('role','status');
+  const count=dom('span','','u1-pace-count');count.dataset.player='count';count.hidden=true;
+  const waves=dom('div','','study-waves u1-pace-waves');
+  for(const [key,txt] of [['modelWave','Model waveform'],['userWave','Your recorded waveform']]){
+    const c=dom('canvas');c.dataset.player=key;c.setAttribute('role','img');c.setAttribute('aria-label',txt);waves.append(c);
+  }
+  player.append(waves,count,loading);
+  let micOn=true;try{micOn=sessionStorage.getItem('lmn.deck-mic')!=='off';}catch{}
+  const micToggle=btn(micOn?'🎙':'🔇',()=>{
+    micOn=!micOn;if(!micOn)studyRecorder?.pause();studyRecorder?.refresh();
+    micToggle.textContent=micOn?'🎙':'🔇';micToggle.setAttribute('aria-pressed',String(micOn));
+    try{sessionStorage.setItem('lmn.deck-mic',micOn?'on':'off');}catch{}
+  },'study-utility');
+  micToggle.setAttribute('aria-label','Recording');micToggle.setAttribute('aria-pressed',String(micOn));
+  nav.append(micToggle);
+  if(!card.skipTranslate){
+    const trans=btn('🌐 Translate',async()=>{
+      stopSpeech();studyRecorder?.pause();
+      if(!lang){status.textContent='Choose a language in LMN Tree first.';return;}
+      if(lang==='en'){(videoListen||listen).click();return;}
+      const ver=playVersion;status.textContent='Getting translation…';strip.hidden=true;
+      try{
+        translationAbort=new AbortController();
+        const {resolveTranslation}=await import('./translate.js');
+        const result=await resolveTranslation(card.text,lang,translationAbort.signal);
+        if(ver!==playVersion||!panel.isConnected)return;
+        if(!result?.audio)throw Error();
+        if(result.text){strip.textContent=result.text;strip.hidden=false;strip.dir='auto';}
+        if(!play(result.audio,status))throw Error();
+        status.textContent='';
+      }catch{if(ver===playVersion&&panel.isConnected)status.textContent='Spoken translation is not available for this card.';}
+    },'study-translate');
+    controls.append(trans);
+  }
+  if(fromStudent)controls.append(requiredRecordings(status));
+  right.append(player,controls,strip);content.append(frame,right);
+  footer.append(status,next);panel.append(content,footer);
+  const drawer=dom('details','','study-drawer'),decks=dom('summary','','study-utility study-return');
+  decks.title='Navigation shortcuts';decks.setAttribute('aria-label','Navigation shortcuts');
+  decks.append(deskGlyph('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'));
+  drawer.append(decks,deskNavigation(true));
+  drawer.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.open&&!e.defaultPrevented){e.preventDefault();drawer.open=false;decks.focus();}});
+  const quick=deskNavigation().querySelector('.desk-link-icons');
+  quick.classList.add('study-quick-links');quick.setAttribute('aria-label','Study Card shortcuts');quick.querySelector('[aria-label="Practice"]')?.remove();
+  nav.append(quick,drawer);
+  main.replaceChildren(panel,nav);notifyDocked();
+  try{
+    const {createPracticePlayer}=await import('./u1l1-pace-player.js?v=1');
+    if(!panel.isConnected)return;
+    const model=card.videoOwnsAudio?card.modelAudio:card.audio;
+    studyRecorder=createPracticePlayer(player,{
+      onAction:stopSpeech,makeVoice(){throw Error('Saved model unavailable');},
+      visible:()=>panel.isConnected&&!document.hidden,
+      autoplay:()=>autoplay&&!card.videoOwnsAudio,
+      guided:()=>false,recordEnabled:()=>micOn,
+      micAllowed(){},micUnavailable(){},recordWithoutModel:()=>false
+    });
+    await studyRecorder.setLesson({text:card.text,audioUrl:model});
+    if(autoplay&&videoListen&&panel.isConnected)videoListen.click();
+  }catch{if(panel.isConnected)status.textContent='Recording is not available. You can still play the model.';}
+}
+
 function card(data,deck,autoplay=false){
   cleanup();document.body.classList.remove('has-picker-nav');document.body.classList.add('has-open-study');
   const card=srcCard(deck.cards[page]);
+  if(lesson===1&&card.id){return approvedLessonOneCard(data,deck,card,autoplay);}
   const letter=card.text?.toLowerCase();
   const word=deck.id.startsWith('letter-sounds-')?({a:'apple',b:'boy',c:'cookie',d:'door',e:'egg',f:'fish',g:'girl',h:'home',i:'igloo',j:'juice',k:'kite',l:'look',m:'Mom'})[letter]:null;
   if(word){card.audio=phonicsAudio(letter);card.text=card.text+' · '+word;}
@@ -440,13 +565,13 @@ function card(data,deck,autoplay=false){
   if(autoplay&&(sequence||card.audio))listen();
 }
 function finish(data,deck){
-  cleanup();saveComplete(lesson,deck.id);
+  cleanup();if(!fromStudent)saveComplete(lesson,deck.id);
   const items=Array.isArray(deck.practice)?deck.practice:deck.practice?[deck.practice]:[];
   location.replace(url('index.html',items.length?{finished:deck.id}:{}));
 }
 let cardView=()=>{};
 try{
-  const r=await fetch('./curriculum.json');if(!r.ok)throw Error();
+  const r=await fetch('./curriculum.json'+(lesson===1?'?v=lesson-one-approved1':''));if(!r.ok)throw Error();
   const data=(await r.json()).find(d=>d.lesson===lesson);
   if(!data)throw Error();
   const deck=data.decks.find(d=>d.id===q.get('deck'));
