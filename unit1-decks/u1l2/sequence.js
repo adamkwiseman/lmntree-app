@@ -15,6 +15,15 @@ export function decorateSequence(id, phase, section) {
   section.classList.add('u1l2-sequence', 'u1l2-sequence--' + style);
   section.dataset.seqPhase = phase;
   section.querySelector('.headline')?.classList.add('seq-title');
+  if (phase==='intro') {
+    const sample=node(doc,'div','seq-intro-art');
+    sample.setAttribute('aria-hidden','true');
+    sample.append(node(doc,'span','seq-intro-tag','EXAMPLE'));
+    const cards=node(doc,'div','seq-intro-cards');
+    for (const label of (style==='letters'?['A','B','?']:['1','2','?'])) cards.append(node(doc,'span','seq-intro-card',label));
+    sample.append(cards);
+    section.querySelector('.intro-prompt')?.after(sample);
+  }
   if (phase !== 'question') return;
 
   // Retain the underlying prompt as one screen-reader sentence. The printed

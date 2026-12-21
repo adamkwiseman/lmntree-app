@@ -1,0 +1,20 @@
+/* Integrated controls for the readers; no separate corkboard bar. */
+.reader-shortcut-dock{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;color:#ffeac4;z-index:5}
+.reader-shortcut-toggle{display:grid;place-items:center;width:42px;height:42px;cursor:pointer;list-style:none;box-sizing:border-box;border:1px solid #e7cba773;border-radius:9px;background:#202f30;color:#fff1d2;font:800 20px/1 system-ui,sans-serif}
+.reader-shortcut-toggle::-webkit-details-marker{display:none}
+.reader-shortcut-toggle:focus-visible,.reader-shortcut-links a:focus-visible{outline:3px solid #40b2d4;outline-offset:2px}
+.reader-shortcut-links{display:flex;align-items:center;gap:4px}
+.reader-shortcut-links a{display:grid;place-items:center;width:38px;height:38px;flex:none;box-sizing:border-box;border:1px solid #e7cba777;border-radius:50%;background:#fff8e5;text-decoration:none}
+.reader-shortcut-links a img{display:block;width:86%;height:86%;object-fit:contain}
+.reader-shortcut-links a:hover{background:#ffeaba;border-color:#4e8e91}
+.paper-foot,.shelf-head{flex-wrap:wrap}
+@media(min-width:1020px){.reader-shortcut-toggle{display:none}}
+@media(max-width:1019px){
+ .reader-shortcut-links{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(calc(-50% + var(--reader-links-offset,0px)));z-index:8;padding:6px;border:1px solid #e7cba788;border-radius:12px;background:#202f30;box-shadow:0 5px 18px #1c160e6b}
+ .reader-shortcut-links a{width:44px;height:44px}
+ #shelf .reader-shortcut-links{bottom:auto;top:calc(100% + 7px)}
+}
+@media(max-width:510px){
+ #reader .nav{flex-wrap:wrap;column-gap:5px;row-gap:6px}
+ .reader-shortcut-toggle{width:40px;height:40px}
+}
