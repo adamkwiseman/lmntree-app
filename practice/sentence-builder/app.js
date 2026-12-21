@@ -57,7 +57,7 @@ async function start(){
  const label='UNIT '+lesson.unit+' · LESSON '+lesson.lesson;
  if((key==='U1L01'&&deck.u1l1Whiteboard===true)||(key==='U1L02'&&deck.u1l2Whiteboard===true)){
    document.body.classList.add('sb-u1l1-shell');
-   const style=node('link');style.rel='stylesheet';style.href='./lesson-one.css?v=whiteboard1';document.head.append(style);
+   const style=node('link');style.rel='stylesheet';style.href='./lesson-one.css?v=lesson-two-finale1';document.head.append(style);
  }
  current.textContent=lesson.title;document.title=lesson.title+' · Sentence Builder | LMN Tree';
  all.href=localLink('./');all.hidden=false;

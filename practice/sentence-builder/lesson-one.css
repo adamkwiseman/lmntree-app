@@ -88,3 +88,32 @@
   #sentence .sb-modern.sb-corkboard.sb-u1l1-whiteboard .sb-cork-slot {width:clamp(42px,12vw,62px);height:44px}
   #sentence .sb-modern.sb-corkboard.sb-u1l1-whiteboard[data-phase="build"] .sp-build-words .sp-placed {min-width:0}
 }
+
+
+/* Lesson 2 only: a book-end celebration, not the in-round feedback burst. */
+.sb-l2-finale {
+  isolation:isolate;position:relative;overflow:hidden;display:grid;justify-items:center;gap:.55rem;
+  min-height:clamp(185px,35svh,300px);align-content:center;text-align:center;box-sizing:border-box;padding:1.5rem .6rem;
+  border:2px solid #dbb26a;border-radius:12px;background:radial-gradient(ellipse,#fff6d4,#fcf2de 68%,#e7ddcd);
+}
+.sb-l2-finale-medal {
+  display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;border:2px solid #725322;
+  color:#85561f;background:#ffda79;box-shadow:0 3px #d3a553;font-size:1.65rem;line-height:1;
+}
+.sb-l2-fireworks,.sb-l2-firework{pointer-events:none;position:absolute;inset:0;z-index:-1}
+.sb-l2-firework{inset:auto;left:var(--x);top:var(--y)}
+.sb-l2-firework i{
+  display:block;position:absolute;width:6px;height:6px;border-radius:50%;background:var(--spark);
+  transform:translate(var(--dx),var(--dy));opacity:.29;
+}
+.sb-l2-firework i:nth-child(3n){width:8px;height:3px;border-radius:1px}
+.sb-l2-fireworks-live .sb-l2-firework i{
+  animation:sb-l2-finale-pop .82s ease-out both;animation-delay:calc(130ms * var(--wave));
+}
+@keyframes sb-l2-finale-pop{
+  0%{transform:translate(0,0) scale(.4);opacity:0}
+  18%{opacity:.95}
+  66%{transform:translate(var(--dx),var(--dy)) scale(1.12);opacity:.82}
+  100%{transform:translate(var(--dx),calc(var(--dy) + 9px));opacity:.29}
+}
+@media(prefers-reduced-motion:reduce){.sb-l2-fireworks-live .sb-l2-firework i{animation:none}}
