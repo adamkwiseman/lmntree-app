@@ -52,9 +52,13 @@ async function start(){
  if(!lesson)throw Error();
  if(lesson.existing){location.replace(href(lesson));return;}
  const key='U'+u+'L'+String(lesson.lesson).padStart(2,'0');
- const [deck,settings]=await Promise.all([json('./decks/'+key+'.json?v=recast-english-1'),json('./settings.json?v=quick-score1')]);
+ const [deck,settings]=await Promise.all([json('./decks/'+key+'.json?v='+(key==='U1L01'?'whiteboard1':'recast-english-1')),json('./settings.json?v=quick-score1')]);
  if(deck.unit!==lesson.unit||deck.lesson!==lesson.lesson||!Array.isArray(deck.items)||deck.items.length!==6)throw Error();
  const label='UNIT '+lesson.unit+' · LESSON '+lesson.lesson;
+ if(key==='U1L01'&&deck.u1l1Whiteboard===true){
+   document.body.classList.add('sb-u1l1-shell');
+   const style=node('link');style.rel='stylesheet';style.href='./lesson-one.css?v=whiteboard1';document.head.append(style);
+ }
  current.textContent=lesson.title;document.title=lesson.title+' · Sentence Builder | LMN Tree';
  all.href=localLink('./');all.hidden=false;
  // Keep the existing language choice available to the translated directions.
