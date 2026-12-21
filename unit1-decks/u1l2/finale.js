@@ -8,13 +8,14 @@ const profiles = {
   'ask-answer': { style:'confetti', colors:['#dfb0fa','#fbc0d2','#f1f1ff','#b5dcff'], notes:[[587,0],[784,.13],[698,.27],[932,.38]], voice:'triangle' },
   'describe': { style:'burst', colors:['#77dfc5','#e5ffb6','#ffdc92','#ffb7c4'], notes:[[440,.04],[659,.20],[1047,.36]], voice:'sine', texture:'ink' },
 };
+// Amada44, Applause after a concert (CC0, excerpt, Wikimedia Commons); project SFX source.
 const applause = new URL('./media/sfx/soft-applause.mp3', import.meta.url).href;
 const randomBetween=(a,b)=>a+(b-a)*Math.random();
 
 function quietSound(p, host){
   if(p.clap){
     const audio=new Audio(applause);
-    audio.volume=.07;
+    audio.volume=.11;
     audio.play().then(()=>{if(host.isConnected)host.dataset.finaleSound='applause';}).catch(()=>{});
     return ()=>{audio.pause();audio.removeAttribute('src');};
   }
