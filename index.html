@@ -875,8 +875,23 @@ ui('loading','');return api;
       context(child){return ownsActivityShortcuts(child)?shortcutContext():null;},
       ready(child){if(ownsActivityShortcuts(child))activityNavScreen.classList.add('lmn-frame-docked');},
       go(child,route){if(ownsActivityShortcuts(child)&&['home','units','lessons','lesson'].includes(route))goToTile(route);},
+      openRequiredStudy(child){
+        if(!studentStudyDeck()||!studyDeckFrameURL(child)||!lessonTrack().study)return false;
+        void openSlides({requiredRecorder:true,fromStudyFrame:child});
+        return true;
+      },
+      canOpenStudyPractice(child){
+        return !!(studentStudyDeck()&&studyDeckFrameURL(child)&&lessonTrack().practice);
+      },
+      openStudyPractice(child,deck,activity){
+        if(!studentStudyDeck()||!studyDeckFrameURL(child)||!lessonTrack().practice)return false;
+        if((deck===''||deck===undefined)&&activity===undefined){void openNewDeckReview('practice',currentLesson);return true;}
+        if(typeof deck!=='string'||!/^[a-z0-9-]{1,40}$/.test(deck)||!Number.isInteger(activity)||activity<1||activity>20)return false;
+        void openNewDeckReview('practice',currentLesson,{deck,activity});
+        return true;
+      },
       async warmStudyDeck(child,part){
-        if(!studyDeckFrameURL(child)||!Number.isInteger(part)||part<1||part>5||!lessonsByNumber[part])return;
+        if(!studyDeckFrameURL(child)||(!demoAccount()&&part!==1)||!Number.isInteger(part)||part<1||part>5||!lessonsByNumber[part])return;
         const active=activeActivity;
         await Promise.all([part,...(part===3?[1]:[])].map(n=>cacheNewDeckMedia(n,lessonsByNumber[n],()=>activeActivity===active&&ownsActivityShortcuts(child),true)));
       },
@@ -891,11 +906,17 @@ ui('loading','');return api;
         return true;
       }
     });
+    function studentStudyDeck(lesson=currentLesson){
+      return recordsRequired()&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(lesson?.lesson_number)===1;
+    }
     function studyDeckFrameURL(child){
-      if(!demoAccount()||!ownsActivityShortcuts(child)||activeActivity.kind!=='study-decks')return null;
+      if(!ownsActivityShortcuts(child)||activeActivity.kind!=='study-decks')return null;
       try{
         const url=new URL(child.location.href);
-        return url.origin===location.origin&&/^\/unit1-decks\/(?:index\.html|practice\.html)?$/.test(url.pathname)?url:null;
+        if(url.origin!==location.origin)return null;
+        if(demoAccount())return /^\/unit1-decks\/(?:index\.html|practice\.html)?$/.test(url.pathname)?url:null;
+        return studentStudyDeck()&&activeActivity.unit===1&&activeActivity.part===1&&
+          /^\/unit1-decks\/(?:index\.html)?$/.test(url.pathname)&&url.searchParams.get('lesson')==='1'&&url.searchParams.get('from')==='student'?url:null;
       }catch{return null;}
     }
     const demoActivity=(child)=>demoAccount()&&ownsActivityShortcuts(child);
@@ -948,7 +969,7 @@ ui('loading','');return api;
     });
     function launchActivity(url,label,kind){
       const studyDecks=kind==='study-decks'&&url.origin===location.origin&&url.pathname==='/unit1-decks/index.html'&&newDeckReviewPart('study',currentLesson);
-      if(!currentLesson||(!studyDecks&&(!optionalSteps.includes(kind)||!lessonTrack()[kind])))return;
+      if(!currentLesson||(studyDecks?!lessonTrack().study:!optionalSteps.includes(kind)||!lessonTrack()[kind]))return;
       schoolyardObserver?.disconnect();schoolyardObserver=null;
       activityNavScreen.classList.remove('lmn-frame-docked');
       activityNavScreen.dataset.lmnSurface=studyDecks?'study-decks':url.pathname.startsWith('/practice/')?'desk':'cork';
@@ -1359,11 +1380,11 @@ ui('loading','');return api;
 
     let useClassicComic=new URLSearchParams(location.search).get('lessonLayout')==='classic';
     const publishedComicLesson=(u,l)=>Number.isInteger(l)&&l>=1&&(u===1?l<=15:u===2&&l<=12);
-    // Keep learner Study Cards and recording requirements; share the new practice and reading catalog.
+    // U1L1 adds the revised decks while retaining canonical learner recording checkpoints.
     const newDeckReview=new URLSearchParams(location.search).get('review')==='unit1-decks';
     function newDeckReviewPart(kind,lesson=currentLesson){
       const level=Number(currentUnit?.unit_number??currentUnit?.id),part=Number(lesson?.lesson_number);
-      return level===1&&Number.isInteger(part)&&part>=1&&part<=5&&(kind==='practice'||demoAccount())?part:0;
+      return level===1&&Number.isInteger(part)&&part>=1&&part<=5&&(kind==='practice'||demoAccount()||studentStudyDeck(lesson))?part:0;
     }
     // Only these lessons' public media is cached, never learner data or auth.
     async function cacheNewDeckMedia(part,lesson,isCurrent,useCache=false){
@@ -1379,13 +1400,16 @@ ui('loading','');return api;
       });
       try{sessionStorage.setItem(key,JSON.stringify(rows));}catch{}
     }
-    async function openNewDeckReview(kind,lesson=currentLesson){
+    async function openNewDeckReview(kind,lesson=currentLesson,practiceTarget=null){
       const part=newDeckReviewPart(kind,lesson), learner=currentStudent;
       if(!part||!['study','practice'].includes(kind))return;
       const query=new URLSearchParams({lesson:String(part),review:'1'});
       if(!demoAccount())query.set('from','student');
       else if(!newDeckReview)query.set('from','demo');
       query.set('layout',kind==='study'?'classroom-desks1':'storybook-cork1');
+      if(kind==='practice'&&practiceTarget){
+        query.set('deck',practiceTarget.deck);query.set('activity',String(practiceTarget.activity));
+      }
       const language=readStudyLanguage()||currentLang;
       if(language)query.set('lmnLang',language);
       stopOtherAudio();
@@ -1596,12 +1620,12 @@ ui('loading','');return api;
       return entry.saving;
     }
     let studyDeck=null,ringCustomArt=false;
-    async function openSlides(){
+    async function openSlides({requiredRecorder=false,fromStudyFrame=null}={}){
       const lesson=currentLesson,learner=currentStudent;
-      if(!lesson||!lessonTrack().study)return;
-      if(newDeckReviewPart('study',lesson)){void openNewDeckReview('study',lesson);return;}
+      if(!lesson||!lessonTrack().study||(requiredRecorder&&(!studentStudyDeck()||!studyDeckFrameURL(fromStudyFrame))))return;
+      if(!requiredRecorder&&newDeckReviewPart('study',lesson)){void openNewDeckReview('study',lesson);return;}
       const { data, error } = LMN_PREVIEW ? {data:previewCards,error:null} : await db.from("cards").select("*").eq("lesson_id",lesson.id).order("card_order");
-      if(currentLesson!==lesson||currentStudent!==learner)return;
+      if(currentLesson!==lesson||currentStudent!==learner||(requiredRecorder&&!studyDeckFrameURL(fromStudyFrame)))return;
 
       if(error){ console.error("cards load:",error); toast("Couldn't load cards (see console)"); return; }
 

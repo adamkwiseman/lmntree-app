@@ -1,0 +1,27 @@
+/* Unit 1 Lesson 1 approved assets in the existing ring-card layout. */
+.approved-study-card .u1-pace-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.32rem}
+.approved-study-card .u1-pace-actions button{min-height:44px;padding:.35rem .6rem}
+.approved-study-card .u1-pace-actions [hidden]{display:none!important}
+.approved-study-card .u1-pace-actions .study-listen{background:#177943;color:#fff}
+.approved-study-card .u1-pace-actions .mic{background:#ab2940;color:#fff}
+.approved-study-card .u1-pace-actions .mic.active{background:#820f27}
+.approved-study-card .u1-pace-actions .study-together{min-width:0}
+.approved-study-card .u1-pace-actions .stop-face{position:relative;color:transparent}
+.approved-study-card .u1-pace-actions .stop-face::after{position:absolute;inset:0;display:grid;place-items:center;content:"■ Stop";color:#fff}
+.approved-study-card .u1-pace-actions .study-together.stop-face::after{color:#243344}
+.approved-study-card .u1-pace-actions .pulse{outline:2px solid #f19a2c;outline-offset:1px}
+.approved-study-card .u1-pace-waves{display:grid;gap:.18rem;margin:.3rem 0;min-width:0}
+.approved-study-card .u1-pace-waves canvas{display:block;width:100%;height:22px;border-radius:3px;background:#fff9}
+.approved-study-card .u1-pace-count{font-size:1.27rem;font-weight:850;color:#85172e}
+.approved-study-card .u1-pace-controls .status{margin:.25rem 0}
+.approved-study-card .u1-pace-controls .lp-score{display:inline-block;font-size:1.9rem;line-height:1}
+.approved-study-card .frame video{width:100%;height:100%;object-fit:contain}
+.approved-study-card .study-footer{min-height:38px}
+.approved-study-card .study-footer>.status:empty{display:none}
+.study-required{min-height:44px}
+.approved-no-picture::before{content:none!important}
+@media(max-width:650px){
+ .approved-study-card .u1-pace-waves canvas{height:17px}
+ .approved-study-card .u1-pace-actions{gap:.18rem}
+ .approved-study-card .u1-pace-actions button{font-size:.75rem}
+}
