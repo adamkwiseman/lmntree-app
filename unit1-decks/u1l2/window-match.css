@@ -19,3 +19,4 @@ body[data-activity="window"] .window-match-word:is([aria-pressed="true"],[data-s
  body[data-activity="window"] .window-board .window-match-scene .window-match-words{order:0;grid-template-columns:repeat(2,minmax(0,1fr))}
  body[data-activity="window"] .window-board .window-match-scene .art{order:1}
 }
+body[data-activity="window"] .window-board button.window-match-word{touch-action:none}

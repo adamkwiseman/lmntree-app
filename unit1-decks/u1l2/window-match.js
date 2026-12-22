@@ -24,10 +24,10 @@ function belt() {
     svg('rect',{x:'107',y:'58.9',width:'2.25',height:'1.55',rx:'.25',fill:'#fb493e',transform:'rotate(-9 107.8 59.9)'}));
   return overlay;
 }
-function wave(from,to) {
+function wave(from,to,maxAmp=7) {
   const dx=to.x-from.x,dy=to.y-from.y,d=Math.hypot(dx,dy);
   if(d<2)return `M${from.x},${from.y} L${to.x},${to.y}`;
-  const count=Math.max(3,Math.ceil(d/55)),amp=Math.min(7,d/12);
+  const count=Math.max(3,Math.ceil(d/55)),amp=Math.min(maxAmp,d/12);
   const out=[`M${from.x},${from.y}`];
   for(let i=0;i<count;i++){
     const mid=(i+.5)/count,end=(i+1)/count,w=(i%2===0?1:-1)*amp*2;
@@ -54,12 +54,26 @@ export function makeWindowMatch({words,picture,hear,feedback,finish}) {
       const above=r.bottom<targets[0].getBoundingClientRect().top;
       return {x:(edge&&!above?r.right-2:r.x+r.width/2)-board.x,y:(edge&&above?r.bottom-2:r.y+r.height/2)-board.y};
     };
-    const link=(a,b,color,mode='')=>{
-      for(const [stroke,weight] of [['#fffaf0',6],[color,3.5]])ink.append(svg('path',{d:wave(a,b),stroke,'stroke-width':weight,fill:'none','stroke-linecap':'round',class:mode}));
+    const art=picture.getBoundingClientRect();
+    const edge=art.left-board.x, top=art.top-board.y;
+    const link=(a,b,color,mode='',index=0)=>{
+      let d=wave(a,b);
+      if(mode!=='window-match-draft'){
+        const stack=rail.getBoundingClientRect().bottom<=art.top;
+        const g=edge+(stack?4:-7-(index%3)*2);
+        const entry=stack?top-5-(index%2)*2:a.y;
+        const lane=top+art.height*(.51+(index%4)*.042);
+        // Keep retained lines below the faces; approach each marked object
+        // from below rather than drawing straight through passengers.
+        d=`M${a.x},${a.y} L${a.x},${entry} L${g},${entry} L${g},${lane} `
+           +wave({x:g,y:lane},{x:b.x,y:lane},stack?2.5:4).replace(/^M[^ ]+ /,'')
+           +` L${b.x},${b.y}`;
+      }
+      for(const [stroke,weight] of [['#fffaf0',5.5],[color,3]])ink.append(svg('path',{d,stroke,'stroke-width':weight,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',class:mode}));
     };
     ink.replaceChildren();
-    for(const i of solved)link(centre(buttons[i],true),centre(targets[i]),colours[i]);
-    if(miss)link(centre(buttons[miss.i],true),centre(targets[miss.j]),'#c23042','window-match-miss');
+    for(const i of solved)link(centre(buttons[i],true),centre(targets[i]),colours[i],'',i);
+    if(miss)link(centre(buttons[miss.i],true),centre(targets[miss.j]),'#c23042','window-match-miss',miss.j);
     if(active!==null&&draft)link(centre(buttons[active],true),{x:draft.x-board.x,y:draft.y-board.y},colours[active],'window-match-draft');
   };
   function select(i){
