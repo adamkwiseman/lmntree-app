@@ -33,3 +33,12 @@
 .stage .action-row .activity-play:hover{filter:brightness(1.12)}
 .stage .action-row .activity-play:active{transform:translateY(2px);box-shadow:0 2px 0 #825a3b}
 .stage .action-row .activity-play:focus-visible{outline:3px solid white;outline-offset:4px}
+
+/* Large illustrated shortcuts across Lesson 2 practice. */
+.nav.sequence-link-tray .sequence-link-badges{gap:6px}
+.sequence-link-tray .sequence-link-badge{width:63px;height:61px}
+.sequence-link-tray .sequence-link-badge img{width:56px;height:56px}
+@media(max-width:420px),(max-height:630px){
+ .sequence-link-tray .sequence-link-badge{width:55px;height:53px}
+ .sequence-link-tray .sequence-link-badge img{width:49px;height:49px}
+}

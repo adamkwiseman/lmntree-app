@@ -63,3 +63,14 @@ body[data-activity="window"] .window-board .window-spot-list button{justify-cont
 body[data-activity="window"] .site-band{display:none}
 body[data-activity="window"] .window-spot-word{min-width:0;letter-spacing:normal;line-height:inherit}
 body[data-activity="window"] .window-spot-word b{font-weight:inherit}
+
+/* Use most of a desktop display; cap by height on short classroom screens. */
+@media(min-width:631px){
+ body[data-activity="window"] .main{width:min(98%,1320px,max(790px,calc((100dvh - 250px)*2.08)));max-width:1320px;padding-inline:clamp(10px,1.7vw,20px)}
+ body[data-activity="window"] .window-board{max-width:none}
+ body[data-activity="window"] .window-board:not(:has(.scene)) .art{width:min(100%,820px)}
+}
+@media(min-width:720px) and (max-height:660px){
+ body[data-activity="window"] .window-board .scene .art{width:min(100%,max(390px,calc((100dvh - 282px)*1.7778)));justify-self:center}
+ body[data-activity="window"] .window-board .window-match-scene{grid-template-columns:minmax(185px,1fr) minmax(0,3fr)}
+}
