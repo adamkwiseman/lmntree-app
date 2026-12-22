@@ -96,6 +96,37 @@ function decorateParticle(doc, layer, p, ix, count){
 }
 const radians=deg=>deg*Math.PI/180;
 
+// Scalable, decorative firework trails stay visible after their brief reveal.
+function windowFireworkDisplay(doc, layer){
+  const spec=[
+    [16,29,1.08,'#f6ba63',.04],[83,25,1.18,'#8febff',.32],
+    [24,78,.92,'#e69aff',.50],[77,73,.98,'#ff859f',.72],
+    [51,15,.58,'#fff1a2',.90]
+  ];
+  const ns='http://www.w3.org/2000/svg';
+  for(const [x,y,scale,color,delay] of spec){
+    const burst=doc.createElementNS(ns,'svg');burst.setAttribute('viewBox','0 0 240 240');
+    burst.classList.add('window-firework');
+    for(const [name,value] of Object.entries({'--fw-x':x+'%','--fw-y':y+'%','--fw-scale':scale,'--fw-color':color,'--fw-delay':delay+'s'}))burst.style.setProperty(name,value);
+    for(let i=0;i<30;i++){
+      const a=i*2*Math.PI/30, len=78+(i*17%25), hue=i%5===0?'#fff3d2':color;
+      const origin=21+(i*11%15), bend=(i%2?-1:1)*9;
+      const x1=120+Math.cos(a)*origin,y1=120+Math.sin(a)*origin;
+      const x2=120+Math.cos(a)*len,y2=120+Math.sin(a)*len;
+      const path=doc.createElementNS(ns,'path');
+      path.setAttribute('d',`M${x1},${y1} Q${(120+x2)/2+Math.sin(a)*bend},${(120+y2)/2-Math.cos(a)*bend} ${x2},${y2}`);
+      path.setAttribute('stroke',hue);path.setAttribute('stroke-width',i%4===0?'2.2':'1.35');
+      path.setAttribute('stroke-opacity',i%3===0?'.82':'.55');path.setAttribute('stroke-linecap','round');
+      path.setAttribute('fill','none');path.setAttribute('stroke-dasharray',i%3===0?'1 4 11 2':'1 4 7 2');
+      const spark=doc.createElementNS(ns,'circle');
+      spark.setAttribute('cx',120+Math.cos(a)*(len+6));spark.setAttribute('cy',120+Math.sin(a)*(len+6));
+      spark.setAttribute('r',i%4===0?'2':'1.25');spark.setAttribute('fill',hue);
+      burst.append(path,spark);
+    }
+    layer.append(burst);
+  }
+}
+
 export function playActivityFinale(kind, section){
   const p=profiles[kind];
   if(!p||!section.isConnected)return null;
@@ -103,7 +134,12 @@ export function playActivityFinale(kind, section){
   section.dataset.finale=p.style;
   const layer=doc.createElement('div');layer.className='l2-finale-layer';layer.setAttribute('aria-hidden','true');
   section.querySelector('.completion')?.append(layer);
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const quietMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(kind==='window'){
+    layer.classList.add('window-firework-display');
+    windowFireworkDisplay(doc,layer);
+    if(quietMotion)layer.classList.add('l2-finale-still');
+  }else if(quietMotion){
     layer.classList.add('l2-finale-still');
   }else{
     const count=p.style==='fireworks'?60:p.style==='burst'?30:36;

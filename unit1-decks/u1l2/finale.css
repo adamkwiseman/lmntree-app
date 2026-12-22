@@ -48,3 +48,38 @@
 }
 .l2-finale-still{background:radial-gradient(ellipse at 53% 60%,#fff0b82e,transparent 68%)}
 @media(prefers-reduced-motion:reduce){.l2-finale-piece{display:none;animation:none!important}}
+
+/* A full-size celebration for Find It by the Window. */
+.stage.window-board[data-finale=fireworks] .completion{
+  display:grid;place-content:center;justify-items:center;align-content:center;gap:clamp(9px,2vh,24px);
+  min-height:clamp(230px,54svh,590px);padding:clamp(12px,3vw,32px);text-align:center;
+  border:2px solid #c2a5f0;
+  background:
+    radial-gradient(circle at 13% 18%,#fff4ceae 0 1px,transparent 2px) 0 0/59px 63px,
+    radial-gradient(circle at 70% 33%,#fff6cc60 0 .8px,transparent 1.7px) 0 0/37px 51px,
+    radial-gradient(ellipse at 50% 70%,#3f226f,#17133a 62%,#0b1229);
+  box-shadow:inset 0 0 45px #4b2c7c9e;
+}
+.stage.window-board[data-finale=fireworks] .completion h2{
+  margin:0;color:#fff3c9;font-size:clamp(2.65rem,8vw,7.2rem);line-height:.94;letter-spacing:-.045em;
+  text-shadow:0 4px #572f74,0 8px 26px #08071f;filter:drop-shadow(0 2px 7px #10112c);
+}
+.stage.window-board[data-finale=fireworks] .completion-star{
+  width:clamp(46px,7vw,84px);height:clamp(46px,7vw,84px);font-size:clamp(1.8rem,4vw,3.55rem);
+  border:1px solid #ffdd8d;border-radius:50%;color:#ffe798;background:#4b2767;
+  box-shadow:0 0 26px #fbce7880;
+}
+.stage.window-board[data-finale=fireworks] .action-row{justify-content:center}
+.window-firework-display{position:absolute;inset:0;pointer-events:none;background:none!important}
+.window-firework{
+  position:absolute;left:var(--fw-x);top:var(--fw-y);width:clamp(112px,26vw,325px);height:auto;
+  transform:translate(-50%,-50%) scale(var(--fw-scale));opacity:.84;
+  filter:drop-shadow(0 0 5px var(--fw-color));animation:window-firework-reveal 1.55s var(--fw-delay) cubic-bezier(.19,.62,.25,1) both;
+}
+@keyframes window-firework-reveal{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.13)}
+  66%{opacity:.9}
+  100%{opacity:.84;transform:translate(-50%,-50%) scale(var(--fw-scale))}
+}
+@media(max-width:600px){.stage.window-board[data-finale=fireworks] .completion{min-height:clamp(240px,49svh,420px)}}
+@media(prefers-reduced-motion:reduce){.window-firework{animation:none}}
