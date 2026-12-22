@@ -2,6 +2,12 @@
 'use strict';
 const root=document.querySelector('#sentence'), all=document.querySelector('#allLessons'), current=document.querySelector('#currentTitle');
 const params=new URLSearchParams(location.search), u=params.get('unit'), l=params.get('lesson');
+if(u==='1'&&(l==='3'||l==='03')){
+ const start=()=>import('/unit1-decks/u1l3/lesson.js?v=1');
+ if(document.readyState==='complete')void start();
+ else document.addEventListener('DOMContentLoaded',start,{once:true});
+ return;
+}
 let lang=params.get('lmnLang');
 if(!lang)try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang');}catch{}
 const node=(name,value,cls)=>{const x=document.createElement(name);if(value)x.textContent=value;if(cls)x.className=cls;return x;};
