@@ -873,9 +873,59 @@ ui('loading','');return api;
     const activityNavScreen=document.getElementById('activityScreen');
     const activityNavFrame=document.getElementById('activityFrame');
     const ownsActivityShortcuts=child=>!!activeActivity&&currentLesson===activeActivity.lesson&&currentStudent===activeActivity.learner&&child===activityNavFrame.contentWindow&&!activityNavScreen.classList.contains('hidden');
-    // Lessons 3 and 4 share the grouped study bridge and canonical recording checks.
-    const groupedLesson=part=>part===3||part===4;
+    // Lessons 3–15 share the grouped study bridge and canonical recording checks.
+    const groupedLesson=part=>Number.isInteger(part)&&part>=3&&part<=15;
     const mealCards=new WeakMap();
+    // Only these existing captions have multiple takes or a different spoken spelling.
+    // Each entry binds the exact public card caption to the approved speaking prompts.
+    const arrivalPrompts={
+      10503: ["papers / passport", ["papers", "passport"]],
+      10524: ["Can you help us (please)?", ["Can you help us, please?", "Can you help us?"]],
+      10528: ["First we give our passport. Then, we go out.", ["First we give our passport.", "Then, we go out."]],
+      10629: ["I’m Ahmed. This is Yasmin. How are you?", ["I’m Ahmed.", "This is Yasmin.", "How are you?"]],
+      10630: ["First Sarah says welcome. Then we go to the car.", ["First Sarah says welcome.", "Then we go to the car."]],
+      10725: ["First I see a road; then I see a house.", ["First I see a road.", "Then I see a house."]],
+      10811: ["a knife / knives", ["a knife", "knives"]],
+      10820: ["How many forks? Four forks.", ["How many forks?", "Four forks."]],
+      10824: ["There are 4 forks.", ["There are four forks."]],
+      10830: ["First ___; then ___.", ["First get the plates down.", "Then get the spoons and forks."]],
+      10919: ["Yes, I do. / No, I don’t.", ["Yes, I do.", "No, I don’t."]],
+      10925: ["First we eat; then we clean up.", ["First we eat.", "Then we clean up."]],
+      11022: ["Black cat. Black.", ["Black cat.", "Black."]],
+      11023: ["White cat. White.", ["White cat.", "White."]],
+      11030: ["Bye. / See you tomorrow.", ["Bye.", "See you tomorrow."]],
+      11033: ["Tonight we’re home; tomorrow we’ll go to the store.", ["Tonight we’re home.", "Tomorrow we’ll go to the store."]],
+      11111: ["I’m okay. / I’m good.", ["I’m okay.", "I’m good."]],
+      11118: ["this one / that one", ["this one", "that one"]],
+      11132: ["First choose a backpack. Then find two school supplies.", ["First choose a backpack.", "Then find two school supplies."]],
+      11219: ["one apple / two apples", ["one apple", "two apples"]],
+      11222: ["It's 3 dollars.", ["It's three dollars."]],
+      11230: ["First pick the food. Then go to the checkout.", ["First pick the food.", "Then go to the checkout."]],
+      11231: ["We need [bread], but we already have [milk].", ["We need bread, but we already have milk."]],
+      11232: ["The change is 5 dollars.", ["The change is five dollars."]],
+      11329: ["First I wash my face. Then I brush my teeth.", ["First I wash my face.", "Then I brush my teeth."]],
+      11426: ["Yes, I can. / I’m here.", ["Yes, I can.", "I’m here."]],
+      11504: ["Grades 5 and 6", ["Grades five and six"]],
+      11505: ["Grades 1 to 3", ["Grades one to three"]],
+      11519: ["Have a good day. / Have fun.", ["Have a good day.", "Have fun."]],
+      11523: ["This door is for Grades 1 to 3.", ["This door is for Grades one to three."]],
+      11524: ["Go to the Grades 5 and 6 door.", ["Go to the Grades five and six door."]],
+      11528: ["Come with me. I’ll show you.", ["Come with me.", "I’ll show you."]]
+    };
+    // Only successful mic callbacks reach this bridge. Keep partial evidence in memory
+    // for this learner's frame launch. Audio and partial marks never leave the device.
+    const arrivalTakes=new WeakMap();
+    function allArrivalPartsRecorded(child,id,index,count){
+      let session=arrivalTakes.get(activeActivity);
+      if(!session||session.doc!==child.document){
+        session={doc:child.document,parts:new Map()};
+        arrivalTakes.set(activeActivity,session);
+      }
+      if(!session.parts.has(id))session.parts.set(id,new Set());
+      const parts=session.parts.get(id);
+      parts.add(index);
+      return parts.size===count;
+    }
     const mealDemoDeck=child=>demoAccount()&&activeActivity?.unit===1&&groupedLesson(activeActivity.part)&&studyDeckFrameURL(child)?.searchParams.get('lesson')===String(activeActivity.part);
     window.LmnShortcutFrame=Object.freeze({
       context(child){return ownsActivityShortcuts(child)?shortcutContext():null;},
@@ -887,12 +937,24 @@ ui('loading','');return api;
         return true;
       },
       // Credit only matching canonical phrases. Voice samples stay in the frame.
-      async saveMealRecording(child,phrase){
+      async saveMealRecording(child,phrase,cardId){
         if(!studentStudyDeck()||!groupedLesson(activeActivity?.part)||!studyDeckFrameURL(child)||!studyNeed()||typeof phrase!=='string')return null;
         const normalize=s=>String(s||'').trim().replaceAll('’',"'");
-        const card=mealCards.get(currentLesson)?.find(c=>normalize(c.phrase)===normalize(phrase));
+        // Lesson 13 has two independent cards with the same words. Always use the ID for 5–15.
+        const arrival=activeActivity.part>=5,spoken=normalize(phrase);
+        const card=mealCards.get(currentLesson)?.find(c=>arrival?cardMark(c)===String(cardId):normalize(c.phrase)===spoken);
         if(!card)return null;
-        if(savedMarkers(currentLesson,'study-card').has(cardMark(card)))return true;
+        const id=cardMark(card),entry=arrival&&arrivalPrompts[id];
+        let index=0,count=1;
+        if(entry){
+          const [caption,lines]=entry;
+          if(normalize(card.phrase)!==normalize(caption))return null;
+          index=lines.findIndex(line=>normalize(line)===spoken);
+          count=lines.length;
+          if(index<0)return null;
+        }else if(normalize(card.phrase)!==spoken)return null;
+        if(savedMarkers(currentLesson,'study-card').has(id))return true;
+        if(count>1&&!allArrivalPartsRecorded(child,id,index,count))return null;
         return saveStudyTake(currentLesson,card,currentStudent);
       },
       openMealStudy(child){
@@ -912,7 +974,7 @@ ui('loading','');return api;
         return true;
       },
       async warmStudyDeck(child,part){
-        if(!studyDeckFrameURL(child)||(!demoAccount()&&part!==1&&part!==2)||!Number.isInteger(part)||part<1||part>5||!lessonsByNumber[part])return;
+        if(!studyDeckFrameURL(child)||(!demoAccount()&&part!==1&&part!==2)||!Number.isInteger(part)||part<1||part>15||!lessonsByNumber[part])return;
         const active=activeActivity;
         await Promise.all([part,...(part===3?[1]:[])].map(n=>cacheNewDeckMedia(n,lessonsByNumber[n],()=>activeActivity===active&&ownsActivityShortcuts(child),true)));
       },
@@ -921,14 +983,15 @@ ui('loading','');return api;
         if(!url||!['home','units','lessons','lesson'].includes(route))return false;
         if(route==='lesson'){
           const n=Number(url.searchParams.get('lesson'));
-          if(!Number.isInteger(n)||n<1||n>5||!lessonsByNumber[n])return false;
+          if(!Number.isInteger(n)||n<1||n>15||!lessonsByNumber[n])return false;
           openLesson(n-1);
         }else goToTile(route);
         return true;
       }
     });
     function studentStudyDeck(lesson=currentLesson){
-      return recordsRequired()&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&[1,2,3,4].includes(Number(lesson?.lesson_number));
+      const part=Number(lesson?.lesson_number);
+      return recordsRequired()&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number.isInteger(part)&&part>=1&&part<=15;
     }
     function studyDeckFrameURL(child){
       if(!ownsActivityShortcuts(child)||activeActivity.kind!=='study-decks')return null;
@@ -936,7 +999,7 @@ ui('loading','');return api;
         const url=new URL(child.location.href);
         if(url.origin!==location.origin)return null;
         if(demoAccount())return /^\/unit1-decks\/(?:index\.html|practice\.html)?$/.test(url.pathname)?url:null;
-        return studentStudyDeck()&&activeActivity.unit===1&&[1,2,3,4].includes(activeActivity.part)&&
+        return studentStudyDeck()&&activeActivity.unit===1&&activeActivity.part===Number(currentLesson.lesson_number)&&
           /^\/unit1-decks\/(?:index\.html)?$/.test(url.pathname)&&url.searchParams.get('lesson')===String(activeActivity.part)&&url.searchParams.get('from')==='student'?url:null;
       }catch{return null;}
     }
@@ -1417,7 +1480,7 @@ ui('loading','');return api;
     const newDeckReview=new URLSearchParams(location.search).get('review')==='unit1-decks';
     function newDeckReviewPart(kind,lesson=currentLesson){
       const level=Number(currentUnit?.unit_number??currentUnit?.id),part=Number(lesson?.lesson_number);
-      return level===1&&Number.isInteger(part)&&part>=1&&part<=5&&(kind==='practice'||demoAccount()||studentStudyDeck(lesson))?part:0;
+      return level===1&&Number.isInteger(part)&&part>=1&&part<=15&&(kind==='practice'||demoAccount()||studentStudyDeck(lesson))?part:0;
     }
     // Only these lessons' public media is cached, never learner data or auth.
     async function cacheNewDeckMedia(part,lesson,isCurrent,useCache=false){
@@ -1440,6 +1503,7 @@ ui('loading','');return api;
       const query=new URLSearchParams({lesson:String(part),review:'1'});
       if(part===3)query.set('v','time-to-eat3');
       if(part===4)query.set('v','washroom1');
+      if(part>=5)query.set('v','arrival1');
       if(kind==='practice'&&part<=2)query.set('edition','manga');
       if(!demoAccount())query.set('from','student');
       else if(!newDeckReview)query.set('from','demo');
