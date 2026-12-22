@@ -3,7 +3,7 @@ import PACK from './content.js?v=2';
 import './voice.js?v=1';
 import './reader.js?v=1';
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='/unit1-decks/u1l3/lesson.css?v=2';
+css.rel='stylesheet';css.href='/unit1-decks/u1l3/lesson.css?v=3';
 const loaded=new Promise(resolve=>{css.onload=css.onerror=resolve});
 document.head.append(css);
 await loaded;
@@ -43,9 +43,9 @@ function mark(text,idx=0,raw=''){
  const c=C[text];let n=idx;
  return (raw||c.text).replace(/[a-zA-Z’]+/g,w=>{let g=c.onsets[n++]||w[0];return '<span class="unitword"><b class="red">'+w.slice(0,g.length)+'</b>'+w.slice(g.length)+'</span>'});
 }
-function note(text){clearTimeout(noticeTimer);$('notice').textContent=text;$('notice').hidden=false;noticeTimer=setTimeout(()=>$('notice').hidden=true,2900)}
+function note(text){clearGlobeStatus();clearTimeout(noticeTimer);$('notice').textContent=text;$('notice').hidden=false;noticeTimer=setTimeout(()=>$('notice').hidden=true,2900)}
 function halt(){
- cancelTranslation();
+ cancelTranslation();clearGlobeStatus();
  epoch++;if(playing){playing.pause();playing=null}if(cancel){cancel(false);cancel=null}
  if(sfx){sfx.pause();sfx=null}clearTimeout(cancelFX);
 }
@@ -71,17 +71,35 @@ function pause(){if(!playing)return false;if(playing.paused)playing.play().catch
 // Inside the U1L03 shell. halt() cancels this transaction on every foreground change.
 let globeRequest=null;
 const globeCache=new Map();
-const globeLoading='Getting spoken translation…';
+// Only a real playing event can signal playback. The silent tap warm-up never does.
+const directions=new Set(['pick','choose','open','paper',...D.activities.map(a=>a.dir)]);
 function clearGlobeStatus(){
  const status=$('notice');
- if(status?.textContent===globeLoading){clearTimeout(noticeTimer);status.hidden=true}
+ if(!status?.hasAttribute('data-globe'))return;
+ clearTimeout(noticeTimer);status.hidden=true;status.replaceChildren();
+ status.removeAttribute('data-globe');
+}
+function globeStatus(type,message,value='',code=''){
+ const status=$('notice');
+ clearTimeout(noticeTimer);
+ status.dataset.globe=type;status.replaceChildren();
+ if(value){
+  const line=document.createElement('bdi');line.lang=code;line.dir='auto';line.textContent=value;
+  status.append(line);
+ }
+ const line=document.createElement('span');line.textContent=message;
+ status.append(line);status.hidden=false;
+ if(type==='missing')noticeTimer=setTimeout(clearGlobeStatus,value?7500:3800);
+}
+function languageName(code){
+ try{return new Intl.DisplayNames(['en'],{type:'language'}).of(code)||code}catch{return code}
 }
 function cancelTranslation(){
  const job=globeRequest;
  if(!job)return;
  globeRequest=null;
  clearTimeout(job.timer);job.controller.abort();clearGlobeStatus();
- const audio=job.audio; audio.onended=audio.onerror=null;
+ const audio=job.audio; audio.onplaying=audio.onended=audio.onerror=null;
  audio.pause();audio.removeAttribute('src');audio.load();
 }
 function validGlobeAudio(src){
@@ -115,46 +133,57 @@ async function translate(key){
  const controller=new AbortController(), audio=new Audio();
  const job=globeRequest={audio,controller,timer:0};
  const valid=()=>globeRequest===job&&!controller.signal.aborted&&!document.hidden&&lessonLanguage(lang)===code;
- const fail=(msg)=>{
+ const strip=current==='study'&&$('translation');
+ const direction=directions.has(key);
+ let written='';
+ const fail=(msg,retain=false)=>{
    if(globeRequest!==job)return false;
-   if(!pilot)globeCache.delete(cacheKey);
+   if(!pilot&&!retain)globeCache.delete(cacheKey);
    cancelTranslation();
-   if(!document.hidden)note(msg);
+   if(!document.hidden)globeStatus('missing',msg,direction?written:'',code);
    return false;
  };
- const strip=current==='study'&&$('translation');
  function showText(value){
-  if(!valid()||!strip||!strip.isConnected||!value)return;
+  if(!valid()||!value)return;
+  written=String(value).trim().slice(0,500);
+  if(!strip||!strip.isConnected)return;
   clearGlobeStatus();
-  strip.lang=code;strip.dir='auto';strip.textContent=String(value).trim().slice(0,500);
+  strip.lang=code;strip.dir='auto';strip.textContent=written;
   strip.style.overflowWrap='anywhere';strip.style.unicodeBidi='isolate';
  }
  function unavailable(){
-  return fail(strip?.textContent?'Audio unavailable. Tap the globe to retry.':
+  return fail(written||strip?.textContent?'Audio unavailable. Tap the globe to retry.':
    strip?'Translation unavailable. Tap the globe to try again.':'Translation audio unavailable. Tap the globe to retry.')
  }
  try{
   if(!result){
-   note(globeLoading);
-   job.timer=setTimeout(unavailable,25000);
+   globeStatus('loading','Getting spoken translation…');
+   // Let each provider finish within its own timeout, including the text fallback.
+   job.timer=setTimeout(unavailable,base==='ti'?39000:base==='rhg'?43000:25000);
    // The same audio element started by the tap will play the delayed response.
    audio.src='data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
    audio.play().catch(()=>{});
-   const {resolveTranslation}=await import('./translate.js?v=card-text2');
+   const {resolveTranslation}=await import('./translate.js?v=directions3');
    if(!valid())return false;
-   result=await resolveTranslation(text,target,controller.signal,strip?showText:null);
+   result=await resolveTranslation(text,target,controller.signal,strip||direction?showText:null);
   }
   if(!valid())return false;
-  clearTimeout(job.timer);clearGlobeStatus();
+  clearTimeout(job.timer);
   showText(result?.text);
   if(!validGlobeAudio(result?.audio))return unavailable();
   if(live&&!pilot&&!local?.url)globeCache.set(cacheKey,result);
+  job.timer=setTimeout(unavailable,10000);
   audio.src=result.audio;
+  audio.onplaying=()=>{
+   if(!valid()||audio.paused||audio.currentSrc!==new URL(result.audio,location.href).href)return;
+   clearTimeout(job.timer);
+   if(!strip)globeStatus('playing','Playing '+languageName(code));
+  };
   audio.onended=()=>{if(globeRequest===job)cancelTranslation()};
   audio.onerror=unavailable;
   await audio.play();
   return valid();
- }catch(err){return err?.name==='NotAllowedError'?fail('Tap the globe again to play the translation.'):unavailable()}
+ }catch(err){return err?.name==='NotAllowedError'?fail('Tap the globe again to play the translation.',true):unavailable()}
 }
 function smallTools(prefix,key,label='directions'){
  return btn(prefix+'s',icon('speaker'),'Hear '+label,'listen round')+btn(prefix+'g',icon('globe'),'Translate '+label,'violet round')
@@ -242,7 +271,7 @@ function openStudy(){
 function setPath(build,study=false){
  const u=new URL(build?'/practice/sentence-builder/':study?'/unit1-decks/index.html':'/unit1-decks/practice.html',location.origin);
  if(build)u.searchParams.set('unit','1');
- u.searchParams.set('lesson','3');u.searchParams.set('v','time-to-eat2');
+ u.searchParams.set('lesson','3');u.searchParams.set('v','time-to-eat3');
  for(const k of ['from','review','layout'])if(q.has(k))u.searchParams.set(k,q.get(k));
  if(lang)u.searchParams.set('lmnLang',lang);
  history.replaceState(history.state,'',u.href);
@@ -370,10 +399,25 @@ function intro(id){
  if(id==='build')enterBuilder();
  let a=acts[id],demo={food:1,drink:4,find:'3-4',reply:13,gap:'yas-apple',build:8}[id];
  panel(a,'<div class="demo">'+art(artKey(demo))+'<div><p>'+speech(a.dir)+'</p>'+btn('start',icon('play'),'Start','gold start')+'</div></div>','','','intro');
- let spoken=say(a.dir);
- on('start',async()=>{if($('start').disabled)return;$('start').disabled=true;const t=turn;
- if(media(a.dir)){const ok=await spoken;if(turn!==t)return;if(!ok)await say(a.dir,{manual:true})}
- if(t===turn)a.examples.length?example(a,0):round(id,id==='build'?firstSentence():0)})
+ const spoken=say(a.dir),initial=epoch;
+ on('start',async()=>{
+  const button=$('start'),t=turn;
+  if(button.disabled)return;
+  button.disabled=true;
+  // Only replay after blocked autoplay. A globe or manual replay is intentional.
+  if(media(a.dir)&&initial===epoch){
+   const ok=await spoken;
+   if(turn!==t)return;
+   if(initial!==epoch){button.disabled=false;return}
+   if(!ok){
+    const retry=say(a.dir,{manual:true}),attempt=epoch;
+    await retry;
+    if(turn!==t)return;
+    if(attempt!==epoch){button.disabled=false;return}
+   }
+  }
+  if(t===turn)a.examples.length?example(a,0):round(id,id==='build'?firstSentence():0)
+ })
 }
 function artKey(a){return Number.isInteger(a)?'u1l03-'+String(a).padStart(2,'0'):a}
 function example(a,i){

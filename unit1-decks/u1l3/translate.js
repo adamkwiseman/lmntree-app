@@ -31,23 +31,27 @@ async function pilot(){
   })().catch(e=>{provider=null;throw e});
   return provider;
 }
-// Study cards opt in to written text. Other callers continue to receive audio or null.
+// A caller can retain text independently for a study card or an instruction if audio fails.
 export async function resolveTranslation(text,lang,signal,onText){
   if(!text||text.length>500||!lang||lang==='en'||signal?.aborted)return null;
-  const card=typeof onText==='function';
+  const keepText=typeof onText==='function';
   if(special.has(lang)){
     let r;
     try{
       const api=await pilot();
       if(signal?.aborted)return null;
       if(api?.use(lang))r=lang==='ti'?await api.tigrinyaCard(text):await api.resolve(text,lang,{audio:true,allowTextFallback:false});
-    }catch(e){if(!card)throw e}
+    }catch(e){if(!keepText)throw e}
     if(signal?.aborted)return null;
     const value=plain(r?.text);
+    // This exact Somali instruction ("Dooro hawl.") is already recorded for the board.
+    // Prefer Ubax where available, with Salma as the fallback for this one instruction.
+    if(!r?.path&&lang==='so'&&text==='Pick an activity.')
+      return {text:'Dooro hawl.',audio:'/comic-lesson/choose-activity-so.mp3'};
     if(r?.path)return {text:value,audio:r.path};
-    // An eligible card can still be read when the voice service has no clip for this phrase.
+    // An eligible instruction or card can still be read when the voice service has no clip for this phrase.
     // Never send experimental Rohingya content to another service.
-    if(!card||lang==='rhg')return null;
+    if(!keepText||lang==='rhg')return null;
     const written=value||plain((await timedCall({action:'translate',text,lang},signal))?.translation);
     if(!written||signal?.aborted)return null;
     onText(written);
@@ -55,7 +59,7 @@ export async function resolveTranslation(text,lang,signal,onText){
   }
   const t=plain((await timedCall({action:'translate',text,lang},signal))?.translation);
   if(!t||signal?.aborted)return null;
-  if(card)onText(t);
+  if(keepText)onText(t);
   const r=await timedCall({action:'speak',text:t,lang},signal);
   if(signal?.aborted||typeof r?.audio!=='string'||r.audio.length>500000||!/^[a-z0-9+/]+={0,2}$/i.test(r.audio))return null;
   return {text:t,audio:'data:audio/mpeg;base64,'+r.audio};
