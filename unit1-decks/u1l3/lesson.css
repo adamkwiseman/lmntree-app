@@ -59,7 +59,7 @@ body,figure,h1,h2,p{margin:0}button,a,input,select,textarea{font:inherit}button,
 .builder #recording{max-width:390px;margin:auto;padding:8px 14px;border-radius:16px;background:#fffcf0}.roundbody:has(#recording:not([hidden])) .bank{display:none}
 .finale{margin:auto;width:min(94%,950px);position:relative;text-align:center;background:#142650f5;padding:clamp(38px,12svh,125px) 12px;border-radius:38px;border:3px solid #ffdc79;box-shadow:0 10px 40px #19112466;isolation:isolate;overflow:hidden}
 .finale h1{font-size:clamp(40px,8vw,108px);transform:rotate(-4deg);font-weight:900;color:#fff3bc;text-shadow:0 5px 0 #b44624;margin-bottom:.55em}
-.confetti{position:absolute;inset:50% auto auto 50%;z-index:-1}.confetti i{position:absolute;width:8px;height:24px;background:hsl(var(--h) 90% 69%);transform:rotate(var(--a)) translateY(min(28vw,24svh,198px));animation:pop .7s ease-out both}@keyframes pop{from{transform:rotate(var(--a)) translateY(10px)}}
+.confetti{position:absolute;inset:50% auto auto 50%;z-index:-1}.confetti i{position:absolute;width:8px;height:24px;background:hsl(var(--h) 90% 69%);transform:rotate(var(--a)) translateY(min(28vw,24svh,calc(12svh + 5vw),198px));animation:pop .7s ease-out both}@keyframes pop{from{transform:rotate(var(--a)) translateY(10px)}}
 @media(max-height:650px){
  #root{--dock:72px;--btn:45px}#root.reader{--dock:68px}
  .cardtext{gap:3px;padding:3% 5%}.paper{min-height:348px}.cardtop{font-size:14px}.study #nav .round{--btn:52px}
@@ -114,6 +114,11 @@ body,figure,h1,h2,p{margin:0}button,a,input,select,textarea{font:inherit}button,
 #drawer #hide{width:44px;height:44px;right:12px;top:12px;padding:8px}
 #drawer #hide svg{height:24px;width:24px}
 #drawer h2{font-size:clamp(20px,5vw,26px);margin-right:45px}
+.lesson-links{display:flex;justify-content:space-between;margin-top:19px;gap:3px;border-top:1px solid #b99b68;padding-top:10px}
+.lesson-links a{width:18%;min-width:44px;text-align:center;font-size:16px;font-weight:750;color:var(--ink);text-decoration:none;border-radius:10px}
+.lesson-links img{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto}
+.lesson-links a[aria-current],.lesson-links a:hover{background:#ffd761}
+@media(max-height:680px){#drawer>div{margin-top:15px;gap:8px}#drawer>div .btn{padding:6px 3px}#drawer{max-height:94dvh;padding:16px}}
 @media(max-width:650px){
  #nav .middle #prac.required{width:86px;font-size:12px;line-height:1.15;border-radius:13px}
  #nav .middle #prac.required span{display:block}

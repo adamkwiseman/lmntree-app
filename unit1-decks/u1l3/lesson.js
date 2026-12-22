@@ -197,7 +197,11 @@ const inBuilder=()=>location.pathname.startsWith('/practice/sentence-builder/');
 const links={food:['food',1],drink:['drinks',1],find:['drinks',2],reply:['meal-choices',1],gap:['ask-for-food',1],build:['build',1]};
 function go(route){
  stop();
- if(bridge){bridge.go(window,route);return}
+ if(bridge){
+  if(route==='lesson'&&inBuilder()&&q.get('from')!=='student')setPath(false);
+  if(!bridge.goFromStudyDeck?.(window,route))bridge.go(window,route);
+  return
+ }
  const url=new URL('/',location.origin);
  if(route!=='home')url.searchParams.set('go',route);
  if(route==='lessons'||route==='lesson')url.searchParams.set('unit','1');
@@ -277,6 +281,37 @@ function recordSentence(k,n){
   $('next').hidden=false;
  });
 }
+
+// Demo and independent practice retain the cross-lesson Huddle. Students use only the current decks.
+function huddleLinks(dlg){
+ if(q.get('from')==='student')return;
+ const tray=document.createElement('nav');
+ tray.setAttribute('aria-label','Switch study deck lesson');tray.className='lesson-links';
+ ['Ahmed','Noura','Kyle','Amara','Khaleed'].forEach((name,i)=>{
+  const a=document.createElement('a'),face=document.createElement('img'),number=i+1;
+  const url=new URL('/unit1-decks/index.html',location.origin);
+  url.search=new URLSearchParams({lesson:String(number),review:'1',layout:'classroom-desks1'});
+  if(q.get('from')==='demo')url.searchParams.set('from','demo');
+  if(lang)url.searchParams.set('lmnLang',lang);
+  a.href=url.href;a.setAttribute('aria-label','Lesson '+number+' · '+name);
+  face.alt='';face.src='/unit1-decks/hosts/'+name.toLowerCase()+'.webp';
+  a.append(face,String(number));
+  if(number===3)a.setAttribute('aria-current','page');
+  a.addEventListener('click',async e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+   if(number===3){e.preventDefault();dlg.close();return}
+   if(!bridge?.warmStudyDeck)return;
+   e.preventDefault();
+   if(tray.hasAttribute('aria-busy'))return;
+   tray.setAttribute('aria-busy','true');
+   try{await Promise.race([bridge.warmStudyDeck(window,number),wait(2600)])}catch{}
+   tray.removeAttribute('aria-busy');
+   if(dlg.open&&a.isConnected)location.assign(url.href)
+  });
+  tray.append(a)
+ });
+ dlg.append(tray)
+}
 let explained=false;
 const deckDone=new Set(),roundDone=new Set();
 function desk(last=-1){
@@ -290,7 +325,7 @@ function desk(last=-1){
 }
 function drawer(){
  const dlg=$('drawer');dlg.innerHTML='<h2>Study Cards</h2><div>'+D.decks.map((d,i)=>linkBtn('h'+i,d.title)).join('')+'</div>'+btn('hide',icon('close'),'Close','round navy');
- D.decks.forEach((d,i)=>on('h'+i,()=>{dlg.close();card(i,0)}));on('hide',()=>dlg.close());dlg.showModal()
+ D.decks.forEach((d,i)=>on('h'+i,()=>{dlg.close();card(i,0)}));on('hide',()=>dlg.close());huddleLinks(dlg);dlg.showModal()
 }
 function mic(k,el,save){window.LMNVoice.mount(el,{text:speech(k),url:media(k),stopAudio:halt,onRecord:({pace})=>{$('next')?.classList.toggle('happy',pace===true);save?.()}})}
 function card(i,j){

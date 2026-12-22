@@ -6,7 +6,7 @@
 <header class="top"><a id="back" href="/">← LMN Tree</a><span>UNIT 1 · REVIEW</span><a id="practice" href="practice.html?lesson=1">Practice →</a></header>
 <main id="main" aria-live="polite"><p>Opening decks…</p></main>
 <script type="module">
-if(new URLSearchParams(location.search).get('lesson')==='3')await import('./u1l3/lesson.js?v=1');
+if(Number(new URLSearchParams(location.search).get('lesson'))===3)await import('./u1l3/lesson.js?v=1');
 else await import('./deck.js?v=lesson-two1');
 </script>
 </html>
