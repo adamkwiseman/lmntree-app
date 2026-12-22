@@ -1198,9 +1198,9 @@ ui('loading','');return api;
       if(canShowCorkboard && !classicCorkboardUnits.has(boardLevel)){
         try {
           if(window.LMNUnit2Picker.mount(stage,{
-            level:boardLevel, unitTitle:currentUnit?.title, lessons:lessonsByNumber, stateFor, openLesson, language:currentLang, preview:LMN_PREVIEW,
+            level:boardLevel, unitTitle:currentUnit?.title, lessons:lessonsByNumber, stateFor, openLesson, language:boardLevel===1?mealLanguage():currentLang, preview:LMN_PREVIEW,
             languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
-            setLanguage(value){currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
+            setLanguage(value){currentLang=selectedLanguage=value;try{localStorage.setItem('lmnLang',value);}catch{}},
             async translateGuide(text,lang,signal){
               // Saved Salma audio covers only the two Somali picker directions.
               if(lang==='so' && (boardLevel===1||boardLevel===2) && text===('Level '+boardLevel+'. Pick a lesson to continue.')){
@@ -1436,7 +1436,7 @@ ui('loading','');return api;
       const part=newDeckReviewPart(kind,lesson), learner=currentStudent;
       if(!part||!['study','practice'].includes(kind))return;
       const query=new URLSearchParams({lesson:String(part),review:'1'});
-      if(part===3)query.set('v','time-to-eat1');
+      if(part===3)query.set('v','time-to-eat2');
       if(kind==='practice'&&part<=2)query.set('edition','manga');
       if(!demoAccount())query.set('from','student');
       else if(!newDeckReview)query.set('from','demo');
@@ -1444,7 +1444,11 @@ ui('loading','');return api;
       if(kind==='practice'&&practiceTarget){
         query.set('deck',practiceTarget.deck);query.set('activity',String(practiceTarget.activity));
       }
-      const language=readStudyLanguage()||currentLang;
+      // Keep the language displayed on the Lesson 3 board, even after an earlier recording session.
+      const language=part===3?mealLanguage():readStudyLanguage()||currentLang;
+      if(part===3&&selectedLanguage!==null&&currentStudent){
+        try{studyLanguageStore().setItem(studyLanguageKey(),language)}catch{}
+      }
       if(language)query.set('lmnLang',language);
       stopOtherAudio();
       const current=()=>currentLesson===lesson&&currentStudent===learner;
@@ -1487,8 +1491,8 @@ ui('loading','');return api;
         watchFirst:hasVideo&&!status.video&&!status.speak,watched:!!status.video,spoken:!!status.speak,extras,access,
         hasReading:!!newDeckReviewPart('practice',lesson),
         completed:(hasVideo&&status.video?1:0)+(status.speak?1:0)+requiredLessonSteps.filter(k=>extras[k]).length,total:hasVideo?4:3,
-        language:currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
-        languageChanged(value){stopOtherAudio();currentLang=value;try{localStorage.setItem('lmnLang',value);}catch{}},
+        language:mealLanguageContext()?mealLanguage():currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
+        languageChanged(value){stopOtherAudio();currentLang=selectedLanguage=value;try{localStorage.setItem('lmnLang',value);}catch{}},
         async translate(text,lang,signal){
           const provider=window.LmnSpokenPilot;
           if(lang==='ti'||lang==='rhg')return provider?.resolve(text,lang);
@@ -1673,7 +1677,7 @@ ui('loading','');return api;
       const customArt=Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(lesson.lesson_number)===5;
       if(customArt&&studyDeck){await studyDeck.load();if(currentLesson!==lesson||currentStudent!==learner)return;}
       ringCustomArt=customArt;
-      studyStarted=true;studyMicArmed=false;studyMic=readStudyMic();showMicMode();studyLanguage=readStudyLanguage();buildSlides();showCard("slidesScreen");practicePlayer?.start();
+      studyStarted=true;studyMicArmed=false;studyMic=readStudyMic();showMicMode();studyLanguage=mealLanguageContext()?mealLanguage():readStudyLanguage();buildSlides();showCard("slidesScreen");practicePlayer?.start();
 
     }
 
@@ -1682,6 +1686,16 @@ ui('loading','');return api;
     const studyMicKey=()=>studyLanguageKey().replace('study-language','study-mic-off');
     let studyLanguage=null,studyStarted=false,studyMic=true,studyMicArmed=false;
     const studyVisible=()=>!document.getElementById('slidesScreen').classList.contains('hidden')&&!document.getElementById('studyStart').open;
+    const mealLanguageContext=()=>Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(currentLesson?.lesson_number)===3;
+    // Explicit choices apply immediately. Keep a previous learner's device preference out of the new session.
+    let selectedLanguage=null,allowDeviceDefault=true;
+    try{allowDeviceDefault=sessionStorage.getItem('lmn.language-signed-out.v1')!=='yes'}catch{}
+    function mealLanguage(){
+      return selectedLanguage??(readStudyLanguage()||(allowDeviceDefault?currentLang:''));
+    }
+    document.addEventListener('change',event=>{
+      if(event.target.matches?.('.lmn-splash-language'))selectedLanguage=event.target.value;
+    });
     function readStudyLanguage(){try{return studyLanguageStore().getItem(studyLanguageKey());}catch{return null;}}
     function readStudyMic(){try{return sessionStorage.getItem(studyMicKey())!=='1';}catch{return true;}}
     function openStudySetup(fromGlobe=false){
@@ -1698,6 +1712,7 @@ ui('loading','');return api;
       e.preventDefault();
       const d=document.getElementById('studyStart');
       studyLanguage=document.getElementById('studyLanguage').value;
+      if(mealLanguageContext())currentLang=selectedLanguage=studyLanguage;
       try{studyLanguageStore().setItem(studyLanguageKey(),studyLanguage);}catch{}
       d.close();
       if(d.dataset.play==='yes'&&studyLanguage)void toggleTranslate();
@@ -2129,7 +2144,9 @@ function toggleTranslate(){
 
     async function loadProgress(){ doneLessons=[]; const { data, error } = await db.from("progress").select("lesson_id").eq("student_id",currentStudent.id).eq("status","completed"); if(error){ console.error(error); return; } doneLessons=(data||[]).map(r=>String(r.lesson_id)); }
 
-    async function logout(){ window.LMNRohingyaSharedDemo?.clear();setRohingyaTrial(false);const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};clearCodeOptionalProgress();putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
+    async function logout(){ selectedLanguage=null;allowDeviceDefault=false;
+      try{sessionStorage.setItem('lmn.language-signed-out.v1','yes')}catch{}
+      window.LMNRohingyaSharedDemo?.clear();setRohingyaTrial(false);const proof=codeSession;++codeLoginTicket;codeSession='';codeSteps={};clearCodeOptionalProgress();putStoredCode('');document.getElementById('studentCodeInput').value='';document.getElementById('codeLoginStatus').textContent='';document.querySelector('#codeLoginForm button').disabled=false;
       if(proof)void codeCall('logout',proof).catch(()=>{});
       currentStudent=null; currentUnit=null; currentLesson=null; lessonsByNumber={}; doneLessons=[]; showCard("pickerScreen"); document.getElementById("nameInput").value=""; document.getElementById("pinInput").value=""; renderPicker(); document.getElementById("loginPanel").classList.add("hidden"); toast("Logged out"); }
 
