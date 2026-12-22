@@ -1,0 +1,20 @@
+/* Preserve the cabin artwork and enlarge the actual exercise rather than its margins. */
+html[data-lmn-practice="missing-word"] body[data-look] main{
+  width:min(calc(100% - 26px),1240px);
+  margin:clamp(10px,5svh,55px) auto 10px;
+  padding:clamp(15px,2.4vw,38px);
+}
+html[data-lmn-practice="missing-word"] body[data-look] .site-band{display:none}
+html[data-lmn-practice="missing-word"] .headline h1 br{display:none}
+html[data-lmn-practice="missing-word"] .sentence-line{min-height:clamp(72px,12svh,126px)}
+html[data-lmn-practice="missing-word"] .options{gap:clamp(8px,1.3vw,18px);margin-inline:auto}
+html[data-lmn-practice="missing-word"] .options .choice{min-width:min(28%,215px)}
+html[data-lmn-practice="missing-word"] #context img{max-height:clamp(105px,25svh,238px);object-fit:contain}
+html[data-lmn-practice="missing-word"] #lesson-practice-back{color:#ffebbf}
+@media(max-width:650px){
+ html[data-lmn-practice="missing-word"] body[data-look] main{
+   width:calc(100% - 16px);margin:10px auto 6px;padding:11px;
+ }
+ html[data-lmn-practice="missing-word"] .headline h1 br{display:initial}
+ html[data-lmn-practice="missing-word"] .sentence-line{min-height:60px}
+}

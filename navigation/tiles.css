@@ -78,3 +78,32 @@ body:has(#word-object .wo-player){
 #word-object :is(.wo-shelf,.wo-board){border-color:#91d8ba;background-color:#15372f}
 #word-object .wo-title{color:#fff8e2;text-shadow:0 3px 0 #001d19;font-weight:900}
 body:has(#word-object .wo-player) .lmn-nav{background:#0a2421;margin-inline:auto}
+
+/* Practice shortcuts belong below the exercise, not in a cork header. */
+html[data-lmn-shell] #activityScreen[data-lmn-kind="practice"]:not([data-lmn-surface="story-reader"]):not(.hidden){
+  background:#111b32;
+}
+#activityScreen[data-lmn-kind="practice"] > #lessonNav{
+  order:2;flex:0 0 auto;align-self:center;margin:0 auto;padding:3px 8px;
+}
+.lmn-nav[data-surface="practice-bottom"]{
+  justify-content:center;margin:0 auto;padding:2px 6px 8px;
+}
+#activityScreen[data-lmn-kind="practice"] > #lessonNav a,.lmn-nav[data-surface="practice-bottom"] a{
+  border:0;background:transparent;border-radius:9px;width:clamp(59px,9vw,106px);
+  height:clamp(59px,9vw,106px);overflow:visible;
+}
+#activityScreen[data-lmn-kind="practice"] > #lessonNav a img,.lmn-nav[data-surface="practice-bottom"] a img{
+  width:100%;height:100%;filter:drop-shadow(0 2px 3px #080e21a9);
+}
+#activityScreen[data-lmn-kind="practice"] > #lessonNav a:hover,.lmn-nav[data-surface="practice-bottom"] a:hover{
+  background:#ffe7a820;
+}
+#activityScreen[data-lmn-kind="practice"] > #lessonNav a:focus-visible,.lmn-nav[data-surface="practice-bottom"] a:focus-visible{
+  outline:3px solid #ffda8f;
+}
+@media(max-height:675px){
+ #activityScreen[data-lmn-kind="practice"] > #lessonNav a,.lmn-nav[data-surface="practice-bottom"] a{
+  width:clamp(56px,9vw,70px);height:clamp(56px,9vw,70px);
+ }
+}

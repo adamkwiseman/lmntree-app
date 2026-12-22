@@ -46,8 +46,9 @@
     nav.hidden=!nav.childElementCount;
   }
   function contextFromLocation(){
+    const fallback=document.documentElement.dataset;
     const route=location.pathname.match(/\/(?:practice|show-what-you-know)\/unit-(\d+)\/lesson-(\d+)(?:\/|$)/);
-    return {unit:unit(route?.[1]||params.get('unit')),lesson:lesson(route?.[2]||params.get('lesson')),preview:params.get('preview')==='1'};
+    return {unit:unit(route?.[1]||params.get('unit')||fallback.lmnUnit),lesson:lesson(route?.[2]||params.get('lesson')||fallback.lmnLesson),preview:params.get('preview')==='1'};
   }
   window.LmnTiles=Object.freeze({populate,contextFromLocation,target,unit,lesson});
   function mountOnPage(nav){
@@ -57,7 +58,11 @@
     const head=document.querySelector('body > header, main:not([inert]) > header');
     const sentenceExercise=exercise?.id==='sentence'&&(
       (params.has('unit')&&params.has('lesson'))||/\/build-a-sentence\.html$/.test(location.pathname));
-    if(sentenceExercise){
+    const picturePractice=document.querySelector('html[data-lmn-practice] main');
+    if(picturePractice){
+      nav.dataset.surface='practice-bottom';
+      picturePractice.after(nav);
+    }else if(sentenceExercise){
       const dock=document.createElement('div');dock.className='sb-shortcut-dock';
       nav.dataset.surface='sentence';dock.append(nav);exercise.after(dock);
       const library=document.querySelector('body > .sb-nav');
