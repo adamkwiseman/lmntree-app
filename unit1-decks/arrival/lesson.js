@@ -6,10 +6,29 @@ async function openLesson(){
  // Each bundle contains only public artwork and recorded cues for this lesson.
  // Resolve both dictionaries before using them so a retry never leaves a mixed lesson.
  const pool=new Map(),cache=new Map(),types={mp3:'audio/mpeg',webp:'image/webp'};
+ const minimum=new Map();
+ for(const part of [...Object.values(pack.assets),...Object.values(pack.models)]){
+  if(!Array.isArray(part))continue;
+  const [file,start,size]=part;
+  minimum.set(file,Math.max(minimum.get(file)||0,start+size));
+ }
  async function read(file){
-  const r=await fetch(new URL('./'+file+'?v=arrival1',import.meta.url));
-  if(!r.ok)throw new Error('Lesson media '+r.status);
-  return r.arrayBuffer();
+  const url=new URL('./'+file+'?v=arrival1',import.meta.url);
+  for(let attempt=0;attempt<=1;attempt++){
+   let response;
+   try{
+    response=await fetch(url,{cache:attempt?'reload':'default'});
+    if(!response.ok)throw new Error('Lesson media '+response.status);
+    const bytes=await response.arrayBuffer();
+    if(bytes.byteLength<minimum.get(file))throw new Error('Incomplete lesson media');
+    return bytes;
+   }catch(error){
+    // Retry just the affected file, once. Respect explicit server backoff.
+    if(attempt||response?.headers.has('Retry-After')||
+       (response&&!response.ok&&![408,500,502,503,504].includes(response.status)))throw error;
+    await new Promise(resolve=>setTimeout(resolve,600+Math.random()*300));
+   }
+  }
  }
  async function unpack(part){
   if(!Array.isArray(part))return part;
