@@ -1200,7 +1200,7 @@ ui('loading','');return api;
           if(window.LMNUnit2Picker.mount(stage,{
             level:boardLevel, unitTitle:currentUnit?.title, lessons:lessonsByNumber, stateFor, openLesson, language:boardLevel===1?mealLanguage():currentLang, preview:LMN_PREVIEW,
             languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
-            setLanguage(value){currentLang=selectedLanguage=value;try{localStorage.setItem('lmnLang',value);}catch{}},
+            setLanguage(value){currentLang=selectedLanguage=value;if(boardLevel===1)saveMealChoice(value);try{localStorage.setItem('lmnLang',value);}catch{}},
             async translateGuide(text,lang,signal){
               // Saved Salma audio covers only the two Somali picker directions.
               if(lang==='so' && (boardLevel===1||boardLevel===2) && text===('Level '+boardLevel+'. Pick a lesson to continue.')){
@@ -1436,7 +1436,7 @@ ui('loading','');return api;
       const part=newDeckReviewPart(kind,lesson), learner=currentStudent;
       if(!part||!['study','practice'].includes(kind))return;
       const query=new URLSearchParams({lesson:String(part),review:'1'});
-      if(part===3)query.set('v','time-to-eat2');
+      if(part===3)query.set('v','time-to-eat3');
       if(kind==='practice'&&part<=2)query.set('edition','manga');
       if(!demoAccount())query.set('from','student');
       else if(!newDeckReview)query.set('from','demo');
@@ -1444,17 +1444,16 @@ ui('loading','');return api;
       if(kind==='practice'&&practiceTarget){
         query.set('deck',practiceTarget.deck);query.set('activity',String(practiceTarget.activity));
       }
-      // Keep the language displayed on the Lesson 3 board, even after an earlier recording session.
-      const language=part===3?mealLanguage():readStudyLanguage()||currentLang;
-      if(part===3&&selectedLanguage!==null&&currentStudent){
-        try{studyLanguageStore().setItem(studyLanguageKey(),language)}catch{}
-      }
-      if(language)query.set('lmnLang',language);
+      const earlierLanguage=part===3?'':readStudyLanguage()||currentLang;
       stopOtherAudio();
       const current=()=>currentLesson===lesson&&currentStudent===learner;
       try{await cacheNewDeckMedia(part,lesson,current); }
       catch{} // Static exact-match lesson assets remain available in standalone review.
       if(currentLesson===lesson&&currentStudent===learner&&newDeckReviewPart(kind,lesson)){
+        // The learner can switch languages while the media list loads.
+        const language=part===3?mealLanguage():earlierLanguage;
+        if(part===3&&selectedLanguage!==null)saveMealChoice(language);
+        if(language)query.set('lmnLang',language);
         const target=new URL('/unit1-decks/'+(kind==='practice'?'practice.html':'index.html')+'?'+query,location.origin);
         if(kind==='study')launchActivity(target,'Listen & Speak','study-decks');
         else launchActivity(target,'Practice and Read','practice');
@@ -1492,7 +1491,7 @@ ui('loading','');return api;
         hasReading:!!newDeckReviewPart('practice',lesson),
         completed:(hasVideo&&status.video?1:0)+(status.speak?1:0)+requiredLessonSteps.filter(k=>extras[k]).length,total:hasVideo?4:3,
         language:mealLanguageContext()?mealLanguage():currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
-        languageChanged(value){stopOtherAudio();currentLang=selectedLanguage=value;try{localStorage.setItem('lmnLang',value);}catch{}},
+        languageChanged(value){stopOtherAudio();currentLang=selectedLanguage=value;if(mealLanguageContext())saveMealChoice(value);try{localStorage.setItem('lmnLang',value);}catch{}},
         async translate(text,lang,signal){
           const provider=window.LmnSpokenPilot;
           if(lang==='ti'||lang==='rhg')return provider?.resolve(text,lang);
@@ -1690,6 +1689,9 @@ ui('loading','');return api;
     // Explicit choices apply immediately. Keep a previous learner's device preference out of the new session.
     let selectedLanguage=null,allowDeviceDefault=true;
     try{allowDeviceDefault=sessionStorage.getItem('lmn.language-signed-out.v1')!=='yes'}catch{}
+    function saveMealChoice(value){
+      if(currentStudent&&value)try{studyLanguageStore().setItem(studyLanguageKey(),value)}catch{}
+    }
     function mealLanguage(){
       return selectedLanguage??(readStudyLanguage()||(allowDeviceDefault?currentLang:''));
     }
