@@ -34,6 +34,33 @@
     if(wide.matches)return;
     for(const dock of docks)if(dock!==except)dock.open=false;
   }
+  function shortcut([route,label,asset]){
+    const anchor=document.createElement('a'),img=new Image(76,76);
+    anchor.href=destination(route);anchor.target='_top';anchor.dataset.readerRoute=route;
+    anchor.title=label;anchor.setAttribute('aria-label',label);img.src='/navigation/'+asset;img.alt='';
+    anchor.append(img);
+    anchor.addEventListener('click',event=>{
+      anchor.href=destination(route);
+      if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!context)return;
+      try{
+        if(!bridge?.context(window))return;
+        event.preventDefault();closeCompact();bridge.go(window,route);
+      }catch{} // Direct links remain available outside the app frame.
+    });
+    return anchor;
+  }
+  if(document.body.dataset.readerNav==='split-corners'){
+    const nav=document.createElement('nav');
+    nav.className='reader-corner-nav';nav.setAttribute('aria-label','Lesson shortcuts');
+    if(context)nav.dataset.lmnFrameNav='';
+    for(const [side,items] of [['left',links.slice(0,2)],['right',links.slice(2)]]){
+      const group=document.createElement('div');group.className='reader-corner-links reader-corner-links--'+side;
+      items.forEach(entry=>group.append(shortcut(entry)));nav.append(group);
+    }
+    document.body.append(nav);
+    try{if(context)bridge.ready(window);}catch{}
+    return;
+  }
   function createDock(host){
     const dock=document.createElement('details'),toggle=document.createElement('summary'),row=document.createElement('div');
     dock.className='reader-shortcut-dock';dock.open=wide.matches;
@@ -44,20 +71,7 @@
     function refresh(){
       for(const link of row.children)link.href=destination(link.dataset.readerRoute);
     }
-    for(const [route,label,asset] of links){
-      const anchor=document.createElement('a'),img=new Image(32,32);
-      anchor.href=destination(route);anchor.target='_top';anchor.dataset.readerRoute=route;
-      anchor.title=label;anchor.setAttribute('aria-label',label);img.src='/navigation/'+asset;img.alt='';
-      anchor.append(img);row.append(anchor);
-      anchor.addEventListener('click',event=>{
-        anchor.href=destination(route);
-        if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!context)return;
-        try {
-          if(!bridge?.context(window))return;
-          event.preventDefault();closeCompact();bridge.go(window,route);
-        } catch {} // Direct links remain available outside the app frame.
-      });
-    }
+    for(const entry of links)row.append(shortcut(entry));
     dock.append(toggle,row);host.append(dock);docks.push(dock);
     if(context)dock.dataset.lmnFrameNav='';
     dock.addEventListener('toggle',()=>{
