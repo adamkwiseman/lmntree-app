@@ -1,9 +1,9 @@
 // Learner entry for Unit 1 Lesson 3. Reuse the course's study, practice and recording routes.
-import PACK from './content.js?v=1';
+import PACK from './content.js?v=2';
 import './voice.js?v=1';
 import './reader.js?v=1';
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='/unit1-decks/u1l3/lesson.css?v=1';
+css.rel='stylesheet';css.href='/unit1-decks/u1l3/lesson.css?v=2';
 const loaded=new Promise(resolve=>{css.onload=css.onerror=resolve});
 document.head.append(css);
 await loaded;
@@ -24,8 +24,8 @@ function lessonLanguage(value){
  return code.split('-').map((part,i)=>!i?part.toLowerCase():part.length===2?part.toUpperCase():part.length===4?part[0].toUpperCase()+part.slice(1).toLowerCase():part).join('-');
 }
 lang=lessonLanguage(lang);
-if(!lang)try{lang=lessonLanguage(sessionStorage.getItem('lmn.study-language.v1.code'))}catch{}
-if(!lang)try{lang=lessonLanguage(localStorage.getItem('lmnLang'))}catch{}
+if(!lang&&window.parent===window)try{lang=lessonLanguage(sessionStorage.getItem('lmn.study-language.v1.code'))}catch{}
+if(!lang&&window.parent===window)try{lang=lessonLanguage(localStorage.getItem('lmnLang'))}catch{}
 const icons={
  speaker:'<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/>',
  globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 9h18M3 15h18"/>',
@@ -105,8 +105,10 @@ async function translate(key){
  // The tiny question globe requests the interrogative only, as in Lesson 2.
  const text=D.quiz.some(q=>q.stem===key)?item.text.replace(/\?*$/,'?'):item.text;
  const cacheKey=target+'|'+item.id;
- const local=locales?.[lang]?.[item.id]||locales?.[code]?.[item.id];
- let result=(!live||!pilot)&&local?.url?{audio:local.url,text:local.text}:null;
+ // Reuse only exact, approved lesson lines. Keep beta eligibility checks in the provider.
+ const saved=target!=='rhg'&&locales[target]?.[item.id];
+ const local=saved?.english===text?saved:null;
+ let result=local?.url?{audio:local.url,text:local.text}:null;
  if(!result&&!live){note('No recorded translation for this item.');return false}
  // Never extend the eligibility of a special provider through the generic cache.
  if(!result&&!pilot)result=globeCache.get(cacheKey);
@@ -120,34 +122,39 @@ async function translate(key){
    if(!document.hidden)note(msg);
    return false;
  };
- const retry='Translation unavailable. Tap the globe to try again.';
+ const strip=current==='study'&&$('translation');
+ function showText(value){
+  if(!valid()||!strip||!strip.isConnected||!value)return;
+  clearGlobeStatus();
+  strip.lang=code;strip.dir='auto';strip.textContent=String(value).trim().slice(0,500);
+  strip.style.overflowWrap='anywhere';strip.style.unicodeBidi='isolate';
+ }
+ function unavailable(){
+  return fail(strip?.textContent?'Audio unavailable. Tap the globe to retry.':
+   strip?'Translation unavailable. Tap the globe to try again.':'Translation audio unavailable. Tap the globe to retry.')
+ }
  try{
   if(!result){
    note(globeLoading);
-   job.timer=setTimeout(()=>fail(retry),25000);
+   job.timer=setTimeout(unavailable,25000);
    // The same audio element started by the tap will play the delayed response.
    audio.src='data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
    audio.play().catch(()=>{});
-   const {resolveTranslation}=await import('/unit1-decks/translate.js');
+   const {resolveTranslation}=await import('/unit1-decks/translate.js?v=card-text2');
    if(!valid())return false;
-   result=await resolveTranslation(text,target,controller.signal);
+   result=await resolveTranslation(text,target,controller.signal,strip?showText:null);
   }
   if(!valid())return false;
   clearTimeout(job.timer);clearGlobeStatus();
-  if(!validGlobeAudio(result?.audio))return fail(retry);
+  showText(result?.text);
+  if(!validGlobeAudio(result?.audio))return unavailable();
   if(live&&!pilot&&!local?.url)globeCache.set(cacheKey,result);
-  // Reader and activity translations are audio-only. Only cards own this strip.
-  const strip=current==='study'&&$('translation');
-  if(strip){
-   strip.lang=code;strip.dir='auto';strip.textContent=String(result.text||'').slice(0,500);
-   strip.style.overflowWrap='anywhere';strip.style.unicodeBidi='isolate';
-  }
   audio.src=result.audio;
   audio.onended=()=>{if(globeRequest===job)cancelTranslation()};
-  audio.onerror=()=>fail(retry);
+  audio.onerror=unavailable;
   await audio.play();
   return valid();
- }catch(err){return fail(err?.name==='NotAllowedError'?'Tap the globe again to play the translation.':retry)}
+ }catch(err){return err?.name==='NotAllowedError'?fail('Tap the globe again to play the translation.'):unavailable()}
 }
 function smallTools(prefix,key,label='directions'){
  return btn(prefix+'s',icon('speaker'),'Hear '+label,'listen round')+btn(prefix+'g',icon('globe'),'Translate '+label,'violet round')
@@ -235,7 +242,7 @@ function openStudy(){
 function setPath(build,study=false){
  const u=new URL(build?'/practice/sentence-builder/':study?'/unit1-decks/index.html':'/unit1-decks/practice.html',location.origin);
  if(build)u.searchParams.set('unit','1');
- u.searchParams.set('lesson','3');u.searchParams.set('v','time-to-eat1');
+ u.searchParams.set('lesson','3');u.searchParams.set('v','time-to-eat2');
  for(const k of ['from','review','layout'])if(q.has(k))u.searchParams.set(k,q.get(k));
  if(lang)u.searchParams.set('lmnLang',lang);
  history.replaceState(history.state,'',u.href);
@@ -330,7 +337,7 @@ function drawer(){
 function mic(k,el,save){window.LMNVoice.mount(el,{text:speech(k),url:media(k),stopAudio:halt,onRecord:({pace})=>{$('next')?.classList.toggle('happy',pace===true);save?.()}})}
 function card(i,j){
  const d=D.decks[i],c=d.cards[j],k=c.key,end=j===d.cards.length-1;
- view('study','<div class="cardwrap"><article class="paper">'+pic('metal-ring','','ring')+'<div class="cardimg">'+art(c.art)+'</div><div class="cardtext"><div class="cardtop"><span>'+d.title+'</span><span>'+(j+1)+' / '+d.cards.length+'</span></div><div class="word" style="--size:'+(speech(k).length>22?5.8:speech(k).length>10?6.6:8.5)+'cqw">'+mark(k)+'</div><div class="toolbar">'+btn('listen',icon('speaker')+'Listen','Listen','listen')+btn('trans',icon('globe'),'Translate this card','violet round')+'</div><div id="translation" dir="auto"></div><div id="recording"></div></div></article></div>',
+ view('study','<div class="cardwrap"><article class="paper">'+pic('metal-ring','','ring')+'<div class="cardimg">'+art(c.art)+'</div><div class="cardtext"><div class="cardtop"><span>'+d.title+'</span><span>'+(j+1)+' / '+d.cards.length+'</span></div><div class="word" style="--size:'+(speech(k).length>22?5.8:speech(k).length>10?6.6:8.5)+'cqw">'+mark(k)+'</div><div class="toolbar">'+btn('listen',icon('speaker')+'Listen','Listen','listen')+btn('trans',icon('globe'),'Translate this card','violet round')+'</div><div id="translation" dir="auto" role="status" aria-live="polite"></div><div id="recording"></div></div></article></div>',
  btn('prev',icon('left'),'Previous card','round ivory')+btn('piles',icon('cards'),'All decks','round ivory')+btn('next',icon(end?'check':'right'),end?'Finish deck':'Next card','round teal'));
  function next(){if(!end)card(i,j+1);else{deckDone.add(i);desk(i)}}
  function prev(){j?card(i,j-1):desk()}

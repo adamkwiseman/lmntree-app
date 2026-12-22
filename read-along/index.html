@@ -99,7 +99,7 @@ const audioCache=new Map();
 const acceptLanguage=v=>typeof v==='string'&&Object.hasOwn(LMN_LANGUAGES,v)?v:'';
 const incoming=new URLSearchParams(location.search);
 function openMangaBook(n){
- const target=new URL(n===3?'/unit1-decks/practice.html?view=book&v=time-to-eat1':'/unit1-decks/'+(n===1?'u1l1-practice':'u1l2')+'/read-and-listen.html',location.origin);
+ const target=new URL(n===3?'/unit1-decks/practice.html?view=book&v=time-to-eat2':'/unit1-decks/'+(n===1?'u1l1-practice':'u1l2')+'/read-and-listen.html',location.origin);
  for(const key of ['from','lmnLang'])if(incoming.has(key))target.searchParams.set(key,incoming.get(key));
  target.searchParams.set('lesson',String(n));location.replace(target.href);
 }

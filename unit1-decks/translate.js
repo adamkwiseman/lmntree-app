@@ -14,19 +14,49 @@ async function call(body,signal){
   const r=await fetch(service,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',referrerPolicy:'no-referrer',signal});
   if(!r.ok)throw Error();return r.json();
 }
-export async function resolveTranslation(text,lang,signal){
-  if(!text||text.length>500||!lang||lang==='en')return null;
+// Give each request its own window so slow speech cannot discard a completed translation.
+async function timedCall(body,signal){
+  const ctl=new AbortController(),abort=()=>ctl.abort();
+  if(signal?.aborted)return null;
+  signal?.addEventListener('abort',abort,{once:true});
+  const timer=setTimeout(abort,8000);
+  try{return await call(body,ctl.signal)}
+  finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
+}
+async function pilot(){
+  provider??=(async()=>{
+    await load('/spoken-pilot/provider-config.js?v=tigrinya-beta1');
+    await load('/spoken-pilot/widget.js?v=tigrinya-beta1');
+    return window.LmnSpokenPilot;
+  })().catch(e=>{provider=null;throw e});
+  return provider;
+}
+// Study cards opt in to written text. Other callers continue to receive audio or null.
+export async function resolveTranslation(text,lang,signal,onText){
+  if(!text||text.length>500||!lang||lang==='en'||signal?.aborted)return null;
+  const card=typeof onText==='function';
   if(special.has(lang)){
-    provider??=(async()=>{await load('/spoken-pilot/provider-config.js?v=tigrinya-beta1');await load('/spoken-pilot/widget.js?v=tigrinya-beta1');return window.LmnSpokenPilot;})();
-    const api=await provider;
-    if(signal?.aborted||!api?.use(lang))return null;
-    const r=lang==='ti'?await api.tigrinyaCard(text):await api.resolve(text,lang,{audio:true,allowTextFallback:false});
-    return r?.path?{text:plain(r.text),audio:r.path}:null;
+    let r;
+    try{
+      const api=await pilot();
+      if(signal?.aborted)return null;
+      if(api?.use(lang))r=lang==='ti'?await api.tigrinyaCard(text):await api.resolve(text,lang,{audio:true,allowTextFallback:false});
+    }catch(e){if(!card)throw e}
+    if(signal?.aborted)return null;
+    const value=plain(r?.text);
+    if(r?.path)return {text:value,audio:r.path};
+    // An eligible card can still be read when the voice service has no clip for this phrase.
+    // Never send experimental Rohingya content to another service.
+    if(!card||lang==='rhg')return null;
+    const written=value||plain((await timedCall({action:'translate',text,lang},signal))?.translation);
+    if(!written||signal?.aborted)return null;
+    onText(written);
+    return {text:written,audio:null};
   }
-  const s=signal?AbortSignal.any([signal,AbortSignal.timeout(8000)]):AbortSignal.timeout(8000);
-  const t=plain((await call({action:'translate',text,lang},s)).translation);
-  if(!t)return null;
-  const r=await call({action:'speak',text:t,lang},s);
-  if(typeof r.audio!=='string'||r.audio.length>500000||!/^[a-z0-9+/]+={0,2}$/i.test(r.audio))return null;
+  const t=plain((await timedCall({action:'translate',text,lang},signal))?.translation);
+  if(!t||signal?.aborted)return null;
+  if(card)onText(t);
+  const r=await timedCall({action:'speak',text:t,lang},signal);
+  if(signal?.aborted||typeof r?.audio!=='string'||r.audio.length>500000||!/^[a-z0-9+/]+={0,2}$/i.test(r.audio))return null;
   return {text:t,audio:'data:audio/mpeg;base64,'+r.audio};
 }

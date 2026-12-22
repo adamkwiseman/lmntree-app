@@ -1849,5 +1849,38 @@ export default {
   "L3-089": "/unit1-decks/u1l3/audio/L3-089.mp3",
   "L3-090": "/unit1-decks/u1l3/audio/L3-090.mp3"
  },
- "locales": {}
+ "locales": {
+  "so": {
+    "L3-070": {
+      "english": "Something to eat?",
+      "text": "Wax la cuno?",
+      "url": "/practice/sentence-builder/somali/adbf471819cadfc46bc7d7ae1e8b69525fae8abf8ae547c87be66003cb152e82.mp3"
+    },
+    "L3-072": {
+      "english": "Something to drink?",
+      "text": "Wax la cabbo?",
+      "url": "/practice/sentence-builder/somali/f26074d6c533a364674c613642ac4c11d91579928e084f036437f9a68683c83f.mp3"
+    },
+    "L3-077": {
+      "english": "Chicken, please.",
+      "text": "Digaag, fadlan.",
+      "url": "/practice/sentence-builder/somali/e4e3677bc0f1231965bf047f8e0a11c7666910b49cd6bbed7d1955ab612cf94e.mp3"
+    },
+    "L3-079": {
+      "english": "A cookie, please.",
+      "text": "Buskud, fadlan.",
+      "url": "/practice/sentence-builder/somali/a95399f7497ba56c091a794fd15f263fff4eea1c8a124b2b9a3b90bf19f1a582.mp3"
+    },
+    "L3-080": {
+      "english": "No, thank you.",
+      "text": "Maya, mahadsanid.",
+      "url": "/practice/sentence-builder/somali/428c7f109e54dac67c84d19233434edbe5b98ab1167db8aa1fd3bd51310cb1fa.mp3"
+    },
+    "L3-085": {
+      "english": "Thank you.",
+      "text": "Mahadsanid.",
+      "url": "/practice/sentence-builder/somali/8569efc4ed5a6273140c2b6ec0ab8d99f4398210808fbb7c0cbbae4fbcc21350.mp3"
+    }
+  }
+}
 };
