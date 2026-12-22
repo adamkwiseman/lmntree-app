@@ -223,3 +223,47 @@ body,figure,h1,h2,p{margin:0}button,a,input,select,textarea{font:inherit}button,
  #root .r3 .r3-caption{font-size:clamp(17px,5.6vw,29px);padding:2.7% 1.8%}
 }
 #root .r3 :is(.r3-cover .r3-art,.r3-opening)[data-cover="15"]{grid-template-rows:16fr 60fr 24fr}
+
+/* Keep the whole frame in the searchable area, including both edges. */
+#root .find .spotimg {aspect-ratio:16/9;flex-shrink:0}
+#root .find .spotimg img {object-fit:contain;background:#101b33}
+#root .find .spotimg .btn.spot {
+  width:clamp(44px,5.5cqw,64px);height:clamp(44px,5.5cqw,64px);
+  border:0;box-shadow:none;background:transparent;overflow:visible
+}
+#root .find .spotimg .btn.spot::before{
+  content:"";display:block;width:76%;height:76%;position:absolute;inset:12%;
+  border:2px dashed #fffbe4;border-radius:50%;background:#14254412;box-shadow:0 0 0 1.2px #0b1d38aa,inset 0 0 0 1px #0b1d3866
+}
+#root .find .spotimg .btn.spot span{
+  display:grid;place-items:center;position:absolute;left:-2%;top:-1%;
+  width:clamp(16px,2.5cqw,22px);height:clamp(16px,2.5cqw,22px);font-size:clamp(11px,1.5cqw,14px);
+  letter-spacing:0;background:#122745;color:#fff6c7;border:1px solid #ffecac;border-radius:50%;
+  box-shadow:0 1px 4px #0007
+}
+#root .find .spotimg .btn.spot:hover::before,#root .find .spotimg .btn.spot:focus-visible::before{
+  background:#fffcc630;outline:2px solid #ffda59
+}
+#root .find .spotimg .btn.spot.right::before{border:3px solid #cdff9f;background:#0a793640;box-shadow:0 0 0 3px #0b7445}
+#root .find .spotimg .btn.spot.bad::before{border:3px solid #ffe466;background:#b32a3040;box-shadow:0 0 0 3px #b12432}
+#root .find .prompt b {overflow-wrap:anywhere}
+#root .panel.find .roundbody{container-type:size}
+#root .panel.find .spotimg{width:min(99cqw,calc((100cqh - var(--btn) - 2.5svh)*1.775),1110px)}
+#root .intro .demo .art.wide-scene{aspect-ratio:16/9;height:auto;width:100%;background:none;overflow:hidden}
+#root .intro .demo .art.wide-scene img{object-fit:contain;display:block;width:100%;height:100%}
+@media(max-width:650px){
+ #root .panel.find .spotimg{width:100%;height:auto;max-height:none}
+ #root .panel.find .prompt{flex-shrink:0}
+ #root .panel.find .roundbody{container-type:inline-size;gap:min(5svh,26px)}
+ #root .intro .demo .art.wide-scene{max-height:none;flex:0 1 auto}
+}
+@media(max-height:515px) and (orientation:landscape){
+ #root .panel.find{height:auto;min-height:0;padding:6px 10px;gap:4px;grid-template-rows:auto auto}
+ #root .panel.find header {grid-area:1/1/2/3}
+ #root .panel.find h1{font-size:clamp(20px,5.6svh,30px)}
+ #root .panel.find .roundbody {display:contents}
+ #root .panel.find .spotimg{grid-area:2/1/4/2;width:min(59vw,calc((100svh - var(--dock) - 108px)*1.77));min-width:284px;max-height:none}
+ #root .panel.find .prompt{grid-area:2/2;flex-wrap:wrap;gap:6px}
+ #root .panel.find .prompt b{font-size:17px;width:100%}
+ #root .panel.find .response{grid-area:3/2;font-size:14px;gap:3px;flex-wrap:wrap}
+}

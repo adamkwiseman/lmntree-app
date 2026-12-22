@@ -1,10 +1,10 @@
 // Shared Unit 1 study and practice controls. The course owns progress and language.
 import '../u1l3/voice.js?v=1';
-import './reader.js?v=arrival1';
+import './reader.js?v=scene1';
 export async function startLesson(PACK){
 const number=PACK.data.lesson;
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='/unit1-decks/arrival/lesson.css?v=arrival1';
+css.rel='stylesheet';css.href='/unit1-decks/arrival/lesson.css?v=scene1';
 const loaded=new Promise(resolve=>{css.onload=css.onerror=resolve});
 document.head.append(css);
 await loaded;
@@ -40,7 +40,7 @@ const icons={
  note:'<path d="M13 4H4v17h16v-9M9 15l1-4 9-9 3 3-9 9z"/>',audio:'<path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-9v6"/>'};
 const icon=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">'+(icons[n]||'')+'</svg>';
 const btn=(id,body,label,cls='')=>'<button class="btn '+cls+'" id="'+id+'" aria-label="'+label+'" title="'+label+'">'+body+'</button>', on=(id,fn)=>{if($(id))$(id).onclick=fn}, pic=(a,alt='',cls='')=>'<img class="'+cls+'" draggable="false" alt="'+alt+'" src="'+src(a)+'">', bg=(name)=>{root.style.setProperty('--bg','url("'+src(name)+'")')},
- art=name=>'<figure class="art '+(/^f[0-9]/.test(name)||number===5?'natural':('white square '+(/^cropleft/.test(name)?'leftHalf':/^cropright/.test(name)?'rightHalf':/^tone/.test(name)?'colourChip':'')))+'">'+pic(name)+'</figure>';
+ art=name=>'<figure class="art '+(name==='fScene'?'wide-scene':/^f[0-9]/.test(name)||number===5?'natural':('white square '+(/^cropleft/.test(name)?'leftHalf':/^cropright/.test(name)?'rightHalf':/^tone/.test(name)?'colourChip':'')))+'">'+pic(name)+'</figure>';
 function mark(text,idx=0,raw=''){
  const c=C[text];let n=idx;
  return (raw||c.text).replace(/[a-zA-Z’']+/g,w=>{let g=c.onsets[n++]||w[0];return '<span class="unitword"><b class="red">'+w.slice(0,g.length)+'</b>'+w.slice(g.length)+'</span>'});
@@ -271,7 +271,7 @@ function openStudy(){
 // Retain the existing Sentence Builder URL expected by the parent progress handler.
 function setPath(build,study=false){
  const u=new URL(build?'/practice/sentence-builder/':study?'/unit1-decks/index.html':'/unit1-decks/practice.html',location.origin);
- if(build)u.searchParams.set('unit','1');
+ if(build){u.searchParams.set('unit','1');u.searchParams.set('view','build')}
  u.searchParams.set('lesson',String(part));u.searchParams.set('v',D.edition);
  for(const k of ['from','review','layout'])if(q.has(k))u.searchParams.set(k,q.get(k));
  if(lang)u.searchParams.set('lmnLang',lang);
@@ -331,6 +331,7 @@ function huddleLinks(dlg){
   const a=document.createElement('a'),face=document.createElement('img'),number=i+1;
   const url=new URL('/unit1-decks/index.html',location.origin);
   url.search=new URLSearchParams({lesson:String(number),review:'1',layout:'classroom-desks1'});
+  if(number>=4)url.searchParams.set('v','scene1');
   if(q.get('from')==='demo')url.searchParams.set('from','demo');
   if(lang)url.searchParams.set('lmnLang',lang);
   a.href=url.href;a.setAttribute('aria-label','Lesson '+number+' · '+name);
@@ -435,13 +436,6 @@ function finish(id){
 }
 function round(id,n){
  const a=acts[id],r=a.rounds[n],build=id==='build',gap=id==='gap',find=id==='find',picture=a.type==='picture',reply=id==='reply',isLast=n===a.rounds.length-1;
- if(a.type==='echo'){
-  panel(a,'<div class="demo">'+art(r.art)+'<div><p id="line" hidden></p>'+btn('reveal',icon('book'),'Show the words','gold round')+'<div class="tools">'+btn('repeat',icon('speaker'),'Replay prompt','round listen')+btn('meaning',icon('globe'),'Translate prompt','round violet')+'</div></div></div><div class="response">'+btn('next',icon(isLast?'check':'right'),isLast?'Finish':'Next','round gold')+'</div>',(n+1)+' / '+a.rounds.length,'','echo');
-  $('next').hidden=true;
-  on('repeat',()=>say(r.q,{manual:true}));on('meaning',()=>translate(r.q));
-  on('reveal',()=>{$('reveal').hidden=true;$('line').textContent=speech(r.q);$('line').hidden=false;$('next').hidden=false;$('next').focus();say(r.q,{manual:true})});
-  on('next',()=>isLast?finish(id):round(id,n+1));say(r.q);return
- }
  let order=shuffle(build?r.tokens:r.choices||[]);if(build&&order.every((s,i)=>speech(s)===speech(r.tokens[i])))order.push(order.shift());
  let slots=build?Array(r.tokens.length).fill(''):[''], selected='',locked=false, attempts=0,drag=null;
  const k=r.q||r.full,real=!!media(k),sub=build?'':btn('repeat',icon('speaker'),'Replay prompt','round listen')+(gap?'':btn('meaning',icon('globe'),'Translate prompt','round violet'));
@@ -526,14 +520,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 for(let [name,stem] of Object.entries({wood:'desk-picker-wood',room:'classroom-whiteboard',cork:'cork-grain',font:'sentence-lexend'}))document.documentElement.style.setProperty('--'+name,'url("'+src(stem)+'")');
 try{const ff=new FontFace('Lexend Deca','url('+src('sentence-lexend')+')',{weight:'100 900'});document.fonts.add(ff);ff.load().catch(()=>{})}catch{}
-const route=q.get('view');
+const route=q.get('view')==='listen'?'find':q.get('view');
 if(inBuilder())intro('build');
 else if(inStudy()){
  const legacy=name=>Object.hasOwn(D.legacy,q.get(name))?D.legacy[q.get(name)]:undefined;
  const i=legacy('deck');
  if(i!=null)card(i,0);else desk(legacy('finished')??-1)
 }else{
- const deck=q.get('deck'),index=Number(q.get('activity')||1);
+ const deck=q.get('deck')==='listen'?'find':q.get('deck'),index=Number(q.get('activity')||1);
  const target=Object.keys(links).find(id=>links[id][0]===deck&&links[id][1]===index);
  if(route==='book'||route==='story')book();
  else if(Object.hasOwn(acts,route))intro(route);

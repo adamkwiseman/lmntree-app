@@ -295,7 +295,7 @@ window.startBook = function startBook(element,api) {
  }
  function coverArt(node){
    node.dataset.cover=api.data.lesson;
-   const focus={5:[44,47],6:[50,55],7:[43,83],8:[3,35],9:[51,54],10:[50,50],11:[45,58],12:[48,56],13:[5,86],14:[12,22],15:[50,59]};
+   const focus={4:[50,50],5:[44,47],6:[50,55],7:[43,83],8:[3,35],9:[51,54],10:[50,50],11:[45,58],12:[48,56],13:[5,86],14:[12,22],15:[50,59]};
    return api.data.storyArt.map((stem,i)=>{
      const panel=image(stem);
      if(i)panel.style.objectPosition=focus[api.data.lesson][i-1]+'% 50%';
@@ -310,21 +310,21 @@ window.startBook = function startBook(element,api) {
  function cover(initial=false) {
    change('cover');index=-1;
    const [center,bar]=layout(),c=el('div','cover');
-   const open=()=>page(0,true);
+   const open=()=>page(0,true),openClip=api.data.lesson===4?'openBook':'open';
    const art=button('Open '+api.speech('storyTitle'),open,'art');
    const panels=coverArt(art);art.append(...panels);
    const name=titleNode(),speak=action('Hear the title','speaker',()=>say('storyTitle',true),'name');
    name.setAttribute("aria-hidden","true");name.style.pointerEvents="none";
    c.append(art,name,speak);center.append(c);
    const launch=action('Open the book','book',open,'gold');launch.classList.add('r3-open');
-   bar.append(action('Hear the directions','speaker',()=>say('open',true)),launch,
-              action('Translate the directions','globe',()=>translate('open'),'purple'));
+   bar.append(action('Hear the directions','speaker',()=>say(openClip,true)),launch,
+              action('Translate the directions','globe',()=>translate(openClip),'purple'));
    if(initial&&!reduce.matches) {
      const intro=room();intro.classList.add('r3-intro');intro.setAttribute('aria-hidden','true');
      later(1250,()=>intro.remove());
    }
    live.textContent=api.speech('storyTitle');goFocus(art);
-   schedule(initial&&!reduce.matches?1220:80,()=>say('open'));
+   schedule(initial&&!reduce.matches?1220:80,()=>say(openClip));
  }
  function textLine(key) {
    const p=el('p','caption'),line=api.speech(key),onsets=clip.get(key).onsets;

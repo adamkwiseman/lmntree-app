@@ -350,32 +350,44 @@ export default {
    },
    {
     "id": "find",
-    "title": "Find it at the sink",
+    "title": "Find it in the washroom",
     "type": "find",
-    "cover": "wash",
+    "cover": "fScene",
+    "demo": "fScene",
     "dir": "findDir",
+    "examples": [],
     "rounds": [
      {
-      "q": "hands",
-      "art": "wash",
-      "answer": "hands",
+      "q": "sink",
+      "answer": "sink",
+      "art": "fScene",
       "id": "find.1"
      },
      {
-      "q": "water",
-      "art": "wash",
-      "answer": "water",
+      "q": "door",
+      "answer": "door",
+      "art": "fScene",
       "id": "find.2"
      },
      {
-      "q": "sink",
-      "art": "wash",
-      "answer": "sink",
+      "q": "garbage",
+      "answer": "garbage",
+      "art": "fScene",
       "id": "find.3"
+     },
+     {
+      "q": "water",
+      "answer": "water",
+      "art": "fScene",
+      "id": "find.4"
+     },
+     {
+      "q": "findAhmed",
+      "answer": "findAhmed",
+      "art": "fScene",
+      "id": "find.5"
      }
-    ],
-    "examples": [],
-    "demo": "wash"
+    ]
    },
    {
     "id": "reply",
@@ -625,22 +637,34 @@ export default {
   },
   "spots": [
    [
-    "sink",
-    78,
-    78,
-    "Sink"
+    "door",
+    10,
+    56,
+    "the door"
+   ],
+   [
+    "findAhmed",
+    36,
+    52,
+    "Ahmed"
    ],
    [
     "water",
-    59,
-    41,
-    "Water"
+    62.2,
+    50,
+    "water"
    ],
    [
-    "hands",
-    44,
-    67,
-    "Hands"
+    "sink",
+    70,
+    78,
+    "the sink"
+   ],
+   [
+    "garbage",
+    89,
+    61,
+    "garbage"
    ]
   ],
   "clips": [
@@ -1368,9 +1392,56 @@ export default {
     "onsets": [
      "t"
     ]
+   },
+   {
+    "key": "openBook",
+    "text": "Open the book and read it.",
+    "role": "Ms. Jackson",
+    "id": "U1L04-scene-openBook",
+    "onsets": [
+     "o",
+     "th",
+     "b",
+     "a",
+     "r",
+     "i"
+    ]
+   },
+   {
+    "key": "paper",
+    "text": "Now answer the questions.",
+    "role": "Ms. Jackson",
+    "id": "U1L04-scene-paper",
+    "onsets": [
+     "n",
+     "a",
+     "th",
+     "q"
+    ]
+   },
+   {
+    "id": "U1L04-scene-storyTitle",
+    "key": "storyTitle",
+    "text": "Where’s the washroom?",
+    "role": "Ahmed",
+    "onsets": [
+     "wh",
+     "th",
+     "w"
+    ]
+   },
+   {
+    "key": "findAhmed",
+    "text": "Find Ahmed.",
+    "role": "Ms. Randall",
+    "id": "U1L04-scene-findAhmed",
+    "onsets": [
+     "f",
+     "a"
+    ]
    }
   ],
-  "edition": "washroom1",
+  "edition": "scene1",
   "host": "Amara",
   "legacy": {
    "washroom-things": 0,
@@ -1405,19 +1476,86 @@ export default {
    ]
   },
   "storyArt": [
-   "game",
    "yes",
-   "wash"
+   "walk",
+   "dry"
   ],
   "backgrounds": {
    "things": "walk",
    "actions": "press",
-   "find": "water",
+   "find": "fScene",
    "reply": "classroom",
    "gap": "desk-picker-wood",
    "build": "classroom"
   },
-  "spotAlt": "Water flowing over hands in a sink"
+  "spotAlt": "Ahmed washes his hands in the airplane washroom. The closed door is on the left, with a sink and waste bin on the right.",
+  "pages": [
+   {
+    "key": "can",
+    "art": "f_ask",
+    "rail": "s15"
+   },
+   {
+    "key": "yes",
+    "art": "f_yes",
+    "rail": "s13"
+   },
+   {
+    "key": "where",
+    "art": "f_family",
+    "rail": "s15"
+   },
+   {
+    "key": "back",
+    "art": "f_walk",
+    "rail": "s24"
+   },
+   {
+    "key": "firstClose",
+    "art": "f_walk",
+    "rail": "s10"
+   },
+   {
+    "key": "thenLock",
+    "art": "f_latch",
+    "rail": "s11"
+   },
+   {
+    "key": "firstWash",
+    "art": "f_fScene",
+    "rail": "s17"
+   },
+   {
+    "key": "thenDry",
+    "art": "f_dry",
+    "rail": "s27"
+   },
+   {
+    "key": "imDone",
+    "art": "f_exit",
+    "rail": "s21"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "can",
+    "stem": "lead",
+    "answer": "yes",
+    "choices": [
+     "yes",
+     "back"
+    ]
+   },
+   {
+    "q": "where",
+    "stem": "w-wheres",
+    "answer": "back",
+    "choices": [
+     "back",
+     "yes"
+    ]
+   }
+  ]
  },
  "assets": {
   "desk-picker-wood": "/unit1-decks/u1l3/media/desk-picker-wood.webp",
@@ -1469,7 +1607,18 @@ export default {
   "wash": "/unit1-decks/u1l4/media/wash.jpg",
   "water": "/unit1-decks/u1l4/media/water.jpg",
   "yasmin": "/unit1-decks/u1l4/media/yasmin.jpg",
-  "yes": "/unit1-decks/u1l4/media/yes.jpg"
+  "yes": "/unit1-decks/u1l4/media/yes.jpg",
+  "fScene": "/unit1-decks/arrival/scenes/4.webp?v=scene1",
+  "paper": "/unit1-decks/u1l3/media/paper.wav",
+  "f_ask": "/unit1-decks/u1l4/media/ask.jpg",
+  "f_yes": "/unit1-decks/u1l4/media/yes.jpg",
+  "f_family": "/unit1-decks/u1l4/media/family.jpg",
+  "f_walk": "/unit1-decks/u1l4/media/walk.jpg",
+  "f_latch": "/unit1-decks/u1l4/media/latch.jpg",
+  "f_fScene": "/unit1-decks/arrival/scenes/4.webp?v=scene1",
+  "f_dry": "/unit1-decks/u1l4/media/dry.jpg",
+  "exit": "/unit1-decks/arrival/scenes/exit.jpg?v=scene1",
+  "f_exit": "/unit1-decks/arrival/scenes/exit.jpg?v=scene1"
  },
  "models": {
   "L4-001": "/unit1-decks/u1l3/audio/L3-001.mp3",
@@ -1541,9 +1690,69 @@ export default {
   "L4-067": "/unit1-decks/u1l4/audio/L4-067.mp3",
   "L4-068": "/unit1-decks/u1l4/audio/L4-068.mp3",
   "L4-069": "/unit1-decks/u1l3/audio/L3-044.mp3",
-  "L4-070": "/unit1-decks/u1l3/audio/L3-040.mp3"
+  "L4-070": "/unit1-decks/u1l3/audio/L3-040.mp3",
+  "U1L04-scene-openBook": "/unit1-decks/u1l3/audio/L3-010.mp3",
+  "U1L04-scene-paper": "/unit1-decks/u1l3/audio/L3-011.mp3",
+  "U1L04-scene-storyTitle": "/unit1-decks/u1l4/audio/L4-020.mp3",
+  "U1L04-scene-findAhmed": "/unit1-decks/u1l3/audio/L3-056.mp3"
  },
- "timings": {},
+ "timings": {
+  "L4-018": [
+   0.0,
+   0.28,
+   0.39,
+   0.56,
+   0.7,
+   0.78
+  ],
+  "L4-019": [
+   0.12,
+   0.64,
+   0.77
+  ],
+  "L4-020": [
+   0.07,
+   0.39,
+   0.47
+  ],
+  "L4-021": [
+   0.1,
+   0.35,
+   0.53,
+   0.65
+  ],
+  "L4-036": [
+   0.0,
+   0.58,
+   0.9,
+   1.4,
+   1.53
+  ],
+  "L4-037": [
+   0.0,
+   0.94,
+   1.12,
+   1.47
+  ],
+  "L4-038": [
+   0.0,
+   0.55,
+   0.69,
+   1.08,
+   1.26
+  ],
+  "L4-039": [
+   0.13,
+   0.63,
+   0.79,
+   1.09,
+   1.32
+  ],
+  "L4-040": [
+   0.1,
+   0.29
+  ]
+ },
  "locales": {
   "so": {
    "L4-018": {
@@ -1580,6 +1789,11 @@ export default {
     "english": "Wash your hands.",
     "text": "Gacmahaaga dhaq.",
     "url": "/practice/sentence-builder/somali/0b936e6597808c90f340144f30ecbc5abc8e249ec8baab01b13c42f2b86c85eb.mp3"
+   },
+   "U1L04-scene-storyTitle": {
+    "english": "Where’s the washroom?",
+    "text": "Musqusha mee?",
+    "url": "/practice/sentence-builder/somali/999193477c90ea69fa61af79408a0b1f53a06d0d2255521d6898acaadd20c2f1.mp3"
    }
   }
  }

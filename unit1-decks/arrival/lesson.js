@@ -1,8 +1,8 @@
-import {startLesson} from './engine.js?v=arrival1';
+import {startLesson} from './engine.js?v=scene1';
 const n=Number(new URLSearchParams(location.search).get('lesson'));
 if(!Number.isInteger(n)||n<5||n>15)throw new RangeError('Lesson');
 async function openLesson(){
- const {default:pack}=await import('./lesson'+n+'.js?v=arrival1');
+ const {default:pack}=await import('./lesson'+n+'.js?v=scene1');
  // Each bundle contains only public artwork and recorded cues for this lesson.
  // Resolve both dictionaries before using them so a retry never leaves a mixed lesson.
  const pool=new Map(),cache=new Map(),types={mp3:'audio/mpeg',webp:'image/webp'};
