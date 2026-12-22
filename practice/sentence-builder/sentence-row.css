@@ -1,0 +1,57 @@
+/* The assembled sentence follows normal reading order, regardless of theme. */
+#sentence .sp-player[data-phase="build"] .sp-build {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(5px,1vw,12px);
+}
+#sentence .sp-player[data-phase="build"] .sp-build-words {
+  display:flex;
+  flex-flow:row wrap;
+  direction:ltr;
+  justify-content:flex-start;
+  align-items:center;
+  align-content:flex-start;
+  gap:clamp(5px,1vw,13px);
+  min-width:0;
+}
+#sentence .sp-player[data-phase="build"] .sp-build-words > :is(.sp-placed,.sb-cork-slot) {
+  flex:0 0 auto;
+  max-inline-size:100%;
+}
+#sentence .sp-player[data-phase="build"] .sp-build-words > .sp-placed {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-inline-size:0;
+}
+#sentence .sp-player[data-phase="build"] .sp-build-words > .sp-placed .sp-word {
+  flex:0 1 auto;
+  min-inline-size:44px;
+  inline-size:auto;
+  max-inline-size:100%;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+  padding-inline:clamp(.32em,.9vw,.62em);
+}
+#sentence .sp-player[data-phase="build"] .sp-build > .sp-read-built {
+  display:inline-grid;
+  place-items:center;
+  inline-size:44px;
+  min-inline-size:44px;
+  block-size:44px;
+  min-block-size:44px;
+  padding:0;
+  align-self:start;
+}
+#sentence .sp-player[data-phase="build"] .sp-read-built svg {
+  display:block;
+  inline-size:24px;
+  block-size:24px;
+}
+@media(max-width:480px){
+  #sentence .sp-player[data-phase="build"] .sp-build-words > .sp-placed .sp-word{
+    font-size:clamp(1.15rem,5.15vw,1.55rem);
+  }
+}
