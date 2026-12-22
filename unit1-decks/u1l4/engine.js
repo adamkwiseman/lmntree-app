@@ -1,9 +1,10 @@
 // Shared Unit 1 study and practice controls. The course owns progress and language.
 import '../u1l3/voice.js?v=1';
+import '../arrival/reader.js?v=scene1';
 export async function startLesson(PACK){
 const number=PACK.data.lesson;
 const css=document.createElement('link');
-css.rel='stylesheet';css.href='/unit1-decks/u1l4/lesson.css?v=washroom1';
+css.rel='stylesheet';css.href='/unit1-decks/u1l4/lesson.css?v=scene1';
 const loaded=new Promise(resolve=>{css.onload=css.onerror=resolve});
 document.head.append(css);
 await loaded;
@@ -39,7 +40,7 @@ const icons={
  note:'<path d="M13 4H4v17h16v-9M9 15l1-4 9-9 3 3-9 9z"/>',audio:'<path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-9v6"/>'};
 const icon=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">'+(icons[n]||'')+'</svg>';
 const btn=(id,body,label,cls='')=>'<button class="btn '+cls+'" id="'+id+'" aria-label="'+label+'" title="'+label+'">'+body+'</button>', on=(id,fn)=>{if($(id))$(id).onclick=fn}, pic=(a,alt='',cls='')=>'<img class="'+cls+'" draggable="false" alt="'+alt+'" src="'+src(a)+'">', bg=(name)=>{root.style.setProperty('--bg','url("'+src(name)+'")')},
- art=name=>'<figure class="art '+(/^s[0-9]/.test(name)?'white square':'')+'">'+pic(name)+'</figure>';
+ art=name=>'<figure class="art '+(name==='fScene'?'wide-scene':/^s[0-9]/.test(name)?'white square':'')+'">'+pic(name)+'</figure>';
 function mark(text,idx=0,raw=''){
  const c=C[text];let n=idx;
  return (raw||c.text).replace(/[a-zA-Z’]+/g,w=>{let g=c.onsets[n++]||w[0];return '<span class="unitword"><b class="red">'+w.slice(0,g.length)+'</b>'+w.slice(g.length)+'</span>'});
@@ -270,7 +271,7 @@ function openStudy(){
 // Retain the existing Sentence Builder URL expected by the parent progress handler.
 function setPath(build,study=false){
  const u=new URL(build?'/practice/sentence-builder/':study?'/unit1-decks/index.html':'/unit1-decks/practice.html',location.origin);
- if(build)u.searchParams.set('unit','1');
+ if(build){u.searchParams.set('unit','1');u.searchParams.set('view','build')}
  u.searchParams.set('lesson',String(part));u.searchParams.set('v',D.edition);
  for(const k of ['from','review','layout'])if(q.has(k))u.searchParams.set(k,q.get(k));
  if(lang)u.searchParams.set('lmnLang',lang);
@@ -323,10 +324,11 @@ function huddleLinks(dlg){
  if(q.get('from')==='student')return;
  const tray=document.createElement('nav');
  tray.setAttribute('aria-label','Switch study deck lesson');tray.className='lesson-links';
- ['Ahmed','Noura','Kyle','Amara','Khaleed'].forEach((name,i)=>{
+ Array.from({length:15},(_,i)=>['Ahmed','Noura','Kyle','Amara','Khaleed'][i%5]).forEach((name,i)=>{
   const a=document.createElement('a'),face=document.createElement('img'),number=i+1;
   const url=new URL('/unit1-decks/index.html',location.origin);
   url.search=new URLSearchParams({lesson:String(number),review:'1',layout:'classroom-desks1'});
+  if(number>=4)url.searchParams.set('v','scene1');
   if(q.get('from')==='demo')url.searchParams.set('from','demo');
   if(lang)url.searchParams.set('lmnLang',lang);
   a.href=url.href;a.setAttribute('aria-label','Lesson '+number+' · '+name);
@@ -388,12 +390,8 @@ function picker(){
  D.activities.forEach(a=>on(a.id,()=>intro(a.id)));on('story',book);on('decks',openStudy);on('help',()=>say('choose',{manual:true}));on('helpG',()=>translate('choose'));say('choose')
 }
 function book(){
- stop();
- const u=new URL('/read-along/',location.origin);
- u.searchParams.set('lesson',String(part));u.searchParams.set('review','1');
- if(q.has('from'))u.searchParams.set('from',q.get('from'));
- if(lang)u.searchParams.set('lmnLang',lang);
- location.assign(u.href)
+ view('reader');bg('desk-picker-wood');
+ cleanup=window.startBook(app,{data:D,src,say,stop,translate,finish:()=>finish('story'),exit:picker,speech,icon,fx,pause,bookDone:()=>roundDone.add('story')})
 }
 function panel(a,body,label,extra='',cls=''){
  view('exercise','<section class="panel '+cls+'"><header>'+btn('dirs',icon('speaker'),'Hear directions','round listen')+'<h1>'+a.title+'</h1>'+btn('dirg',icon('globe'),'Translate directions','round violet')+'</header>'+body+'</section>',backBtn('Practice and Read')+(label?'<b class="step">'+label+'</b>':'')+extra,picker);
@@ -519,14 +517,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 for(let [name,stem] of Object.entries({wood:'desk-picker-wood',room:'classroom-whiteboard',cork:'cork-grain',font:'sentence-lexend'}))document.documentElement.style.setProperty('--'+name,'url("'+src(stem)+'")');
 try{const ff=new FontFace('Lexend Deca','url('+src('sentence-lexend')+')',{weight:'100 900'});document.fonts.add(ff);ff.load().catch(()=>{})}catch{}
-const route=q.get('view');
+const route=q.get('view')==='listen'?'find':q.get('view');
 if(inBuilder())intro('build');
 else if(inStudy()){
  const legacy=name=>Object.hasOwn(D.legacy,q.get(name))?D.legacy[q.get(name)]:undefined;
  const i=legacy('deck');
  if(i!=null)card(i,0);else desk(legacy('finished')??-1)
 }else{
- const deck=q.get('deck'),index=Number(q.get('activity')||(deck==='washroom-things'?0:1));
+ const deck=q.get('deck')==='listen'?'find':q.get('deck'),index=Number(q.get('activity')||(deck==='washroom-things'?0:1));
  const target=Object.keys(links).find(id=>links[id][0]===deck&&links[id][1]===index);
  if(route==='book'||route==='story')book();
  else if(Object.hasOwn(acts,route))intro(route);
