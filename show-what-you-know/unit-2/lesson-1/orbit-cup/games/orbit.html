@@ -207,7 +207,12 @@ const roster=[{"name":"Ahmed","num":"07","color":"#8df8ef","hue":0},{"name":"Tos
  {name:'Final orbit',tip:'Win the ball. Shoot at the far goal.',a:[108,715],b:[-199,462],d:[[98,406],[-115,260]],speed:157}
 ];
 const assessmentMatch=(()=>{const s=new URLSearchParams(location.search).get('match');return parent!==window&&/^[123]$/.test(s)?Number(s)-1:null})();
-if(assessmentMatch!==null){$('#main').textContent='Play match';$('#train').hidden=true;$('#kicker').textContent=modes[assessmentMatch].name+' / Match '+(assessmentMatch+1);}
+const previewMatch=assessmentMatch!==null&&new URLSearchParams(location.search).get('from')==='game-preview';
+if(assessmentMatch!==null){
+ $('#main').textContent='Play match';$('#train').hidden=true;
+ $('#kicker').textContent=modes[assessmentMatch].name+' / Match '+(assessmentMatch+1)+' of 3';
+ $('#copy').textContent=['One defender. Pass and shoot!','Two defenders. Watch them pass!','Faster defenders. A quicker keeper!'][assessmentMatch];
+}
 let round=0, phase='menu', practice=false, assist=true, muted=false, clock=65, pts=0, goals=0, fouls=0, stats, team=[], rivals=[], keeper, active=0, ball, particles=[], trail=[], t=0, effect=null, cursor=null, pointer=null, input=new Set(), sprintToggle=false, pickAim=null, charge=0, charging=false, stateAge=0,timer=0, banner, restartReason='', goalReplay=null, replayTime=0, replaySource=[], sample=0,audioCtx, amb=null, stageSound=0,lastStamp,hudStamp='', lastResult='', liveClock=0;
 let awayGoals=0, defendingFor=0, takeTimer=0, rivalDecision=0, kickoffSide='home', awayKickoffTime=0;
 const AWAY_KICKOFF_WINDOW=2.3;
@@ -319,7 +324,7 @@ function outcome(success){
  const final=round===modes.length-1;
  if(practice){startRound();return;}
  const info='Ice Blue '+goals+' : '+awayGoals+' Solar Red · '+pts+' Orbit points · '+fouls+' fouls. ';
- if(assessmentMatch!==null){screen(true,modes[round].name+' / Full time','Match <span>complete</span>',info+' Your soccer score is separate from your English score.','Continue assessment','');return;}
+ if(assessmentMatch!==null){screen(true,modes[round].name+' / Full time','Match <span>complete</span>',previewMatch?info:info+' Your soccer score is separate from your English score.',previewMatch?'Continue':'Continue assessment','');return;}
  screen(true,final?'Full time / Orbital League':modes[round].name+' / Full time',final?'Cup <span>final</span>':success?'Well <span>played</span>':'Time <span>up</span>',info+(final?'Best score: '+best+'.':modes[round+1].tip),final?'Play Cup again':'Next match','Free practice');
 }
 function pause(){

@@ -230,11 +230,34 @@ function playChoices(){
  const headingLabel=document.querySelector('body > header > strong');if(headingLabel)headingLabel.textContent='SHOW WHAT YOU KNOW';
  set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ASSESSMENT GAME PREVIEW · LEVEL '+params.unit+' / PART '+params.lesson),
   heading('h1','Choose a game'),h('p',{},'Demo mode: preview any assessment game. No score or progress is saved.'),
-  Games.select(id=>openGame(1,id)),h('div',{class:'actions'},button('Back to lesson',lessonReturn))));
+  Games.select(openPreview),h('div',{class:'actions'},button('Back to lesson',lessonReturn))));
+}
+const orbitMatches=['First Touch','Crossfire','Final Orbit'];
+function openPreview(id){
+ if(!gamePreview||mode!=='break')return;
+ if(id!=='orbit-cup'){openGame(1,id);return;}
+ const cues=['One defender','Two defenders who pass','Two faster defenders and a quicker keeper'];
+ const choices=orbitMatches.map((name,i)=>button([
+  h('strong',{},(i+1)+' · '+name),h('span',{style:'font-size:.86em'},cues[i])
+ ],()=>openGame(i+1,id),i===0?'primary':'secondary',{style:'display:grid;gap:.15rem;text-align:left'}));
+ set(h('section',{class:'cover','data-cork-phase':'break'},
+  h('div',{class:'eyebrow'},'GAME PREVIEW · 65 SECONDS EACH'),heading('h1','Orbit Cup'),
+  heading('h2','Choose a match'),
+  h('div',{style:'display:grid;gap:.55rem'},choices,button('Choose another game',playChoices))));
 }
 function playDone(){
+ const orbit=playingGame==='orbit-cup',finished=activeMatch;
  if(frame?.isConnected)frame.remove();
  frame=null;playingGame=null;continuation=null;mode='play-result';
+ if(orbit){
+  const next=finished===3?1:finished+1;
+  const play=n=>{if(mode!=='play-result'||!gamePreview)return;mode='break';continuation=playChoices;openGame(n,'orbit-cup');};
+  set(h('section',{class:'card'},h('div',{class:'eyebrow'},'ORBIT CUP · MATCH '+finished+' / 3'),
+   heading('h1',orbitMatches[finished-1]+' complete!'),h('div',{class:'actions'},
+   button((finished===3?'Start again · ':'Next match · ')+orbitMatches[next-1],()=>play(next),'primary'),
+   button('Replay match',()=>play(finished)),button('Choose another game',playChoices),button('Back to lesson',lessonReturn))));
+  return;
+ }
  set(h('section',{class:'card'},heading('h1','Game complete!'),h('p',{},'Return to the lesson or preview another assessment game.'),
   h('div',{class:'actions'},button('Back to lesson',lessonReturn,'primary'),button('Play another game',playChoices))));
 }
@@ -242,6 +265,10 @@ function openGame(s,id){
  const info=Games.by(id);if(!info||mode!=='break')return;
  mode='game';activeMatch=s;playingGame=id;gameFinished=false;
  const src=Games.url(id,s,select.value);
+ if(id==='orbit-cup'){
+  src.searchParams.set('v','cup-matches1');
+  if(gamePreview)src.searchParams.set('from','game-preview');
+ }
  const back=button(gamePreview?'Choose another game':'Return to assessment →',resume,'primary');
  const page=h('section',{class:'game lmn-assessment-break'},h('div',{class:'hud lmn-game-return'},heading('h2',info.title),back));set(page);
  frame=h('iframe',{title:info.title+' game break',allow:'autoplay',referrerpolicy:'same-origin'});
@@ -270,7 +297,7 @@ async function start(){
  for(const l of catalog){const href=l.legacy?new URL('../unit-2/lesson-1/',location.href):new URL('?unit='+l.unit+'&lesson='+l.lesson,location.href);if(select.value)href.searchParams.set('lmnLang',select.value);list.append(h('a',{href:href.href},'Unit '+l.unit+' · Lesson '+l.lesson+' · '+l.title));}
  return set(h('section',{class:'card'},h('div',{class:'eyebrow'},'TEST EDITION'),heading('h1','Show What You Know'),h('p',{},'Choose a lesson assessment.'),list));}
  const item=catalog.find(l=>l.unit===params.unit&&l.lesson===params.lesson);
- if(!item)throw Error();if(gamePreviewRequested&&demoAccess()){gamePreview=true;playChoices();const game=qp.get('demoGame');if(Games.by(game))openGame(1,game);return;}if(item.legacy){const to=new URL('../unit-2/lesson-1/',location.href);if(select.value)to.searchParams.set('lmnLang',select.value);location.replace(to.href);return;}
+ if(!item)throw Error();if(gamePreviewRequested&&demoAccess()){gamePreview=true;playChoices();const game=qp.get('demoGame');if(Games.by(game))openPreview(game);return;}if(item.legacy){const to=new URL('../unit-2/lesson-1/',location.href);if(select.value)to.searchParams.set('lmnLang',select.value);location.replace(to.href);return;}
  const data=await fetch(item.path);if(!data.ok)throw Error();bank=await data.json();document.title=bank.title+' · Show What You Know';cover();
 }
 start().catch(()=>set(h('section',{class:'card'},heading('h2','Assessment not available'),h('p',{},'Return to the lesson list and choose an assessment.'),h('a',{href:'./'},'Choose a lesson'))));
