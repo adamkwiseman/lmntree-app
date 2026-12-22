@@ -873,8 +873,10 @@ ui('loading','');return api;
     const activityNavScreen=document.getElementById('activityScreen');
     const activityNavFrame=document.getElementById('activityFrame');
     const ownsActivityShortcuts=child=>!!activeActivity&&currentLesson===activeActivity.lesson&&currentStudent===activeActivity.learner&&child===activityNavFrame.contentWindow&&!activityNavScreen.classList.contains('hidden');
+    // Lessons 3 and 4 share the grouped study bridge and canonical recording checks.
+    const groupedLesson=part=>part===3||part===4;
     const mealCards=new WeakMap();
-    const mealDemoDeck=child=>demoAccount()&&activeActivity?.unit===1&&activeActivity.part===3&&studyDeckFrameURL(child)?.searchParams.get('lesson')==='3';
+    const mealDemoDeck=child=>demoAccount()&&activeActivity?.unit===1&&groupedLesson(activeActivity.part)&&studyDeckFrameURL(child)?.searchParams.get('lesson')===String(activeActivity.part);
     window.LmnShortcutFrame=Object.freeze({
       context(child){return ownsActivityShortcuts(child)?shortcutContext():null;},
       ready(child){if(ownsActivityShortcuts(child))activityNavScreen.classList.add('lmn-frame-docked');},
@@ -886,7 +888,7 @@ ui('loading','');return api;
       },
       // Credit only matching canonical phrases. Voice samples stay in the frame.
       async saveMealRecording(child,phrase){
-        if(!studentStudyDeck()||activeActivity?.part!==3||!studyDeckFrameURL(child)||!studyNeed()||typeof phrase!=='string')return null;
+        if(!studentStudyDeck()||!groupedLesson(activeActivity?.part)||!studyDeckFrameURL(child)||!studyNeed()||typeof phrase!=='string')return null;
         const normalize=s=>String(s||'').trim().replaceAll('’',"'");
         const card=mealCards.get(currentLesson)?.find(c=>normalize(c.phrase)===normalize(phrase));
         if(!card)return null;
@@ -894,7 +896,7 @@ ui('loading','');return api;
         return saveStudyTake(currentLesson,card,currentStudent);
       },
       openMealStudy(child){
-        if(!ownsActivityShortcuts(child)||activeActivity.kind!=='practice'||activeActivity.unit!==1||activeActivity.part!==3||!lessonTrack().study||!newDeckReviewPart('study'))return false;
+        if(!ownsActivityShortcuts(child)||activeActivity.kind!=='practice'||activeActivity.unit!==1||!groupedLesson(activeActivity.part)||!lessonTrack().study||!newDeckReviewPart('study'))return false;
         void openNewDeckReview('study',currentLesson);
         return true;
       },
@@ -926,7 +928,7 @@ ui('loading','');return api;
       }
     });
     function studentStudyDeck(lesson=currentLesson){
-      return recordsRequired()&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&[1,2,3].includes(Number(lesson?.lesson_number));
+      return recordsRequired()&&Number(currentUnit?.unit_number??currentUnit?.id)===1&&[1,2,3,4].includes(Number(lesson?.lesson_number));
     }
     function studyDeckFrameURL(child){
       if(!ownsActivityShortcuts(child)||activeActivity.kind!=='study-decks')return null;
@@ -934,7 +936,7 @@ ui('loading','');return api;
         const url=new URL(child.location.href);
         if(url.origin!==location.origin)return null;
         if(demoAccount())return /^\/unit1-decks\/(?:index\.html|practice\.html)?$/.test(url.pathname)?url:null;
-        return studentStudyDeck()&&activeActivity.unit===1&&[1,2,3].includes(activeActivity.part)&&
+        return studentStudyDeck()&&activeActivity.unit===1&&[1,2,3,4].includes(activeActivity.part)&&
           /^\/unit1-decks\/(?:index\.html)?$/.test(url.pathname)&&url.searchParams.get('lesson')===String(activeActivity.part)&&url.searchParams.get('from')==='student'?url:null;
       }catch{return null;}
     }
@@ -1424,7 +1426,7 @@ ui('loading','');return api;
       if(useCache)try{if(sessionStorage.getItem(key))return;}catch{}
       const {data}=await db.from('cards').select('*').eq('lesson_id',lesson.id).order('card_order');
       if(!isCurrent()||!Array.isArray(data)||!data.length)return;
-      if(part===3)mealCards.set(lesson,data.map(({id,phrase})=>({id,phrase})));
+      if(groupedLesson(part))mealCards.set(lesson,data.map(({id,phrase})=>({id,phrase})));
       const rows=data.slice(0,80).map(c=>{
         const path=c.phone_media_url||'',type=String(c.phone_media_type||'');
         const video=/video/i.test(type)||/\.(mp4|mov|m4v|webm)(?:$|[?#])/i.test(path);
@@ -1437,6 +1439,7 @@ ui('loading','');return api;
       if(!part||!['study','practice'].includes(kind))return;
       const query=new URLSearchParams({lesson:String(part),review:'1'});
       if(part===3)query.set('v','time-to-eat3');
+      if(part===4)query.set('v','washroom1');
       if(kind==='practice'&&part<=2)query.set('edition','manga');
       if(!demoAccount())query.set('from','student');
       else if(!newDeckReview)query.set('from','demo');
@@ -1444,15 +1447,15 @@ ui('loading','');return api;
       if(kind==='practice'&&practiceTarget){
         query.set('deck',practiceTarget.deck);query.set('activity',String(practiceTarget.activity));
       }
-      const earlierLanguage=part===3?'':readStudyLanguage()||currentLang;
+      const earlierLanguage=groupedLesson(part)?'':readStudyLanguage()||currentLang;
       stopOtherAudio();
       const current=()=>currentLesson===lesson&&currentStudent===learner;
       try{await cacheNewDeckMedia(part,lesson,current); }
       catch{} // Static exact-match lesson assets remain available in standalone review.
       if(currentLesson===lesson&&currentStudent===learner&&newDeckReviewPart(kind,lesson)){
         // The learner can switch languages while the media list loads.
-        const language=part===3?mealLanguage():earlierLanguage;
-        if(part===3&&selectedLanguage!==null)saveMealChoice(language);
+        const language=groupedLesson(part)?mealLanguage():earlierLanguage;
+        if(groupedLesson(part)&&selectedLanguage!==null)saveMealChoice(language);
         if(language)query.set('lmnLang',language);
         const target=new URL('/unit1-decks/'+(kind==='practice'?'practice.html':'index.html')+'?'+query,location.origin);
         if(kind==='study')launchActivity(target,'Listen & Speak','study-decks');
@@ -1685,7 +1688,7 @@ ui('loading','');return api;
     const studyMicKey=()=>studyLanguageKey().replace('study-language','study-mic-off');
     let studyLanguage=null,studyStarted=false,studyMic=true,studyMicArmed=false;
     const studyVisible=()=>!document.getElementById('slidesScreen').classList.contains('hidden')&&!document.getElementById('studyStart').open;
-    const mealLanguageContext=()=>Number(currentUnit?.unit_number??currentUnit?.id)===1&&Number(currentLesson?.lesson_number)===3;
+    const mealLanguageContext=()=>Number(currentUnit?.unit_number??currentUnit?.id)===1&&groupedLesson(Number(currentLesson?.lesson_number));
     // Explicit choices apply immediately. Keep a previous learner's device preference out of the new session.
     let selectedLanguage=null,allowDeviceDefault=true;
     try{allowDeviceDefault=sessionStorage.getItem('lmn.language-signed-out.v1')!=='yes'}catch{}
@@ -1898,8 +1901,8 @@ ui('loading','');return api;
         const missing=currentCards.findIndex(c=>!saved.has(cardMark(c)));
         // The saved recording itself counts, even if it was made in another session.
         if(missing===-1){await finishStudyAndReturn();return;}
-        // In Lesson 3 the grouped cards may already have earned nonconsecutive checks.
-        if(studentStudyDeck(lesson)&&Number(lesson.lesson_number)===3&&saved.has(cardMark(b))){
+        // Grouped cards may already have earned nonconsecutive checks.
+        if(studentStudyDeck(lesson)&&groupedLesson(Number(lesson.lesson_number))&&saved.has(cardMark(b))){
           const next=currentCards.findIndex((c,i)=>i>sIdx&&!saved.has(cardMark(c)));
           sIdx=next<0?missing:next;showSlide(true);return;
         }
