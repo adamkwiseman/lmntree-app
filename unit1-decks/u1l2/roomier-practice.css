@@ -52,3 +52,14 @@ body:is([data-activity="window"],[data-activity="look-say"],[data-activity="desc
 @media(max-width:630px){
  body:is([data-activity="window"],[data-activity="look-say"],[data-activity="describe"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{--featured-icon:60px}
 }
+
+/* Keep the illustrated cue and the dock in view even on shorter student screens. */
+@media(min-width:631px){
+ body[data-activity="describe"] .stage .question-art{max-width:max(180px,calc((100svh - 635px)*1.7778))}
+}
+@media(min-width:631px) and (max-height:790px){
+ body[data-activity="describe"] .stage .question-art{max-width:max(180px,calc((100svh - 575px)*1.7778))}
+}
+@media(min-width:631px) and (max-height:660px){
+ body[data-activity="describe"] .stage .question-art{max-width:max(166px,calc((100svh - 463px)*1.7778))}
+}
