@@ -20,3 +20,7 @@ body[data-activity="window"] .window-match-word:is([aria-pressed="true"],[data-s
  body[data-activity="window"] .window-board .window-match-scene .art{order:1}
 }
 body[data-activity="window"] .window-board button.window-match-word{touch-action:none}
+.window-match-footer{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin:6px 0 0}
+.window-match-footer .window-match-tally,.window-match-footer .window-match-status{margin:0}
+.window-match-footer .window-match-status:empty{display:none}
+body[data-activity="window"] .window-board[data-window-phase="match"] .window-listening-strip{margin-bottom:7px}

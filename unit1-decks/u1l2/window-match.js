@@ -80,7 +80,7 @@ export function makeWindowMatch({words,picture,hear,feedback,finish}) {
     if(solved.has(i))return;
     active=i;miss=null;clearTimeout(clearMiss);draft=null;
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-    status.textContent='Now tap the matching part of the picture.';
+    status.textContent='Tap a picture spot.';
     hear(i);draw();
   }
   function connect(j){
