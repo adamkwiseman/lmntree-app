@@ -140,7 +140,7 @@ async function translate(key){
    // The same audio element started by the tap will play the delayed response.
    audio.src='data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
    audio.play().catch(()=>{});
-   const {resolveTranslation}=await import('/unit1-decks/translate.js?v=card-text2');
+   const {resolveTranslation}=await import('./translate.js?v=card-text2');
    if(!valid())return false;
    result=await resolveTranslation(text,target,controller.signal,strip?showText:null);
   }
