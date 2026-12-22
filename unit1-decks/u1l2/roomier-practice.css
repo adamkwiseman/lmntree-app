@@ -1,11 +1,11 @@
 /* Keep the original backgrounds; spend more of a roomy screen on the exercise. */
 @media(min-width:631px){
- body[data-activity="look-say"] .main{
+ body:is([data-activity="look-say"],[data-activity="describe"]) .main{
   width:min(96%,1240px,max(820px,calc((100svh - 105px)*1.52)));
   margin-top:clamp(15px,3.4svh,39px);
  }
- body[data-activity="look-say"] .stage{padding:clamp(18px,2.25vw,33px)}
- body[data-activity="look-say"] .stage .question-art{
+ body:is([data-activity="look-say"],[data-activity="describe"]) .stage{padding:clamp(18px,2.25vw,33px)}
+ body:is([data-activity="look-say"],[data-activity="describe"]) .stage .question-art{
   width:min(100%,clamp(260px,54svh,530px));height:auto;aspect-ratio:16/9;
  }
  body:is([data-activity="count-next"],[data-activity="letter-next"]) .main{width:min(calc(100% - 34px),1320px)}
@@ -17,38 +17,38 @@
  body:is([data-activity="count-next"],[data-activity="letter-next"]) .u1l2-sequence :is(.seq-slot,.seq-intro-card,.answer-pick){min-height:clamp(78px,10.9svh,128px)}
 }
 @media(max-width:630px){
- body[data-activity="look-say"] .main{width:calc(100% - 18px)}
- body[data-activity="look-say"] .stage .question-art{width:min(100%,233px);height:auto;aspect-ratio:16/9}
+ body:is([data-activity="look-say"],[data-activity="describe"]) .main{width:calc(100% - 18px)}
+ body:is([data-activity="look-say"],[data-activity="describe"]) .stage .question-art{width:min(100%,233px);height:auto;aspect-ratio:16/9}
 }
 @media(min-width:631px) and (max-height:650px){
- body[data-activity="look-say"] .main{margin-top:9px}
- body[data-activity="look-say"] .stage{padding:13px 19px}
- body[data-activity="look-say"] .stage .question-art{width:min(100%,clamp(228px,46svh,320px))}
+ body:is([data-activity="look-say"],[data-activity="describe"]) .main{margin-top:9px}
+ body:is([data-activity="look-say"],[data-activity="describe"]) .stage{padding:13px 19px}
+ body:is([data-activity="look-say"],[data-activity="describe"]) .stage .question-art{width:min(100%,clamp(228px,46svh,320px))}
 }
 
 /* The illustrated shortcuts get real room on the featured practice screens. */
-body:is([data-activity="window"],[data-activity="look-say"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{
+body:is([data-activity="window"],[data-activity="look-say"],[data-activity="describe"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{
  --featured-icon:112px;
 }
-body:is([data-activity="window"],[data-activity="look-say"],[data-activity="count-next"],[data-activity="letter-next"]) .sequence-link-tray .sequence-link-badge{
+body:is([data-activity="window"],[data-activity="look-say"],[data-activity="describe"],[data-activity="count-next"],[data-activity="letter-next"]) .sequence-link-tray .sequence-link-badge{
  width:calc(var(--featured-icon) + 3px);height:calc(var(--featured-icon) + 3px)
 }
-body:is([data-activity="window"],[data-activity="look-say"],[data-activity="count-next"],[data-activity="letter-next"]) .sequence-link-tray .sequence-link-badge img{
+body:is([data-activity="window"],[data-activity="look-say"],[data-activity="describe"],[data-activity="count-next"],[data-activity="letter-next"]) .sequence-link-tray .sequence-link-badge img{
  width:var(--featured-icon);height:var(--featured-icon)
 }
 @media(min-width:631px) and (max-height:790px){
- body:is([data-activity="window"],[data-activity="look-say"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{--featured-icon:74px}
+ body:is([data-activity="window"],[data-activity="look-say"],[data-activity="describe"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{--featured-icon:74px}
  body[data-activity="window"] .window-board[data-window-phase="match"] .window-match-scene .art{
   max-width:calc((100dvh - 370px)*1.7778)
  }
 }
 @media(min-width:631px) and (max-height:660px){
- body:is([data-activity="window"],[data-activity="look-say"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{--featured-icon:67px}
+ body:is([data-activity="window"],[data-activity="look-say"],[data-activity="describe"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{--featured-icon:67px}
  body[data-activity="window"] .window-board[data-window-phase="match"] .window-match-scene .art{
   max-width:max(360px,calc((100dvh - 308px)*1.7778))
  }
- body[data-activity="look-say"] .stage .question-art{width:min(100%,clamp(218px,42svh,292px))}
+ body:is([data-activity="look-say"],[data-activity="describe"]) .stage .question-art{width:min(100%,clamp(218px,42svh,292px))}
 }
 @media(max-width:630px){
- body:is([data-activity="window"],[data-activity="look-say"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{--featured-icon:60px}
+ body:is([data-activity="window"],[data-activity="look-say"],[data-activity="describe"],[data-activity="count-next"],[data-activity="letter-next"]) .nav.sequence-link-tray{--featured-icon:60px}
 }
