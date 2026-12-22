@@ -24,3 +24,15 @@ body[data-activity="window"] .window-board button.window-match-word{touch-action
 .window-match-footer .window-match-tally,.window-match-footer .window-match-status{margin:0}
 .window-match-footer .window-match-status:empty{display:none}
 body[data-activity="window"] .window-board[data-window-phase="match"] .window-listening-strip{margin-bottom:7px}
+@media(min-width:631px) and (min-height:661px) and (max-height:850px){
+ body[data-activity="window"] .window-board .window-match-scene .art{max-width:calc((100dvh - 345px)*1.7778);justify-self:center}
+}
+@media(max-width:420px){
+ body[data-activity="window"] .window-board[data-window-phase="match"]{padding:9px 9px 8px}
+ body[data-activity="window"] .window-board[data-window-phase="match"] .tools{margin-bottom:5px}
+ body[data-activity="window"] .window-board .window-match-scene{gap:7px}
+ body[data-activity="window"] .window-board .window-match-words{gap:4px 6px}
+}
+@media(max-width:420px){
+ body[data-activity="window"] .main:has(.window-match-scene){margin-top:4px;padding-top:3px}
+}
