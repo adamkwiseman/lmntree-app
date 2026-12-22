@@ -55,3 +55,17 @@
     font-size:clamp(1.15rem,5.15vw,1.55rem);
   }
 }
+
+/* Give longer sentences more room before they need a second row. */
+#sentence .sb-modern.sb-corkboard.sp-player[data-phase="build"] .sp-build-words:has(> :nth-child(5)) {
+  gap:clamp(4px,.65vw,9px);
+}
+#sentence .sb-modern.sb-corkboard.sp-player[data-phase="build"] .sp-build-words:has(> :nth-child(5)) > .sp-placed {
+  min-width:0;
+}
+#sentence .sb-modern.sb-corkboard.sp-player[data-phase="build"] .sp-build-words:has(> :nth-child(5)) > .sp-placed .sp-word {
+  font-size:clamp(1.08rem,2.3vw,2rem);
+}
+#sentence .sb-modern.sb-corkboard.sp-player[data-phase="build"] .sp-build-words:has(> :nth-child(5)) > .sb-cork-slot {
+  width:clamp(46px,5.5vw,79px);
+}
