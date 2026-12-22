@@ -2,8 +2,8 @@
 'use strict';
 const root=document.querySelector('#sentence'), all=document.querySelector('#allLessons'), current=document.querySelector('#currentTitle');
 const params=new URLSearchParams(location.search), u=params.get('unit'), l=params.get('lesson');
-if(u==='1'&&(l==='3'||l==='03')){
- const start=()=>import('/unit1-decks/u1l3/lesson.js?v=3');
+if(u==='1'&&['3','03','4','04'].includes(l)){
+ const start=()=>Number(l)===4?import('/unit1-decks/u1l4/lesson.js?v=washroom1'):import('/unit1-decks/u1l3/lesson.js?v=3');
  if(document.readyState==='complete')void start();
  else document.addEventListener('DOMContentLoaded',start,{once:true});
  return;
