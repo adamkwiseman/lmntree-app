@@ -11,6 +11,20 @@ const qUnit=/^[12]$/.test(qp.get('unit')||'')&&/^\d{1,2}$/.test(qp.get('lesson')
 const langConfig=window.NorthlineSiteTranslation;
 const spokenPilot=window.LmnSpokenPilot;
 const Games=window.LmnAssessmentGames;
+// The extended Rio course is released only for this assessment.
+const rioEpisodes=params.unit===2&&params.lesson===8;
+const rioStages=['Corcovado & hillside','Residential streets & Centro','Ipanema beachfront'];
+const rioStageCues=['Forest roads and colourful hillside streets','Quicker turns through the neighbourhoods and city centre','Fastest run along Ipanema beach'];
+function gameChoices(onChoose,round){
+ const grid=Games.select(onChoose);
+ if(rioEpisodes){
+  const card=grid.querySelector('[data-game-choice="rio-run"]');
+  const line=card?.querySelector('span');
+  if(line)line.textContent=round?'Episode '+round+' / 3 · '+rioStages[round-1]:'Choose from three downhill episodes.';
+ }
+ return grid;
+}
+function episodeGame(id){return rioEpisodes&&id==='rio-run';}
 let playingGame=null,hoopsCarry=null,gameFinished=false;
 const sections=['Listen and choose','Look and choose','English in context'];
 const directions=['Listen to the English. Choose the picture that matches.','Look at each picture. Choose the English that matches.','Listen or read. Choose the best answer for each situation.'];
@@ -215,7 +229,7 @@ function breakScreen(s,after){
  mode='break';continuation=after;
  const title=s===1?'Great work!':s===2?'Time for a game!':'One last game?';
  const cue=s===3?'Choose a game or continue to your results.':'Choose a game or continue to the next section.';
- set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),Games.select(id=>openGame(s,id)),h('div',{class:'actions'},button('Continue assessment →',after,'primary'),translation(title+' '+cue))));
+ set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),gameChoices(id=>openGame(s,id),s),h('div',{class:'actions'},button('Continue assessment →',after,'primary'),translation(title+' '+cue))));
 }
 function playShell(){
  try{return window.parent!==window&&window.parent.LmnShortcutFrame?.context(window)?window.parent.LmnShortcutFrame:null;}catch{return null;}
@@ -230,23 +244,25 @@ function playChoices(){
  const headingLabel=document.querySelector('body > header > strong');if(headingLabel)headingLabel.textContent='SHOW WHAT YOU KNOW';
  set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ASSESSMENT GAME PREVIEW · LEVEL '+params.unit+' / PART '+params.lesson),
   heading('h1','Choose a game'),h('p',{},'Demo mode: preview any assessment game. No score or progress is saved.'),
-  Games.select(openPreview),h('div',{class:'actions'},button('Back to lesson',lessonReturn))));
+  gameChoices(openPreview),h('div',{class:'actions'},button('Back to lesson',lessonReturn))));
 }
 const orbitMatches=['First Touch','Crossfire','Final Orbit'];
 function openPreview(id){
  if(!gamePreview||mode!=='break')return;
- if(id!=='orbit-cup'){openGame(1,id);return;}
- const cues=['One defender','Two defenders who pass','Two faster defenders and a quicker keeper'];
- const choices=orbitMatches.map((name,i)=>button([
+ const rio=episodeGame(id);
+ if(id!=='orbit-cup'&&!rio){openGame(1,id);return;}
+ const names=rio?rioStages:orbitMatches;
+ const cues=rio?rioStageCues:['One defender','Two defenders who pass','Two faster defenders and a quicker keeper'];
+ const choices=names.map((name,i)=>button([
   h('strong',{},(i+1)+' · '+name),h('span',{style:'font-size:.86em'},cues[i])
  ],()=>openGame(i+1,id),i===0?'primary':'secondary',{style:'display:grid;gap:.15rem;text-align:left'}));
  set(h('section',{class:'cover','data-cork-phase':'break'},
-  h('div',{class:'eyebrow'},'GAME PREVIEW · 65 SECONDS EACH'),heading('h1','Orbit Cup'),
-  heading('h2','Choose a match'),
+  h('div',{class:'eyebrow'},rio?'GAME PREVIEW · THREE EPISODES':'GAME PREVIEW · 65 SECONDS EACH'),heading('h1',rio?'Rio Run':'Orbit Cup'),
+  heading('h2',rio?'Choose an episode':'Choose a match'),
   h('div',{style:'display:grid;gap:.55rem'},choices,button('Choose another game',playChoices))));
 }
 function playDone(){
- const orbit=playingGame==='orbit-cup',finished=activeMatch;
+ const orbit=playingGame==='orbit-cup',rio=episodeGame(playingGame),finished=activeMatch;
  if(frame?.isConnected)frame.remove();
  frame=null;playingGame=null;continuation=null;mode='play-result';
  if(orbit){
@@ -258,19 +274,33 @@ function playDone(){
    button('Replay match',()=>play(finished)),button('Choose another game',playChoices),button('Back to lesson',lessonReturn))));
   return;
  }
+ if(rio){
+  const play=n=>{if(mode!=='play-result'||!gamePreview)return;mode='break';continuation=playChoices;openGame(n,'rio-run');};
+  set(h('section',{class:'card'},h('div',{class:'eyebrow'},'RIO RUN · EPISODE '+finished+' / 3'),
+   heading('h1',rioStages[finished-1]),h('div',{class:'actions'},
+   finished<3?button('Next episode · '+rioStages[finished],()=>play(finished+1),'primary'):null,
+   button('Replay episode',()=>play(finished)),button('Choose another game',playChoices),button('Back to lesson',lessonReturn))));
+  return;
+ }
  set(h('section',{class:'card'},heading('h1','Game complete!'),h('p',{},'Return to the lesson or preview another assessment game.'),
   h('div',{class:'actions'},button('Back to lesson',lessonReturn,'primary'),button('Play another game',playChoices))));
 }
 function openGame(s,id){
  const info=Games.by(id);if(!info||mode!=='break')return;
  mode='game';activeMatch=s;playingGame=id;gameFinished=false;
- const src=Games.url(id,s,select.value);
+ const rio=episodeGame(id);
+ const src=rio?new URL('../games/rio-run-episodes/index.html',location.href):Games.url(id,s,select.value);
+ if(rio){
+  src.searchParams.set('episode',s);
+  src.searchParams.set('embed','assessment');
+  if(typeof select.value==='string'&&/^[\\w-]{1,20}$/.test(select.value))src.searchParams.set('lmnLang',select.value);
+ }
  if(id==='orbit-cup'){
   src.searchParams.set('v','cup-matches1');
   if(gamePreview)src.searchParams.set('from','game-preview');
  }
  const back=button(gamePreview?'Choose another game':'Return to assessment →',resume,'primary');
- const page=h('section',{class:'game lmn-assessment-break'},h('div',{class:'hud lmn-game-return'},heading('h2',info.title),back));set(page);
+ const page=h('section',{class:'game lmn-assessment-break'},h('div',{class:'hud lmn-game-return'},heading('h2',rio?info.title+' · Episode '+s+' / 3':info.title),back));set(page);
  frame=h('iframe',{title:info.title+' game break',allow:'autoplay',referrerpolicy:'same-origin'});
  if(id==='hoops')Games.carryHoops(frame,s,hoopsCarry);
  frame.src=src.href;page.append(frame);
@@ -278,12 +308,17 @@ function openGame(s,id){
 function resume(){if(mode!=='game')return;frame?.remove();frame=null;playingGame=null;const go=continuation;continuation=null;go?.();}
 window.addEventListener('message',e=>{
  if(mode!=='game'||gameFinished)return;
- const result=Games.ended(e,frame,playingGame,activeMatch);if(!result)return;
+ const rio=episodeGame(playingGame);
+ // Only the active same-origin episode frame may end this break; classic Rio keeps its original contract.
+ const result=rio
+  ?(frame?.isConnected&&e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.type==='lmn-rio-episode-done'&&e.data.episode===activeMatch?{}:null)
+  :Games.ended(e,frame,playingGame,activeMatch);
+ if(!result)return;
  gameFinished=true;
  if(playingGame==='hoops')hoopsCarry=result.carry;
  if(gamePreview){playDone();return;}
  // Rio shows its course results in the game; the return button is always available.
- if(playingGame!=='rio-run')resume();
+ if(rio||playingGame!=='rio-run')resume();
 });
 function showResults(){
  mode='results';running=false;
