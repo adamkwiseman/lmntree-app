@@ -232,22 +232,35 @@ function picker(data){
   const heading=dom('section','','heading'),controls=dom('div','','desk-controls'),note=dom('p','','desk-status');
   note.setAttribute('role','status');
   document.title=data.title+' · Study Decks · LMN Tree';
-  const guide=lesson===2?'':'/comic-lesson/choose-activity.mp3';
-  if(lesson!==2)controls.append(btn('🔊 Explain',()=>{stopSpeech();note.textContent='';if(!play(guide,note))note.textContent='Choose an activity.';}));
+  const guide='/comic-lesson/choose-activity.mp3',instruction='Choose an activity.';
+  controls.append(btn('🔊 Explain',()=>{stopSpeech();note.textContent='';if(!play(guide,note))note.textContent=instruction;}));
+  let translatedGuide=null;
   const globe=btn('🌐 Translate',async()=>{
     stopSpeech();
+    const code=lang.split('-')[0];
     if(!lang){note.textContent='Choose a language in LMN Tree first.';return;}
-    if(lang==='en'){play(guide,note);return;}
+    if(code==='en'||code==='eng'){play(guide,note);return;}
     const current=playVersion;const controller=new AbortController();translationAbort=controller;
+    let written='';
+    const valid=()=>current===playVersion&&note.isConnected&&!controller.signal.aborted;
+    const show=value=>{if(valid()&&value){written=String(value);note.textContent=written;}};
     try{
       note.textContent='Getting audio…';
-      const {resolveTranslation}=await import('./translate.js');
-      const r=await resolveTranslation('Choose an activity.',lang,controller.signal);
-      if(current!==playVersion||!note.isConnected)return;
-      if(!r?.audio)throw Error();
-      note.textContent='';play(r.audio,note);
-    }catch{if(current===playVersion&&note.isConnected)note.textContent='Spoken translation is not available.';}
+      const audio=new Audio('data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');
+      activeAudio=audio;void audio.play().catch(()=>{});
+      const {resolveTranslation}=await import('./u1l3/translate.js?v=directions3');
+      const target=['so','ti','rhg'].includes(code)?code:lang;
+      const r=translatedGuide?.lang===target?translatedGuide.value:await resolveTranslation(instruction,target,controller.signal,show);
+      if(!valid())return;
+      show(r?.text);
+      if(!r?.audio){audio.pause();note.textContent=(written?written+' · ':'')+'Spoken translation is unavailable.';return;}
+      translatedGuide={lang:target,value:r};
+      audio.src=r.audio;
+      await audio.play();
+      if(valid())note.textContent='';
+    }catch{if(valid())note.textContent=(written?written+' · ':'')+'Tap the globe to retry the translation.';}
   },'translate');
+  globe.setAttribute('aria-label','Translate the deck picker instruction');
   controls.append(globe);
   heading.append(dom('h1',data.title),controls,note);
   const portrait=document.createElement('img');portrait.className='desk-host';portrait.src='./hosts/'+slug+'.webp';portrait.alt=host;portrait.width=240;portrait.height=470;
@@ -256,7 +269,7 @@ function picker(data){
   list.setAttribute('aria-label','Study decks');
   list.style.setProperty('--deck-columns',data.decks.length>6?'4':data.decks.length>4?'3':'2');
   if(fromStudent){controls.append(requiredRecordings(note));note.textContent='Practise any deck. Use Complete required recordings to save lesson progress.';}
-  const completed=fromStudent?new Set():completeStored(lesson),all=fromStudent||(lesson===2&&fromDemo)||reviewAll();
+  const completed=fromStudent?new Set():completeStored(lesson),all=fromStudent||fromDemo||reviewAll();
   const first=data.decks.findIndex(d=>!completed.has(d.id));
   data.decks.forEach((deck,i)=>{
     const covers={1:{numbers:'1-3','people-and-things':'1-2','mine-and-yours':'1-2','this-is':'1-3'},2:{'people-and-places':'5-2','look-and-move':'2-2','short-patterns':'2-3',describing:'2-1'},3:{food:'3-1',drinks:'3-2','meal-choices':'3-4','ask-for-food':'3-3'},4:{'washroom-things':'4-3',permission:'4-2','washroom-actions':'4-3','washroom-order':'4-4'},5:{'airport-things':'5-2','name-and-family':'5-1','airport-and-home':'5-2','passport-exchange':'5-4','airport-help':'5-3'}};

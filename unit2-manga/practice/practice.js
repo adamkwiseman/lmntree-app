@@ -25,6 +25,7 @@ function lessonLanguage(value){
  return code.split('-').map((part,i)=>!i?part.toLowerCase():part.length===2?part.toUpperCase():part.length===4?part[0].toUpperCase()+part.slice(1).toLowerCase():part).join('-');
 }
 lang=lessonLanguage(lang);
+if(!lang&&window.parent!==window)try{const c=parent.LmnShortcutFrame?.context(window);lang=lessonLanguage(c?.lang||c?.language||c?.lmnLang)}catch{}
 if(!lang&&window.parent===window)try{lang=lessonLanguage(sessionStorage.getItem('lmn.study-language.v1.code'))}catch{}
 if(!lang&&window.parent===window)try{lang=lessonLanguage(localStorage.getItem('lmnLang'))}catch{}
 const icons={
@@ -444,4 +445,5 @@ const route=q.get('activity');
 if(Object.hasOwn(acts,route))intro(route);else picker();
 })();
 }
+
 
