@@ -356,5 +356,6 @@ else loadPack(lesson).then(ok=>{
  if(!ok){$('audio-status').textContent='The story did not load. Refresh to try again.';return;}
  $('listen').disabled=$('translate').disabled=$('next').disabled=false;
  render();
+ void startAudio();
 });
 </script></body></html>

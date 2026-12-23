@@ -830,7 +830,9 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     if(v){const m=el("video");m.src=v;m.controls=true;m.preload="none";m.playsInline=true;m.setAttribute("aria-label","Video instructions");d.append(m);}
     return d;
   }
-  let lessonTwoDirectionsPending=lessonTwoWhiteboard;
+  const openingDirectionAudio=()=>source(project?.instructions?.corkBuildAudio,"audio")||(cork?(lessonTwo?"":"/practice/sentence-builder/assets/voices/en/noura/build-words.mp3"):source(project?.instructions?.audio,"audio"));
+  let openingDirectionsPending=true,firstDemoPending=false;
+  if(lessonOneWhiteboard&&help){try{firstDemoPending=win.sessionStorage.getItem("lmn.sb.u1l1.demo")!=="1"}catch{firstDemoPending=true}}
   function openNext(fromSuccess=false){
     clearTimeout(slideTimer);slideTimer=null;clearTimeout(celebrationTimer);celebrating=false;recordNote="";matchResult=null;silence();
     if(!queue.length){
@@ -843,11 +845,14 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
     bank=shuffled(item.pieces.map(p=>p.key));
     if(bank.length>1&&bank.every((k,i)=>getPiece(k).text===item.pieces[i].text))bank.push(bank.shift());
     status("");render();focus("section-title");
-    if(!lessonTwoDirectionsPending){cueVisibleBank();return;}
-    lessonTwoDirectionsPending=false;
-    const launchItem=item;
-    const directions=source(project?.instructions?.corkBuildAudio,"audio");
-    if(!directions||doc.hidden)return;
+    if(!openingDirectionsPending){cueVisibleBank();return;}
+    openingDirectionsPending=false;
+    // The first Unit 1 Lesson 1 silent demo already speaks the same directions.
+    // Do not start a second recording or a word-bank cue under that demo.
+    if(firstDemoPending&&item.key===items[0]?.key&&!completed.size)return;
+    const launchItem=item,directions=openingDirectionAudio();
+    if(doc.hidden)return;
+    if(!directions){cueVisibleBank();return;}
     // The lesson launch cue takes priority over the automatic word bank.
     // A button action or navigation cancels this cue through silence(), so
     // the word bank cannot start afterward if the learner has moved on.
@@ -1142,7 +1147,7 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
       headerSpeaker.replaceChildren();headerGlobe.replaceChildren();headerTranslation.replaceChildren();
       directionBlock.hidden=phase!=="build"||!item;
       if(phase==="build"&&item){
-        const approved=source(project?.instructions?.corkBuildAudio,"audio")||(lessonTwo?"":"/practice/sentence-builder/assets/voices/en/noura/build-words.mp3");
+        const approved=openingDirectionAudio();
         const directions=button("",()=>{
           if(approved)play(approved,directionText);
           else status("Read the directions below, or tap the banner globe for a translation.");
@@ -1272,9 +1277,9 @@ const BUILTIN_CELEBRATION="data:audio/wav;base64,UklGRiLNAABXQVZFZm10IBAAAAABAAE
   doc.addEventListener("visibilitychange",visibility);
   win.addEventListener?.("pagehide",pagehide);win.addEventListener?.("pageshow",pageshow);
   reset();
-  if(lessonOneWhiteboard&&help&&item?.key===items[0]?.key){
-    let shown=false;try{shown=win.sessionStorage.getItem("lmn.sb.u1l1.demo")==="1";}catch{}
-    if(!shown)win.requestAnimationFrame(()=>{
+  if(firstDemoPending&&item?.key===items[0]?.key){
+    firstDemoPending=false;
+    win.requestAnimationFrame(()=>{
       if(disposed||!help.isConnected||phase!=="build"||completed.size)return;
       try{win.sessionStorage.setItem("lmn.sb.u1l1.demo","1");}catch{}
       help.click();
