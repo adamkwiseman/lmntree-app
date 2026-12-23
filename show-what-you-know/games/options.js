@@ -9,6 +9,11 @@ const list=Object.freeze([
  Object.freeze({id:'rio-run',title:'Rio Run',line:'Skate downhill through Rio.',photo:'games/rio-run/thumb.webp',path:'games/rio-run/'}),
  Object.freeze({id:'northline-relay',title:'Northline Relay',line:'Race through Vancouver, Banff and the Arctic.',photo:'unit-2/lesson-1/northline-relay/assets/banff.jpg',path:'unit-2/lesson-1/northline-relay/games/'})
 ]);
+const extras=Object.freeze(['galaxy-guardians','mech-dance-off','starlight','lantern-lane','bubble-tea-boulevard'].map((id,i)=>Object.freeze({id,title:['Galaxy Guardians','Mech Dance-Off','The Floor Is Starlight','Lantern Lane','Bubble Tea Boulevard'][i],photo:'games/new-arcade/art/'+id+'-cover.webp',line:'Three episodes'})));
+const all=Object.freeze([...list,...extras]);
+const latestBy=id=>all.find(g=>g.id===id)||null;
+function latestURL(id,round,lang){if(!latestBy(id)||![1,2,3].includes(round))throw Error('Invalid game');if(id==='hoops'||id==='orbit-cup'){const u=url(id,round,lang);if(id==='orbit-cup')u.searchParams.set('v','cup-matches1');return u;}const path=id==='rio-run'?'rio-run-episodes/index.html':id==='northline-relay'?'northline-episodes/index.html':id==='starlight'?'starlight-episodes/index.html':'new-arcade/index.html';const u=new URL(root+'games/'+path,location.origin);if(path==='new-arcade/index.html')u.searchParams.set('game',id);u.searchParams.set('episode',round);u.searchParams.set('embed','assessment');if(typeof lang==='string'&&/^[\w-]{1,20}$/.test(lang))u.searchParams.set('lmnLang',lang);return u;}
+function latestEnded(e,frame,id,round){if(id==='hoops'||id==='orbit-cup')return ended(e,frame,id,round);if(!frame?.isConnected||e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.episode!==round)return null;return id==='rio-run'?e.data.type==='lmn-rio-episode-done'?{}:null:e.data.type==='lmn-interlude-done'&&e.data.game===id?{}:null;}
 const roster=new Set(['ahmed','toshi','noura','nicole','mei','khaleed','nadia','arjan','marco']);
 const by=id=>list.find(g=>g.id===id)||null;
 function url(id,round,lang){
@@ -20,10 +25,10 @@ function url(id,round,lang){
  if(typeof lang==='string'&&/^[\w-]{1,20}$/.test(lang))u.searchParams.set('lmnLang',lang);
  return u;
 }
-function select(onChoose,preferred){
+function select(onChoose,preferred,choices=list){
  const grid=document.createElement('div');grid.className='lmn-game-options';
  grid.setAttribute('role','group');grid.setAttribute('aria-label','Choose a game');
- for(const g of list){
+ for(const g of choices){
   const card=document.createElement('button');card.type='button';card.className='lmn-game-card';
   card.dataset.gameChoice=g.id;
   if(g.id===preferred)card.classList.add('lmn-game-preferred');
@@ -56,5 +61,5 @@ function ended(e,frame,id,round){
  }
  return null;
 }
-window.LmnAssessmentGames=Object.freeze({list,by,url,select,carryHoops,ended});
+window.LmnAssessmentGames=Object.freeze({list,by,url,select,carryHoops,ended,all,latestBy,latestURL,latestEnded});
 })();

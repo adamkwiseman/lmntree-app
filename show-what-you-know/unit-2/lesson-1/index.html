@@ -23,6 +23,8 @@
 </div></section></main>
 <script>
 'use strict';
+const intro=new URL('../../lesson-assessments/',location.href);intro.searchParams.set('unit','2');intro.searchParams.set('lesson','1');const chosenLang=new URLSearchParams(location.search).get('lmnLang');if(chosenLang)intro.searchParams.set('lmnLang',chosenLang);location.replace(intro.href);
+
 let language=new URLSearchParams(location.search).get('lmnLang');
 if(!language){try{language=localStorage.getItem('lmnLang')}catch{}}
 const gameLinks=[...document.querySelectorAll('a[data-game-choice]')];

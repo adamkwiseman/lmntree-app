@@ -4,7 +4,8 @@ const $=s=>document.querySelector(s), root=$('#app'), A=window.ART, Q=window.CAR
 const parts={A:{n:1,name:'Words'},B:{n:2,name:'Picture Questions'},C:{n:3,name:'Match the Picture'}};
 const VO=window.OrbitCopy, GUIDE=window.OrbitGuide, Games=window.LmnAssessmentGames;
 function demoAccess(){try{return parent!==window&&parent.LmnDemoFrame?.enabled(window)===true;}catch{return false;}}
-const preferred=Games.by(new URLSearchParams(location.search).get('game'))?.id||'orbit-cup';
+const query=new URLSearchParams(location.search),introEntry=query.get('entry')==='assessment-intro',skipGames=introEntry&&query.get('game')==='none';
+const preferred=Games.latestBy(query.get('game'))?.id||'orbit-cup';
 let playingGame=preferred,hoopsCarry=null,gameFinished=false;
 const L=[{id:'orbit',n:'01',title:'First Touch',audio:'LEG-01'},{id:'orbit',n:'02',title:'Crossfire',audio:'LEG-02'},{id:'orbit',n:'03',title:'Final Orbit',audio:'LEG-03'}];
 let mode='cover',current=null,next=0,retry=[],round=1,prevOrder={},order=[],choice=null,locked=false,miss=null,phase=0,frame=null,currentLeg=null,bonusUsed=false,voiceOn=true,sfxOn=true,musicOn=true,active=null,busy=false;
@@ -52,7 +53,7 @@ $('#soundToggle').onclick=e=>{sfxOn=!sfxOn;soundtrack.setEffects(sfxOn);e.target
 $('#musicToggle').onclick=e=>{musicOn=!musicOn;soundtrack.setMusic(musicOn);e.target.textContent=musicOn?'Music on':'Music off';e.target.setAttribute('aria-pressed',String(musicOn));};
 function cover(){mode='cover';
  if(preferred!=='orbit-cup'){
-  const g=Games.by(preferred);
+  const g=Games.latestBy(preferred);
   screen('<section class="section"><div class="question-card"><div class="eyebrow">UNIT 2 · LESSON 1</div><h1 tabindex="-1" data-focus>Show What You Know</h1><p>'+(demoAccess()?'Demo mode: no score is needed for game breaks.':'Answer the English questions. Reach 80% in Part 1 to unlock optional game breaks.')+'</p><p>Game choice: <strong>'+esc(g.title)+'</strong>. You can switch games later.</p><button class="primary" id="start">Start assessment&nbsp; →</button></div></section>');$('#start').onclick=demo;return;
  }screen('<section class="section"><div class="cover"><div class="triptych">'+L.map(l=>'<span style="background-image:url(\''+img(l.id)+'\')"></span>').join('')+'</div><div class="cover-copy"><span class="tag">SHOW WHAT YOU KNOW</span><h1>Orbit<br>Cup</h1><p>'+esc(VO['INTRO-01'])+'</p><button class="primary" data-focus id="start">Start assessment&nbsp; →</button> '+tr('ORINTRO')+'</div></div><div class="route">'+L.map(l=>'<div class="stop"><b>'+l.n+'</b><div><strong>'+l.title+'</strong><br><span>Soccer match</span></div></div>').join('')+'</div></section>');$('#start').onclick=launch;}
 async function launch(){mode='intro';soundtrack.setScreen(mode);$('.cover').classList.add('launching');$('.cover-copy p').textContent=VO['INTRO-01'];$('#start').outerHTML='<button id="skipIntro">Skip intro&nbsp; →</button>';$('#skipIntro').onclick=demo;const token=phase;await wait(musicOn?1100:80);if(token!==phase)return;await speak(['INTRO-01'],token);if(token!==phase)return;await wait(600);if(token===phase)demo();}
@@ -115,15 +116,15 @@ async function guideCue(clip){
  }finally{release();}
 }
 function chooseBreak(n,bonus){
- currentLeg={...L[n],n,bonus};mode='leg';
- screen('<section class="section hub"><div class="question-card"><div class="eyebrow">'+(bonus?'OPTIONAL REPLAY':'ENGLISH PART '+(n+1)+' COMPLETE')+'</div><h2 tabindex="-1" data-focus>Choose a game</h2><p>Play a round or return to the English questions. Games do not change your English score.</p><div id="gameChoices"></div><button class="primary" id="skipChoice">Continue assessment&nbsp; →</button></div></section>');
+ currentLeg={...L[n],n,bonus};mode='leg';if(skipGames){endLeg();return;}
+ screen('<section class="section hub"><div class="question-card"><div class="eyebrow">'+(bonus?'OPTIONAL REPLAY':'ENGLISH PART '+(n+1)+' COMPLETE')+'</div><h2 tabindex="-1" data-focus>Choose a game</h2><p>Play a round or return to the English questions. Games do not change your English score. '+tr('GAME-CHOICE')+'</p><div id="gameChoices"></div><button class="primary" id="skipChoice">Continue assessment&nbsp; →</button></div></section>');
  $('#gameChoices').append(Games.select(id=>{
   if(mode!=='leg')return;
   playingGame=id;
   if(id!=='orbit-cup'){game();return;}
   if(n===0&&!bonus){showGuide(()=>legIntro(n,bonus),game,true);return;}
   legIntro(n,bonus);
- },preferred));
+ },preferred,Games.all));
  $('#skipChoice').onclick=endLeg;
 }
 function legIntro(n,bonus){const l=L[n], clip=bonus?'LEG-04':l.audio, gameTime=n===1&&!bonus;currentLeg={...l,n,bonus};mode='leg';
@@ -140,23 +141,23 @@ function showGuide(back,playNext,passed=false){
  if(passed)$('#guideCue').onclick=()=>{video.pause();stopAudio();guideCue('GREAT-WORK');};
 }
 function game(){
- const l=currentLeg,g=Games.by(playingGame);if(!l||!g)return;
+ const l=currentLeg,g=Games.latestBy(playingGame);if(!l||!g)return;
  mode='game';gameFinished=false;
- screen('<section class="game-wrap lmn-assessment-break"><div class="flex lmn-game-return"><strong>'+esc(g.title)+'</strong><div class="translationTools">'+(playingGame==='orbit-cup'?tr(l.bonus?'ORBONUS':(l.n===2?'ORFDA-LEG3':'ORLEG'+(l.n+1))):'')+'<button id="legDone" data-focus>Return to assessment&nbsp; →</button></div></div><div id="gameMount"></div></section>');
+ screen('<section class="game-wrap lmn-assessment-break"><div class="flex lmn-game-return"><strong>'+esc(g.title)+'</strong><div class="translationTools">'+tr('GAME-'+playingGame)+'<button id="legDone" data-focus>Return to assessment&nbsp; →</button></div></div><div id="gameMount"></div></section>');
  frame=document.createElement('iframe');frame.title=g.title+' game break';frame.id='gameFrame';
  frame.allow='autoplay';frame.referrerPolicy='same-origin';
  if(playingGame==='hoops')Games.carryHoops(frame,l.n+1,hoopsCarry);
- frame.src=Games.url(playingGame,l.n+1,TR.code()).href;$('#gameMount').append(frame);
+ frame.src=Games.latestURL(playingGame,l.n+1,TR.code()).href;$('#gameMount').append(frame);
  if(playingGame==='orbit-cup')soundtrack.attach(frame);else soundtrack.setScreen('cover');
  $('#legDone').onclick=endLeg;
 }
 window.addEventListener('message',e=>{
  if(mode!=='game'||!currentLeg||gameFinished)return;
- const result=Games.ended(e,frame,playingGame,currentLeg.n+1);if(!result)return;
+ const result=Games.latestEnded(e,frame,playingGame,currentLeg.n+1);if(!result)return;
  gameFinished=true;
  if(playingGame==='hoops')hoopsCarry=result.carry;
- if(location.protocol!=='file:'&&window.parent!==window)window.parent.postMessage({type:'lmn-activity-completed-v1',activity:'play'},location.origin);
- if(playingGame!=='rio-run')endLeg();
+ // Game breaks are optional; never report Play progression from an assessment interlude.
+ endLeg();
 });
 function endLeg(){const leg=currentLeg;if(!leg)return;currentLeg=null;frame=null;if(leg.bonus){continueReview();return;}if(Q[next])showPart(Q[next].type);else reviewStart();}
 function reviewStart(){retry=retry.filter(id=>!points.has(id));if(!retry.length){results();return;}mode='review';screen('<section class="section"><div class="question-card"><div class="eyebrow">Finish stronger</div><h2 tabindex="-1" data-focus>Review missed questions</h2><p>'+retry.length+' '+(retry.length===1?'question comes':'questions come')+' back here. Correct answers earn partial points. '+tr('REVIEW')+'</p><button id="reviewGo" class="primary">Start review&nbsp; →</button>'+stats(true)+'</div></section>');$('#reviewGo').onclick=()=>{pass=retry.splice(0);continueReview();};speak(['REVIEW']);}
@@ -169,6 +170,6 @@ screen('<section class="section"><div class="leg-card result" style="background-
  if(!showSounds)return;
  const token=phase;play('assets/applause.wav','effect').then(()=>{if(token===phase&&preferred==='orbit-cup')speak(['FINISH'],token);});
 }
-cover();
+if(introEntry)demo();else cover();
 })();
 

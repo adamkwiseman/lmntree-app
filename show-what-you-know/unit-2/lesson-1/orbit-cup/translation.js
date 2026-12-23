@@ -14,12 +14,14 @@ select.add(new Option('Choose language',''));
 for(const {code,label} of langs)select.add(new Option(label,code));
 select.value=toCode(query(window))||toCode(query(window.parent))||toCode(saved(window,'lmnLang'))||toCode(saved(window.parent,'lmnLang'))||toCode(saved(window,'northlineTranslationLang'))||'';
 const label='Listen to audio translation';
-const playIcon='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg>';
+const playIcon='🌐';
+const gameDirections={'GAME-CHOICE':'Play a round or return to the English questions. Games do not change your English score.','GAME-hoops':'Use the arrow keys to move, F to shoot, D to steal, and A to pass.','GAME-orbit-cup':'Use the arrow keys to move, F to intercept, A to pass, and Space to shoot.','GAME-rio-run':'Steer with the left and right arrows or drag on the road. Down brakes and Space jumps.','GAME-northline-relay':'Use the arrow keys to steer. Space eases off and X increases throttle. P pauses.','GAME-starlight':'Use left and right to move, Space to jump, Up to climb vines, and Down to descend.','GAME-mech-dance-off':'Type or tap the matching key when it lights up green. Complete the dance moves.','GAME-galaxy-guardians':'Drag your ship to rescue astronauts. Dodge the rocks.','GAME-bubble-tea-boulevard':'Pick one ingredient from each row to match the order. Tap Serve for each drink.','GAME-lantern-lane':'Tap the tiles to turn them. Connect the path to light the lanterns and guide the fox home.'};
 const orbitKeys={ORINTRO:'INTRO-01',ORLEG1:'LEG-01',ORLEG2:'LEG-02','ORFDA-LEG3':'LEG-03',ORBONUS:'LEG-04',ORFINISH:'FINISH'};
-const markup=(key)=>(data[key]||orbitKeys[key]||window.OrbitGuide?.lines[key]||window.OrbitGuide?.cues[key])?'<button type="button" data-nr-translation="'+key+'" class="translationPlay" aria-label="'+label+'"'+(select.value?'':' hidden style="display:none"')+'>'+playIcon+'</button>':'';
+const markup=(key)=>(gameDirections[key]||data[key]||orbitKeys[key]||window.OrbitGuide?.lines[key]||window.OrbitGuide?.cues[key])?'<button type="button" data-nr-translation="'+key+'" class="translationPlay" aria-label="'+label+'"'+'>'+playIcon+'</button>':'';
 let button=null, pending=null;
 const cache=new Map();
 function sourceText(key){
+ if(gameDirections[key])return gameDirections[key];
  if(orbitKeys[key])return window.OrbitCopy[orbitKeys[key]];
  if(window.OrbitGuide?.lines[key]||window.OrbitGuide?.cues[key])return window.OrbitGuide.lines[key]||window.OrbitGuide.cues[key];
  const clips=window.CLIPS;
@@ -54,6 +56,7 @@ async function request(action,text,lang,signal){
 async function resolve(key,code){
  const fixed=data[key]?.[code]||'', english=sourceText(key), pack=fixed?'translation-audio/'+code+'/'+key+'.mp3':'';
  if(!english||!code)return {path:'',text:'',notice:''};
+ if(code==='en')return {path:'',text:english,notice:'Use the recorded English Listen button when available.'};
  if(spokenPilot?.use(code))return spokenPilot.resolve(english,code);
  if(navigator.onLine===false)return {path:pack,text:fixed,notice:pack?'':'Connect to the internet to hear this language.'};
  const id=code+':'+key;
@@ -83,5 +86,5 @@ function show(value,code){
 }
 function start(el){clear();const box=document.querySelector('#translationFallback');if(box)box.hidden=true;button=el;el.setAttribute('aria-busy','true');}
 function stop(el){if(button===el){el.removeAttribute('aria-busy');button=null;}}
-const onChange=fn=>select.addEventListener('change',()=>{document.querySelectorAll('[data-nr-translation]').forEach(b=>{b.hidden=!select.value;b.style.display=select.value?'':'none';});try{localStorage.setItem('northlineTranslationLang',select.value);if(select.value)localStorage.setItem('lmnLang',select.value);}catch{}fn();});
+const onChange=fn=>select.addEventListener('change',()=>{document.querySelectorAll('[data-nr-translation]').forEach(b=>{b.hidden=false;b.style.display='';});try{localStorage.setItem('northlineTranslationLang',select.value);if(select.value)localStorage.setItem('lmnLang',select.value);}catch{}fn();});
 window.NorthlineTranslate=Object.freeze({markup,start,stop,clear,show,onChange,resolve,isBusy:()=>Boolean(button),pick:()=>select.focus(),code:()=>select.value});})();
