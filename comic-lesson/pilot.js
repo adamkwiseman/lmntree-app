@@ -221,7 +221,8 @@ function mount(stage,c){
  const access=c.access;
  tile('listen','2 · Listen & Speak','Start ▶︎',c.listen,!access.study,'Finish Watch first.',c.spoken);
  tile('practice',c.hasReading?'3 · Practice and Read':'3 · Practice','Open ▶︎',()=>c.activity('practice'),!access.practice,'Finish Study Cards first.',c.extras?.practice);
- tile('play','4 · Play','Coming soon',()=>{},true,'Practice games are coming soon.',false,true);
+ if(c.hasPracticeArcade)tile('play','4 · Play','Open ▶︎',()=>c.activity('play'),!access.play,'Finish Practice first.',false);
+ else tile('play','4 · Play','Coming soon',()=>{},true,'Practice games are coming soon.',false,true);
  tile('show','5 · Show What You Know','Open ▶︎',()=>c.activity('assessment'),!access.assessment,'Finish Practice first.',c.extras?.assessment);
  const progress=make('footer','lmc-header lmc-footer');progress.id='lmc-progress';progress.tabIndex=-1;
  const meter=make('progress');meter.max=c.total;meter.value=c.completed;meter.setAttribute('aria-label','Lesson activities completed');
