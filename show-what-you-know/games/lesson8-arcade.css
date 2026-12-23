@@ -1,0 +1,53 @@
+/* Nine illustrated assessment-break options. No changes to other lessons. */
+.lmn-assessment-corkboard #app:has(.lmn-u2l8-arcade){max-width:min(1000px,calc(100% - 14px));padding:clamp(5px,1vw,12px);margin-top:6px}
+.lmn-assessment-corkboard #app .cover[data-cork-phase="break"]:has(>.lmn-u2l8-arcade){padding:8px 12px 10px;background:#0d1b33;color:#fff4e8;border:1px solid #28476a;border-radius:12px}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)::before{display:none}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade) .eyebrow{color:#a2eaff;font-size:.72rem}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>:is(h1,h2,p){margin:.22rem 0 .42rem;color:#fff5e8}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>h1{font-size:clamp(1.35rem,3.2vw,2.2rem)}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>h2{font-size:clamp(1.25rem,2.8vw,2rem)}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>p{font-size:.9rem}
+.lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2vw,12px);max-width:none;margin:.45rem 0 .6rem}
+.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{position:relative;display:block;overflow:hidden;background:#142a47;border:2px solid #709ec8;color:white;padding:0;height:clamp(90px,19svh,170px);min-height:0;box-shadow:0 3px 6px #020b1b80;border-radius:13px;isolation:isolate}
+.lmn-u2l8-arcade .lmn-game-card img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:center;z-index:-2}
+.lmn-u2l8-arcade .lmn-game-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061323ed 0%,#071224a3 24%,transparent 62%);z-index:-1}
+.lmn-u2l8-arcade .lmn-game-card .lmn-arcade-label{position:absolute;bottom:8px;left:9px;right:8px;color:white;font-weight:850;font-size:clamp(13px,1.65vw,23px);line-height:1.1;margin:0;text-shadow:0 2px 5px #030a18}
+.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card:is(:hover,:focus-visible){border-color:#b0efff;outline:2px solid #b0efff;outline-offset:1px}
+.lmn-assessment-corkboard #app:has(.lmn-u2l8-game){max-width:calc(100% - 10px);margin:4px auto;padding:4px;border-width:2px}
+.lmn-assessment-corkboard #app .lmn-u2l8-game{padding:6px;min-height:0}
+.lmn-u2l8-game .lmn-game-return{gap:4px;margin:0}.lmn-u2l8-game .lmn-game-return h2{margin:3px 0;font-size:clamp(1rem,2vw,1.4rem)}
+.lmn-assessment-break.lmn-u2l8-game iframe{height:min(76svh,900px);min-height:280px;margin-top:4px}
+@media(max-height:650px) and (min-width:721px){.lmn-u2l8-arcade .lmn-game-card{height:clamp(78px,18svh,120px)!important}}
+@media(max-width:520px){.lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(2,minmax(0,1fr))}.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{height:clamp(65px,12svh,110px);border-radius:9px}.lmn-u2l8-arcade .lmn-game-card .lmn-arcade-label{font-size:clamp(12px,3.4vw,17px);bottom:5px;left:6px;right:5px}}
+@media(max-height:480px) and (min-width:521px){.lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(5,minmax(0,1fr))}.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{height:17svh}.lmn-u2l8-arcade .lmn-game-card .lmn-arcade-label{font-size:12px;bottom:3px;left:4px}}
+.lmn-assessment-corkboard #app .cover.lmn-u2l8-preview[data-cork-phase="break"]{padding:clamp(12px,2vw,24px);min-height:0;display:block}.lmn-assessment-corkboard #app .cover.lmn-u2l8-preview[data-cork-phase="break"]::after{display:none}
+/* This specific arcade uses the darker illustrated picker, not the older cork burst styling. */
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>:is(h1,h2){padding:0;margin:3px 0 5px;color:#fff5e8;text-shadow:none}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>:is(h1,h2)::before,.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>:is(h1,h2)::after{display:none}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>:is(p,.eyebrow){display:block;background:none;color:#d6e5f8;padding:0;margin:2px 0 4px;text-align:center;line-height:1.2;font-size:.78rem}
+.lmn-assessment-corkboard #app .lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(3,minmax(0,1fr));margin:7px auto;gap:8px}
+.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{background:#152b48!important;border-color:#709ec8;isolation:isolate}
+.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card img{position:absolute;inset:0;height:100%;width:100%;max-height:none;aspect-ratio:auto;object-fit:cover;z-index:0}
+.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card::after{z-index:1}
+.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card .lmn-arcade-label{z-index:2}
+.lmn-assessment-corkboard:has(.lmn-u2l8-arcade)>header{gap:.25rem;padding:5px max(6px,3vw);min-height:0;justify-content:space-between}
+.lmn-assessment-corkboard:has(.lmn-u2l8-arcade)>header select{min-height:36px;padding:3px 7px;max-width:clamp(100px,20vw,190px);width:auto}
+.lmn-assessment-corkboard:has(.lmn-u2l8-arcade)>header .lmn-nav a{width:clamp(44px,4vw,55px);height:clamp(44px,4vw,55px)}
+.lmn-assessment-corkboard #app:has(>.cover>.lmn-u2l8-arcade){border-width:4px;padding:5px;margin-top:4px}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>.actions{justify-content:center;min-height:0}
+@media(max-width:520px){
+ .lmn-assessment-corkboard:has(.lmn-u2l8-arcade)>header>strong{font-size:.65rem;letter-spacing:.025em}
+ .lmn-assessment-corkboard:has(.lmn-u2l8-arcade)>header #langLabel{font-size:0;display:inline-block;min-width:0}
+ .lmn-assessment-corkboard:has(.lmn-u2l8-arcade)>header #langLabel select{font-size:.78rem;max-width:115px}
+ .lmn-assessment-corkboard:has(.lmn-u2l8-arcade)>header .lmn-nav{width:100%;justify-content:center;padding:0}
+ .lmn-assessment-corkboard #app .lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px auto}
+ .lmn-assessment-corkboard #app .cover[data-cork-phase="break"]:has(>.lmn-u2l8-arcade){padding:5px 6px}
+ .lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{height:clamp(56px,11.8svh,106px)}
+ .lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>:is(p,.eyebrow){font-size:.72rem}
+}
+@media(max-height:480px) and (min-width:521px){.lmn-assessment-corkboard #app .lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{height:18svh!important}.lmn-assessment-corkboard:has(.lmn-u2l8-arcade)>header{padding:2px 8px}.lmn-assessment-corkboard #app .cover[data-cork-phase="break"]:has(>.lmn-u2l8-arcade){padding:4px 7px}}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>.eyebrow{color:#b3e8ff!important}
+.lmn-assessment-corkboard #app .cover:has(>.lmn-u2l8-arcade)>:is(h1,h2):focus{outline:none}
+@media(max-height:650px) and (min-width:721px){.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{height:17.2svh!important}}
+@media(max-height:700px) and (max-width:520px){.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{height:clamp(48px,10.5svh,76px)}}
+@media(max-height:480px) and (min-width:521px){.lmn-assessment-corkboard #app .lmn-u2l8-arcade .lmn-game-card{height:18svh!important}}
