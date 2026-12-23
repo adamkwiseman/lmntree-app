@@ -20,7 +20,7 @@ const cue=(id)=>play(cueObj(id));
 const extraDirections={manga:{text:'Match the words to the picture.',audio:'audio/manga-pictures-intro.mp3'},spell:{text:'Spell the last word.',audio:'audio/spell-last-word.mp3'},who:{text:'So who is it?',audio:'audio/who-is-it.mp3'},radioControls:{text:'Move forward or backward. Turn left or right. Drag to look. Select what you find.',audio:'audio/radio-movement-intro.mp3'}};
 function note(t,ms=2100){clearTimeout(noticeTimer);notice.textContent=t;noticeTimer=setTimeout(()=>notice.textContent='',ms)}
 function stopAudio(){modelAudio?.pause();modelAudio=null;speechAudio?.pause();speechAudio=null;abortTranslation?.abort();abortTranslation=null}
-function audioPlay(url){return new Promise(resolve=>{url=safeURL(url);if(!url)return resolve(false);if(modelAudio)modelAudio.pause();const a=modelAudio=new Audio(url);let done=false;const finish=ok=>{if(done)return;done=true;a.onended=a.onerror=null;if(modelAudio===a)modelAudio=null;resolve(ok)};a.onended=()=>finish(true);a.onerror=()=>finish(false);a.onpause=()=>finish(false);a.play().catch(()=>finish(false))})}
+function audioPlay(url){return new Promise(resolve=>{url=safeURL(url);if(!url)return resolve(false);if(modelAudio)modelAudio.pause();const a=modelAudio=new Audio(url);let done=false,timer;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);a.onended=a.onerror=a.onpause=null;if(modelAudio===a)modelAudio=null;resolve(ok)};a.onended=()=>finish(true);a.onerror=()=>finish(false);a.onpause=()=>finish(false);const started=performance.now();let lastTime=0;function timeout(){if(done)return;const d=a.duration,t=a.currentTime;if(!a.paused&&t>lastTime+0.05&&Number.isFinite(d)&&d>t+0.1&&performance.now()-started<90000){lastTime=t;timer=setTimeout(timeout,Math.min(10000,Math.max(1000,(d-t)*1000+2000)));return}a.pause();finish(false)}timer=setTimeout(timeout,18000);a.play().catch(()=>finish(false))})}
 function play(record){if(!record?.audio)return Promise.resolve(false);return audioPlay(record.audio)}
 function beep(ok=true){try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume().catch(()=>{});const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='sine';o.frequency.value=ok?740:290;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.21);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.23)}catch{}}
 function clean(){serial++;for(const f of cleanups.splice(0))try{f()}catch{}stopAudio();notice.textContent='';if(document.querySelector('#translation').open)document.querySelector('#translation').close()}
@@ -80,7 +80,16 @@ function validIDs(list){return uniq((Array.isArray(list)?list:[]).map(v=>typeof 
 function gameIDs(k,n=12){let a=validIDs(config.games?.[k]?.ids);if(!a.length)a=[...items.values()].filter(o=>o.image).map(o=>o.id);return a.slice(0,n)}
 function optionsFor(answer,a,n=4){return fallbackOptions(answer,a,n)}
 function fallbackOptions(answer,a,n=4){const pool=validIDs(a);return mix([answer,...mix(pool.filter(id=>id!==answer)).slice(0,n-1)])}
-function whenIntro(p,stamp,fn){Promise.resolve(p).finally(()=>{if(active(stamp))fn()})}
+function whenIntro(p,stamp,fn){
+ let begun=false,queued=false;const arena=content();
+ function begin(){if(begun||!active(stamp))return;if(trans.open){if(!queued){queued=true;trans.addEventListener('close',()=>{queued=false;begin()},{once:true})}return}begun=true;fn()}
+ if(arena&&!arena.firstChild){
+  arena.innerHTML='<div class="sheet intro-standby"><span class="intro-play" aria-hidden="true">▶</span><button class="primary" aria-label="Start the game">▶ Start</button></div>';
+  arena.querySelector('button').onclick=()=>{stopAudio();begin()};
+ }
+ let lastIntroTime=0,lastIntroAudio=null;function guard(){if(begun||!active(stamp))return;if(trans.open){begin();return}const a=modelAudio;if(a!==lastIntroAudio){lastIntroAudio=a;lastIntroTime=0}if(a&&!a.paused&&a.currentTime>lastIntroTime+0.05&&!a.ended){lastIntroTime=a.currentTime;later(guard,4000);return}stopAudio();begin()}later(guard,9000);
+ Promise.resolve(p).finally(begin)
+}
 const engines={};
 engines.pairs=(stamp,intro)=>{
  const pairs=gameIDs('pairs',12);if(pairs.length<2)return emptyGame();

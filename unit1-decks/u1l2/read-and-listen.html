@@ -180,7 +180,7 @@
 #classroom-outro.push #wide-question-sheet::before{animation:none;opacity:.2}
 @keyframes sheet-glow{0%,100%{opacity:.18}50%{opacity:.95}}
 .teacher-cue{position:absolute;z-index:3;top:clamp(12px,4.5vh,48px);left:50%;transform:translateX(-50%);min-width:min(260px,88vw);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff5d9;background:#13252cdc;border:1px solid #ffdc9b72;border-radius:8px;padding:.48em .78em;font:750 clamp(16px,2.6vh,23px)/1.2 Andika,sans-serif;box-shadow:0 5px 15px #12151f66;transition:opacity .3s ease}
-.teacher-cue button{min-height:28px;padding:1px 7px;background:#f2d490;color:#223238;border:0;border-radius:4px}
+#open-direction-globe,#outro-direction-globe{min-width:44px;min-height:44px}#open-direction-globe[aria-pressed=true],#outro-direction-globe[aria-pressed=true]{background:#ecce7b;color:#18333a}.teacher-cue button{min-height:28px;padding:1px 7px;background:#f2d490;color:#223238;border:0;border-radius:4px}
 #classroom-outro.arriving .teacher-cue,#classroom-outro.push .teacher-cue{opacity:0;pointer-events:none}
 @media(max-width:640px){#classroom-outro .room-frame{transform-origin:61% 57%}.teacher-cue{top:10vh}}
 @media(prefers-reduced-motion:reduce){#classroom-outro.arriving .room-frame,#classroom-outro.push .room-frame{transform:none}#classroom-outro.ready #wide-question-sheet::before{animation:none;opacity:.8}}
@@ -297,14 +297,14 @@
  <div class="room-frame" id="outro-frame"><img id="outro-image" src="/unit1-decks/u1l1-practice/book-media/74f152cd5d1a2a53c4.webp" alt="Ms. Jackson stands in front of the whiteboard. The question sheet is on the desk.">
  <button type="button" id="wide-question-sheet" aria-label="Open the question sheet"></button>
  </div>
- <div class="teacher-cue"><span>Now answer the questions.</span><button type="button" id="outro-voice-button" aria-label="Hear Ms. Jackson’s instruction" hidden>🔊</button></div>
+ <div class="teacher-cue"><span>Now answer the questions.</span><button type="button" id="outro-voice-button" aria-label="Hear Ms. Jackson’s instruction" hidden>🔊</button><button type="button" id="outro-direction-globe" aria-label="Translate the directions to answer the questions" title="Hear in your chosen language" aria-pressed="false">🌐</button></div>
  <audio id="question-cue-voice" preload="auto" hidden></audio>
 </section>
 <audio id="open-book-voice" preload="auto" hidden></audio><div class="stage closed" id="stage"><div class="object"><button id="cover-open" type="button" aria-label="Open We Sit Together" title="Open the book" hidden></button>
 <div class="book"><section class="spread"><div class="sheet illustration" id="illustration"></div><div class="sheet words-sheet" id="words"></div></section><div class="turn-shade"></div></div>
 <div class="cover" id="cover"><div class="cover-face front art-titled edition-front"><h1>We Sit Together</h1><img id="edition-cover" src="/unit1-decks/u1l2/media/art/manga-cover.webp" alt=""></div>
 <div class="cover-face back"></div></div>
-</div></div><nav class="actions" aria-label="Book controls"><button type="button" id="open-direction-audio" aria-label="Hear the instruction to open the book" hidden>🔊</button><a id="lesson-practice-back" class="book-practice-back" href="/unit1-decks/practice.html?lesson=1">‹ Practice &amp; Read</a><button id="story-globe" type="button" hidden aria-label="Hear this page in your selected language" title="Translate this page">🌐</button><button id="open" type="button" class="primary tr reader-open-book" aria-label="Open the book" title="Open the book" hidden><svg viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M7 11c10-3 17-1 25 5 8-6 15-8 25-5v31c-10-3-17-1-25 5-8-6-15-8-25-5z" fill="#fff3cc" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 16v31M13 20c5 0 9 1 13 4m-13 4c5 0 9 1 13 4m12-8c4-3 8-4 13-4m-13 12c4-3 8-4 13-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M38 10c3-5 7-7 12-7m-4-2 4 2-2 4" fill="none" stroke="#8b3d29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="home" hidden>Cover</button><button id="prev" hidden aria-label="Previous page">←</button><span id="num" class="num" hidden></span><button id="listen" hidden>Listen</button><button id="next" hidden class="primary">Next &nbsp;→</button></nav><section class="question-paper" id="question-paper" aria-labelledby="question-title" hidden>
+</div></div><nav class="actions" aria-label="Book controls"><button type="button" id="open-direction-audio" aria-label="Hear the instruction to open the book" hidden>🔊</button><button type="button" id="open-direction-globe" aria-label="Translate the directions to open the book" title="Hear in your chosen language" aria-pressed="false" hidden>🌐</button><a id="lesson-practice-back" class="book-practice-back" href="/unit1-decks/practice.html?lesson=1">‹ Practice &amp; Read</a><button id="story-globe" type="button" hidden aria-label="Hear this page in your selected language" title="Translate this page">🌐</button><button id="open" type="button" class="primary tr reader-open-book" aria-label="Open the book" title="Open the book" hidden><svg viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M7 11c10-3 17-1 25 5 8-6 15-8 25-5v31c-10-3-17-1-25 5-8-6-15-8-25-5z" fill="#fff3cc" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 16v31M13 20c5 0 9 1 13 4m-13 4c5 0 9 1 13 4m12-8c4-3 8-4 13-4m-13 12c4-3 8-4 13-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M38 10c3-5 7-7 12-7m-4-2 4 2-2 4" fill="none" stroke="#8b3d29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="home" hidden>Cover</button><button id="prev" hidden aria-label="Previous page">←</button><span id="num" class="num" hidden></span><button id="listen" hidden>Listen</button><button id="next" hidden class="primary">Next &nbsp;→</button></nav><section class="question-paper" id="question-paper" aria-labelledby="question-title" hidden>
  <div class="paper-clip" aria-hidden="true"></div>
  <header class="paper-head"><h2 id="question-title" tabindex="-1">After the story</h2></header>
  <div id="printed-questions"></div>
@@ -342,7 +342,7 @@ function render(){
  $('announce').textContent='Page '+(idx+1);
  showCoverActions();
 }
-function start(){if(!entranceDone||open||busy||paperOpen)return;coverVoice.pause();open=true;busy=true;idx=0;render();stage.classList.remove('closed');stage.classList.add('opening');cover.classList.remove('finished');cover.classList.add('open');setTimeout(()=>{cover.classList.add('finished');stage.classList.remove('opening');busy=false;$('listen').focus({preventScroll:true})},reduce.matches?20:760);later=setTimeout(play,reduce.matches?60:850)}
+function start(){if(!entranceDone||open||busy||paperOpen)return;stopDirectionSpeech();coverVoice.pause();open=true;busy=true;idx=0;render();stage.classList.remove('closed');stage.classList.add('opening');cover.classList.remove('finished');cover.classList.add('open');setTimeout(()=>{cover.classList.add('finished');stage.classList.remove('opening');busy=false;$('listen').focus({preventScroll:true})},reduce.matches?20:760);later=setTimeout(play,reduce.matches?60:850)}
 function closeBook(){if(busy||!open)return;quiet();busy=true;open=false;cover.classList.remove('finished');requestAnimationFrame(()=>requestAnimationFrame(()=>{cover.classList.remove('open');stage.classList.add('closed');render();setTimeout(()=>{busy=false;showCoverActions();$('cover-open').focus({preventScroll:true})},reduce.matches?20:770)}))}
 /* Flexible paper leaf. Paint the same rendered panels into two continuous
    surfaces, then move and shade those surfaces as a single bent sheet. */
@@ -637,12 +637,12 @@ if(introAudio)coverVoice.src=introAudio;
 entrance.style.setProperty('--classroom-blur','url("'+entrance.querySelector('img').src+'")');
 function showCoverActions(){
  const show=entranceDone&&!open&&!paperOpen&&!busy;
- $('cover-open').hidden=!show;$('open').hidden=!show;$('open-direction-audio').hidden=!show||!introAudio;
+ $('cover-open').hidden=!show;$('open').hidden=!show;$('open-direction-audio').hidden=!show||!introAudio;$('open-direction-globe').hidden=!show;
 }
 function sayCoverDirection(force=false){
- if(!introAudio||(!force&&spokenIntro))return;
+ if(!introAudio||(!force&&(spokenIntro||directionButton)))return;
  if(open||paperOpen)return;
- coverVoice.currentTime=0;coverVoice.play().then(()=>{spokenIntro=true}).catch(()=>{});
+ stopDirectionSpeech();coverVoice.currentTime=0;coverVoice.play().then(()=>{spokenIntro=true}).catch(()=>{});
 }
 function approachBook(userInitiated=false){
  if(entranceMoving||entranceDone)return;
@@ -675,18 +675,18 @@ function placeWideSheet(){
  for(const [field,val] of Object.entries({left:x+.365*width,top:y+.71*height,width:.451*width,height:.27*height}))wideSheet.style.setProperty('--sheet-'+field,val+'px');
 }
 outroImg.onload=placeWideSheet;window.addEventListener('resize',placeWideSheet);
-function readTeacherCue(){if(!teacherLine||outro.hidden||outroMoving)return;outroVoice.currentTime=0;outroVoice.play().catch(()=>{});}
-$('outro-voice-button').onclick=readTeacherCue;
+function readTeacherCue(force=true){if(!teacherLine||outro.hidden||outroMoving||(!force&&directionButton))return;stopDirectionSpeech();outroVoice.currentTime=0;outroVoice.play().catch(()=>{});}
+$('outro-voice-button').onclick=()=>readTeacherCue(true);
 function allowSheet(){if(outro.hidden||outroMoving||outroReady)return;clearTimeout(teacherTimer);outroReady=true;outro.classList.add('ready');wideSheet.disabled=false;wideSheet.focus({preventScroll:true});}
 function showClassroomOutro(){
  outroMoving=false;outroReady=false;wideSheet.disabled=true;outro.classList.remove('fade','push','ready');outro.classList.add('arriving');outro.hidden=false;placeWideSheet();
  $('announce').textContent='Now answer the questions.';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{outro.classList.remove('arriving');}));
- setTimeout(()=>{if(teacherLine){outroVoice.onended=allowSheet;readTeacherCue();teacherTimer=setTimeout(allowSheet,3200);}else allowSheet();},reduce.matches?50:1280);
+ setTimeout(()=>{if(teacherLine){outroVoice.onended=allowSheet;readTeacherCue(false);teacherTimer=setTimeout(allowSheet,3200);}else allowSheet();},reduce.matches?50:1280);
 }
 function zoomQuestions(){
  if(!outroReady||outroMoving||outro.hidden)return;
- outroMoving=true;outroVoice.pause();outro.classList.add('push');
+ outroMoving=true;stopDirectionSpeech();outroVoice.pause();outro.classList.add('push');
  setTimeout(()=>{
    fillQuestions();paperOpen=true;render();$('announce').textContent='After the story. Two questions.';paper.hidden=false;
    app.classList.remove('closing-for-questions');app.classList.add('paper-mode');
@@ -738,7 +738,45 @@ async function translateStoryPage(){
  finally{if(storyTranslationRequest===req)storyTranslationRequest=null;}
 }
 $('story-globe').onclick=translateStoryPage;
-const storyCleanup=()=>{cancelQuestionAutoplay();clearStoryFinale();quiet();stopQuestion();stopPhrase();coverVoice.pause();outroVoice.pause()};
+let directionPlayer=null,directionRequest=null,directionEpoch=0,directionButton=null;
+function stopDirectionSpeech(){
+ directionEpoch++;directionRequest?.abort();directionRequest=null;
+ const prior=directionPlayer;directionPlayer=null;prior?.pause();
+ directionButton?.setAttribute('aria-pressed','false');directionButton=null;
+}
+async function translateDirection(kind){
+ const button=$(kind==='open'?'open-direction-globe':'outro-direction-globe');
+ const active=directionButton===button;
+ stopDirectionSpeech();if(active)return;
+ const available=()=>kind==='open'?entranceDone&&!open&&!paperOpen&&!busy:!outro.hidden&&!outroMoving;
+ if(!available())return;
+ const lang=phraseLanguage(location.origin==='https://app.lmntree-english.com'),base=lang.toLowerCase().split(/[-_]/)[0];
+ const tell=text=>{$('announce').textContent=text;};
+ if(location.origin!=='https://app.lmntree-english.com'){tell('The globe uses your chosen language on the live LMN Tree site.');return;}
+ if(!lang){tell('Choose your language on the lesson screen first.');return;}
+ if(base==='en'){if(kind==='open')sayCoverDirection(true);else readTeacherCue(true);return;}
+ coverVoice.pause();outroVoice.pause();stopStorySpeech();stopQuestion();stopPhrase();
+ const token=directionEpoch,req=directionRequest=new AbortController();directionButton=button;button.setAttribute('aria-pressed','true');
+ const current=()=>directionEpoch===token&&available();
+ tell('Loading spoken directions…');
+ try{
+  const api=await import('/unit1-decks/translate.js');if(!current())return;
+  const text=kind==='open'?'Open the book and read it.':'Now answer the questions.';
+  let src=(await api.resolveTranslation(text,['ti','so','rhg'].includes(base)?base:lang,req.signal))?.audio;
+  if(!current())return;
+  if(src&&!/^data:audio\/(mpeg|mp3|ogg|wav);base64,[a-z0-9+/]+=*$/i.test(src)&&new URL(src,location.href).origin!==location.origin)src='';
+  if(!src){tell('Spoken directions are unavailable in the selected language.');stopDirectionSpeech();return;}
+  const player=directionPlayer=new Audio(src);
+  player.onended=()=>{if(current()){tell('');stopDirectionSpeech();}};
+  player.onerror=()=>{if(current()){tell('Audio did not play. Tap the globe again.');stopDirectionSpeech();}};
+  tell('Playing spoken directions.');await player.play();
+ }catch{if(current()){tell('Spoken directions did not play. Tap the globe again.');stopDirectionSpeech();}}
+ finally{if(directionRequest===req)directionRequest=null;}
+}
+$('open-direction-globe').onclick=()=>translateDirection('open');
+$('outro-direction-globe').onclick=()=>translateDirection('outro');
+
+const storyCleanup=()=>{stopDirectionSpeech();cancelQuestionAutoplay();clearStoryFinale();quiet();stopQuestion();stopPhrase();coverVoice.pause();outroVoice.pause()};
 window.addEventListener('pagehide',storyCleanup);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)storyCleanup()});
 for(const p of story.pages){for(const path of new Set([p.art,...p.panels])){const img=new Image();img.src=path;}}

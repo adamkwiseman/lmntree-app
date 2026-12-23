@@ -1,0 +1,1318 @@
+{
+  "unit": 1,
+  "lesson": 1,
+  "title": "We Sit Where?",
+  "scene": {
+    "hero": "/lesson-play/art/u1/l01-seat-offer.webp",
+    "background": "/lesson-play/art/u1/l01-family-seats.webp",
+    "label": "Seats on the plane"
+  },
+  "items": [
+    {
+      "id": "boy",
+      "text": "boy",
+      "image": "/unit1-decks/u1l1-study-assets/06-01-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/06-01-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "boy",
+      "source": "Live Study Cards people-and-things:1"
+    },
+    {
+      "id": "girl",
+      "text": "girl",
+      "image": "/unit1-decks/u1l1-study-assets/06-02-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/06-02-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "girl",
+      "source": "Live Study Cards people-and-things:2"
+    },
+    {
+      "id": "mother",
+      "text": "mother",
+      "image": "/unit1-decks/u1l1-study-assets/06-03-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/06-03-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "mother",
+      "source": "Live Study Cards people-and-things:3"
+    },
+    {
+      "id": "plane",
+      "text": "plane",
+      "image": "/unit1-decks/u1l1-study-assets/06-04-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/06-04-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "plane",
+      "source": "Live Study Cards people-and-things:4"
+    },
+    {
+      "id": "seat",
+      "text": "seat",
+      "image": "/unit1-decks/u1l1-study-assets/06-05-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/06-05-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "seat",
+      "source": "Live Study Cards people-and-things:5"
+    },
+    {
+      "id": "i",
+      "text": "I",
+      "image": "/unit1-decks/u1l1-study-assets/07-01-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/07-01-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "I",
+      "source": "Live Study Cards mine-and-yours:1"
+    },
+    {
+      "id": "you",
+      "text": "you",
+      "image": "/unit1-decks/u1l1-study-assets/07-02-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/07-02-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "you",
+      "source": "Live Study Cards mine-and-yours:2"
+    },
+    {
+      "id": "he",
+      "text": "he",
+      "image": "/unit1-decks/u1l1-study-assets/07-03-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/07-03-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "he",
+      "source": "Live Study Cards mine-and-yours:3"
+    },
+    {
+      "id": "she",
+      "text": "she",
+      "image": "/unit1-decks/u1l1-study-assets/07-04-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/07-04-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "she",
+      "source": "Live Study Cards mine-and-yours:4"
+    },
+    {
+      "id": "my-seat",
+      "text": "my seat",
+      "image": "/unit1-decks/u1l1-study-assets/07-05-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/07-05-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "my seat",
+      "source": "Live Study Cards mine-and-yours:5"
+    },
+    {
+      "id": "your-seat",
+      "text": "your seat",
+      "image": "/unit1-decks/u1l1-study-assets/07-06-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/07-06-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "your seat",
+      "source": "Live Study Cards mine-and-yours:6"
+    },
+    {
+      "id": "here",
+      "text": "Here",
+      "image": "",
+      "audio": "/unit1-decks/u1l1-study-assets/08-01-model.m4a",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Here",
+      "source": "Live Study Cards this-is:1"
+    },
+    {
+      "id": "up",
+      "text": "Up",
+      "image": "",
+      "audio": "/unit1-decks/u1l1-study-assets/08-02-model.m4a",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Up",
+      "source": "Live Study Cards this-is:2"
+    },
+    {
+      "id": "up-here",
+      "text": "Up here",
+      "image": "",
+      "audio": "/unit1-decks/u1l1-study-assets/08-03-model.m4a",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Up here",
+      "source": "Live Study Cards this-is:3"
+    },
+    {
+      "id": "is",
+      "text": "is",
+      "image": "",
+      "audio": "/unit1-decks/u1l1-study-assets/08-04-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "is",
+      "source": "Live Study Cards this-is:4"
+    },
+    {
+      "id": "this-is",
+      "text": "This is…",
+      "image": "",
+      "audio": "/unit1-decks/u1l1-study-assets/08-05-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "This is…",
+      "source": "Live Study Cards this-is:5"
+    },
+    {
+      "id": "this-my-seat",
+      "text": "This is my seat.",
+      "image": "/unit1-decks/u1l1-study-assets/08-06-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/08-06-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "This is my seat.",
+      "source": "Live Study Cards this-is:6"
+    },
+    {
+      "id": "this-your-seat",
+      "text": "This is your seat.",
+      "image": "/unit1-decks/u1l1-study-assets/08-07-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/08-07-audio.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "This is your seat.",
+      "source": "Live Study Cards this-is:7"
+    },
+    {
+      "id": "phonics-apple",
+      "text": "A says apple.",
+      "image": "/unit1-decks/u1l1-study-assets/02-01-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/02-01-audio.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "A says apple.",
+      "source": "Live Study Cards letter-sounds-a-d:1"
+    },
+    {
+      "id": "phonics-banana",
+      "text": "B says banana.",
+      "image": "/unit1-decks/u1l1-study-assets/02-02-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/02-02-audio.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "B says banana.",
+      "source": "Live Study Cards letter-sounds-a-d:2"
+    },
+    {
+      "id": "phonics-cat",
+      "text": "C says cat.",
+      "image": "/unit1-decks/u1l1-study-assets/02-03-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/02-03-audio.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "C says cat.",
+      "source": "Live Study Cards letter-sounds-a-d:3"
+    },
+    {
+      "id": "phonics-dog",
+      "text": "D says dog.",
+      "image": "/unit1-decks/u1l1-study-assets/02-04-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/02-04-audio.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "D says dog.",
+      "source": "Live Study Cards letter-sounds-a-d:4"
+    },
+    {
+      "id": "phonics-egg",
+      "text": "E says egg.",
+      "image": "/unit1-decks/u1l1-study-assets/03-01-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/03-01-audio.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "E says egg.",
+      "source": "Live Study Cards letter-sounds-e-h:1"
+    },
+    {
+      "id": "phonics-flower",
+      "text": "F says flower.",
+      "image": "/unit1-decks/u1l1-study-assets/03-02-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/03-02-audio.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "F says flower.",
+      "source": "Live Study Cards letter-sounds-e-h:2"
+    },
+    {
+      "id": "phonics-house",
+      "text": "H says house.",
+      "image": "/unit1-decks/u1l1-study-assets/03-04-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/03-04-audio.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "H says house.",
+      "source": "Live Study Cards letter-sounds-e-h:4"
+    },
+    {
+      "id": "phonics-lemon",
+      "text": "L says lemon.",
+      "image": "/unit1-decks/u1l1-study-assets/04-04-art.webp",
+      "audio": "/unit1-decks/u1l1-study-assets/04-04-audio.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "L says lemon.",
+      "source": "Live Study Cards letter-sounds-i-m:4"
+    },
+    {
+      "id": "seat-6c",
+      "text": "6C",
+      "image": "/lesson-play/art/u1/l01-seat-6c.svg",
+      "audio": "/unit1-decks/u1l1-study-assets/05-05-audio.mp3",
+      "speaker": "",
+      "kind": "seat-number",
+      "alt": "Airplane seat number 6C",
+      "source": "Live Study Cards numbers:5"
+    },
+    {
+      "id": "seat-8a",
+      "text": "8A",
+      "image": "/lesson-play/art/u1/l01-seat-8a.svg",
+      "audio": "/unit1-decks/u1l1-study-assets/05-06-audio.mp3",
+      "speaker": "",
+      "kind": "seat-number",
+      "alt": "Airplane seat number 8A",
+      "source": "Live Study Cards numbers:6"
+    },
+    {
+      "id": "letter-a",
+      "text": "A",
+      "image": "/unit1-decks/u1l1-study-assets/02-01-art.webp",
+      "audio": "/lesson-play/audio/u1l1-letter-a.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "letter",
+      "alt": "A",
+      "source": "Recorded individual A–Z clip from approved Alphabet Sort, original visual letter example"
+    },
+    {
+      "id": "letter-b",
+      "text": "B",
+      "image": "/unit1-decks/u1l1-study-assets/02-02-art.webp",
+      "audio": "/lesson-play/audio/u1l1-letter-b.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "letter",
+      "alt": "B",
+      "source": "Recorded individual A–Z clip from approved Alphabet Sort, original visual letter example"
+    },
+    {
+      "id": "letter-c",
+      "text": "C",
+      "image": "/unit1-decks/u1l1-study-assets/02-03-art.webp",
+      "audio": "/lesson-play/audio/u1l1-letter-c.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "letter",
+      "alt": "C",
+      "source": "Recorded individual A–Z clip from approved Alphabet Sort, original visual letter example"
+    },
+    {
+      "id": "letter-d",
+      "text": "D",
+      "image": "/unit1-decks/u1l1-study-assets/02-04-art.webp",
+      "audio": "/lesson-play/audio/u1l1-letter-d.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "letter",
+      "alt": "D",
+      "source": "Recorded individual A–Z clip from approved Alphabet Sort, original visual letter example"
+    },
+    {
+      "id": "letter-h",
+      "text": "H",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/16.webp",
+      "audio": "/lesson-play/audio/u1l1-letter-h.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "letter",
+      "alt": "H",
+      "source": "Recorded individual A–Z clip from approved Alphabet Sort, original visual letter example"
+    },
+    {
+      "id": "letter-i",
+      "text": "I",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/17.webp",
+      "audio": "/lesson-play/audio/u1l1-letter-i.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "letter",
+      "alt": "I",
+      "source": "Recorded individual A–Z clip from approved Alphabet Sort, original visual letter example"
+    },
+    {
+      "id": "letter-j",
+      "text": "J",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/18.webp",
+      "audio": "/lesson-play/audio/u1l1-letter-j.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "letter",
+      "alt": "J",
+      "source": "Recorded individual A–Z clip from approved Alphabet Sort, original visual letter example"
+    },
+    {
+      "id": "letter-k",
+      "text": "K",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/19.webp",
+      "audio": "/lesson-play/audio/u1l1-letter-k.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "letter",
+      "alt": "K",
+      "source": "Recorded individual A–Z clip from approved Alphabet Sort, original visual letter example"
+    },
+    {
+      "id": "woman",
+      "text": "woman",
+      "image": "/lesson-play/art/u1/l01-woman.webp",
+      "audio": "",
+      "speaker": "",
+      "kind": "word",
+      "alt": "woman",
+      "source": "Approved Lesson 1 story artwork"
+    },
+    {
+      "id": "window",
+      "text": "the window",
+      "image": "/lesson-play/art/u1/l01-window-seat.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-079.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "the window",
+      "source": "Lesson 1 story; approved exact reusable window word from Lesson 2 matching activity"
+    },
+    {
+      "id": "face-ahmed",
+      "text": "Ahmed",
+      "image": "/lesson-play/art/u1/l01-window-seat.webp",
+      "audio": "",
+      "speaker": "Ahmed",
+      "kind": "person",
+      "alt": "Ahmed",
+      "source": "Canonical approved Lesson 1 story image"
+    },
+    {
+      "id": "face-mom",
+      "text": "Mom",
+      "image": "/unit1-decks/u1l1-study-assets/06-03-art.webp",
+      "audio": "",
+      "speaker": "Mom",
+      "kind": "person",
+      "alt": "Mom",
+      "source": "Approved mother card"
+    },
+    {
+      "id": "face-attendant",
+      "text": "The woman",
+      "image": "/lesson-play/art/u1/l01-woman.webp",
+      "audio": "",
+      "speaker": "Marcela",
+      "kind": "person",
+      "alt": "The woman",
+      "source": "Canonical Lesson 1 attendant art"
+    },
+    {
+      "id": "juice",
+      "text": "My juice",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/38.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/38.mp3",
+      "speaker": "",
+      "kind": "dialogue",
+      "alt": "My juice",
+      "source": "Approved original lesson dialogue: assessment-corpus media 38"
+    },
+    {
+      "id": "k-here",
+      "text": "K. Here?",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91001.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/91001.mp3",
+      "speaker": "Ahmed",
+      "kind": "dialogue",
+      "alt": "K. Here?",
+      "source": "Approved original lesson dialogue: assessment-corpus media 91001"
+    },
+    {
+      "id": "this-k",
+      "text": "Yes. Here. This is K.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91002.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/91002.mp3",
+      "speaker": "Marcela",
+      "kind": "dialogue",
+      "alt": "Yes. Here. This is K.",
+      "source": "Approved original lesson dialogue: assessment-corpus media 91002"
+    },
+    {
+      "id": "my-seat-line",
+      "text": "This is my seat.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91003.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/91003.mp3",
+      "speaker": "Ahmed",
+      "kind": "dialogue",
+      "alt": "This is my seat.",
+      "source": "Approved original lesson dialogue: assessment-corpus media 91003"
+    },
+    {
+      "id": "up-please",
+      "text": "Up here, please.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91004.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/91004.mp3",
+      "speaker": "Marcela",
+      "kind": "dialogue",
+      "alt": "Up here, please.",
+      "source": "Approved original lesson dialogue: assessment-corpus media 91004"
+    },
+    {
+      "id": "thanks",
+      "text": "Thank you.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91005.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/91005.mp3",
+      "speaker": "Mom",
+      "kind": "dialogue",
+      "alt": "Thank you.",
+      "source": "Approved original lesson dialogue: assessment-corpus media 91005"
+    },
+    {
+      "id": "your-seat-line",
+      "text": "That is your seat, Yasmin.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/91007.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/91007.mp3",
+      "speaker": "Marcela",
+      "kind": "dialogue",
+      "alt": "That is your seat, Yasmin.",
+      "source": "Approved original lesson dialogue: assessment-corpus media 91007"
+    },
+    {
+      "id": "story1",
+      "text": "Ahmed is on a plane.",
+      "image": "/unit1-decks/u1l1-practice/book-media/fd97cd64d08f62c7cc.webp",
+      "audio": "/unit1-decks/u1l1-practice/book-media/ms-jackson-u1l1-page-1-ddc926dbbae1ad.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "story",
+      "alt": "Ahmed is on a plane.",
+      "source": "Live approved illustrated story exact page narration"
+    },
+    {
+      "id": "story2",
+      "text": "A woman points to a seat.",
+      "image": "/lesson-play/art/u1/l01-seat-offer.webp",
+      "audio": "/unit1-decks/u1l1-practice/book-media/ms-jackson-u1l1-page-2-396ed20f64d125.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "story",
+      "alt": "A woman points to a seat.",
+      "source": "Live approved illustrated story exact page narration"
+    },
+    {
+      "id": "story3",
+      "text": "Ahmed has one seat by the window.",
+      "image": "/lesson-play/art/u1/l01-window-seat.webp",
+      "audio": "/unit1-decks/u1l1-practice/book-media/ms-jackson-u1l1-page-3-5fc43ea3604add.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "story",
+      "alt": "Ahmed has one seat by the window.",
+      "source": "Live approved illustrated story exact page narration"
+    },
+    {
+      "id": "story4",
+      "text": "Mom and Yasmin sit down, too. There are three seats.",
+      "image": "/lesson-play/art/u1/l01-family-seats.webp",
+      "audio": "/unit1-decks/u1l1-practice/book-media/ms-jackson-u1l1-page-4-547886093c66a0.mp3",
+      "speaker": "Ms Jackson",
+      "kind": "story",
+      "alt": "Mom and Yasmin sit down, too. There are three seats.",
+      "source": "Live approved illustrated story exact page narration"
+    },
+    {
+      "id": "clue-boy",
+      "text": "He is a boy.",
+      "image": "",
+      "audio": "/lesson-play/audio/u1l1-clue-boy.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "He is a boy.",
+      "source": "Exact new lesson-level clue; attach verified audio only",
+      "recordingNeeded": false
+    },
+    {
+      "id": "clue-girl",
+      "text": "She is a girl.",
+      "image": "",
+      "audio": "/lesson-play/audio/u1l1-clue-girl.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "She is a girl.",
+      "source": "Exact new lesson-level clue; attach verified audio only",
+      "recordingNeeded": false
+    },
+    {
+      "id": "clue-mother",
+      "text": "She is his mother.",
+      "image": "",
+      "audio": "/lesson-play/audio/u1l1-clue-mother.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "She is his mother.",
+      "source": "Exact new lesson-level clue; attach verified audio only",
+      "recordingNeeded": false
+    },
+    {
+      "id": "clue-seat",
+      "text": "We sit on it.",
+      "image": "",
+      "audio": "/lesson-play/audio/u1l1-clue-seat.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "We sit on it.",
+      "source": "Exact new lesson-level clue; attach verified audio only",
+      "recordingNeeded": false
+    },
+    {
+      "id": "clue-plane",
+      "text": "It flies.",
+      "image": "",
+      "audio": "/lesson-play/audio/u1l1-clue-plane.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "It flies.",
+      "source": "Exact new lesson-level clue; attach verified audio only",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-boy",
+      "text": "Go find the boy.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-boy.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the boy.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-girl",
+      "text": "Go find the girl.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-girl.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the girl.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-mother",
+      "text": "Go find Mom.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-mom.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find Mom.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-woman",
+      "text": "Go find the woman.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-woman.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the woman.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-seat",
+      "text": "Go find the seat.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-seat.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the seat.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-window",
+      "text": "Go find the window.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-window.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the window.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    }
+  ],
+  "games": {
+    "pairs": {
+      "ids": [
+        "boy",
+        "girl",
+        "mother",
+        "plane",
+        "seat",
+        "phonics-apple",
+        "phonics-banana",
+        "phonics-cat",
+        "phonics-dog",
+        "phonics-egg",
+        "phonics-flower",
+        "phonics-house"
+      ]
+    },
+    "vanish": {
+      "ids": [
+        "boy",
+        "girl",
+        "mother",
+        "plane",
+        "seat",
+        "juice"
+      ]
+    },
+    "sleuth": {
+      "rounds": [
+        {
+          "answer": "boy",
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "plane",
+            "seat"
+          ],
+          "clues": [
+            "clue-boy"
+          ]
+        },
+        {
+          "answer": "girl",
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "plane",
+            "seat"
+          ],
+          "clues": [
+            "clue-girl"
+          ]
+        },
+        {
+          "answer": "mother",
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "plane",
+            "seat"
+          ],
+          "clues": [
+            "clue-mother"
+          ]
+        },
+        {
+          "answer": "seat",
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "plane",
+            "seat"
+          ],
+          "clues": [
+            "clue-seat"
+          ]
+        },
+        {
+          "answer": "plane",
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "plane",
+            "seat"
+          ],
+          "clues": [
+            "clue-plane"
+          ]
+        }
+      ]
+    },
+    "manga": {
+      "rounds": [
+        {
+          "line": "story1",
+          "image": "/unit1-decks/u1l1-practice/book-media/fd97cd64d08f62c7cc.webp",
+          "speaker": "Narrator",
+          "alt": "Ahmed is on a plane."
+        },
+        {
+          "line": "story2",
+          "image": "/lesson-play/art/u1/l01-seat-offer.webp",
+          "speaker": "Narrator",
+          "alt": "A woman points to a seat."
+        },
+        {
+          "line": "story3",
+          "image": "/lesson-play/art/u1/l01-window-seat.webp",
+          "speaker": "Narrator",
+          "alt": "Ahmed has one seat by the window."
+        },
+        {
+          "line": "story4",
+          "image": "/lesson-play/art/u1/l01-family-seats.webp",
+          "speaker": "Narrator",
+          "alt": "Mom and Yasmin sit down, too. There are three seats."
+        }
+      ]
+    },
+    "beat": {
+      "ids": [
+        "letter-a",
+        "letter-b",
+        "letter-c",
+        "letter-d",
+        "letter-h",
+        "letter-i",
+        "letter-j",
+        "letter-k"
+      ]
+    },
+    "escape": {
+      "clues": [
+        {
+          "prompt": "clue-seat",
+          "answer": "seat",
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "plane",
+            "seat"
+          ]
+        },
+        {
+          "prompt": "clue-plane",
+          "answer": "plane",
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "plane",
+            "seat"
+          ]
+        },
+        {
+          "prompt": "clue-boy",
+          "answer": "boy",
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "plane",
+            "seat"
+          ]
+        }
+      ],
+      "code": "SEAT"
+    },
+    "radio": {
+      "setting": "In the airplane cabin",
+      "scene": "/lesson-play/art/u1/l01-seat-offer.webp",
+      "rounds": [
+        {
+          "prompt": "radio-boy",
+          "answer": "boy",
+          "places": [
+            {
+              "id": "boy",
+              "label": "boy",
+              "x": 36,
+              "y": 43
+            },
+            {
+              "id": "girl",
+              "label": "girl",
+              "x": 51,
+              "y": 63
+            },
+            {
+              "id": "mother",
+              "label": "Mom",
+              "x": 66,
+              "y": 41
+            },
+            {
+              "id": "woman",
+              "label": "woman",
+              "x": 90,
+              "y": 34
+            },
+            {
+              "id": "seat",
+              "label": "seat",
+              "x": 15,
+              "y": 81
+            },
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 17,
+              "y": 43
+            }
+          ],
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "woman",
+            "seat",
+            "window"
+          ]
+        },
+        {
+          "prompt": "radio-girl",
+          "answer": "girl",
+          "places": [
+            {
+              "id": "boy",
+              "label": "boy",
+              "x": 36,
+              "y": 43
+            },
+            {
+              "id": "girl",
+              "label": "girl",
+              "x": 51,
+              "y": 63
+            },
+            {
+              "id": "mother",
+              "label": "Mom",
+              "x": 66,
+              "y": 41
+            },
+            {
+              "id": "woman",
+              "label": "woman",
+              "x": 90,
+              "y": 34
+            },
+            {
+              "id": "seat",
+              "label": "seat",
+              "x": 15,
+              "y": 81
+            },
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 17,
+              "y": 43
+            }
+          ],
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "woman",
+            "seat",
+            "window"
+          ]
+        },
+        {
+          "prompt": "radio-mother",
+          "answer": "mother",
+          "places": [
+            {
+              "id": "boy",
+              "label": "boy",
+              "x": 36,
+              "y": 43
+            },
+            {
+              "id": "girl",
+              "label": "girl",
+              "x": 51,
+              "y": 63
+            },
+            {
+              "id": "mother",
+              "label": "Mom",
+              "x": 66,
+              "y": 41
+            },
+            {
+              "id": "woman",
+              "label": "woman",
+              "x": 90,
+              "y": 34
+            },
+            {
+              "id": "seat",
+              "label": "seat",
+              "x": 15,
+              "y": 81
+            },
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 17,
+              "y": 43
+            }
+          ],
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "woman",
+            "seat",
+            "window"
+          ]
+        },
+        {
+          "prompt": "radio-woman",
+          "answer": "woman",
+          "places": [
+            {
+              "id": "boy",
+              "label": "boy",
+              "x": 36,
+              "y": 43
+            },
+            {
+              "id": "girl",
+              "label": "girl",
+              "x": 51,
+              "y": 63
+            },
+            {
+              "id": "mother",
+              "label": "Mom",
+              "x": 66,
+              "y": 41
+            },
+            {
+              "id": "woman",
+              "label": "woman",
+              "x": 90,
+              "y": 34
+            },
+            {
+              "id": "seat",
+              "label": "seat",
+              "x": 15,
+              "y": 81
+            },
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 17,
+              "y": 43
+            }
+          ],
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "woman",
+            "seat",
+            "window"
+          ]
+        },
+        {
+          "prompt": "radio-seat",
+          "answer": "seat",
+          "places": [
+            {
+              "id": "boy",
+              "label": "boy",
+              "x": 36,
+              "y": 43
+            },
+            {
+              "id": "girl",
+              "label": "girl",
+              "x": 51,
+              "y": 63
+            },
+            {
+              "id": "mother",
+              "label": "Mom",
+              "x": 66,
+              "y": 41
+            },
+            {
+              "id": "woman",
+              "label": "woman",
+              "x": 90,
+              "y": 34
+            },
+            {
+              "id": "seat",
+              "label": "seat",
+              "x": 15,
+              "y": 81
+            },
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 17,
+              "y": 43
+            }
+          ],
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "woman",
+            "seat",
+            "window"
+          ]
+        },
+        {
+          "prompt": "radio-window",
+          "answer": "window",
+          "places": [
+            {
+              "id": "boy",
+              "label": "boy",
+              "x": 36,
+              "y": 43
+            },
+            {
+              "id": "girl",
+              "label": "girl",
+              "x": 51,
+              "y": 63
+            },
+            {
+              "id": "mother",
+              "label": "Mom",
+              "x": 66,
+              "y": 41
+            },
+            {
+              "id": "woman",
+              "label": "woman",
+              "x": 90,
+              "y": 34
+            },
+            {
+              "id": "seat",
+              "label": "seat",
+              "x": 15,
+              "y": 81
+            },
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 17,
+              "y": 43
+            }
+          ],
+          "options": [
+            "boy",
+            "girl",
+            "mother",
+            "woman",
+            "seat",
+            "window"
+          ]
+        }
+      ]
+    },
+    "cafe": {
+      "title": "Cabin service",
+      "orders": [
+        {
+          "customer": "Passenger",
+          "portrait": "/show-what-you-know/lesson-assessments/assets/img/38.webp",
+          "prompt": "juice",
+          "answer": "juice",
+          "options": [
+            "juice",
+            "seat",
+            "plane"
+          ],
+          "reply": "thanks"
+        },
+        {
+          "customer": "Ahmed",
+          "portrait": "/lesson-play/art/u1/l01-window-seat.webp",
+          "prompt": "k-here",
+          "answer": "this-k",
+          "options": [
+            "this-k",
+            "up-please",
+            "thanks"
+          ],
+          "reply": "this-k"
+        },
+        {
+          "customer": "Marcela",
+          "portrait": "/lesson-play/art/u1/l01-woman.webp",
+          "prompt": "your-seat-line",
+          "answer": "your-seat",
+          "options": [
+            "your-seat",
+            "my-seat",
+            "plane"
+          ],
+          "reply": "thanks"
+        }
+      ]
+    },
+    "impostor": {
+      "rounds": [
+        {
+          "face": "face-ahmed",
+          "voice": "k-here",
+          "same": true,
+          "options": [
+            "face-ahmed",
+            "face-mom",
+            "face-attendant"
+          ]
+        },
+        {
+          "face": "face-ahmed",
+          "voice": "this-k",
+          "same": false,
+          "options": [
+            "face-ahmed",
+            "face-mom",
+            "face-attendant"
+          ]
+        },
+        {
+          "face": "face-attendant",
+          "voice": "up-please",
+          "same": true,
+          "options": [
+            "face-ahmed",
+            "face-mom",
+            "face-attendant"
+          ]
+        },
+        {
+          "face": "face-mom",
+          "voice": "my-seat-line",
+          "same": false,
+          "options": [
+            "face-ahmed",
+            "face-mom",
+            "face-attendant"
+          ]
+        },
+        {
+          "face": "face-mom",
+          "voice": "thanks",
+          "same": true,
+          "options": [
+            "face-ahmed",
+            "face-mom",
+            "face-attendant"
+          ]
+        }
+      ]
+    },
+    "express": {
+      "ids": [
+        "seat-6c",
+        "seat-8a",
+        "seat",
+        "plane",
+        "juice",
+        "boy",
+        "girl",
+        "mother"
+      ]
+    }
+  },
+  "directions": {
+    "picker": {
+      "text": "Play and learn! Choose a game.",
+      "audio": "/unit2-play/u2l8/picker-intro.mp3"
+    },
+    "pairs": {
+      "text": "Which pictures match the words?"
+    },
+    "vanish": {
+      "text": "Pay attention. What goes away?"
+    },
+    "sleuth": {
+      "text": "Listen to the clue. Cross out the wrong pictures.",
+      "audio": "/lesson-play/audio/sleuth-pictures-intro.mp3"
+    },
+    "manga": {
+      "text": "Match the words to the picture.",
+      "audio": "/lesson-play/audio/manga-pictures-intro.mp3"
+    },
+    "beat": {
+      "text": "Click on the correct picture when you see the star."
+    },
+    "escape": {
+      "text": "Listen to the clues. Find the answers. Unlock the code.",
+      "audio": "/lesson-play/audio/escape-intro.mp3"
+    },
+    "radio": {
+      "text": "Move through the rooms. Listen. Find what you hear.",
+      "audio": "/lesson-play/audio/rescue-intro.mp3"
+    },
+    "cafe": {
+      "text": "Listen. Choose the picture or word.",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-069.mp3"
+    },
+    "impostor": {
+      "text": "Is this the person speaking? Yes or no?"
+    },
+    "express": {
+      "text": "Listen and grab the right one."
+    }
+  },
+  "art": {
+    "pairs": {
+      "background": "/lesson-play/art/u1/l01-family-seats.webp"
+    },
+    "vanish": {
+      "background": "/lesson-play/art/u1/l01-airport-walk.webp"
+    },
+    "sleuth": {
+      "background": "/lesson-play/art/u1/l01-seat-offer.webp"
+    },
+    "manga": {
+      "background": "/lesson-play/art/u1/l01-woman.webp"
+    },
+    "beat": {
+      "background": "/lesson-play/art/u1/l01-airport-walk.webp"
+    },
+    "escape": {
+      "background": "/lesson-play/art/u1/l01-seat-offer.webp"
+    },
+    "radio": {
+      "background": "/lesson-play/art/u1/l01-seat-offer.webp"
+    },
+    "cafe": {
+      "background": "/lesson-play/art/u1/l01-family-seats.webp"
+    },
+    "impostor": {
+      "background": "/lesson-play/art/u1/l01-window-seat.webp"
+    },
+    "express": {
+      "background": "/lesson-play/art/u1/l01-airport-walk.webp"
+    }
+  },
+  "provenance": {
+    "source": "Live approved Unit 1 lesson 1 study cards, actual story/practice media and approved learner lesson dialogue, never synthetic wrong labels. Game covers supplied by original shared arcade.",
+    "notes": "Unit 1 Lesson 1 includes 8 individual letter names sourced from the existing recorded Alphabet Sort, seat-number calls 6C/8A, current illustrated vocab and original story. Cabin service uses actual early unit dialogue, not fabricated café menu."
+  }
+}

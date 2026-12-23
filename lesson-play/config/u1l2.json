@@ -1,0 +1,1429 @@
+{
+  "unit": 1,
+  "lesson": 2,
+  "title": "We Sit Together",
+  "scene": {
+    "hero": "/lesson-play/art/u1/l02-family-sitting.webp",
+    "background": "/lesson-play/art/u1/l02-look-window.webp",
+    "label": "We Sit Together"
+  },
+  "items": [
+    {
+      "id": "airport",
+      "text": "the airport",
+      "image": "/unit1-decks/u1l2/media/art/airport.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-024.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "A passenger terminal with an airplane and jet bridge.",
+      "source": "Live Study Cards u1l2-places-1"
+    },
+    {
+      "id": "house",
+      "text": "a house",
+      "image": "/unit1-decks/u1l2/media/art/house.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-025.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "A house with a front door and a yard.",
+      "source": "Live Study Cards u1l2-places-2"
+    },
+    {
+      "id": "home",
+      "text": "home",
+      "image": "/unit1-decks/u1l2/media/art/home.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-026.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Ahmed, Yasmin and Mom stand outside their home.",
+      "source": "Live Study Cards u1l2-places-3"
+    },
+    {
+      "id": "plane",
+      "text": "I see a plane.",
+      "image": "/unit1-decks/u1l2/media/art/i-see-plane.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-020.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Ahmed sees a parked airplane through his window.",
+      "source": "Live Study Cards u1l2-look-and-see-3"
+    },
+    {
+      "id": "seat-belt",
+      "text": "a seat belt",
+      "image": "/unit1-decks/u1l2/media/art/seat-belt.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-029.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "An airplane lap belt with a silver buckle.",
+      "source": "Live Study Cards u1l2-ready-1"
+    },
+    {
+      "id": "seat-belt-on",
+      "text": "Put on your seat belt.",
+      "image": "/unit1-decks/u1l2/media/art/buckle.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-030.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "An attendant shows Yasmin how to buckle her seat belt.",
+      "source": "Live Study Cards u1l2-ready-2"
+    },
+    {
+      "id": "plane-up",
+      "text": "The plane is going up.",
+      "image": "/unit1-decks/u1l2/media/art/plane-up.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-031.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "An airplane climbs above the runway.",
+      "source": "Live Study Cards u1l2-ready-3"
+    },
+    {
+      "id": "together-line",
+      "text": "We are together.",
+      "image": "/unit1-decks/u1l2/media/art/we-together.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-032.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Ahmed, Yasmin and Mom stand close together.",
+      "source": "Live Study Cards u1l2-ready-4"
+    },
+    {
+      "id": "sad",
+      "text": "sad",
+      "image": "/unit1-decks/u1l2/media/art/sad.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-040.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Yasmin looks sad.",
+      "source": "Live Study Cards u1l2-describing-1"
+    },
+    {
+      "id": "fast",
+      "text": "fast",
+      "image": "/unit1-decks/u1l2/media/art/fast.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-041.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "A plane and a race car move fast.",
+      "source": "Live Study Cards u1l2-describing-2"
+    },
+    {
+      "id": "together",
+      "text": "together",
+      "image": "/unit1-decks/u1l2/media/art/together.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-042.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Ahmed, Yasmin and Mom stand close together.",
+      "source": "Live Study Cards u1l2-describing-3"
+    },
+    {
+      "id": "what-is-it",
+      "text": "What is it?",
+      "image": "/unit1-decks/u1l2/media/art/what-is-it.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-022.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Yasmin points and wonders what it is.",
+      "source": "Live Study Cards u1l2-look-and-see-5"
+    },
+    {
+      "id": "it-is-plane",
+      "text": "It is a plane.",
+      "image": "/unit1-decks/u1l2/media/art/it-is-plane.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-023.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Ahmed points to an airplane on the tarmac.",
+      "source": "Live Study Cards u1l2-look-and-see-6"
+    },
+    {
+      "id": "cant-see",
+      "text": "I can’t see.",
+      "image": "/unit1-decks/u1l2/media/art/cant-see.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-021.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Yasmin cannot see out from her middle seat.",
+      "source": "Live Study Cards u1l2-look-and-see-4"
+    },
+    {
+      "id": "please",
+      "text": "please",
+      "image": "/unit1-decks/u1l2/media/art/please.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-039.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Yasmin clasps her hands as she asks Mom for a toy.",
+      "source": "Live Study Cards u1l2-patterns-6"
+    },
+    {
+      "id": "look",
+      "text": "Look!",
+      "image": "/unit1-decks/u1l2/media/art/look-exclaim.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-018.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Ahmed points at his eyes; the arrows show where he is looking.",
+      "source": "Live Study Cards u1l2-look-and-see-1"
+    },
+    {
+      "id": "it-is-airport",
+      "text": "It is the airport.",
+      "image": "/unit1-decks/u1l2/media/art/it-is-airport.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-027.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "Ahmed points to an airport terminal.",
+      "source": "Live Study Cards u1l2-places-4"
+    },
+    {
+      "id": "phonics-n",
+      "text": "N · Night",
+      "image": "/unit1-decks/u1l2/media/art/night.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-001.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "Night seen through a navy N-shaped cabin window, with crescent moon and clouds.",
+      "source": "Live Study Cards u1l2-letter-sounds-1"
+    },
+    {
+      "id": "phonics-o",
+      "text": "O · Octopus",
+      "image": "/unit1-decks/u1l2/media/art/octopus.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-002.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "An orange octopus curls around a circular opening in deep blue water.",
+      "source": "Live Study Cards u1l2-letter-sounds-2"
+    },
+    {
+      "id": "phonics-p",
+      "text": "P · Pencil",
+      "image": "/unit1-decks/u1l2/media/art/pencil.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-003.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "Two yellow pencils form a capital P; the upright pencil has its pink eraser at the top.",
+      "source": "Live Study Cards u1l2-letter-sounds-3"
+    },
+    {
+      "id": "phonics-q",
+      "text": "Q · Queen",
+      "image": "/unit1-decks/u1l2/media/art/queen.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-004.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "A queen’s deep teal robe and train form a capital Q.",
+      "source": "Live Study Cards u1l2-letter-sounds-4"
+    },
+    {
+      "id": "phonics-r",
+      "text": "R · Rabbit",
+      "image": "/unit1-decks/u1l2/media/art/rabbit.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-005.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "A brown rabbit in a springing side pose, upright ears and paws visible.",
+      "source": "Live Study Cards u1l2-letter-sounds-5"
+    },
+    {
+      "id": "phonics-s",
+      "text": "S · Snake",
+      "image": "/unit1-decks/u1l2/media/art/snake.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-006.mp3",
+      "speaker": "",
+      "kind": "phonics",
+      "alt": "An olive-green snake winds into a capital S.",
+      "source": "Live Study Cards u1l2-letter-sounds-6"
+    },
+    {
+      "id": "number-10",
+      "text": "10",
+      "image": "/lesson-play/art/u1/l02-number-10.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-058.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "10",
+      "source": "Current approved Finish the Count replayAudio mapping L2-58"
+    },
+    {
+      "id": "number-11",
+      "text": "11",
+      "image": "/lesson-play/art/u1/l02-number-11.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-059.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "11",
+      "source": "Current approved Finish the Count replayAudio mapping L2-59"
+    },
+    {
+      "id": "number-12",
+      "text": "12",
+      "image": "/lesson-play/art/u1/l02-number-12.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-060.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "12",
+      "source": "Current approved Finish the Count replayAudio mapping L2-60"
+    },
+    {
+      "id": "number-13",
+      "text": "13",
+      "image": "/lesson-play/art/u1/l02-number-13.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-061.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "13",
+      "source": "Current approved Finish the Count replayAudio mapping L2-61"
+    },
+    {
+      "id": "number-14",
+      "text": "14",
+      "image": "/lesson-play/art/u1/l02-number-14.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-062.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "14",
+      "source": "Current approved Finish the Count replayAudio mapping L2-62"
+    },
+    {
+      "id": "number-15",
+      "text": "15",
+      "image": "/lesson-play/art/u1/l02-number-15.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-063.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "15",
+      "source": "Current approved Finish the Count replayAudio mapping L2-63"
+    },
+    {
+      "id": "number-16",
+      "text": "16",
+      "image": "/lesson-play/art/u1/l02-number-16.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-064.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "16",
+      "source": "Current approved Finish the Count replayAudio mapping L2-64"
+    },
+    {
+      "id": "number-17",
+      "text": "17",
+      "image": "/lesson-play/art/u1/l02-number-17.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-065.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "17",
+      "source": "Current approved Finish the Count replayAudio mapping L2-65"
+    },
+    {
+      "id": "number-18",
+      "text": "18",
+      "image": "/lesson-play/art/u1/l02-number-18.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-066.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "18",
+      "source": "Current approved Finish the Count replayAudio mapping L2-66"
+    },
+    {
+      "id": "number-19",
+      "text": "19",
+      "image": "/lesson-play/art/u1/l02-number-19.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-067.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "19",
+      "source": "Current approved Finish the Count replayAudio mapping L2-67"
+    },
+    {
+      "id": "number-20",
+      "text": "20",
+      "image": "/lesson-play/art/u1/l02-number-20.svg",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-068.mp3",
+      "speaker": "",
+      "kind": "number",
+      "alt": "20",
+      "source": "Current approved Finish the Count replayAudio mapping L2-68"
+    },
+    {
+      "id": "window",
+      "text": "the window",
+      "image": "/lesson-play/art/u1/l02-look-window.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-079.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "the window",
+      "source": "Current approved Lesson 2 Window hotspot label audio"
+    },
+    {
+      "id": "mom",
+      "text": "Mom",
+      "image": "/unit1-decks/u1l1-study-assets/06-03-art.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-081.mp3",
+      "speaker": "Mom",
+      "kind": "word",
+      "alt": "Mom",
+      "source": "Current approved Lesson 2 Window hotspot label audio"
+    },
+    {
+      "id": "seat",
+      "text": "the seat",
+      "image": "/unit1-decks/u1l1-study-assets/06-05-art.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-082.mp3",
+      "speaker": "",
+      "kind": "word",
+      "alt": "the seat",
+      "source": "Current approved Lesson 2 Window hotspot label audio"
+    },
+    {
+      "id": "woman",
+      "text": "the woman",
+      "image": "/lesson-play/art/u1/l01-woman.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-084.mp3",
+      "speaker": "Marcela",
+      "kind": "word",
+      "alt": "the woman",
+      "source": "Current approved Lesson 2 Window hotspot label audio"
+    },
+    {
+      "id": "boy",
+      "text": "the boy",
+      "image": "/unit1-decks/u1l1-study-assets/06-01-art.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-085.mp3",
+      "speaker": "Ahmed",
+      "kind": "word",
+      "alt": "the boy",
+      "source": "Current approved Lesson 2 Window hotspot label audio"
+    },
+    {
+      "id": "girl",
+      "text": "the girl",
+      "image": "/unit1-decks/u1l1-study-assets/06-02-art.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-086.mp3",
+      "speaker": "Yasmin",
+      "kind": "word",
+      "alt": "the girl",
+      "source": "Current approved Lesson 2 Window hotspot label audio"
+    },
+    {
+      "id": "face-ahmed",
+      "text": "Ahmed",
+      "image": "/lesson-play/art/u1/l01-window-seat.webp",
+      "audio": "",
+      "speaker": "Ahmed",
+      "kind": "person",
+      "alt": "Ahmed",
+      "source": "Approved source lesson material"
+    },
+    {
+      "id": "face-yasmin",
+      "text": "Yasmin",
+      "image": "/unit1-decks/u1l2/media/art/sad.webp",
+      "audio": "",
+      "speaker": "Yasmin",
+      "kind": "person",
+      "alt": "Yasmin",
+      "source": "Approved source lesson material"
+    },
+    {
+      "id": "face-attendant",
+      "text": "The woman",
+      "image": "/lesson-play/art/u1/l01-woman.webp",
+      "audio": "",
+      "speaker": "Marcela",
+      "kind": "person",
+      "alt": "The woman",
+      "source": "Approved source lesson material"
+    },
+    {
+      "id": "belt-dialogue",
+      "text": "Please put on your seat belts.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92002.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/92002.mp3",
+      "speaker": "Marcela",
+      "kind": "dialogue",
+      "alt": "Please put on your seat belts.",
+      "source": "Approved original lesson dialogue: assessment-corpus media 92002"
+    },
+    {
+      "id": "up-dialogue",
+      "text": "Look, Mom. We’re going up!",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92003.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/92003.mp3",
+      "speaker": "",
+      "kind": "dialogue",
+      "alt": "Look, Mom. We’re going up!",
+      "source": "Approved original lesson dialogue: assessment-corpus media 92003"
+    },
+    {
+      "id": "sad-dialogue",
+      "text": "I’m sad and nervous.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92005.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/92005.mp3",
+      "speaker": "Yasmin",
+      "kind": "dialogue",
+      "alt": "I’m sad and nervous.",
+      "source": "Approved original lesson dialogue: assessment-corpus media 92005"
+    },
+    {
+      "id": "together-dialogue",
+      "text": "We are together.",
+      "image": "/show-what-you-know/lesson-assessments/assets/img/92006.webp",
+      "audio": "/show-what-you-know/lesson-assessments/assets/audio/92006.mp3",
+      "speaker": "Ahmed",
+      "kind": "dialogue",
+      "alt": "We are together.",
+      "source": "Approved original lesson dialogue: assessment-corpus media 92006"
+    },
+    {
+      "id": "clue-airport",
+      "text": "Which place has planes?",
+      "image": "",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-070.mp3",
+      "speaker": "",
+      "kind": "instruction",
+      "alt": "Which place has planes?",
+      "source": "Live current matching practice prompt L2-70"
+    },
+    {
+      "id": "clue-home",
+      "text": "Which word means where I live?",
+      "image": "",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-071.mp3",
+      "speaker": "",
+      "kind": "instruction",
+      "alt": "Which word means where I live?",
+      "source": "Live current matching practice prompt L2-71"
+    },
+    {
+      "id": "clue-seat-belt",
+      "text": "What does Mom put on?",
+      "image": "",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-076.mp3",
+      "speaker": "",
+      "kind": "instruction",
+      "alt": "What does Mom put on?",
+      "source": "Live current matching practice prompt L2-76"
+    },
+    {
+      "id": "clue-fast",
+      "text": "The plane goes ___.",
+      "image": "",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-102.mp3",
+      "speaker": "",
+      "kind": "instruction",
+      "alt": "The plane goes ___.",
+      "source": "Live current matching practice prompt L2-102"
+    },
+    {
+      "id": "clue-together",
+      "text": "Ahmed, Mom and Yasmin sit ___.",
+      "image": "",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-103.mp3",
+      "speaker": "",
+      "kind": "instruction",
+      "alt": "Ahmed, Mom and Yasmin sit ___.",
+      "source": "Live current matching practice prompt L2-103"
+    },
+    {
+      "id": "clue-sad",
+      "text": "She feels like crying. She feels ___.",
+      "image": "",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-104.mp3",
+      "speaker": "",
+      "kind": "instruction",
+      "alt": "She feels like crying. She feels ___.",
+      "source": "Live current matching practice prompt L2-104"
+    },
+    {
+      "id": "plane-question",
+      "text": "Look at the plane. What is it?",
+      "image": "/unit1-decks/u1l2/media/art/it-is-plane.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-098.mp3",
+      "speaker": "",
+      "kind": "dialogue",
+      "alt": "Look at the plane. What is it?",
+      "source": "Exact approved Ask and Answer prompt L2-098"
+    },
+    {
+      "id": "story1",
+      "text": "Ahmed, Yasmin and Mom sit together.",
+      "image": "/lesson-play/art/u1/l02-family-sitting.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-121.mp3",
+      "speaker": "Narrator",
+      "kind": "story",
+      "alt": "Ahmed, Yasmin and Mom sit together.",
+      "source": "Live approved exact L2 illustrated story page"
+    },
+    {
+      "id": "story2",
+      "text": "Mom has one seat belt. She puts it on.",
+      "image": "/lesson-play/art/u1/l02-seat-belt.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-122.mp3",
+      "speaker": "Narrator",
+      "kind": "story",
+      "alt": "Mom has one seat belt. She puts it on.",
+      "source": "Live approved exact L2 illustrated story page"
+    },
+    {
+      "id": "story3",
+      "text": "The plane goes up.",
+      "image": "/lesson-play/art/u1/l02-plane-taking-off.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-123.mp3",
+      "speaker": "Narrator",
+      "kind": "story",
+      "alt": "The plane goes up.",
+      "source": "Live approved exact L2 illustrated story page"
+    },
+    {
+      "id": "story4",
+      "text": "Ahmed talks to his sister.",
+      "image": "/unit1-decks/u1l2/media/art/story-4.webp",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-124.mp3",
+      "speaker": "Narrator",
+      "kind": "story",
+      "alt": "Ahmed talks to his sister.",
+      "source": "Live approved exact L2 illustrated story page"
+    },
+    {
+      "id": "radio-window",
+      "text": "Go find the window.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-window.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the window.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-boy",
+      "text": "Go find the boy.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-boy.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the boy.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-girl",
+      "text": "Go find the girl.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-girl.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the girl.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-mom",
+      "text": "Go find Mom.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-mom.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find Mom.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-seat-belt",
+      "text": "Go find the seat belt.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-seat-belt.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the seat belt.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-woman",
+      "text": "Go find the woman.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-woman.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the woman.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    },
+    {
+      "id": "radio-seat",
+      "text": "Go find the seat.",
+      "image": "",
+      "audio": "/lesson-play/audio/go-find-the-seat.mp3",
+      "speaker": "Dmitri",
+      "kind": "instruction",
+      "alt": "Go find the seat.",
+      "source": "New exact radio instruction; attach only verified shared audio",
+      "recordingNeeded": false
+    }
+  ],
+  "games": {
+    "pairs": {
+      "ids": [
+        "airport",
+        "house",
+        "seat-belt",
+        "plane-up",
+        "sad",
+        "fast",
+        "phonics-n",
+        "phonics-o",
+        "phonics-p",
+        "phonics-q",
+        "phonics-r",
+        "phonics-s"
+      ]
+    },
+    "vanish": {
+      "ids": [
+        "seat-belt",
+        "window",
+        "seat",
+        "boy",
+        "girl",
+        "mom",
+        "woman"
+      ]
+    },
+    "sleuth": {
+      "rounds": [
+        {
+          "answer": "airport",
+          "options": [
+            "airport",
+            "house"
+          ],
+          "clues": [
+            "clue-airport"
+          ]
+        },
+        {
+          "answer": "home",
+          "options": [
+            "home",
+            "airport"
+          ],
+          "clues": [
+            "clue-home"
+          ]
+        },
+        {
+          "answer": "seat-belt",
+          "options": [
+            "seat-belt",
+            "seat",
+            "window"
+          ],
+          "clues": [
+            "clue-seat-belt"
+          ]
+        },
+        {
+          "answer": "fast",
+          "options": [
+            "fast",
+            "together",
+            "sad"
+          ],
+          "clues": [
+            "clue-fast"
+          ]
+        },
+        {
+          "answer": "together",
+          "options": [
+            "together",
+            "sad",
+            "fast"
+          ],
+          "clues": [
+            "clue-together"
+          ]
+        },
+        {
+          "answer": "sad",
+          "options": [
+            "sad",
+            "fast",
+            "together"
+          ],
+          "clues": [
+            "clue-sad"
+          ]
+        }
+      ]
+    },
+    "manga": {
+      "rounds": [
+        {
+          "line": "story1",
+          "image": "/lesson-play/art/u1/l02-family-sitting.webp",
+          "speaker": "Narrator",
+          "alt": "Ahmed, Yasmin and Mom sit together."
+        },
+        {
+          "line": "story2",
+          "image": "/lesson-play/art/u1/l02-seat-belt.webp",
+          "speaker": "Narrator",
+          "alt": "Mom has one seat belt. She puts it on."
+        },
+        {
+          "line": "story3",
+          "image": "/lesson-play/art/u1/l02-plane-taking-off.webp",
+          "speaker": "Narrator",
+          "alt": "The plane goes up."
+        },
+        {
+          "line": "story4",
+          "image": "/unit1-decks/u1l2/media/art/story-4.webp",
+          "speaker": "Narrator",
+          "alt": "Ahmed talks to his sister."
+        }
+      ]
+    },
+    "beat": {
+      "ids": [
+        "number-10",
+        "number-11",
+        "number-12",
+        "number-13",
+        "number-14",
+        "number-15",
+        "number-16",
+        "number-17",
+        "number-18",
+        "number-19",
+        "number-20"
+      ]
+    },
+    "escape": {
+      "clues": [
+        {
+          "prompt": "clue-airport",
+          "answer": "airport",
+          "options": [
+            "airport",
+            "house"
+          ]
+        },
+        {
+          "prompt": "clue-seat-belt",
+          "answer": "seat-belt",
+          "options": [
+            "seat-belt",
+            "seat",
+            "window"
+          ]
+        },
+        {
+          "prompt": "clue-sad",
+          "answer": "sad",
+          "options": [
+            "sad",
+            "fast",
+            "together"
+          ]
+        }
+      ],
+      "code": "BELT"
+    },
+    "radio": {
+      "setting": "Beside the airplane window",
+      "scene": "/lesson-play/art/u1/l02-seat-belt.webp",
+      "rounds": [
+        {
+          "prompt": "radio-window",
+          "answer": "window",
+          "places": [
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 8,
+              "y": 35
+            },
+            {
+              "id": "boy",
+              "label": "the boy",
+              "x": 19,
+              "y": 47
+            },
+            {
+              "id": "girl",
+              "label": "the girl",
+              "x": 35,
+              "y": 66
+            },
+            {
+              "id": "mom",
+              "label": "Mom",
+              "x": 57,
+              "y": 49
+            },
+            {
+              "id": "seat-belt",
+              "label": "the seat belt",
+              "x": 56.5,
+              "y": 81
+            },
+            {
+              "id": "woman",
+              "label": "the woman",
+              "x": 86,
+              "y": 46
+            },
+            {
+              "id": "seat",
+              "label": "the seat",
+              "x": 40,
+              "y": 30
+            }
+          ],
+          "options": [
+            "window",
+            "boy",
+            "girl",
+            "mom",
+            "seat-belt",
+            "woman",
+            "seat"
+          ]
+        },
+        {
+          "prompt": "radio-boy",
+          "answer": "boy",
+          "places": [
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 8,
+              "y": 35
+            },
+            {
+              "id": "boy",
+              "label": "the boy",
+              "x": 19,
+              "y": 47
+            },
+            {
+              "id": "girl",
+              "label": "the girl",
+              "x": 35,
+              "y": 66
+            },
+            {
+              "id": "mom",
+              "label": "Mom",
+              "x": 57,
+              "y": 49
+            },
+            {
+              "id": "seat-belt",
+              "label": "the seat belt",
+              "x": 56.5,
+              "y": 81
+            },
+            {
+              "id": "woman",
+              "label": "the woman",
+              "x": 86,
+              "y": 46
+            },
+            {
+              "id": "seat",
+              "label": "the seat",
+              "x": 40,
+              "y": 30
+            }
+          ],
+          "options": [
+            "window",
+            "boy",
+            "girl",
+            "mom",
+            "seat-belt",
+            "woman",
+            "seat"
+          ]
+        },
+        {
+          "prompt": "radio-girl",
+          "answer": "girl",
+          "places": [
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 8,
+              "y": 35
+            },
+            {
+              "id": "boy",
+              "label": "the boy",
+              "x": 19,
+              "y": 47
+            },
+            {
+              "id": "girl",
+              "label": "the girl",
+              "x": 35,
+              "y": 66
+            },
+            {
+              "id": "mom",
+              "label": "Mom",
+              "x": 57,
+              "y": 49
+            },
+            {
+              "id": "seat-belt",
+              "label": "the seat belt",
+              "x": 56.5,
+              "y": 81
+            },
+            {
+              "id": "woman",
+              "label": "the woman",
+              "x": 86,
+              "y": 46
+            },
+            {
+              "id": "seat",
+              "label": "the seat",
+              "x": 40,
+              "y": 30
+            }
+          ],
+          "options": [
+            "window",
+            "boy",
+            "girl",
+            "mom",
+            "seat-belt",
+            "woman",
+            "seat"
+          ]
+        },
+        {
+          "prompt": "radio-mom",
+          "answer": "mom",
+          "places": [
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 8,
+              "y": 35
+            },
+            {
+              "id": "boy",
+              "label": "the boy",
+              "x": 19,
+              "y": 47
+            },
+            {
+              "id": "girl",
+              "label": "the girl",
+              "x": 35,
+              "y": 66
+            },
+            {
+              "id": "mom",
+              "label": "Mom",
+              "x": 57,
+              "y": 49
+            },
+            {
+              "id": "seat-belt",
+              "label": "the seat belt",
+              "x": 56.5,
+              "y": 81
+            },
+            {
+              "id": "woman",
+              "label": "the woman",
+              "x": 86,
+              "y": 46
+            },
+            {
+              "id": "seat",
+              "label": "the seat",
+              "x": 40,
+              "y": 30
+            }
+          ],
+          "options": [
+            "window",
+            "boy",
+            "girl",
+            "mom",
+            "seat-belt",
+            "woman",
+            "seat"
+          ]
+        },
+        {
+          "prompt": "radio-seat-belt",
+          "answer": "seat-belt",
+          "places": [
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 8,
+              "y": 35
+            },
+            {
+              "id": "boy",
+              "label": "the boy",
+              "x": 19,
+              "y": 47
+            },
+            {
+              "id": "girl",
+              "label": "the girl",
+              "x": 35,
+              "y": 66
+            },
+            {
+              "id": "mom",
+              "label": "Mom",
+              "x": 57,
+              "y": 49
+            },
+            {
+              "id": "seat-belt",
+              "label": "the seat belt",
+              "x": 56.5,
+              "y": 81
+            },
+            {
+              "id": "woman",
+              "label": "the woman",
+              "x": 86,
+              "y": 46
+            },
+            {
+              "id": "seat",
+              "label": "the seat",
+              "x": 40,
+              "y": 30
+            }
+          ],
+          "options": [
+            "window",
+            "boy",
+            "girl",
+            "mom",
+            "seat-belt",
+            "woman",
+            "seat"
+          ]
+        },
+        {
+          "prompt": "radio-woman",
+          "answer": "woman",
+          "places": [
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 8,
+              "y": 35
+            },
+            {
+              "id": "boy",
+              "label": "the boy",
+              "x": 19,
+              "y": 47
+            },
+            {
+              "id": "girl",
+              "label": "the girl",
+              "x": 35,
+              "y": 66
+            },
+            {
+              "id": "mom",
+              "label": "Mom",
+              "x": 57,
+              "y": 49
+            },
+            {
+              "id": "seat-belt",
+              "label": "the seat belt",
+              "x": 56.5,
+              "y": 81
+            },
+            {
+              "id": "woman",
+              "label": "the woman",
+              "x": 86,
+              "y": 46
+            },
+            {
+              "id": "seat",
+              "label": "the seat",
+              "x": 40,
+              "y": 30
+            }
+          ],
+          "options": [
+            "window",
+            "boy",
+            "girl",
+            "mom",
+            "seat-belt",
+            "woman",
+            "seat"
+          ]
+        },
+        {
+          "prompt": "radio-seat",
+          "answer": "seat",
+          "places": [
+            {
+              "id": "window",
+              "label": "the window",
+              "x": 8,
+              "y": 35
+            },
+            {
+              "id": "boy",
+              "label": "the boy",
+              "x": 19,
+              "y": 47
+            },
+            {
+              "id": "girl",
+              "label": "the girl",
+              "x": 35,
+              "y": 66
+            },
+            {
+              "id": "mom",
+              "label": "Mom",
+              "x": 57,
+              "y": 49
+            },
+            {
+              "id": "seat-belt",
+              "label": "the seat belt",
+              "x": 56.5,
+              "y": 81
+            },
+            {
+              "id": "woman",
+              "label": "the woman",
+              "x": 86,
+              "y": 46
+            },
+            {
+              "id": "seat",
+              "label": "the seat",
+              "x": 40,
+              "y": 30
+            }
+          ],
+          "options": [
+            "window",
+            "boy",
+            "girl",
+            "mom",
+            "seat-belt",
+            "woman",
+            "seat"
+          ]
+        }
+      ]
+    },
+    "cafe": {
+      "title": "Cabin conversation",
+      "orders": [
+        {
+          "customer": "Yasmin",
+          "portrait": "/unit1-decks/u1l2/media/art/sad.webp",
+          "prompt": "what-is-it",
+          "answer": "it-is-plane",
+          "options": [
+            "it-is-plane",
+            "it-is-airport",
+            "together-line"
+          ],
+          "reply": "it-is-plane"
+        },
+        {
+          "customer": "Yasmin",
+          "portrait": "/unit1-decks/u1l2/media/art/sad.webp",
+          "prompt": "sad-dialogue",
+          "answer": "together-dialogue",
+          "options": [
+            "together-dialogue",
+            "it-is-plane",
+            "plane-up"
+          ],
+          "reply": "together-dialogue"
+        },
+        {
+          "customer": "Cabin crew",
+          "portrait": "/lesson-play/art/u1/l01-woman.webp",
+          "prompt": "belt-dialogue",
+          "answer": "seat-belt",
+          "options": [
+            "seat-belt",
+            "seat",
+            "window"
+          ],
+          "reply": "seat-belt-on"
+        }
+      ]
+    },
+    "impostor": {
+      "rounds": [
+        {
+          "face": "face-yasmin",
+          "voice": "sad-dialogue",
+          "same": true,
+          "options": [
+            "face-yasmin",
+            "face-ahmed",
+            "face-attendant"
+          ]
+        },
+        {
+          "face": "face-ahmed",
+          "voice": "belt-dialogue",
+          "same": false,
+          "options": [
+            "face-yasmin",
+            "face-ahmed",
+            "face-attendant"
+          ]
+        },
+        {
+          "face": "face-attendant",
+          "voice": "belt-dialogue",
+          "same": true,
+          "options": [
+            "face-yasmin",
+            "face-ahmed",
+            "face-attendant"
+          ]
+        },
+        {
+          "face": "face-yasmin",
+          "voice": "together-dialogue",
+          "same": false,
+          "options": [
+            "face-yasmin",
+            "face-ahmed",
+            "face-attendant"
+          ]
+        },
+        {
+          "face": "face-ahmed",
+          "voice": "together-dialogue",
+          "same": true,
+          "options": [
+            "face-yasmin",
+            "face-ahmed",
+            "face-attendant"
+          ]
+        }
+      ]
+    },
+    "express": {
+      "ids": [
+        "seat-belt",
+        "window",
+        "seat",
+        "airport",
+        "house",
+        "sad",
+        "fast",
+        "plane-up"
+      ]
+    }
+  },
+  "directions": {
+    "picker": {
+      "text": "Play and learn! Choose a game.",
+      "audio": "/unit2-play/u2l8/picker-intro.mp3"
+    },
+    "pairs": {
+      "text": "Which pictures match the words?"
+    },
+    "vanish": {
+      "text": "Pay attention. What goes away?"
+    },
+    "sleuth": {
+      "text": "Listen to the clue. Cross out the wrong pictures.",
+      "audio": "/lesson-play/audio/sleuth-pictures-intro.mp3"
+    },
+    "manga": {
+      "text": "Match the words to the picture.",
+      "audio": "/lesson-play/audio/manga-pictures-intro.mp3"
+    },
+    "beat": {
+      "text": "Click on the correct picture when you see the star."
+    },
+    "escape": {
+      "text": "Listen to the clues. Find the answers. Unlock the code.",
+      "audio": "/lesson-play/audio/escape-intro.mp3"
+    },
+    "radio": {
+      "text": "Move through the rooms. Listen. Find what you hear.",
+      "audio": "/lesson-play/audio/rescue-intro.mp3"
+    },
+    "cafe": {
+      "text": "Listen. Choose the picture or word.",
+      "audio": "/unit1-decks/u1l2/media/voice/L2-069.mp3"
+    },
+    "impostor": {
+      "text": "Is this the person speaking? Yes or no?"
+    },
+    "express": {
+      "text": "Listen and grab the right one."
+    }
+  },
+  "art": {
+    "pairs": {
+      "background": "/lesson-play/art/u1/l02-family-sitting.webp"
+    },
+    "vanish": {
+      "background": "/lesson-play/art/u1/l02-seat-belt.webp"
+    },
+    "sleuth": {
+      "background": "/lesson-play/art/u1/l02-look-window.webp"
+    },
+    "manga": {
+      "background": "/lesson-play/art/u1/l02-family-sitting.webp"
+    },
+    "beat": {
+      "background": "/lesson-play/art/u1/l02-plane-taking-off.webp"
+    },
+    "escape": {
+      "background": "/lesson-play/art/u1/l02-look-window.webp"
+    },
+    "radio": {
+      "background": "/lesson-play/art/u1/l02-seat-belt.webp"
+    },
+    "cafe": {
+      "background": "/lesson-play/art/u1/l02-family-sitting.webp"
+    },
+    "impostor": {
+      "background": "/lesson-play/art/u1/l02-seat-belt.webp"
+    },
+    "express": {
+      "background": "/lesson-play/art/u1/l02-look-window.webp"
+    }
+  },
+  "provenance": {
+    "source": "Live approved Unit 1 lesson 2 study cards, actual story/practice media and approved learner lesson dialogue, never synthetic wrong labels. Game covers supplied by original shared arcade.",
+    "notes": "Unit 1 Lesson 2 uses current approved 44-card source, individual 10–20 recorded number cues from live Finish the Count, and exact live descriptive/reply/seat-belt activities. V example not invented. Known old T phonics concern and I see a house voice pickup excluded. Radio seat belt actually visible in Mom’s hands, no fabricated man."
+  }
+}

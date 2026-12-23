@@ -49,3 +49,17 @@
    generic button press transform move it away before click/pointer-up. */
 .walk-spot:not(:disabled):active{transform:translate(-50%,-50%)}
 @media(min-width:761px){.walk-screen.voice-only .walk-hud{width:auto;max-width:240px;gap:4px}.walk-screen.voice-only .walk-location{display:none}.walk-screen.voice-only #prompt{flex:none;max-width:180px;padding:4px}.walk-screen.voice-only .walk-hud .prompt p{font-size:11px;line-height:1.15;max-width:51px}.walk-screen.voice-only .walk-hud .sound,.walk-screen.voice-only .walk-hud .globe{min-width:36px;min-height:36px;padding:4px}}
+/* Actual 5–6 panel lesson scenes must fit the available playfield, not create
+   intrinsic image-height rows. Absolute image fill keeps row tracks explicit. */
+.manga{min-height:0;grid-template-rows:minmax(0,1fr)}
+.manga .comic{min-height:0;height:100%;overflow:hidden;grid-auto-rows:minmax(0,1fr)}
+.manga .panel{min-height:0;height:100%}
+.manga .panel>img,.manga .panel>.empty-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-width:761px){.manga .comic:has(.panel:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}.manga .comic:has(.panel:nth-child(5)) .bubble{font-size:clamp(10px,1.2vw,16px);padding:6px}}
+@media(max-width:760px){.manga .comic{height:auto;flex:1;min-height:0}.manga .bank{flex:0 0 auto;max-height:38%;overflow:auto}.manga .comic:has(.panel:nth-child(5)) .bubble{font-size:10px;min-height:25px;padding:3px}.manga .bank:has([data-line]:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.manga .bank:has([data-line]:nth-child(6)) .choice{font-size:10px;line-height:1.05;padding:3px;min-height:33px}}
+@media(max-width:420px){.grab-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr) auto;gap:5px}.grab-actions .primary,.grab-actions .tool{min-width:0;width:100%;padding-inline:3px;white-space:nowrap}.grab-actions #grab{min-width:0}.grab-actions #hold{min-width:38px}}
+/* On narrow phones show the immediate left/right neighbors and a much larger
+   center grab target. Belt state and target index stay unchanged. */
+@media(max-width:420px){.belt{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);align-items:center}.belt .picture:first-child,.belt .picture:nth-child(5){display:none}.belt .picture{height:clamp(92px,46vw,180px);align-self:center}.belt .picture:nth-child(3){height:clamp(130px,56vw,215px)}.factory:before{inset:0 29.5%}.factory{align-items:center}}
+@media(max-width:760px){.manga .bank:has([data-line]:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.manga .bank:has([data-line]:nth-child(6)) .choice{font-size:12px;line-height:1.12;padding:4px;min-height:36px}}
+.intro-standby{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;width:min(400px,90%);padding:22px}.intro-standby .intro-play{font-size:56px;color:#17648d;font-weight:950;line-height:1;text-shadow:0 3px #091d3a33}.intro-standby button{font-size:22px;min-height:48px;min-width:150px}
