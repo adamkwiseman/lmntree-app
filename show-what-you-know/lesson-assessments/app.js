@@ -11,12 +11,12 @@ const qUnit=/^[12]$/.test(qp.get('unit')||'')&&/^\d{1,2}$/.test(qp.get('lesson')
 const langConfig=window.NorthlineSiteTranslation;
 const spokenPilot=window.LmnSpokenPilot;
 const Games=window.LmnAssessmentGames;
-// Studio arcade is deliberately scoped to Unit 2, Lesson 8.
-const arcadeEnabled=params.unit===2&&params.lesson===8;
+// All published assessments share the same nine optional game breaks.
+const arcadeEnabled=qUnit&&((params.unit===1&&params.lesson>=1&&params.lesson<=15)||(params.unit===2&&params.lesson>=1&&params.lesson<=12));
 const introThemes=window.LmnAssessmentIntroThemes||{};
 const introTheme=arcadeEnabled?introThemes[params.unit+':'+params.lesson]:null;
 const INTRO_LINE="Now it’s time to show what you know! Pick a game, answer the questions, have fun!";
-let preferredGame=null;
+let preferredGame=null, skipAllGames=false, legacyEntry=false;
 const rootGames='/show-what-you-know/games/';
 const arcadeIds=['galaxy-guardians','mech-dance-off','starlight','lantern-lane','bubble-tea-boulevard'];
 const arcadeNames=['Galaxy Guardians','Mech Dance-Off','The Floor Is Starlight','Lantern Lane','Bubble Tea Boulevard'];
@@ -156,7 +156,7 @@ if(langConfig?.langs&&langConfig?.endpoint){
  let stored='';try{stored=localStorage.getItem('lmnLang')||'';}catch{}
  const pref=qp.get('lmnLang')||stored;
  select.value=(spokenPilot?.extend(langConfig.langs)||langConfig.langs).find(x=>x.code.toLowerCase()===pref.toLowerCase())?.code||'';
- select.addEventListener('change',()=>{try{localStorage.setItem('lmnLang',select.value);}catch{}stopAudio();message.hidden=true;main.querySelectorAll("[data-translation-play]").forEach(b=>b.hidden=!select.value);});
+ select.addEventListener('change',()=>{try{localStorage.setItem('lmnLang',select.value);}catch{}stopAudio();message.hidden=true;main.querySelectorAll("[data-translation-play]").forEach(b=>b.hidden=false);});
  document.querySelector('#langLabel').hidden=false;
 }
 function translation(text){
@@ -179,26 +179,27 @@ function translation(text){
    async function call(action,value){
     const r=await fetch(langConfig.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,text:value,lang}),credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!r.ok)throw Error();return r.json();
    }
-   const translated=lang==='en'?text:(await call('translate',text)).translation;
+   if(lang.toLowerCase()==='en'){const clip=englishDirections.get(text);const prompt=recordedPrompt(text);if(clip){currentAbort=null;speakRecordedDirection(clip);message.hidden=true;return;}if(prompt){currentAbort=null;say(prompt);message.hidden=true;return;}message.textContent=text+' · Recorded audio unavailable.';return;}
+   const translated=(await call('translate',text)).translation;
    if(typeof translated!=='string'||!translated.trim())throw Error();
    if(currentAbort!==controller)return;
    const d=document.createElement('textarea');
    const display=translated.replace(/&(?:#\d{1,8}|#x[0-9a-f]{1,8}|[a-z][a-z0-9]{1,31});/gi,e=>{d.innerHTML=e;return d.value;});
    message.textContent=display;message.lang=lang;
    const voice=(await call('speak',display)).audio;
-   if(currentAbort===controller&&typeof voice==='string'&&voice.length<3000000&&/^[A-Za-z0-9+/=]+$/.test(voice)){currentAbort=null;say('data:audio/mpeg;base64,'+voice);}
-  }catch(e){if(currentAbort===controller&&message.textContent==='Loading translation…')message.textContent='Translation unavailable. Continue in English.';}finally{clearTimeout(t);if(currentAbort===controller)currentAbort=null;}
- },'secondary',{'aria-label':'Play translation','data-translation-play':'',style:'width:44px;min-width:44px;min-height:44px;padding:0'});
- playButton.innerHTML='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg>';
- playButton.hidden=!select.value;
+   if(currentAbort===controller&&typeof voice==='string'&&voice.length<3000000&&/^[A-Za-z0-9+/=]+$/.test(voice)){currentAbort=null;say('data:audio/mpeg;base64,'+voice,()=>{message.textContent=display+' · Audio could not play.';});}else if(currentAbort===controller){message.textContent=display+' · Audio unavailable.';}
+  }catch(e){if(currentAbort===controller)message.textContent=message.textContent==='Loading translation…'?'Translation unavailable. Continue in English.':message.textContent+' · Audio unavailable.';}finally{clearTimeout(t);if(currentAbort===controller)currentAbort=null;}
+ },'secondary',{'aria-label':'Translate into your selected language','data-translation-play':'',style:'width:44px;min-width:44px;min-height:44px;padding:0'});
+ playButton.textContent='🌐';
+ playButton.hidden=false;
  return playButton;
 }
 function asset(kind,id){return id==null?null:bank.assets[String(id)]?.[kind];}
 function pickList(q){let out=q.choices.map((x,i)=>({...x,correct:i===q.answer,i}));for(let j=out.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[out[j],out[k]]=[out[k],out[j]];}return out;}
 function art(id,alt){const src=asset('image',id);return src?h('img',{src,alt,draggable:false}):null;}
-function resetAll(){stopAudio();preferredGame=null;hoopsCarry=null;pendingDirections=null;queue=[];section=1;attempts=new Map();points=new Map();seen=new Set();misses=[];running=false;first=false;finalBreak=false;mode='cover';cover();}
+function resetAll(){stopAudio();preferredGame=null;skipAllGames=false;hoopsCarry=null;pendingDirections=null;queue=[];section=1;attempts=new Map();points=new Map();seen=new Set();misses=[];running=false;first=false;finalBreak=false;mode='cover';cover();}
 function meter(){const fill=h('b');fill.style.width=100*seen.size/bank.items.length+'%';return h('div',{class:'progress','aria-hidden':'true'},fill);}
-function startQuestions(){running=true;startSection(1);}
+function startQuestions(){if(legacyEntry){const to=new URL('../unit-2/lesson-1/orbit-cup/',location.href);to.searchParams.set('entry','assessment-intro');to.searchParams.set('game',preferredGame||'none');if(select.value)to.searchParams.set('lmnLang',select.value);location.assign(to.href);return;}running=true;startSection(1);}
 function introCover(){
  mode='cover';
  const demo=demoAccess(), chosen=h('span',{class:'lmn-pick-status',role:'status','aria-live':'polite'},preferredGame?allGameInfo(preferredGame).title+' selected':'Pick your game');
@@ -216,7 +217,7 @@ function introCover(){
  const hero=h('div',{class:'lmn-hero-panel'},h('img',{class:'lmn-hero-art',src:introTheme.art,alt:'',draggable:false}),h('div',{class:'lmn-hero-shade','aria-hidden':'true'}),
   h('div',{class:'lmn-hero-copy'},h('div',{class:'lmn-hero-kicker'},introTheme.kicker),h('h1',{tabindex:-1},h('span',{},'SHOW WHAT'),h('span',{},'YOU KNOW!')),
    h('p',{class:'lmn-hero-directions'},'Pick a game. Answer the questions. Have fun!'),h('div',{class:'lmn-hero-tools'},begin,listen,translated,chosen)));
- const toolbar=h('div',{class:'lmn-intro-actions'},button('No game',()=>{preferredGame=null;startQuestions()},'lmn-intro-skip',{'aria-label':'Start without choosing a game'}),demo?button('Preview games',demoGames,'lmn-intro-preview'):null);
+ const toolbar=h('div',{class:'lmn-intro-actions'},button('No game',()=>{preferredGame=null;skipAllGames=true;startQuestions()},'lmn-intro-skip',{'aria-label':'Start without choosing a game'}),demo?button('Preview games',demoGames,'lmn-intro-preview'):null);
  set(h('section',{class:'cover lmn-assessment-intro'},hero,h('div',{class:'lmn-game-pick-heading'},h('span',{'aria-hidden':'true'},'🎮'),heading('h2','Pick a game')),grid,toolbar));
  // Reuse only an approved recorded English cue, never speech synthesis.
  if(introTheme.audio)replay();
@@ -236,13 +237,13 @@ function next(){
  const sectionItems=bank.items.filter(q=>q.section===section),got=sectionItems.filter(q=>points.has(q.id)).length;
  if(mode==='review-question'||mode==='review'){showResults();return;}
  if(section===1&&!demoAccess()&&got*100<sectionItems.length*80){mode='gate';const remain=sectionItems.filter(q=>!points.has(q.id));
-  set(h('section',{class:'card'},h('div',{class:'eyebrow'},'SECTION 1 · TRY AGAIN'),heading('h2','One more try'),h('p',{},got+' / '+sectionItems.length+' correct. Reach 80% to unlock the games.'),button('Retry missed questions',()=>{pendingDirections='Try the missed questions. '+directions[0];queue=remain.slice();first=false;next();},'primary')));return;}
+  set(h('section',{class:'card'},h('div',{class:'eyebrow'},'SECTION 1 · TRY AGAIN'),heading('h2','One more try'),h('p',{},got+' / '+sectionItems.length+' correct. Reach 80% to unlock the games.'),button('Retry missed questions',()=>{pendingDirections='Try the missed questions. '+directions[0];queue=remain.slice();first=false;next();},'primary'),translation('Try the missed questions. '+directions[0])));return;}
  if(section<3){const after=section+1;breakScreen(section,()=>startSection(after));return;}
  if(!finalBreak){finalBreak=true;breakScreen(3,finish);return;}
  finish();
 }
 function finish(){
- const remain=bank.items.filter(q=>!points.has(q.id));if(remain.length){mode='review';set(h('section',{class:'card'},heading('h2','Review missed questions'),h('p',{},'Correct answers on a retry still earn partial credit.'),h('div',{class:'actions'},button('Start review',()=>{pendingDirections='Try the questions you missed.';queue=remain.slice();first=false;mode='review';next();},'primary'),button('See score now',showResults))));return;}
+ const remain=bank.items.filter(q=>!points.has(q.id));if(remain.length){mode='review';set(h('section',{class:'card'},heading('h2','Review missed questions'),h('p',{},'Correct answers on a retry still earn partial credit.'),h('div',{class:'actions'},button('Start review',()=>{pendingDirections='Try the questions you missed.';queue=remain.slice();first=false;mode='review';next();},'primary'),button('See score now',showResults),translation('Try the questions you missed.'))));return;}
  showResults();
 }
 function showQuestion(q){
@@ -251,7 +252,7 @@ function showQuestion(q){
  const listen=button('▶ Listen',()=>readQuestion(q,listen),'primary',{'aria-label':'Listen to the question'});
  players.append(listen);
  // Never translate the target English for a listening discrimination item.
- const tool=translation(q.section===1&&q.audio!=null?directions[0]:(q.translatePrompt||q.prompt));if(tool)players.append(tool);
+ const tool=translation(q.section===1&&q.audio!=null?directions[0]:(q.translatePrompt||q.prompt));if(tool)players.append(tool);if(q.section!==1){const direction=translation(directions[q.section-1]);if(direction){direction.setAttribute('aria-label','Translate section directions');players.append(direction);}}
  const shuffled=pickList(q),pictureOnly=shuffled.every(x=>asset('image',x.image));if(pictureOnly)choices.classList.add('pic');
  const controls=[];
  for(const [n,option] of shuffled.entries()){
@@ -285,6 +286,7 @@ function resolve(option,wrap,q,controls,target){
  say(option.correct?'../assessment-correct.wav':'../assessment-try-again.wav',ready);
 }
 function breakScreen(s,after,chooseAll=false){
+ if(skipAllGames){after();return;}
  mode='break';continuation=after;
  if(introTheme&&preferredGame&&!chooseAll&&allGameInfo(preferredGame)){
   const g=allGameInfo(preferredGame),stage=phases(preferredGame)[s-1];
@@ -309,7 +311,7 @@ function playChoices(){
  const headingLabel=document.querySelector('body > header > strong');if(headingLabel)headingLabel.textContent='SHOW WHAT YOU KNOW';
  set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ASSESSMENT GAME PREVIEW · LEVEL '+params.unit+' / PART '+params.lesson),
   heading('h1','Choose a game'),h('p',{},'Demo mode: preview any assessment game. No score or progress is saved.'),
-  gameChoices(openPreview),h('div',{class:'actions'},button('Back to lesson',lessonReturn))));
+  gameChoices(openPreview),h('div',{class:'actions'},button('Back to lesson',lessonReturn),translation('Choose a game.'))));
 }
 const orbitMatches=['First Touch','Crossfire','Final Orbit'];
 function openPreview(id){
@@ -351,7 +353,9 @@ function openGame(s,id){
   if(gamePreview)src.searchParams.set('from','game-preview');
  }
  const back=button(gamePreview?'Choose another game':'Return to assessment →',resume,'primary');
- const page=h('section',{class:'game lmn-assessment-break'+(arcadeEnabled?' lmn-u2l8-game':'')},h('div',{class:'hud lmn-game-return'},heading('h2',arcadeEnabled?info.title+' · Episode '+s+' / 3':info.title),back));set(page);
+ const controls={'hoops':'Use the arrow keys to move, F to shoot, D to steal, and A to pass.','orbit-cup':'Use the arrow keys to move, F to intercept, A to pass, and Space to shoot.','rio-run':'Steer with the left and right arrows or drag on the road. Down brakes and Space jumps.','northline-relay':'Use the arrow keys to steer. Space eases off and X increases throttle. P pauses.','starlight':'Use left and right to move, Space to jump, Up to climb vines, and Down to descend.','mech-dance-off':'Type or tap the matching key when it lights up green. Complete the dance moves.','galaxy-guardians':'Drag your ship to rescue astronauts. Dodge the rocks.','bubble-tea-boulevard':'Pick one ingredient from each row to match the order. Tap Serve for each drink.','lantern-lane':'Tap the tiles to turn them. Connect the path to light the lanterns and guide the fox home.'};
+ const gameHelp=translation(controls[id]||'Use the controls shown in the game. When you finish, return to the English questions.');if(gameHelp)gameHelp.setAttribute('aria-label','Translate game directions');
+ const page=h('section',{class:'game lmn-assessment-break'+(arcadeEnabled?' lmn-u2l8-game':'')},h('div',{class:'hud lmn-game-return'},heading('h2',arcadeEnabled?info.title+' · Episode '+s+' / 3':info.title),gameHelp,back));set(page);
  frame=h('iframe',{title:info.title+' game break',allow:'autoplay',referrerpolicy:'same-origin'});
  if(id==='hoops')Games.carryHoops(frame,s,hoopsCarry);
  frame.src=src.href;page.append(frame);
@@ -382,10 +386,10 @@ function showResults(){
 async function start(){
  const r=await fetch('catalog.json',{cache:'no-cache'});if(!r.ok)throw Error();
  const catalog=await r.json();if(!qUnit){const list=h('div',{class:'index-links'});
- for(const l of catalog){const href=l.legacy?new URL('../unit-2/lesson-1/',location.href):new URL('?unit='+l.unit+'&lesson='+l.lesson,location.href);if(select.value)href.searchParams.set('lmnLang',select.value);list.append(h('a',{href:href.href},'Unit '+l.unit+' · Lesson '+l.lesson+' · '+l.title));}
+ for(const l of catalog){const href=new URL('?unit='+l.unit+'&lesson='+l.lesson,location.href);if(select.value)href.searchParams.set('lmnLang',select.value);list.append(h('a',{href:href.href},'Unit '+l.unit+' · Lesson '+l.lesson+' · '+l.title));}
  return set(h('section',{class:'card'},h('div',{class:'eyebrow'},'TEST EDITION'),heading('h1','Show What You Know'),h('p',{},'Choose a lesson assessment.'),list));}
  const item=catalog.find(l=>l.unit===params.unit&&l.lesson===params.lesson);
- if(!item)throw Error();if(gamePreviewRequested&&demoAccess()){gamePreview=true;playChoices();const game=qp.get('demoGame');if(allGameInfo(game))openPreview(game);return;}if(item.legacy){const to=new URL('../unit-2/lesson-1/',location.href);if(select.value)to.searchParams.set('lmnLang',select.value);location.replace(to.href);return;}
+ if(!item)throw Error();if(gamePreviewRequested&&demoAccess()){gamePreview=true;playChoices();const game=qp.get('demoGame');if(allGameInfo(game))openPreview(game);return;}if(item.legacy){legacyEntry=true;introCover();return;}
  const data=await fetch(item.path);if(!data.ok)throw Error();bank=await data.json();document.title=bank.title+' · Show What You Know';cover();
 }
 start().catch(()=>set(h('section',{class:'card'},heading('h2','Assessment not available'),h('p',{},'Return to the lesson list and choose an assessment.'),h('a',{href:'./'},'Choose a lesson'))));
