@@ -1,4 +1,4 @@
-import {startLesson} from './engine.js?v=scene1';
+import {startLesson} from './engine.js?v=variety1';
 const n=Number(new URLSearchParams(location.search).get('lesson'));
 if(!Number.isInteger(n)||n<5||n>15)throw new RangeError('Lesson');
 async function openLesson(){

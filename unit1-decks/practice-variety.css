@@ -1,0 +1,136 @@
+/* LMN Tree practice design signatures — preserve canonical backgrounds and interactive geometry.
+   Same teaching mechanic, same visual language in every lesson. The palettes intentionally differ. */
+:where(.exercise .panel[data-practice], body[data-activity], html[data-lmn-practice-look] body){
+  --pv-edge:#83cde7; --pv-ink:#162f4b; --pv-deep:#102239; --pv-mid:#214a6c; --pv-pop:#b5e9ff; --pv-soft:#e9f8ff; --pv-radius:4px 24px 5px 24px;
+}
+:where(.exercise .panel[data-practice="listen"],.exercise .panel[data-practice="picture"],.exercise .panel[data-practice="match"],.exercise .panel[data-practice-kind="picture"],body[data-activity="find-place"],html[data-lmn-practice-look="sounds"] body){
+  --pv-edge:#8dd7ff;--pv-mid:#20527f;--pv-deep:#102642;--pv-ink:#173b61;--pv-pop:#a7e4ff;--pv-soft:#e9f8ff;--pv-radius:4px 24px 5px 24px;
+}
+:where(.exercise .panel[data-practice-kind="picture"][data-practice-order="1"]){
+  --pv-edge:#f3aec3;--pv-mid:#884662;--pv-deep:#3b2335;--pv-ink:#74394d;--pv-pop:#ffd3dc;--pv-soft:#fff0ed;--pv-radius:23px 4px 23px 4px;
+}
+:where(.exercise .panel[data-practice="find"],.exercise .panel[data-practice-kind="find"],body[data-activity="window"],html[data-lmn-practice-look="find"] body){
+  --pv-edge:#a7e8b4;--pv-mid:#245c50;--pv-deep:#102e2e;--pv-ink:#184d45;--pv-pop:#bcf5bb;--pv-soft:#eff9dd;--pv-radius:8px;
+}
+:where(.exercise .panel[data-practice="reply"],.exercise .panel[data-practice-kind="reply"],body[data-activity="ask-answer"]){
+  --pv-edge:#e5b9f5;--pv-mid:#743c81;--pv-deep:#301a45;--pv-ink:#50245f;--pv-pop:#efd4ff;--pv-soft:#fff0ff;--pv-radius:30px 5px 30px 5px;
+}
+:where(.exercise .panel[data-practice="gap"],.exercise .panel[data-practice-kind="gap"],html[data-lmn-practice-look="gap"] body){
+  --pv-edge:#ffcf76;--pv-mid:#835326;--pv-deep:#382a1c;--pv-ink:#7b451e;--pv-pop:#ffe4a0;--pv-soft:#fff5d5;--pv-radius:1px 18px 1px 18px;
+}
+:where(.exercise .panel[data-practice="build"],.exercise .panel[data-practice-kind="build"],html[data-lmn-practice-look="build"] body){
+  --pv-edge:#ff9787;--pv-mid:#90473f;--pv-deep:#3b2431;--pv-ink:#7e392e;--pv-pop:#ffd0ac;--pv-soft:#fff0db;--pv-radius:3px 16px 3px 16px;
+}
+:where(.exercise .panel[data-practice="describe"],body[data-activity="describe"],body[data-activity="look-say"]){
+  --pv-edge:#f2a5b5;--pv-mid:#804154;--pv-deep:#3b2335;--pv-ink:#7b344d;--pv-pop:#ffd3cf;--pv-soft:#fff0ea;--pv-radius:24px 8px 24px 8px;
+}
+:where(body[data-activity="letter-next"],html[data-lmn-practice-look="letters"] body){
+  --pv-edge:#ffe08e;--pv-mid:#755927;--pv-deep:#302a26;--pv-ink:#6d4b1c;--pv-pop:#ffe8a8;--pv-soft:#fffae3;--pv-radius:2px 18px 2px 18px;
+}
+:where(body[data-activity="count-next"],html[data-lmn-practice-look="count"] body){
+  --pv-edge:#c6d6fa;--pv-mid:#495689;--pv-deep:#242a51;--pv-ink:#344575;--pv-pop:#c2d9ff;--pv-soft:#edf1ff;--pv-radius:26px 5px 26px 5px;
+}
+
+/* Inked metal frames, restrained halftone, and diagonal speed-line in the outer border.
+   No pseudo-elements over a face or hotspot; no clipping controls, content or focus rings. */
+.exercise #app .panel[data-practice],
+body[data-activity] #view .stage.practice{
+  background:
+    radial-gradient(circle at 20% 15%,color-mix(in srgb,var(--pv-edge) 17%,transparent) 1px,transparent 1.5px) 0 0/8px 8px,
+    linear-gradient(150deg,var(--pv-mid),var(--pv-deep) 45%);
+  border:3px solid var(--pv-edge);border-radius:var(--pv-radius);
+  box-shadow:0 0 0 2px #102033,0 9px 0 #101b30,0 13px 28px #0716229a, inset 3px 0 0 color-mix(in srgb,var(--pv-edge) 38%,transparent);
+  position:relative;
+}
+.exercise #app .panel[data-practice] > header,
+body[data-activity] #view .stage.practice .meta{
+  background:linear-gradient(103deg,var(--pv-deep) 0%,var(--pv-mid) 28%,var(--pv-mid) 75%,var(--pv-deep) 100%);
+  background-image:repeating-linear-gradient(128deg,transparent 0 8px,#ffffff0a 8px 10px),linear-gradient(103deg,var(--pv-deep),var(--pv-mid) 28%,var(--pv-mid) 75%,var(--pv-deep));
+  border-block:1px solid color-mix(in srgb,var(--pv-edge) 70%,transparent);
+  border-radius:var(--pv-radius);padding-inline:clamp(2px,.8vw,12px);
+}
+.exercise #app .panel[data-practice] h1,
+body[data-activity] #view .stage.practice .headline{color:var(--pv-pop);text-shadow:2px 2px 0 var(--pv-deep),-1px -1px 0 var(--pv-deep),2px 4px 0 #111723;font-weight:900}
+.exercise #app .panel[data-practice] .demo .art,
+.exercise #app .panel[data-practice] .dialogue .art,
+.exercise #app .panel[data-practice] .assemble .art,
+body[data-activity] #view .stage.practice .question-art{
+ border:2px solid var(--pv-edge);border-radius:4px 17px 4px 17px;box-shadow:3px 4px 0 #0a1629;overflow:hidden;
+}
+.exercise #app .panel[data-practice] .choice:not(.bad):not(.right),
+body[data-activity] #view .stage.practice .choice:not(.bad):not(.good){
+  border-color:var(--pv-edge);box-shadow:0 4px 0 var(--pv-ink),3px 5px 0 #0c1427a0;border-radius:10px 3px 15px 3px;
+}
+.exercise #app .panel[data-practice] .pictures .choice .art{border-radius:5px;overflow:hidden}
+.exercise #app .panel[data-practice] .prompt b:not(:empty),
+body[data-activity] #view .stage.practice .sentence-line{background:var(--pv-deep);color:var(--pv-pop);border-color:var(--pv-edge);border-radius:var(--pv-radius)}
+.exercise #app .panel[data-practice] .prompt b:not(:empty){padding:.1em .5em;border:1px solid var(--pv-edge)}
+/* Find: detective-view target rings and blade-shaped caption rail. */
+.exercise #app .panel[data-practice="find"] .spotimg{border:3px double var(--pv-edge);border-radius:7px;box-shadow:0 0 0 2px #112d2e}
+.exercise #app .panel[data-practice="find"] .spot:not(.bad):not(.right){background:#215d47e6;color:var(--pv-pop);border-color:var(--pv-pop);box-shadow:0 0 0 2px #113f3966}
+/* Reply: inked speech balloons (noninterfering tails tucked outside the text). */
+.exercise #app .panel[data-practice="reply"] .ask{background:var(--pv-soft);color:var(--pv-ink);border-radius:30px 16px 28px 4px;border:2px solid var(--pv-edge);box-shadow:3px 4px 0 #201332;padding:.2em .4em;position:relative}
+.exercise #app .panel[data-practice="reply"] .ask::after{content:"";position:absolute;bottom:-8px;left:13%;width:12px;height:12px;background:var(--pv-soft);border-bottom:2px solid var(--pv-edge);border-right:2px solid var(--pv-edge);transform:skewY(37deg);pointer-events:none}
+.exercise #app .panel[data-practice="reply"] .responses .choice:not(.right):not(.bad){background:var(--pv-soft);color:var(--pv-ink);border-radius:22px 7px 19px 8px}
+body[data-activity="ask-answer"] #view .stage.practice .sentence-line{background:var(--pv-soft);color:var(--pv-ink);border-radius:21px 6px 24px 7px}
+/* Word assembly: warm ochre missing-piece tags vs vermilion builder ticket strips. */
+.exercise #app .panel[data-practice="gap"] .slot:not(.bad):not(.filled):not(.right),
+.exercise #app .panel[data-practice="build"] .slot:not(.bad):not(.filled):not(.right){border-color:var(--pv-edge);background:#ffffff0d;border-radius:4px 12px 4px 12px}
+.exercise #app .panel[data-practice="gap"] .tile:not(.picked):not(.taken),
+.exercise #app .panel[data-practice="build"] .tile:not(.picked):not(.taken){background:var(--pv-soft);border-color:var(--pv-edge);color:#261f28;border-radius:3px 12px 3px 12px;box-shadow:0 4px 0 var(--pv-ink)}
+@media(max-width:600px){.exercise #app .panel[data-practice],body[data-activity] #view .stage.practice{border-width:2px;box-shadow:0 0 0 1px #101e30,0 4px 0 #101b30,0 7px 16px #101924aa}.exercise #app .panel[data-practice] .prompt b:not(:empty){padding:.04em .2em}.exercise #app .panel[data-practice] .demo .art,.exercise #app .panel[data-practice] .dialogue .art{border-width:1px}.exercise #app .panel[data-practice="reply"] .ask{padding:.1em .25em}}
+/* One-off early lessons use their original art and positions. Adapt color, framing and shape, not layout. */
+html[data-lmn-practice-look="letters"] main .instructions,
+html[data-lmn-practice-look="sounds"] main .panel,
+html[data-lmn-practice-look="gap"] main .card,
+html[data-lmn-practice-look="find"] main .board,
+html[data-lmn-practice-look="count"] main section{
+  border-color:var(--pv-edge)!important;border-radius:var(--pv-radius)!important;
+  box-shadow:0 0 0 2px var(--pv-ink),0 5px 0 #172530,0 9px 23px #13203969!important;
+}
+html[data-lmn-practice-look="letters"] main .card{background:var(--pv-soft);border-color:var(--pv-edge);box-shadow:0 3px var(--pv-ink);border-radius:3px 13px 3px 13px}
+html[data-lmn-practice-look="sounds"] main .choice{border-color:var(--pv-ink);border-radius:4px 22px 4px 22px;box-shadow:2px 3px 0 var(--pv-ink)}
+html[data-lmn-practice-look="count"] main #game{background:linear-gradient(130deg,var(--pv-mid),var(--pv-deep));color:#fff; border:2px solid var(--pv-edge)}
+html[data-lmn-practice-look="find"] main .word:not(.good){border-color:var(--pv-edge);border-radius:4px 18px 4px 18px}
+html[data-lmn-practice-look="gap"] main .choice:not(.good){background:var(--pv-soft);color:#291a16;border-color:var(--pv-ink);box-shadow:0 3px var(--pv-ink);border-radius:3px 15px 3px 15px}
+/* Sentence Builder uses existing whiteboard art, navigation, image and word positions. */
+html[data-lmn-practice-look="build"] .sb-modern .sb-cork-slot:not(.sp-placed){
+ border-color:var(--pv-ink)!important;border-style:dashed;background:#fff4e8b3!important
+}
+html[data-lmn-practice-look="build"] .sb-modern .sp-word:not(.sp-placed):not([aria-pressed=true]){
+ border-color:var(--pv-edge);box-shadow:0 3px var(--pv-ink);border-radius:3px 10px 3px 10px
+}
+html[data-lmn-practice-look="build"] .sb-modern .sp-title{color:var(--pv-ink);text-shadow:1px 1px #fff6dc}
+html[data-lmn-practice-look="build"] .sb-modern .sb-cork-picture-frame{border-color:var(--pv-ink);box-shadow:3px 3px 0 #683b42}
+/* Early custom exercises retain their art and cork texture, adding distinct title-card palettes. */
+html[data-lmn-practice-look="letters"] main > header,
+html[data-lmn-practice-look="sounds"] main > header,
+html[data-lmn-practice-look="count"] main > header{
+ background:radial-gradient(ellipse at 50% 100%,var(--pv-mid),transparent 65%),repeating-conic-gradient(from 12deg at 50% 100%,var(--pv-deep) 0 10deg,var(--pv-mid) 10deg 22deg);
+ color:var(--pv-pop);border-color:var(--pv-edge);border-radius:var(--pv-radius);box-shadow:3px 4px var(--pv-ink)
+}
+html[data-lmn-practice-look="letters"] main > header h1,
+html[data-lmn-practice-look="sounds"] main > header h1,
+html[data-lmn-practice-look="count"] main > header h1{color:var(--pv-pop);text-shadow:2px 2px var(--pv-deep)}
+html[data-lmn-practice-look="find"] main > header h1{color:var(--pv-ink);text-shadow:2px 2px #cdebc4}
+html[data-lmn-practice-look="gap"] main{border-color:var(--pv-edge);box-shadow:0 0 0 1px var(--pv-ink),0 8px 0 var(--pv-deep)}
+/* Short Chromebook displays: compress existing legacy vertical white-space, never the hit regions. */
+@media(min-width:760px) and (max-height:620px){
+ html[data-lmn-practice-look="letters"] main{margin:4px auto 6px;padding:7px 18px;border-width:5px}
+ html[data-lmn-practice-look="letters"] main > header{padding:4px 6px}
+ html[data-lmn-practice-look="letters"] main > header h1{font-size:1.68rem;line-height:1.05}
+ html[data-lmn-practice-look="letters"] main > header p{line-height:1.1}
+ html[data-lmn-practice-look="letters"] main .instructions{margin:5px auto;padding:3px 7px;grid-template-columns:minmax(0,1fr) minmax(120px,235px);gap:6px}
+ html[data-lmn-practice-look="letters"] main .card,
+ html[data-lmn-practice-look="letters"] main .slot{min-height:50px;font-size:2.5rem}
+ html[data-lmn-practice-look="letters"] main .slot.empty{font-size:1.1rem}
+ html[data-lmn-practice-look="letters"] main .feedback{margin-top:4px;min-height:32px}
+ html[data-lmn-practice-look="letters"] main .actions{margin-top:4px}
+ html[data-lmn-practice-look="sounds"] main{width:min(95%,800px);margin:4px auto;padding:8px;border-width:6px}
+ html[data-lmn-practice-look="sounds"] main > header{padding:5px 8px}
+ html[data-lmn-practice-look="sounds"] main > header h1{font-size:1.76rem;line-height:1.06}
+ html[data-lmn-practice-look="sounds"] main .panel{padding:5px 8px;margin-top:5px}
+ html[data-lmn-practice-look="sounds"] main .choice{min-height:55px}
+ html[data-lmn-practice-look="count"] main{margin:3px auto;padding:5px}
+ html[data-lmn-practice-look="find"] main{width:min(100%,735px);padding:8px}
+}

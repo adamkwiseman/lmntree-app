@@ -6,9 +6,9 @@
 <header class="top"><a id="back" href="/">← LMN Tree</a><span>UNIT 1 · REVIEW</span><a id="practice" href="practice.html?lesson=1">Practice →</a></header>
 <main id="main" aria-live="polite"><p>Opening decks…</p></main>
 <script type="module">
-if(Number(new URLSearchParams(location.search).get('lesson'))===3)await import('./u1l3/lesson.js?v=3');
-else if(Number(new URLSearchParams(location.search).get('lesson'))===4)await import('./u1l4/lesson.js?v=scene1');
-else if(/^(?:0?[5-9]|1[0-5])$/.test(new URLSearchParams(location.search).get('lesson')))await import('./arrival/lesson.js?v=scene1');
+if(Number(new URLSearchParams(location.search).get('lesson'))===3)await import('./u1l3/lesson.js?v=variety1');
+else if(Number(new URLSearchParams(location.search).get('lesson'))===4)await import('./u1l4/lesson.js?v=variety1');
+else if(/^(?:0?[5-9]|1[0-5])$/.test(new URLSearchParams(location.search).get('lesson')))await import('./arrival/lesson.js?v=variety1');
 else await import('./deck.js?v=lesson-two-globe2');
 </script>
 </html>

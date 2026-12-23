@@ -8,6 +8,7 @@ const loaded=new Promise(resolve=>{css.onload=css.onerror=resolve});
 document.head.append(css);
 await loaded;
 document.querySelectorAll('link[rel="stylesheet"]').forEach(e=>{if(e!==css)e.remove()});
+const variety=document.createElement('link');variety.rel='stylesheet';variety.href='/unit1-decks/practice-variety.css?v=1';document.head.append(variety);
 document.title='Time to Eat · Unit 1 Lesson 3 · LMN Tree English';
 document.body.innerHTML='<div id="root"><main id="app" tabindex="-1"></main><nav id="nav" data-lmn-frame-nav aria-label="Lesson navigation"></nav></div><dialog id="drawer" aria-label="Choose a deck"></dialog><div id="notice" role="status" hidden></div>';
 (()=>{
@@ -392,7 +393,7 @@ function book(){
  cleanup=window.startBook(app,{data:D,src,say,stop,translate,finish:()=>finish('story'),exit:picker,speech,icon,fx,pause,bookDone:()=>roundDone.add('story')})
 }
 function panel(a,body,label,extra='',cls=''){
- view('exercise','<section class="panel '+cls+'"><header>'+btn('dirs',icon('speaker'),'Hear directions','round listen')+'<h1>'+a.title+'</h1>'+btn('dirg',icon('globe'),'Translate directions','round violet')+'</header>'+body+'</section>',backBtn('Practice and Read')+(label?'<b class="step">'+label+'</b>':'')+extra,picker);
+ view('exercise','<section class="panel '+cls+'" data-practice="'+a.id+'" data-practice-kind="'+a.type+'" data-practice-order="'+D.activities.indexOf(a)+'"><header>'+btn('dirs',icon('speaker'),'Hear directions','round listen')+'<h1>'+a.title+'</h1>'+btn('dirg',icon('globe'),'Translate directions','round violet')+'</header>'+body+'</section>',backBtn('Practice and Read')+(label?'<b class="step">'+label+'</b>':'')+extra,picker);
  bg(({food:'family',drink:'drink',find:'play',reply:'classroom',gap:'desk-picker-wood',build:'classroom'})[a.id]||'family');on('back',picker);wire('dir',a.dir)
 }
 function intro(id){

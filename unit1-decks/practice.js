@@ -211,6 +211,7 @@ function tune(data,d,a){
   trialUI=trialShell(data,d,a,guideTools,stage);
   if(trial&&a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore(false);
   else arrangeTrial('start');
+  if(guide)play(guide,undefined,()=>{guideNote.textContent='Tap the speaker to hear the directions.'});
 }
 const stage=()=>document.getElementById('stage');
 function moveFocus(target){target.tabIndex=-1;target.focus({preventScroll:false});}
