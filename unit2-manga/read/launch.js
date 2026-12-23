@@ -9,7 +9,7 @@ const number=value=>/^(?:[1-9]|1[0-2])$/.test(String(value||''))?Number(value):0
 const lesson=number(q.get('lesson'))||number(context?.lesson);
 const safeLang=v=>/^[a-z]{2,8}(?:[-_][a-z0-9]{1,8}){0,5}$/i.test(v||'')?v:'';
 function language(){
-  const selected=safeLang(q.get('lmnLang'))||safeLang(context?.lang);
+  const selected=safeLang(q.get('lmnLang'))||safeLang(context?.lang)||safeLang(context?.language)||safeLang(context?.lmnLang);
   if(selected)return selected;
   try{return safeLang(sessionStorage.getItem('lmn.study-language.v1.code'))||safeLang(localStorage.getItem('lmnLang'));}catch{return '';}
 }
@@ -72,22 +72,26 @@ function makeTranslate(book){
     const token=epoch,lang=language(),base=lang.toLowerCase().split(/[-_]/)[0];
     if(!lang){notify('Choose your language on the lesson screen first.');return true;}
     try{
-      let src=null;
+      let src=null,written='';
+      const isDirection=Object.values(lines).includes(text);
       if(base==='en'){
         src=recorded.get(text);
         if(!src){notify('English is already selected.');return true;}
       }else{
         notify('Loading your selected language…',0);
         const controller=request=new AbortController();
-        const api=await import('/unit1-decks/translate.js');
+        // Warm the same media element on the globe gesture before asynchronous translation.
+        const warm=speech=new Audio('data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');
+        warm.play().catch(()=>{});
+        const api=await import('/unit1-decks/u1l3/translate.js?v=directions3');
         if(token!==epoch)return true;
-        const result=await api.resolveTranslation(text,['so','ti','rhg'].includes(base)?base:lang,controller.signal);
+        const result=await api.resolveTranslation(text,['so','ti','rhg'].includes(base)?base:lang,controller.signal,isDirection?value=>{if(token===epoch)written=String(value||'').trim().slice(0,500)}:undefined);
         if(token!==epoch)return true;
-        request=null;src=result?.audio;
+        request=null;src=result?.audio;if(isDirection&&!written)written=String(result?.text||'').trim().slice(0,500);
       }
       if(token!==epoch)return true;
-      if(!playable(src)){notify('Spoken translation is unavailable for this line.');return true;}
-      const player=speech=new Audio(src);player.onended=()=>{if(speech===player)stopTranslation();};
+      if(!playable(src)){speech?.pause();speech=null;notify(written?written+' · Spoken translation unavailable. Tap the globe to retry.':'Spoken translation is unavailable for this line.');return true;}
+      const player=speech||new Audio();speech=player;player.pause();player.src=src;player.onended=()=>{if(speech===player)stopTranslation();};
       player.onerror=()=>{if(speech===player){stopTranslation();notify('Translation audio could not play. Tap the globe to retry.');}};
       await player.play();if(token!==epoch){player.pause();return true;}
       notify('Playing your selected language…',0);return true;
@@ -114,3 +118,4 @@ async function start(){
 window.addEventListener('pagehide',stopTranslation);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTranslation();});
 start();
+

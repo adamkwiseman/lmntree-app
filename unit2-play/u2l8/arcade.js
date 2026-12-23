@@ -56,8 +56,8 @@ function tone(k){
  }catch{}
 }
 function quiet(keepGlobe=false){if(!keepGlobe)closeGlobe();if(localAudio)localAudio()}
-function playClip(src,keepGlobe=false,onFrame=null){quiet(keepGlobe);return new Promise(resolve=>{
- let player=new Audio(src),done=false;
+function playClip(src,keepGlobe=false,onFrame=null,warmed=null){quiet(keepGlobe);return new Promise(resolve=>{
+ let player=warmed||new Audio();player.src=src;let done=false;
  const finish=ok=>{if(done)return;done=true;player.onended=null;player.onerror=null;player.pause();if(localAudio===cancel)localAudio=null;$('listen').classList.remove('speaking');resolve(ok)};
  const cancel=localAudio=()=>finish(false);
  if(onFrame){
@@ -93,8 +93,8 @@ const arcadeLocale = (() => {
   function chosen(){
     const params=new URLSearchParams(location.search);
     if(params.has('lmnLang'))return normalize(params.get('lmnLang'));
-    if(window!==window.parent||read('sessionStorage','lmn.language-signed-out.v1')==='yes')return '';
-    const scope=params.get('preview')==='1'?'preview':'code';
+    if(read('sessionStorage','lmn.language-signed-out.v1')==='yes')return '';if(window!==window.parent)try{const context=window.parent.LmnShortcutFrame?.context(window);const lang=normalize(context?.lmnLang||context?.language||context?.lang);if(lang)return lang}catch{}
+    const scope=params.get('preview')==='1'||params.get('from')==='demo'?'preview':'code';
     return normalize(read('sessionStorage','lmn.study-language.v1.'+scope))||normalize(read('localStorage','lmnLang'));
   }
   function clean(t){
@@ -113,8 +113,21 @@ const arcadeLocale = (() => {
     if(cache.size>=24)cache.delete(cache.keys().next().value);
     cache.set(key,value);return value;
   }
-  async function translate(text,lang,signal){return {text:'',notice:'Translation not available for this language in this game.'}}
-  async function audio(text,lang,translated,signal){return {text:translated,path:'',notice:'Audio translation not yet available.'}}
+  const resolved=new Map();
+  async function loadTranslation(text,lang,signal){
+    if(signal?.aborted||!lang||lang==='en')return null;
+    const base=lang.split('-')[0],target=['so','ti','rhg'].includes(base)?base:lang;
+    const key=target+'\n'+text;if(resolved.has(key))return resolved.get(key);
+    let written='';
+    try{const {resolveTranslation}=await import('/unit1-decks/u1l3/translate.js?v=directions3');
+      const result=await resolveTranslation(text,target,signal,value=>written=value);
+      const value=result||{text:written,audio:null};
+      if(value?.text||value?.audio){if(!['so','ti','rhg'].includes(base)){if(resolved.size>=30)resolved.delete(resolved.keys().next().value);resolved.set(key,value)}return value}
+    }catch{if(written)return {text:written,audio:null}}
+    return null;
+  }
+  async function translate(text,lang,signal){const r=await loadTranslation(text,lang,signal);return r?{text:r.text||'',path:r.audio||''}:{text:'',notice:'Translation unavailable. Try again or change language.'}}
+  async function audio(text,lang,translated,signal){const r=await loadTranslation(text,lang,signal);return r?{text:r.text||translated,path:r.audio||'',notice:r.audio?'':'Audio unavailable. You can read the directions.'}:{text:translated,path:'',notice:'Audio unavailable. You can read the directions.'}}
   return {list,normalize,chosen,translate,audio};
 })();
 function getLangList(){return arcadeLocale.list()}
@@ -140,7 +153,8 @@ const arcadeDirections=(()=>{
   const i=english.length;english.push(phrase);
   for(const [code,translated] of Object.entries(translations))if(written[code])written[code][i]=translated
  }
- const targets=['.subhead h2','.pm-how>b','.pm-how>span','.pm-how>small','.pm-preview>strong','.pm-fail p:last-of-type','#cv-name','.cv-console>strong','.cv-question strong','#cv-hint','.qr-tools>span','.cd-case span','.cd-words','.cd-footer>div','.mm-hint','.mv-prompt','.qe-panel p','.walk-copy b','.cf-tray','.cf-response.cf-no','.im-names p','.im-slot','.ck-title>span','.ck-ribbon>span','.story-hint','#msg.no','#recorder #vStatus','#recorder .vc-wrap>small','#recorder #vTitle'].join(',');
+ const pickerIndex=english.length;english.push('Play and learn! Choose a game.');
+ const targets=['.pm-how>b','.pm-how>span','.pm-how>small','.pm-preview>strong','.pm-fail p:last-of-type','#cv-name','.cv-console>strong','.cv-question strong','#cv-hint','.qr-tools>span','.cd-case span','.cd-words','.cd-footer>div','.mm-hint','.mv-prompt','.qe-panel p','.walk-copy b','.cf-tray','.cf-response.cf-no','.im-names p','.im-slot','.ck-title>span','.ck-ribbon>span','.story-hint','#msg.no','#recorder #vStatus','#recorder .vc-wrap>small','#recorder #vTitle'].join(',');
  const generic={'Finish another game to unlock Concentration.':15,'Tap an answer to hear it.':21};
  function attach(){
   for(const label of document.querySelectorAll(targets)){
@@ -244,6 +258,7 @@ const arcadeDirections=(()=>{
   quiet();
   present(where);
   const ctl=request=new AbortController(),signal=ctl.signal;
+  const warm=new Audio('data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');warm.play().catch(()=>{});signal.addEventListener('abort',()=>warm.pause(),{once:true});
   const active=()=>!signal.aborted&&request===ctl&&now===game&&serial===stamp&&!document.hidden;
   const name=getLangList().find(l=>l.code===lang)?.name||lang;
   const source=lines.map(i=>english[i]).join(' ');
@@ -268,8 +283,9 @@ const arcadeDirections=(()=>{
    replay.hidden=false;
   };
   try{
+   let preloaded=null;
    if(!translation){
-    const r=await translateDirection(source,lang,signal);
+    const r=preloaded=await translateDirection(source,lang,signal);
     if(!active())return;
     translation=r.text;
     if(!translation){note.textContent=r.notice||'Translation unavailable. Try again or change language.';return}
@@ -278,12 +294,13 @@ const arcadeDirections=(()=>{
    if(readMode()){note.textContent='';return}
    let path='',message='';
    if(lang==='en'){
+    if(lines[0]===pickerIndex&&pickerIntroReady)path=pickerIntroSrc;
     const k=gameDirections[lines[0]]||(english[lines[0]]==='No, try again.'?'imAgain':null);
     if(k&&hasClip(k))path=modelSrc(k);
     if(!path){note.textContent='';return}
    }else{
     note.textContent='Loading audio…';
-    const a=await directionAudio(source,lang,translation,signal);
+    const a=preloaded?(preloaded.path?preloaded:{text:preloaded.text,path:'',notice:'Audio unavailable. You can read the directions.'}):await directionAudio(source,lang,translation,signal);
     if(!active())return;
     path=a.path;message=a.notice;
     if(path&&a.text)copy.textContent=a.text;
@@ -292,7 +309,7 @@ const arcadeDirections=(()=>{
    if(readMode()){note.textContent='';return}
    note.textContent=message;
    trigger.classList.add('gl-speaking');
-   const played=await playClip(path,true);
+   const played=await playClip(path,true,null,warm);
    if(!active())return;
    trigger.classList.remove('gl-speaking');
    if(!played)note.textContent='Tap Replay to hear the directions.';
@@ -312,7 +329,7 @@ const arcadeDirections=(()=>{
  },true);
  root.addEventListener('click',e=>{if(open()&&!e.target.closest('.minor-globe'))dismiss(false)},true);
  window.addEventListener('pagehide',()=>{if(open())quiet()});
- return {close,open};
+ return {close,open,picker:where=>show([pickerIndex],where)};
 })();
 function closeGlobe(){arcadeDirections.close()}
 function globeOpen(){return arcadeDirections.open()}
@@ -481,8 +498,9 @@ function closeDialog(d){if(d.open)d.close()}
 function arcade(focus=false){
  closeDialog($('congrats'));clearRun();now=-1;$('stage').hidden=true;$('home').hidden=false;
  const head='<header class="topline"><div class="barwrap"><div class="brand">'+icon('pad')+' LMN <b>TREE</b><small>ENGLISH</small></div><div class="headRight"><button class="tool" id="lessonReturn" aria-label="Return to lesson">← <span>Lesson</span></button><span class="tally">'+icon('star')+complete.size+' / 10</span><button class="about" aria-label="About these games" title="About these games">'+icon('help')+'</button></div></div></header>';
- $('home').innerHTML=head+'<section class="splash"><div class="splashIn"><div class="speed"></div><div class="heroArt">'+pic(1224,'Amara gives the paper to Ms. Lopez with Kyle and Ahmed beside her.')+'</div><div class="arcTitle"><span>UNIT 2 &nbsp; / &nbsp; LESSON 8</span><h1>PLAY AND <em>LEARN!</em></h1><strong>Office Arcade</strong></div></div></section><section class="rack"><div class="subhead"><h2>Choose a game</h2><button id="pickerReplay" class="tool" aria-label="Replay: Play and learn! Choose a game." title="Recording pending" '+(pickerIntroReady?'':'hidden disabled')+'>'+icon('sound')+'</button><div class="filters"></div></div><div class="posters"></div><footer>LMN Tree English &nbsp; · &nbsp; Unit 2 &nbsp; / &nbsp; Lesson 8</footer></section>';
+ $('home').innerHTML=head+'<section class="splash"><div class="splashIn"><div class="speed"></div><div class="heroArt">'+pic(1224,'Amara gives the paper to Ms. Lopez with Kyle and Ahmed beside her.')+'</div><div class="arcTitle"><span>UNIT 2 &nbsp; / &nbsp; LESSON 8</span><h1>PLAY AND <em>LEARN!</em></h1><strong>Office Arcade</strong></div></div></section><section class="rack"><div class="subhead"><h2>Choose a game</h2><button id="pickerReplay" class="tool" aria-label="Replay: Play and learn! Choose a game." title="Recording pending" '+(pickerIntroReady?'':'hidden disabled')+'>'+icon('sound')+'</button><button class="tool" id="pickerGlobe" title="Translate directions" aria-label="Translate: Play and learn! Choose a game.">🌐</button><div class="filters"></div></div><div class="posters"></div><footer>LMN Tree English &nbsp; · &nbsp; Unit 2 &nbsp; / &nbsp; Lesson 8</footer></section>';
  document.querySelector('.about').onclick=info;
+ const pickerGlobe=$('pickerGlobe');if(pickerGlobe)pickerGlobe.onclick=()=>arcadeDirections.picker(pickerGlobe);
  const pickerReplay=$('pickerReplay');if(pickerIntroReady){pickerReplay.title='Play and learn! Choose a game.';pickerReplay.onclick=()=>playClip(pickerIntroSrc);if(!focus)void playClip(pickerIntroSrc)}
  $('lessonReturn').onclick=()=>{quiet();try{if(window.parent!==window&&window.parent.LmnShortcutFrame){window.parent.LmnShortcutFrame.go(window,'lesson');return}}catch{};const p=new URLSearchParams(location.search);location.href='/?unit=2&lesson=8'+(p.has('lmnLang')?'&lmnLang='+encodeURIComponent(p.get('lmnLang')):'')};
  draw();if(focus){document.querySelector('[data-game="'+saveFocus+'"]')?.focus({preventScroll:true});scrollTo(0,homeY)}else scrollTo(0,0);
