@@ -1,0 +1,65 @@
+/* Lesson 8's new opening is a compact, illustrated arcade, not the older cork-board chooser. */
+body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro){background:radial-gradient(ellipse at 72% 5%,#16305b 0%,#0d182e 42%,#0b1325 84%);color:#f6f8ff;min-height:100svh}
+body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header{background:#111c32;color:#f7f9ff;border:0;box-shadow:none;padding:6px max(10px,3vw);min-height:0;gap:5px;justify-content:space-between}
+body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header :is(.brand,strong,#langLabel){color:#f7f9ff}
+body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header #langLabel select{background:#1b2d49;border:1px solid #496b92;color:#fff;padding:5px 10px;min-height:34px;width:auto;max-width:190px}
+body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header .lmn-nav a{border:0;background:transparent;border-radius:8px;width:clamp(44px,4vw,55px);height:clamp(44px,4vw,55px)}
+body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro) #app{border:0!important;border-image:none!important;box-shadow:none;background:none;padding:5px clamp(6px,2vw,20px);margin:0 auto;max-width:min(1400px,100%)}
+.lmn-assessment-corkboard #app>.lmn-assessment-intro{display:block!important;background:transparent!important;color:#f8fbff;border:0;box-shadow:none;min-height:0;padding:0!important;border-radius:0}
+.lmn-assessment-corkboard #app>.lmn-assessment-intro::before,.lmn-assessment-corkboard #app>.lmn-assessment-intro::after{display:none!important}
+.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-hero-panel{position:relative;isolation:isolate;overflow:hidden;min-height:0;height:clamp(180px,31svh,310px);border:1px solid #365580;border-radius:17px;background:#0d1732;box-shadow:0 8px 24px #0003;display:flex;align-items:center}
+.lmn-hero-panel .lmn-hero-art{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:right center;z-index:-2}
+.lmn-hero-panel .lmn-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08132def 0%,#08132dba 33%,#07132a40 60%,transparent 90%);pointer-events:none}
+.lmn-hero-panel .lmn-hero-copy{width:min(63%,730px);padding:clamp(8px,2vw,30px);text-align:left;position:relative}
+.lmn-hero-panel .lmn-hero-kicker{font-size:clamp(.65rem,1.2vw,.95rem);font-weight:850;letter-spacing:.16em;color:#85f4f1;line-height:1.15;margin:0 0 5px}
+.lmn-assessment-corkboard #app .lmn-hero-panel h1{font-family:ActivityBurstLexend,system-ui,sans-serif;font-size:clamp(2rem,4.35vw,4.5rem);font-weight:950;font-style:italic;letter-spacing:-.055em;line-height:.99;padding:0;margin:.05em 0;text-transform:uppercase;transform:skew(-3deg);text-shadow:2px 3px 0 #102247,4px 5px 0 #0a1126;outline:none}
+.lmn-hero-panel h1 span{display:block;color:#fffbe7}.lmn-hero-panel h1 span+span{color:#ffd64d;text-shadow:2px 3px #b66a2a,4px 5px #071022}
+.lmn-assessment-corkboard #app .lmn-hero-panel .lmn-hero-directions{color:#fff5df;font-size:clamp(.85rem,1.5vw,1.3rem);font-weight:700;line-height:1.25;margin:8px 0;max-width:620px}
+.lmn-hero-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lmn-assessment-corkboard #app .lmn-hero-panel button.lmn-intro-start,.lmn-assessment-corkboard #app .lmn-preferred-break button.lmn-hero-play{background:linear-gradient(#ffeb8e,#ffd02e)!important;color:#0c1528!important;border:1px solid #ffdc72;border-radius:11px;box-shadow:0 3px 0 #b97622;font-weight:900;font-size:clamp(1rem,1.7vw,1.3rem);padding:.38em .9em;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.lmn-intro-start[disabled]{opacity:.55;box-shadow:none;cursor:default}.lmn-start-arrow{font-size:1.2em;line-height:1}
+.lmn-pick-status{font-weight:750;font-size:clamp(.71rem,1.2vw,.95rem);color:#e4f9ff;line-height:1.1}
+.lmn-assessment-corkboard #app .lmn-hero-panel .lmn-intro-sound{min-width:40px;min-height:40px;background:#223b60;border-color:#6a9ac3;color:#fff;border-radius:50%;padding:0;font-size:1.1rem}
+.lmn-game-pick-heading{display:flex;gap:7px;align-items:center;margin:8px 0 4px;color:#a7e3e5;font-size:1.25rem}
+.lmn-assessment-corkboard #app .lmn-game-pick-heading h2{margin:0;color:#fff;font-family:ActivityBurstLexend,system-ui,sans-serif;font-size:clamp(1.03rem,2.1vw,1.65rem);font-weight:900;line-height:1.2;outline:none}
+.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;max-width:none}
+.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-u2l8-arcade .lmn-game-card{height:clamp(94px,17svh,155px)!important;border:1px solid #4b668a;border-radius:12px;box-shadow:0 3px 10px #02071480;overflow:hidden}
+.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-u2l8-arcade .lmn-game-card .lmn-arcade-label{font-size:clamp(.76rem,1.5vw,1.2rem);font-family:ActivityBurstLexend,system-ui,sans-serif;bottom:6px;left:8px;font-weight:850;line-height:1.06}
+.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-game-card.lmn-chosen{border:3px solid #ffdc64;outline:2px solid #ffdc64;outline-offset:1px;box-shadow:0 0 16px #ffd85b70}
+.lmn-game-card.lmn-chosen .lmn-arcade-label::after{content:' ✓';color:#ffdb52;font-weight:950}
+.lmn-intro-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin:6px 0}
+.lmn-assessment-corkboard #app .lmn-assessment-intro .lmn-intro-actions button{font-weight:700;border-radius:9px;font-size:.8rem;padding:5px 10px;min-height:34px;background:#1d3556;color:#f8fbff;border-color:#496b92}
+.lmn-assessment-corkboard #app .lmn-assessment-intro .lmn-intro-actions button.primary{background:#ffda67;color:#182235}
+.lmn-assessment-corkboard #app>.lmn-preferred-break{color:#fff;text-align:center}
+.lmn-assessment-corkboard #app>.lmn-preferred-break>.eyebrow{color:#9ee8ff!important}
+.lmn-assessment-corkboard #app>.lmn-preferred-break>h1{color:#fff;outline:none;font-size:clamp(1.6rem,3vw,2.7rem);margin:.3em 0;font-family:ActivityBurstLexend,system-ui,sans-serif}
+.lmn-break-chosen{position:relative;min-height:clamp(190px,45svh,460px);border-radius:15px;overflow:hidden;display:flex;align-items:center;text-align:left;background:#101a31;border:1px solid #4c6a97;isolation:isolate}
+.lmn-break-chosen>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.lmn-break-chosen::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#081123eb,transparent);z-index:-1}
+.lmn-break-copy{padding:clamp(15px,3vw,45px);color:white;max-width:65%}.lmn-break-kicker{font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#94ebe7}.lmn-break-copy h2{font-weight:900;font-size:clamp(1.7rem,4vw,3.5rem);margin:.15em 0;outline:none}.lmn-break-copy p{font-weight:700;margin:.2em 0 .75em}
+@media(max-width:720px){
+ body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header{padding:3px 8px;gap:3px}
+ body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header strong{font-size:.64rem;letter-spacing:.03em}
+ body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header #langLabel{font-size:0}
+ body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header #langLabel select{font-size:.8rem;max-width:115px;min-height:31px;padding:3px 5px}
+ body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header .lmn-nav{width:100%;justify-content:center;padding:0}
+ .lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-u2l8-arcade .lmn-game-card{height:clamp(57px,12svh,95px)!important;border-radius:8px}
+ .lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-hero-panel{height:clamp(162px,26svh,244px);border-radius:12px}
+ .lmn-hero-panel .lmn-hero-copy{width:74%;padding:9px}
+ .lmn-assessment-corkboard #app .lmn-hero-panel h1{font-size:clamp(1.6rem,6.1vw,2.8rem)}
+ .lmn-hero-panel .lmn-hero-kicker{font-size:.58rem;letter-spacing:.08em}
+ .lmn-assessment-corkboard #app .lmn-hero-panel .lmn-hero-directions{font-size:.76rem;margin:5px 0}
+ .lmn-assessment-corkboard #app .lmn-hero-panel button.lmn-intro-start{min-height:32px;padding:4px 10px;font-size:.85rem}
+ .lmn-pick-status{font-size:.65rem}.lmn-game-pick-heading{margin:5px 0 3px}
+ .lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-u2l8-arcade .lmn-game-card .lmn-arcade-label{font-size:clamp(.65rem,2.6vw,.87rem);left:5px;bottom:4px}
+ .lmn-intro-actions{margin:4px 0;gap:4px}
+}
+@media(max-width:370px){.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-u2l8-arcade .lmn-game-card{height:clamp(58px,11svh,75px)!important}}
+@media(max-height:590px) and (min-width:721px){.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-hero-panel{height:31svh;min-height:150px}.lmn-assessment-corkboard #app .lmn-hero-panel h1{font-size:clamp(1.9rem,4.2vw,3.4rem)}.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-u2l8-arcade .lmn-game-card{height:17svh!important;min-height:65px}.lmn-game-pick-heading{margin:5px 0 3px}}
+@media(max-height:480px) and (min-width:521px){body.lmn-assessment-corkboard:has(#app>.lmn-assessment-intro)>header .lmn-nav{width:max-content;padding:0}.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-hero-panel{height:31svh;min-height:115px}.lmn-assessment-corkboard #app .lmn-hero-panel h1{font-size:clamp(1.4rem,3.7vw,2.1rem)}.lmn-hero-panel .lmn-hero-copy{padding:7px 11px}.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-game-options.lmn-u2l8-arcade{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-u2l8-arcade .lmn-game-card{height:17svh!important;min-height:45px}.lmn-assessment-corkboard #app .lmn-hero-panel .lmn-hero-directions{font-size:.71rem;margin:3px 0}.lmn-assessment-corkboard #app .lmn-hero-panel button.lmn-intro-start{min-height:27px;font-size:.75rem;padding:2px 8px}.lmn-game-pick-heading{margin:2px 0;font-size:.8rem}.lmn-assessment-corkboard #app .lmn-game-pick-heading h2{font-size:.95rem}.lmn-assessment-corkboard #app .lmn-assessment-intro .lmn-intro-actions button{font-size:.7rem;min-height:28px;padding:3px 6px}}
+/* Keep the native 3:1 manga artwork intact on wide screens: extend its navy title field rather than crop faces. */
+@media(min-width:721px){.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-hero-panel{height:clamp(185px,35.5svh,315px)}.lmn-hero-panel .lmn-hero-art{top:0;right:0;bottom:0;left:auto;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:right center}.lmn-hero-panel .lmn-hero-shade{background:linear-gradient(90deg,#08132d 0%,#08132dec 27%,#08132d5e 48%,transparent 72%)}}
+@media(max-height:590px) and (min-width:721px){.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-hero-panel{height:31svh;min-height:145px}}
+@media(max-height:480px) and (min-width:521px){.lmn-assessment-corkboard #app>.lmn-assessment-intro .lmn-hero-panel{height:31svh;min-height:115px}}
+@media(min-width:721px){.lmn-hero-panel .lmn-hero-art{mask-image:linear-gradient(90deg,transparent 0%,#000 19%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 19%)}}
+.lmn-assessment-corkboard #app .lmn-hero-panel .lmn-intro-sound{display:grid;place-items:center;align-self:center;color:#b6f8ff}.lmn-intro-sound.pending-audio{outline:3px solid #ffd657;outline-offset:2px;box-shadow:0 0 12px #ffd657aa}
