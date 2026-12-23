@@ -1,0 +1,26 @@
+{
+  "paper": {
+    "full": "prompts/paper.mp3"
+  },
+  "pencil": {
+    "full": "prompts/pencil.mp3"
+  },
+  "backpack": {
+    "full": "prompts/backpack.mp3"
+  },
+  "secretary": {
+    "full": "prompts/secretary.mp3"
+  },
+  "principal": {
+    "full": "prompts/principal.mp3"
+  },
+  "apple": {
+    "full": "prompts/apple.mp3"
+  },
+  "bread": {
+    "full": "prompts/bread.mp3"
+  },
+  "water-bottle": {
+    "full": "prompts/water-bottle.mp3"
+  }
+}

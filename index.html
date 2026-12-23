@@ -316,7 +316,7 @@ html[data-lmn-shell] #activityScreen[data-lmn-surface="story-reader"]>#lessonNav
 .zone[data-n]:is(.done,.locked){backdrop-filter:grayscale(1);background:#19191933}.zone[data-n]:is(.done,.locked)::after{content:"🔒";filter:grayscale(1);position:absolute;inset:auto 5% auto auto;top:4%;width:1.8em;height:1.8em;display:grid;place-items:center;border:1px solid white;border-radius:7px;background:#263343;color:white;font-size:clamp(12px,2.0vw,24px);text-shadow:none}.zone[data-n].done:hover{background:#fff2}
 .hub-muted{backdrop-filter:grayscale(1);background:#23304729}.activity-badge:is(.done,.locked){filter:grayscale(1)}.classic-panel-lock{position:absolute;top:6%;right:6%;padding:.26em .4em;border-radius:6px;background:#273549;color:#fff;filter:grayscale(1);pointer-events:none;font-size:clamp(11px,1.8vw,24px);z-index:2}.classic-muted-panel{filter:grayscale(1)}.hub-video-playing .classic-video-lock{display:none}
 </style>
-<script src="/comic-lesson/pilot.js?v=practice-read1"></script>
+<script src="/comic-lesson/pilot.js?v=office-arcade1"></script>
 <link rel="stylesheet" href="/unit1-study5/cards.css?v=2">
 <link rel="stylesheet" href="/unit1-study5/ring-final.css?v=classroom-desks1">
 <script src="/unit1-study5/cards.js?v=3" defer></script>
@@ -767,7 +767,7 @@ ui('loading','');return api;
     let activeActivity=null, schoolyardObserver=null;
     const activityMemory=new Map();
     const optionalSteps=['practice','play','assessment'];
-    const requiredLessonSteps=['practice','assessment']; // Play is reserved for future practice games.
+    const requiredLessonSteps=['practice','assessment']; // Practice games are optional and never gate assessment.
     const optionalStorage=()=>LMN_PREVIEW||currentStudent?.mode==='code'?sessionStorage:localStorage;
     const optionalPrefix=()=> 'lmn.optional.v1.'+(LMN_PREVIEW?'preview':currentStudent?.mode==='code'?'code':('id-'+String(currentStudent?.id||'guest'))) +'.';
     // A marker means a take was made, not that audio or a score was uploaded.
@@ -819,14 +819,16 @@ ui('loading','');return api;
         const k=sessionStorage.key(n);if(k?.startsWith('lmn.optional.v1.code.'))sessionStorage.removeItem(k);
       }}catch{}
     }
+    const releasedPracticeArcade=(lesson=currentLesson)=>Number(currentUnit?.unit_number??currentUnit?.id)===2&&Number(lesson?.lesson_number)===8;
     function lessonTrack(status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson?.video_url){
-      if(demoAccount())return {study:true,practice:true,play:false,assessment:true};
+      const hasArcade=releasedPracticeArcade();
+      if(demoAccount())return {study:true,practice:true,play:hasArcade,assessment:true};
       const videoReady=!hasVideo||!!status.video;
       const allThroughPractice=videoReady&&!!status.speak&&!!extra.practice;
       return {
         study:!!status.speak||videoReady,
         practice:!!extra.practice||(videoReady&&!!status.speak),
-        play:false,
+        play:hasArcade&&allThroughPractice,
         assessment:!!extra.assessment||allThroughPractice
       };
     }
@@ -862,6 +864,8 @@ ui('loading','');return api;
       let url;try{url=new URL(frame.contentWindow.location.href);}catch{return;}
       if(url.origin!==location.origin)return;
       const {unit,part,kind}=launch,path=url.pathname,legacy=unit===2&&part===1;
+      // The Office Arcade is optional practice; a game cannot complete a learner's English stage.
+      if(kind==='play'&&unit===2&&part===8)return;
       const route=kind==='practice'?'/practice/sentence-builder':'/show-what-you-know/lesson-assessments';
       const shared=(path===route+'/'||path===route+'/index.html')&&Number(url.searchParams.get('unit'))===unit&&Number(url.searchParams.get('lesson'))===part
         &&(kind==='play'?(url.searchParams.get('entry')==='lesson-play'):(url.searchParams.get('entry')!=='lesson-play'));
@@ -1613,6 +1617,17 @@ ui('loading','');return api;
     function openLessonActivity(kind,lesson=currentLesson,demoGame=''){
       const u=Number(currentUnit?.unit_number??currentUnit?.id),l=Number(currentLesson?.lesson_number);
       if(currentLesson!==lesson||!publishedComicLesson(u,l)||!lessonTrack()[kind])return;
+      if(kind==='play'){
+        if(!releasedPracticeArcade(lesson))return false;
+        stopOtherAudio();
+        const url=new URL('/unit2-play/u2l8/index.html',location.origin);
+        url.searchParams.set('unit',String(u));url.searchParams.set('lesson',String(l));
+        url.searchParams.set('from',demoAccount()?'demo':'student');
+        if(currentLang)url.searchParams.set('lmnLang',currentLang);
+        if(LMN_PREVIEW)url.searchParams.set('preview','1');
+        launchActivity(url,'Play and Learn!','play');
+        return true;
+      }
       if(kind==='practice'&&u2MangaPart(lesson)){return openU2Manga('practice',lesson);}
       if(kind==='practice'&&newDeckReviewPart(kind,lesson)){void openNewDeckReview('practice',lesson);return;}
       stopOtherAudio();
@@ -1640,7 +1655,7 @@ ui('loading','');return api;
         level:u,part:l,title:lesson.title?.trim(),preview:LMN_PREVIEW,video:lesson.video_url||'',
         poster:'/unit'+u+'-picker/part-'+l+'.webp'+(u===2&&l===1?'?v=26s':''),
         watchFirst:hasVideo&&!status.video&&!status.speak,watched:!!status.video,spoken:!!status.speak,extras,access,
-        hasReading:!!(newDeckReviewPart('practice',lesson)||u2MangaPart(lesson)),
+        hasReading:!!(newDeckReviewPart('practice',lesson)||u2MangaPart(lesson)),hasPracticeArcade:releasedPracticeArcade(lesson),
         completed:(hasVideo&&status.video?1:0)+(status.speak?1:0)+requiredLessonSteps.filter(k=>extras[k]).length,total:hasVideo?4:3,
         language:mealLanguageContext()?mealLanguage():currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
         languageChanged(value){stopOtherAudio();currentLang=selectedLanguage=value;if(mealLanguageContext())saveMealChoice(value);try{localStorage.setItem('lmnLang',value);}catch{}},
@@ -1746,8 +1761,9 @@ ui('loading','');return api;
         const lesson=currentLesson;
         const practiceButton=hubButton(stage,'practice',HUB.read,access.practice?(extra.practice?readTitle+' · Complete. Review':readTitle):readTitle+' — finish Study Cards first',()=>openLessonActivity('practice',lesson),!access.practice);
         practiceButton.classList.add('lesson-practice-action');
-        const gameButton=hubButton(stage,'play',{left:90,top:61,width:8,height:8},'Play — practice games coming soon',()=>{},true);
-        gameButton.classList.add('classic-play-action');gameButton.textContent='Play · Coming soon';
+        const hasArcade=releasedPracticeArcade(lesson);
+        const gameButton=hubButton(stage,'play',{left:90,top:61,width:8,height:8},hasArcade?(access.play?'Play · Office Arcade':'Play — finish Practice first'):'Play — practice games coming soon',()=>openLessonActivity('play',lesson),!access.play);
+        gameButton.classList.add('classic-play-action');gameButton.textContent=hasArcade?(access.play?'Play ▶':'Play 🔒'):'Play · Coming soon';
         const showButton=hubButton(stage,'show',HUB.games,access.assessment?(extra.assessment?'Show What You Know · Complete. Review':'Show What You Know'):'Show What You Know — finish Practice first',()=>openLessonActivity('assessment',lesson),!access.assessment);
         showButton.classList.add('lesson-practice-action');
       }
