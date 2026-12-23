@@ -13,6 +13,10 @@ const spokenPilot=window.LmnSpokenPilot;
 const Games=window.LmnAssessmentGames;
 // Studio arcade is deliberately scoped to Unit 2, Lesson 8.
 const arcadeEnabled=params.unit===2&&params.lesson===8;
+const introThemes=window.LmnAssessmentIntroThemes||{};
+const introTheme=arcadeEnabled?introThemes[params.unit+':'+params.lesson]:null;
+const INTRO_LINE="Now it’s time to show what you know! Pick a game, answer the questions, have fun!";
+let preferredGame=null;
 const rootGames='/show-what-you-know/games/';
 const arcadeIds=['galaxy-guardians','mech-dance-off','starlight','lantern-lane','bubble-tea-boulevard'];
 const arcadeNames=['Galaxy Guardians','Mech Dance-Off','The Floor Is Starlight','Lantern Lane','Bubble Tea Boulevard'];
@@ -33,7 +37,7 @@ const stageCues={
  'starlight':['Glowing vines and crystals','Floating sky islands','The aurora summit']
 };
 const phases=id=>stageNames[id]||['Episode One','Episode Two','Episode Three'];
-function gameChoices(onChoose,round){
+function gameChoices(onChoose,round,preselect=false){
  if(!arcadeEnabled)return Games.select(onChoose);
  const grid=h('div',{class:'lmn-game-options lmn-u2l8-arcade',role:'group','aria-label':'Choose a game'});
  // Nine original/selected covers. Assessment progress is owned by the host, not the game.
@@ -41,7 +45,7 @@ function gameChoices(onChoose,round){
   const subtitle=round?phases(g.id)[round-1]:'Three episodes';
   const photo=h('img',{src:'/show-what-you-know/'+g.photo,alt:'',decoding:'async'});
   const label=h('span',{class:'lmn-arcade-label'},g.title);
-  const b=button([photo,label],()=>onChoose(g.id),'lmn-game-card',{'data-game-choice':g.id,'aria-label':g.title+' · '+subtitle,title:g.title+' · '+subtitle});
+  const b=button([photo,label],()=>onChoose(g.id),'lmn-game-card'+(preselect&&g.id===preferredGame?' lmn-chosen':''),{'data-game-choice':g.id,'aria-label':g.title+' · '+subtitle,title:g.title+' · '+subtitle,...(preselect?{'aria-pressed':String(g.id===preferredGame)}:{})});
   grid.append(b);
  }
  return grid;
@@ -159,6 +163,7 @@ function translation(text){
  if(!langConfig?.endpoint)return null;
  const playButton=button('',async()=>{
   const lang=select.value;if(!lang){select.focus();return;}
+  if(text===INTRO_LINE&&lang.toLowerCase()==='en'){if(introTheme?.audio)say(introTheme.audio);return;}
   stopAudio();const controller=new AbortController();currentAbort=controller;const t=setTimeout(()=>controller.abort(),spokenPilot?.use(lang)?17000:8000);
   message.textContent='Loading translation…';message.hidden=false;
   try{
@@ -191,11 +196,35 @@ function translation(text){
 function asset(kind,id){return id==null?null:bank.assets[String(id)]?.[kind];}
 function pickList(q){let out=q.choices.map((x,i)=>({...x,correct:i===q.answer,i}));for(let j=out.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[out[j],out[k]]=[out[k],out[j]];}return out;}
 function art(id,alt){const src=asset('image',id);return src?h('img',{src,alt,draggable:false}):null;}
-function resetAll(){stopAudio();hoopsCarry=null;pendingDirections=null;queue=[];section=1;attempts=new Map();points=new Map();seen=new Set();misses=[];running=false;first=false;finalBreak=false;mode='cover';cover();}
+function resetAll(){stopAudio();preferredGame=null;hoopsCarry=null;pendingDirections=null;queue=[];section=1;attempts=new Map();points=new Map();seen=new Set();misses=[];running=false;first=false;finalBreak=false;mode='cover';cover();}
 function meter(){const fill=h('b');fill.style.width=100*seen.size/bank.items.length+'%';return h('div',{class:'progress','aria-hidden':'true'},fill);}
+function startQuestions(){running=true;startSection(1);}
+function introCover(){
+ mode='cover';
+ const demo=demoAccess(), chosen=h('span',{class:'lmn-pick-status',role:'status','aria-live':'polite'},preferredGame?allGameInfo(preferredGame).title+' selected':'Pick your game');
+ const begin=button([h('span',{'aria-hidden':'true',class:'lmn-start-arrow'},'▶︎'),h('span',{},'Start')],startQuestions,'primary lmn-intro-start',{'aria-label':'Start assessment',disabled:preferredGame?null:''});
+ const selectGame=id=>{
+  if(!allGameInfo(id)||mode!=='cover')return;
+  preferredGame=id;begin.disabled=false;chosen.textContent=allGameInfo(id).title+' selected';
+  for(const tile of grid.querySelectorAll('[data-game-choice]')){const yes=tile.dataset.gameChoice===id;tile.classList.toggle('lmn-chosen',yes);tile.setAttribute('aria-pressed',String(yes));}
+ };
+ const grid=gameChoices(selectGame,undefined,true);
+ const translated=translation(INTRO_LINE);
+ const replay=()=>{listen?.classList.remove('pending-audio');say(introTheme.audio,()=>listen?.classList.add('pending-audio'));};
+ const listen=introTheme.audio?button([],replay,'lmn-intro-sound',{'aria-label':'Hear the instructions again'}):null;
+ if(listen)listen.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 010 6M19 5a9 9 0 010 14"/></svg>';
+ const hero=h('div',{class:'lmn-hero-panel'},h('img',{class:'lmn-hero-art',src:introTheme.art,alt:'',draggable:false}),h('div',{class:'lmn-hero-shade','aria-hidden':'true'}),
+  h('div',{class:'lmn-hero-copy'},h('div',{class:'lmn-hero-kicker'},introTheme.kicker),h('h1',{tabindex:-1},h('span',{},'SHOW WHAT'),h('span',{},'YOU KNOW!')),
+   h('p',{class:'lmn-hero-directions'},'Pick a game. Answer the questions. Have fun!'),h('div',{class:'lmn-hero-tools'},begin,listen,translated,chosen)));
+ const toolbar=h('div',{class:'lmn-intro-actions'},button('No game',()=>{preferredGame=null;startQuestions()},'lmn-intro-skip',{'aria-label':'Start without choosing a game'}),demo?button('Preview games',demoGames,'lmn-intro-preview'):null);
+ set(h('section',{class:'cover lmn-assessment-intro'},hero,h('div',{class:'lmn-game-pick-heading'},h('span',{'aria-hidden':'true'},'🎮'),heading('h2','Pick a game')),grid,toolbar));
+ // Reuse only an approved recorded English cue, never speech synthesis.
+ if(introTheme.audio)replay();
+}
 function cover(){
  mode='cover';
  const playEntry=qp.get('entry')==='play',demo=demoAccess();
+ if(introTheme&&!playEntry){introCover();return;}
  set(h('section',{class:'cover'},...(playEntry?[
   heading('h2','Choose a game break'),
   h('p',{},demo?'Demo mode: games are open.':'Finish Section 1 of Show What You Know with at least 80% to unlock the game choices.')
@@ -255,11 +284,17 @@ function resolve(option,wrap,q,controls,target){
  timer=setTimeout(ready,option.correct?500:320);
  say(option.correct?'../assessment-correct.wav':'../assessment-try-again.wav',ready);
 }
-function breakScreen(s,after){
+function breakScreen(s,after,chooseAll=false){
  mode='break';continuation=after;
+ if(introTheme&&preferredGame&&!chooseAll&&allGameInfo(preferredGame)){
+  const g=allGameInfo(preferredGame),stage=phases(preferredGame)[s-1];
+  const chosen=h('div',{class:'lmn-break-chosen'},h('img',{src:'/show-what-you-know/'+g.photo,alt:''}),h('div',{class:'lmn-break-copy'},h('span',{class:'lmn-break-kicker'},'Episode '+s+' / 3'),heading('h2',g.title),h('p',{},stage),button(['▶ ', 'Play'],()=>openGame(s,preferredGame),'primary lmn-hero-play',{'aria-label':'Play '+g.title}))); 
+  set(h('section',{class:'cover lmn-assessment-intro lmn-preferred-break','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h1',s===3?'One last game!':'Time for your game!'),chosen,h('div',{class:'lmn-intro-actions'},button('Choose another game',()=>breakScreen(s,after,true),'secondary'),button('Continue assessment →',after,'primary'),translation(s===3?'Play your game or continue to your results.':'Play your game or continue to the next section.'))));
+  return;
+ }
  const title=s===1?'Great work!':s===2?'Time for a game!':'One last game?';
  const cue=s===3?'Choose a game or continue to your results.':'Choose a game or continue to the next section.';
- set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),gameChoices(id=>openGame(s,id),s),h('div',{class:'actions'},button('Continue assessment →',after,'primary'),translation(title+' '+cue))));
+ set(h('section',{class:'cover','data-cork-phase':'break'},h('div',{class:'eyebrow'},'ENGLISH SECTION '+s+' COMPLETE'),heading('h2',title),h('p',{},cue),gameChoices(id=>{if(introTheme)preferredGame=id;openGame(s,id)},s),h('div',{class:'actions'},button('Continue assessment →',after,'primary'),translation(title+' '+cue))));
 }
 function playShell(){
  try{return window.parent!==window&&window.parent.LmnShortcutFrame?.context(window)?window.parent.LmnShortcutFrame:null;}catch{return null;}
@@ -355,4 +390,5 @@ async function start(){
 }
 start().catch(()=>set(h('section',{class:'card'},heading('h2','Assessment not available'),h('p',{},'Return to the lesson list and choose an assessment.'),h('a',{href:'./'},'Choose a lesson'))));
 })();
+
 
