@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="same-origin"><meta name="robots" content="noindex"><title>Unit 2 · Study Cards · LMN Tree</title><link rel="stylesheet" href="/unit1-decks/arrival/lesson.css?v=scene1"><script src="/unit2-manga/media.js"></script></head><body><main aria-live="polite" id="opening">Opening your study decks…</main><script type="module">
+import {startStudy} from './study.js?v=1';
+const n=Number(new URLSearchParams(location.search).get('lesson'));
+try {if(!Number.isInteger(n)||n<1||n>12)throw Error('Lesson');await startStudy(await window.Unit2Media.load(n));}
+catch(e){console.error('Unable to open study lesson',e);document.getElementById('opening')?.replaceChildren('Could not open the study cards. Return to your lesson and try again.');}
+</script></body></html>
