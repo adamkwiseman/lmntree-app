@@ -1494,7 +1494,7 @@ games.cafe = g => {
     cue(reply).then(()=>{if(active())later(()=>{if(++turn===orders.length)win(reply);else next()},1050)})
    },duration+35)
   };
-  if(turn===0){busy=true;cue('cafeIntro').then(()=>{if(active()){busy=false;listen()}})}else listen();
+  if(turn===0){busy=true;cue('cafeIntro').then(()=>{if(active())later(()=>{busy=false;listen()},50)})}else listen();
  }
  next()
 };
@@ -1618,7 +1618,7 @@ games.escape = g => {
   dial.innerHTML=`<button aria-label="Hear the clue">${icon('sound')}</button>`;
   dial.firstChild.onclick=()=>cue(clues[level]);
   if(level===0){
-   cue('avIntro').then(ok=>{if(g.active()&&!busy&&level===0)cue(clues[0])});
+   cue('avIntro').then(()=>{if(g.active())later(()=>{if(!busy&&level===0)cue(clues[0])},50)});
   }else cue(clues[level]);
   if(level<2){
    panel.innerHTML=`<small>CLUE 0${level+1}</small><h2>${line(clues[level])}</h2><p>${level===0?'Tap the object.':'Tap the person.'}</p>`;

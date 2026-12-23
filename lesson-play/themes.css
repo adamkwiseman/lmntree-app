@@ -1,0 +1,59 @@
+/* Consistent game identities across lessons; illustrations and gameplay remain lesson-specific. */
+.stage[data-theme]{--theme-base:#172d44;--theme-edge:#97c7ee;--theme-pop:#ffd343;--theme-tint:#13243f;--theme-ink:#19293f;--theme-paper:#fdf8ec;--theme-radius:13px}
+.stage[data-theme="pairs"]{--theme-base:#153d3c;--theme-edge:#75dfc5;--theme-pop:#ffe18f;--theme-tint:#0b3234;--theme-ink:#102d38;--theme-paper:#fff5dd;--theme-radius:6px}
+.stage[data-theme="vanish"]{--theme-base:#4c275d;--theme-edge:#ef9ccb;--theme-pop:#ffcf78;--theme-tint:#2c1944;--theme-ink:#321d44;--theme-paper:#fff1f4;--theme-radius:20px}
+.stage[data-theme="sleuth"]{--theme-base:#36482f;--theme-edge:#d9c18a;--theme-pop:#f9d574;--theme-tint:#283722;--theme-ink:#2b3526;--theme-paper:#ffeed0;--theme-radius:2px}
+.stage[data-theme="manga"]{--theme-base:#512932;--theme-edge:#ecc3ac;--theme-pop:#ffe6b7;--theme-tint:#272231;--theme-ink:#30212c;--theme-paper:#fff8e9;--theme-radius:4px}
+.stage[data-theme="beat"]{--theme-base:#293573;--theme-edge:#9bacf5;--theme-pop:#ffd86e;--theme-tint:#17204b;--theme-ink:#14224a;--theme-paper:#f7f7ff;--theme-radius:16px}
+.stage[data-theme="escape"]{--theme-base:#3c3458;--theme-edge:#e0b97d;--theme-pop:#ffd875;--theme-tint:#1d223e;--theme-ink:#292442;--theme-paper:#fff4d9;--theme-radius:6px}
+.stage[data-theme="radio"]{--theme-base:#254b4b;--theme-edge:#91e4ca;--theme-pop:#d3f89e;--theme-tint:#162b34;--theme-ink:#142e34;--theme-paper:#eafbea;--theme-radius:4px}
+.stage[data-theme="cafe"]{--theme-base:#683a31;--theme-edge:#eebd86;--theme-pop:#ffd993;--theme-tint:#3f2526;--theme-ink:#502c23;--theme-paper:#fff1d5;--theme-radius:17px}
+.stage[data-theme="impostor"]{--theme-base:#322e56;--theme-edge:#c1a9fc;--theme-pop:#d8fa9f;--theme-tint:#251b42;--theme-ink:#271b43;--theme-paper:#f4edff;--theme-radius:9px}
+.stage[data-theme="express"]{--theme-base:#6f2d5a;--theme-edge:#eca5cb;--theme-pop:#ffd080;--theme-tint:#351b36;--theme-ink:#42243b;--theme-paper:#fff3dc}
+.stage[data-theme]:not([data-theme="express"]){background:linear-gradient(110deg,color-mix(in srgb,var(--theme-tint) 76%,transparent),color-mix(in srgb,var(--theme-base) 48%,transparent) 55%,color-mix(in srgb,var(--theme-tint) 80%,transparent)),var(--bg) center/cover fixed}
+.stage[data-theme] .game-head{position:relative;isolation:isolate;border-bottom:2px solid var(--theme-edge);background:linear-gradient(104deg,var(--theme-ink),var(--theme-base) 57%,var(--theme-ink));box-shadow:0 2px 0 #161b2a80}
+.stage[data-theme] .game-head:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(145deg,transparent 0 13px,#fff1 14px 15px,transparent 16px 25px);clip-path:polygon(41% 0,93% 0,69% 100%,18% 100%);opacity:.6}
+.stage[data-theme] .game-head .name h1{font-style:italic;font-weight:950;letter-spacing:-.035em;text-shadow:2px 2px #14182580}
+.stage[data-theme] .game-head .name small{color:var(--theme-pop)}
+.stage[data-theme] .instruction .progress{border-color:var(--theme-edge);background:var(--theme-ink)}
+.stage[data-theme]:not([data-theme="express"]) .glass{background:linear-gradient(151deg,var(--theme-base),var(--theme-ink));border-color:var(--theme-edge);border-radius:var(--theme-radius);box-shadow:4px 5px 0 #11182590}
+.stage[data-theme]:not([data-theme="express"]) .sheet{background:var(--theme-paper);border-color:var(--theme-ink);border-radius:var(--theme-radius);box-shadow:4px 5px 0 #11182595}
+.stage[data-theme]:not([data-theme="express"]) .arena .primary{background:linear-gradient(#fff7de,var(--theme-pop));color:var(--theme-ink);border-color:var(--theme-ink);border-radius:var(--theme-radius);box-shadow:0 3px var(--theme-ink)}
+.stage[data-theme] .arena .choice:not(.active):not(.correct){border-color:var(--theme-ink);background:var(--theme-paper);color:var(--theme-ink)}
+/* Concentration: collector's card deck, cyan foil and pressed ink corners. */
+.stage[data-theme="pairs"] .flip:not(.open){border:2px solid #9fe8d2;border-radius:6px;background:radial-gradient(#b1faed42 1px,transparent 1px) 0 0/6px 6px,linear-gradient(145deg,#094641 21%,#146758 21% 72%,#0c423e 72%);box-shadow:3px 4px #082822;color:#ffe39e;text-shadow:0 2px #082822}
+.stage[data-theme="pairs"] .flip:not(.open):before,.stage[data-theme="pairs"] .flip:not(.open):after{content:"";position:absolute;inset:5px auto auto 5px;border:1px solid #c6e4a6;width:9px;height:9px;transform:rotate(45deg)}
+.stage[data-theme="pairs"] .flip:not(.open):after{inset:auto 5px 5px auto}
+.stage[data-theme="pairs"] .flip.open{border-radius:6px}
+/* Disappearing Act: violet stage lights and scalloped theatrical frames. */
+.stage[data-theme="vanish"] .rack-items .picture,.stage[data-theme="vanish"] .choice-grid .picture{border-color:#e5a5d2;border-radius:23px 9px 23px 9px;box-shadow:0 5px #341d45,0 0 12px #9f5fb847}
+.stage[data-theme="vanish"] .rack-items .gone{background:radial-gradient(#e89bf253 0 1px,transparent 1px) 0 0/7px 7px,radial-gradient(ellipse,#97588e,#2e1b49);color:#ffe0f5;border-style:dashed}
+/* Undercover Classmate: olive dossier, manila paper portraits, angular cut corners. */
+.stage[data-theme="sleuth"] .case-cards .picture{border:2px solid #d4bf89;border-radius:2px;box-shadow:4px 5px #202d1f;background:#f8ecd2}
+.stage[data-theme="sleuth"] .case-cards .picture:before{content:"";position:absolute;top:0;right:0;width:18px;height:18px;border-bottom:1px solid #806c49;background:linear-gradient(225deg,#2b3828 50%,#dbc087 51%);z-index:2}
+.stage[data-theme="sleuth"] .case .glass{background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 22px),linear-gradient(140deg,#3c5637,#1e2d21)}
+/* Manga Madness: printed ink, warm paper, true speech balloons. */
+.stage[data-theme="manga"] .comic{border:3px solid #27191d;border-radius:2px;background:#fff6e9;box-shadow:5px 5px #20151edb}
+.stage[data-theme="manga"] .bank{background:radial-gradient(#ad525120 1px,transparent 1.5px) 0 0/7px 7px,#fff5e7;border:3px solid #39222a}
+.stage[data-theme="manga"] .bank .choice{border-radius:17px 5px 17px 5px;box-shadow:2px 3px #39222a}
+/* Escape: brass lock housing, bevels, geometric safe. */
+.stage[data-theme="escape"] .escape .scene{border:3px solid #cfab77;border-radius:4px 20px 4px 20px;box-shadow:4px 5px #1e1a32}
+.stage[data-theme="escape"] .safe{border:3px double #e3b77b;background:repeating-linear-gradient(135deg,#ffffff07 0 2px,transparent 2px 10px),linear-gradient(150deg,#48405d,#27243f);border-radius:8px 20px 8px 20px}
+.stage[data-theme="escape"] .escape-pick{border-color:#b99664;border-radius:6px 12px 6px 12px}
+.stage[data-theme="escape"] .locks span{border-radius:6px 13px 6px 13px}
+/* Walkie-Talkie: field radio cyan, signal/dash accents, square field controls. */
+.stage[data-theme="radio"] .hall,.stage[data-theme="radio"] .radio-stage,.stage[data-theme="radio"] .radio-view{border-color:#75dfbf;border-radius:5px}
+.stage[data-theme="radio"] .radio-case .glass{background:repeating-linear-gradient(90deg,#a7fccd0a 0 1px,transparent 1px 15px),linear-gradient(#264a43,#142a2c)}
+.stage[data-theme="radio"] .hall-controls .primary{border-radius:3px 10px 3px 10px;background:#bce9bd}
+.stage[data-theme="radio"] .radio-case .picture{border-radius:4px 13px 4px 13px;border-color:#95bd95}
+/* Café: copper counter and receipt-style choices. */
+.stage[data-theme="cafe"] .customer{background:radial-gradient(#f8cd9745 1px,transparent 1px) 0 0/7px 7px,linear-gradient(140deg,#794d34,#422626);border-color:#dfae78;border-radius:18px 18px 3px 3px}
+.stage[data-theme="cafe"] .customer .sheet{background:#fff3d7;border-color:#663e28;border-radius:3px 18px 3px 18px}
+.stage[data-theme="cafe"] .cafe .choice-grid .picture{border-color:#a26d49;border-radius:18px 18px 6px 6px;box-shadow:0 3px #5b3427}
+.stage[data-theme="cafe"] .counterline{border:2px solid #cf9364;background:linear-gradient(#956141,#653f2d);border-radius:5px 5px 12px 12px;padding:4px;color:#fff3d7;box-shadow:0 4px #38231f}
+/* Impostor: violet identification scanner and contrasting answer pair. */
+.stage[data-theme="impostor"] .detective>.picture{border:3px solid #b49deb;border-radius:8px 28px 8px 28px;box-shadow:0 0 0 2px #382951,0 0 24px #b49deb44}
+.stage[data-theme="impostor"] .detective .glass{background:repeating-linear-gradient(0deg,#b6a8ee10 0 1px,transparent 1px 13px),linear-gradient(140deg,#4c4477,#251c42)}
+.stage[data-theme="impostor"] #yes{background:#bce9a0;color:#1a3a2a;border-color:#253835}
+.stage[data-theme="impostor"] #no{background:#f1b4c3;color:#4c233b;border-color:#4c233b}
+@media(max-width:600px){.stage[data-theme] .game-head:before{clip-path:polygon(33% 0,95% 0,73% 100%,13% 100%)}.stage[data-theme] .game-head .name h1{font-style:normal}.stage[data-theme="vanish"] .rack-items .picture,.stage[data-theme="vanish"] .choice-grid .picture{border-radius:13px 5px 13px 5px}.stage[data-theme="cafe"] .counterline{padding:2px}}
