@@ -2,7 +2,7 @@
 const soundtrack=window.NorthlineSound, TR=window.NorthlineTranslate, tr=TR.markup;
 const $=s=>document.querySelector(s), root=$('#app'), A=window.ART, Q=window.CARDS, CL=window.CLIPS;
 const parts={A:{n:1,name:'Words'},B:{n:2,name:'Picture Questions'},C:{n:3,name:'Match the Picture'}};
-const VO=window.OrbitCopy, GUIDE=window.OrbitGuide, Games=window.LmnAssessmentGames;
+const Guide=window.LmnMatchGuide,VO=window.OrbitCopy, GUIDE=window.OrbitGuide, Games=window.LmnAssessmentGames;
 function demoAccess(){try{return parent!==window&&parent.LmnDemoFrame?.enabled(window)===true;}catch{return false;}}
 const query=new URLSearchParams(location.search),introEntry=query.get('entry')==='assessment-intro',skipGames=introEntry&&query.get('game')==='none';
 const preferred=Games.latestBy(query.get('game'))?.id||'orbit-cup';
@@ -126,10 +126,14 @@ function chooseBreak(n,bonus){
   legIntro(n,bonus);
  },preferred,Games.all));
  $('#skipChoice').onclick=endLeg;
+ const grid=$('#gameChoices .lmn-game-options');grid.classList.add('ink-covers');
+ for(const b of grid.querySelectorAll('[data-game-choice]')){
+  const label=b.querySelector('strong');if(label)label.classList.add('lmn-arcade-label');
+ }
 }
 function legIntro(n,bonus){const l=L[n], clip=bonus?'LEG-04':l.audio, gameTime=n===1&&!bonus;currentLeg={...l,n,bonus};mode='leg';
-screen('<section class="section hub"><div class="eyebrow">'+(bonus?'Optional replay':'Orbit Cup · Match '+l.n)+'</div><div class="leg-card" style="background-image:url(\''+img(l.id)+'\')"><div class="leg-copy"><span class="tag">'+'Orbit Cup'+'</span><h2 tabindex="-1" data-focus>'+(gameTime?'Game time! Let’s play!':l.title)+'</h2>'+(gameTime?'<div class="flex"><button id="gameCue">Listen</button>'+tr('ORGAME')+'</div>':'')+'<p>'+esc(VO[clip])+'</p><div class="flex"><button id="showGuide">Watch controls guide</button><button id="legPlay" class="primary">Open match&nbsp; →</button>'+(clip==='LEG-03'?'':'<button id="legReplay">▶ Hear briefing</button>')+tr(bonus?'ORBONUS':(Number(l.n)===3?'ORFDA-LEG3':'ORLEG'+Number(l.n)))+'<button id="legSkip">Skip game</button></div></div></div><p class="quiet">This game does not change your English score.</p></section>');
- const read=()=>{stopAudio();speak([clip]);};if($('#legReplay'))$('#legReplay').onclick=read;$('#legPlay').onclick=game;$('#legSkip').onclick=endLeg;$('#showGuide').onclick=()=>showGuide(()=>legIntro(n,bonus),game);if(gameTime)$('#gameCue').onclick=()=>{stopAudio();guideCue('GAME-TIME-JACKSON');};
+screen('<section class="section hub"><div class="eyebrow">'+(bonus?'Optional replay':'Orbit Cup · Match '+l.n)+'</div><div class="leg-card" style="background-image:url(\''+img(l.id)+'\')"><div class="leg-copy"><span class="tag">'+'Orbit Cup'+'</span><h2 tabindex="-1" data-focus>'+(gameTime?'Game time! Let’s play!':l.title)+'</h2>'+(gameTime?'<div class="flex"><button id="gameCue">Listen</button>'+tr('ORGAME')+'</div>':'')+'<p>'+esc(VO[clip])+'</p><div class="flex"><button id="showGuide">Watch controls guide</button><button id="legPlay" class="primary">Open match&nbsp; →</button>'+'<button id="legReplay">▶ Hear briefing</button>'+tr(bonus?'ORBONUS':(Number(l.n)===3?'ORFDA-LEG3':'ORLEG'+Number(l.n)))+'<button id="legSkip">Skip game</button></div></div></div><p class="quiet">This game does not change your English score.</p></section>');
+ const read=()=>{stopAudio();speak([clip]);};if($('#legReplay'))$('#legReplay').onclick=read;$('#legPlay').onclick=game;$('#legSkip').onclick=endLeg;$('#showGuide').onclick=()=>showGuide(()=>legIntro(n,bonus),game);if(gameTime)$('#gameCue').onclick=()=>{stopAudio();guideCue('GAME-TIME-JACKSON');};if(!document.hidden)read();
 }
 function showGuide(back,playNext,passed=false){
  mode='tutorial';
@@ -138,18 +142,33 @@ function showGuide(back,playNext,passed=false){
  $('#guideBack').onclick=()=>{video.pause();back();};if($('#guidePlay'))$('#guidePlay').onclick=()=>{video.pause();playNext();};
  const video=$('#guideVideo');video.muted=true;video.addEventListener('play',stopAudio);
  $('#guideSilent').onclick=()=>{stopAudio();video.muted=true;video.play().catch(()=>announce('Use Play on the video to start.'));};
- if(passed)$('#guideCue').onclick=()=>{video.pause();stopAudio();guideCue('GREAT-WORK');};
+ if(passed){
+   $('#guideCue').onclick=()=>{video.pause();stopAudio();guideCue('GREAT-WORK');};
+   if(!document.hidden)guideCue('GREAT-WORK');
+ }
 }
 function game(){
  const l=currentLeg,g=Games.latestBy(playingGame);if(!l||!g)return;
  mode='game';gameFinished=false;
  screen('<section class="game-wrap lmn-assessment-break"><div class="flex lmn-game-return"><strong>'+esc(g.title)+'</strong><div class="translationTools">'+tr('GAME-'+playingGame)+'<button id="legDone" data-focus>Return to assessment&nbsp; →</button></div></div><div id="gameMount"></div></section>');
+ const wrapper=root.querySelector('.lmn-assessment-break');
+ wrapper.dataset.match=playingGame;
+ const note=document.createElement('p');note.id='playGuide';note.className='ink-guide';note.hidden=true;
+ note.textContent=Guide.controls[playingGame];
+ const toggle=document.createElement('button');toggle.type='button';toggle.textContent='How to play';
+ toggle.className='ink-help';toggle.setAttribute('aria-controls',note.id);toggle.setAttribute('aria-expanded','false');
+ toggle.onclick=()=>{note.hidden=!note.hidden;toggle.setAttribute('aria-expanded',String(!note.hidden));};
+ wrapper.querySelector('.translationTools').prepend(toggle);
+ $('#gameMount').before(note);
  frame=document.createElement('iframe');frame.title=g.title+' game break';frame.id='gameFrame';
  frame.allow='autoplay';frame.referrerPolicy='same-origin';
  if(playingGame==='hoops')Games.carryHoops(frame,l.n+1,hoopsCarry);
- frame.src=Games.latestURL(playingGame,l.n+1,TR.code()).href;$('#gameMount').append(frame);
+ const src=Games.latestURL(playingGame,l.n+1,TR.code());
+ if(src.pathname.endsWith('/new-arcade/index.html'))src.searchParams.set('v','ink27');
+ frame.src=src.href;$('#gameMount').append(frame);
  if(playingGame==='orbit-cup')soundtrack.attach(frame);else soundtrack.setScreen('cover');
  $('#legDone').onclick=endLeg;
+ if(voiceOn&&!document.hidden&&playingGame!=='orbit-cup')void play(Guide.cue(playingGame,l.n+1).audio,'voice');
 }
 window.addEventListener('message',e=>{
  if(mode!=='game'||!currentLeg||gameFinished)return;

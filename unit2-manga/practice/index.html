@@ -7,7 +7,7 @@
 <script src="/unit2-manga/media.js?v=1"></script>
 </head><body><main id="loading" role="status" style="margin:20vh auto;color:#fff5dc;text-align:center;font:700 20px system-ui">Loading Practice &amp; Read…</main>
 <script type="module">
-import {startPractice} from './practice.js?v=variety1';
+import {startPractice} from './practice.js?v=ink27';
 const raw=new URLSearchParams(location.search).get('lesson');
 const n=/^(?:[1-9]|1[0-2])$/.test(raw||'')?Number(raw):null;
 if(!n){document.querySelector('#loading').textContent='Choose a Unit 2 lesson first.';const a=document.createElement('a');a.href='/?go=lessons&unit=2';a.textContent=' Lessons';a.style.color='#ffde80';document.querySelector('#loading').append(a);}

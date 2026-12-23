@@ -30,3 +30,39 @@
 /* Keep the whole illustrated manga cover visible on the corkboard. */
 .cork-manga-cover .cork-card-art{background:radial-gradient(ellipse at 50% 35%,#435761,#141f2b 70%)}
 .cork-manga-cover .cork-card-art img{object-fit:contain;object-position:center}
+
+/* Recorded picker controls beside the existing shortcuts. */
+:is(.cork-bottom-nav,.voice-lead) .picker-voices{display:flex;gap:clamp(5px,1vw,18px)}
+:is(.cork-bottom-nav,.voice-lead) .picker-cue{display:grid;place-items:center;border-radius:100%;border:2px solid #10162d;background:#09715d;color:white;width:clamp(44px,6svh,64px);aspect-ratio:1;padding:7px;box-shadow:0 3px #10162d}
+:is(.cork-bottom-nav,.voice-lead) .picker-cue:last-child{background:#7432a2}
+:is(.cork-bottom-nav,.voice-lead) .picker-cue:focus-visible{outline:4px solid #098af6;outline-offset:3px}
+:is(.cork-bottom-nav,.voice-lead) .picker-cue svg{width:100%;height:100%}
+.picker-translation{position:fixed;top:8px;left:50%;translate:-50% 0;padding:.58em .9em;border:2px solid #fae093;background:#152243;color:white;max-width:92vw;width:max-content;font-weight:700;z-index:30;border-radius:12px}
+@media(max-width:450px){.practice-cork-catalog .cork-bottom-nav{gap:3px;flex-wrap:nowrap}.cork-bottom-nav .cork-shortcut{min-width:0;width:12vw}.cork-bottom-nav .cork-shortcut span{display:none}}
+
+.voice-comic{--line:#111832;--lime:#dafe51;background:linear-gradient(135deg,#095464ad,#132050a6),url('/read-along/art/1-1.webp') center/cover fixed;font-family:'Lexend Deca',system-ui,sans-serif}
+.voice-comic>.bar{display:none}
+.voice-comic #app{max-width:1300px;min-height:100svh;padding:3svh 3vw;display:grid;align-content:center;gap:2vh}
+.voice-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);align-items:center;gap:3vw 4vw;padding:3% 4% 4%;border:5px solid var(--line);box-shadow:7px 8px var(--line);background:radial-gradient(#10264538 1.5px,transparent 2px) 0 0/9px 9px,linear-gradient(110deg,#25aeb0 43%,#111832 43.1% 44%,white 44.1% 45%,#111832 45.1% 46%,#224798 46.1%);color:var(--line)}
+.voice-spread header{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;gap:12px}
+.voice-spread h1{margin:0;line-height:1.02;font-size:clamp(26px,4.2vw,58px);font-weight:1000;font-style:italic;color:var(--line);background:var(--lime);padding:.17em .5em .23em;border:3px solid;transform:rotate(-2deg);box-shadow:4px 5px}
+.voice-count{color:white;font-weight:850;font-size:clamp(15px,2vw,29px);background:var(--line);padding:.13em .7em;border-radius:8px}
+.voice-shot{display:block;margin:auto;width:100%;height:min(49svh,410px);object-fit:contain;background:white;border:4px solid var(--line);outline:5px solid white;transform:rotate(1.4deg);box-shadow:6px 8px 0 4px var(--line)}
+.voice-info{min-width:0;text-align:center;display:grid;gap:18px}
+.voice-lead{position:relative;display:grid;place-items:center;gap:14px;padding:clamp(9px,2svh,20px);border:4px solid var(--line);box-shadow:4px 6px var(--line);background:#fffdf1;border-radius:60px 60px 60px 4px}
+.voice-lead>span,.voice-copy p{font-size:clamp(22px,min(3vw,5svh),45px);font-weight:850;text-wrap:balance;line-height:1.12}
+.voice-copy p{color:white;margin:0 auto .45em}
+.voice-info .row{justify-content:center;display:flex;gap:12px;flex-wrap:wrap}
+.voice-copy button,.voice-return,.voice-copy a{border-radius:10px;padding:.18em .76em;min-height:46px;border:3px solid var(--line);font-size:clamp(19px,2.3vw,33px);background:#fffdf1;color:var(--line);font-weight:800;box-shadow:2px 4px var(--line);text-decoration:none}
+.voice-copy .voice-start{background:#ffdc46;border-radius:50%;width:clamp(72px,13svh,112px);padding:0 0 0 5px;aspect-ratio:1;font-size:clamp(28px,5vw,55px)}
+.voice-copy .voice-next,.voice-copy .voice-correct{background:var(--lime);opacity:1}
+.voice-reply{font-weight:800;color:white;font-size:1.3rem;margin-top:.33em}
+.voice-comic .cork-bottom-nav{background:#fff9dbeb;border:3px solid var(--line);border-radius:15px}
+.voice-return{min-height:44px;display:grid;place-items:center;font-size:clamp(14px,1.6vw,24px)}
+@media(max-width:650px){
+ .voice-spread{grid-template-columns:1fr;gap:16px;padding:13px 12px 16px}
+ .voice-spread h1{font-size:21px}.voice-count{font-size:13px}.voice-shot{height:25svh}
+ .voice-info{gap:10px}.voice-lead{border-radius:30px 30px 30px 4px;gap:8px}
+ .voice-comic .cork-shortcut span{display:none}.voice-comic .cork-shortcut{min-width:30px}
+ .voice-comic .cork-bottom-nav{flex-wrap:nowrap;gap:4px}.voice-return{max-width:40%;line-height:1.05}
+}

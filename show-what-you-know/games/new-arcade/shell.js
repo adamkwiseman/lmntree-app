@@ -46,7 +46,24 @@ const scene=new Image(), held=new Set(), temp={}, gameBudget=90;
 let game=null, pointer=null, animation=0, lastStamp=0, age=0, elapsed=0, dialogMode='', ended=false, sent=false, started=false, ac,output,sound=true,freestyle=false,returnTimeout;
 const get=(key,f)=>Object.hasOwn(temp,key)?temp[key]:f, give=(key,value)=>{temp[key]=value};
 const langs={en:'English',ar:'العربية',so:'Soomaali',ti:'ትግርኛ',es:'Español',fr:'Français',uk:'Українська',zh:'中文',fa:'فارسی',pt:'Português'};
-let lang=(q.get('lang')||q.get('lmnLang')||'').split('-')[0].toLowerCase();if(!guides[lang]){try{lang=(localStorage.getItem('lmnLang')||'en').split('-')[0].toLowerCase()}catch{lang='en'}}if(!guides[lang])lang='en';
+const provider=window.LmnSpokenPilot,config=window.NorthlineSiteTranslation;
+const available=provider?.extend(config?.langs||[])||config?.langs||Object.keys(langs).map(code=>({code,label:langs[code]}));
+function preferredLanguage(){
+ let fallback='';
+ try{fallback=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang');}catch{}
+ const raw=(q.get('lang')||q.get('lmnLang')||fallback||'en').toLowerCase().replaceAll('_','-');
+ const full=config?.aliases?.[raw]||raw;
+ return available.find(row=>row.code.toLowerCase()===full)?.code||available.find(row=>row.code===full.split('-')[0])?.code||'en';
+}
+let lang=preferredLanguage(),reader=null,request=null;
+if(valid)document.body.dataset.match=gameId;
+function silenceHelp(){
+ request?.abort();request=null;
+ if(reader){reader.pause();reader=null;}
+}
+window.addEventListener('pagehide',silenceHelp);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceHelp()});
+
 function setbtn(b,k,name,txt=false){b.innerHTML=icon(k)+(txt?'<span>'+name+'</span>':'');b.setAttribute('aria-label',name);b.title=name}
 function ui(){
  setbtn($('#exit'),'back','Return',true);
@@ -64,19 +81,20 @@ function tone(hz=440,len=.12,type='sine',gain=.08,delay=0){
 function focusGame(){if(game&&!modal.open&&!ended)canvas.focus({preventScroll:true})}
 function stop(){cancelAnimationFrame(animation);animation=0;lastStamp=0;held.clear();pointer=null}
 function returnAssessment(){
+ silenceHelp();
  if(sent)return;sent=true;clearTimeout(returnTimeout);stop();
  if(ac)void ac.suspend().catch(()=>{});
  if(embedded&&valid){parent.postMessage({type:'lmn-interlude-done',game:gameId,episode},location.origin);return}
  location.assign('../../lesson-assessments/?unit=2&lesson=8');
 }
-function helpText(){
- const words=freestyle&&gameId==='mech-dance-off'?'Type or tap any letter or number. Press Enter for key groups.':(guides[lang]?.[item.id]||guides.en[item.id]);
+function helpText(language=lang){
+ const words=freestyle&&gameId==='mech-dance-off'?'Type or tap any letter or number. Press Enter for key groups.':(guides[language]?.[item.id]||guides[language.split('-')[0]]?.[item.id]||guides.en[item.id]);
  return gameId==='galaxy-guardians'?words.replace(/[3٣၃]/g,String(episode===1?2:episode===3?4:3)):words;
 }
 function openDialog(mode){
  if(pointer!==null)game?.up?.(-100,-100);held.clear();pointer=null;dialogMode=mode;modal.showModal();stop()
 }
-function closeDialog(){if(dialogMode==='end'){returnAssessment();return}modal.close();lastStamp=0;focusGame();if(game&&!ended&&!animation)animation=requestAnimationFrame(draw)}
+function closeDialog(){silenceHelp();if(dialogMode==='end'){returnAssessment();return}modal.close();lastStamp=0;focusGame();if(game&&!ended&&!animation)animation=requestAnimationFrame(draw)}
 function pause(){
  if(!game||modal.open||ended)return;
  content.innerHTML='<div class="meta"></div><h2>Paused</h2><div class="actions"><button class="secondary back">'+icon('back')+'Return</button><button class="primary proceed">'+icon('play')+'Continue</button></div>';
@@ -85,9 +103,53 @@ function pause(){
 function help(){
  if(!item||modal.open||ended)return;
  content.innerHTML='<div class="smallrow"><label>'+icon('globe')+'</label><button class="square close" aria-label="Close">'+icon('close')+'</button></div><h2></h2><p id="how"></p><div class="actions"><button class="primary close">'+icon('play')+'Continue</button></div>';
- content.querySelector('h2').textContent=item.name;function update(){const text=$('#how');text.textContent=helpText();text.lang=lang;text.dir=['ar','fa'].includes(lang)?'rtl':'ltr';canvas.lang=lang;canvas.setAttribute('aria-label',item.name+' • '+text.textContent)}
- const sel=el('select');sel.setAttribute('aria-label','Language for instructions');for(const [code,label] of Object.entries(langs))if(guides[code])sel.add(new Option(label,code,false,lang===code));$('.smallrow label').append(sel);
- sel.onchange=()=>{lang=sel.value;update()};all('.close').forEach(b=>b.onclick=closeDialog);update();openDialog('help')
+ content.querySelector('h2').textContent=item.name;
+ const sel=el('select');sel.setAttribute('aria-label','Language for instructions');
+ for(const {code,label} of available)sel.add(new Option(langs[code]||label,code,false,lang===code));
+ $('.smallrow label').append(sel);
+ const play=el('button','hint');setbtn(play,'globe','Play translated instructions');
+ $('.smallrow label').after(play);
+ const status=el('p');status.setAttribute('role','status');$('#how').after(status);
+ async function update(){
+  silenceHelp();
+  const text=$('#how'),source=helpText('en'),code=lang;
+  const local=(!freestyle&&(guides[code]||guides[code.split('-')[0]]))?helpText(code):'';
+  text.textContent=local||source;text.lang=local?code:'en';text.dir='auto';
+  canvas.lang=text.lang;canvas.setAttribute('aria-label',item.name+' • '+text.textContent);
+  status.textContent='';play.disabled=code==='en';
+  if(code==='en')return;
+  const ctl=request=new AbortController(),active=()=>ctl===request&&!ctl.signal.aborted&&modal.open;
+  const timer=setTimeout(()=>ctl.abort(),code==='ti'?32500:18000);
+  status.textContent='Loading translation…';
+  try{
+   let line=local,path='';
+   if(provider?.use(code)){
+    let result=code==='ti'?await provider.tigrinyaCard?.(source):null;
+    if(!active())return;
+    if(!result?.path)result=await provider.resolve(source,code);
+    line=result.text||local;path=result.path;
+   }else{
+    if(!line){
+     const r=await fetch(config.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'translate',text:source,lang:code}),credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal});
+     if(!r.ok)throw Error();
+     line=(await r.json()).translation;
+    }
+    if(!active())return;
+    if(typeof line==='string'&&line.length<1200){
+     text.textContent=line;text.lang=code;
+     path=await provider?.standardAudio(line,code,{signal:ctl.signal});
+    }
+   }
+   if(!active())return;
+   if(line){text.textContent=line;text.lang=code;canvas.lang=code;canvas.setAttribute('aria-label',item.name+' • '+line);}
+   if(!path)throw Error();
+   reader=new Audio(path);await reader.play();
+   if(active())status.textContent='';
+  }catch{if(request===ctl)status.textContent=text.lang==='en'?'Translation unavailable. Try the globe again.':'Audio unavailable. Read the translation above.';}
+  finally{clearTimeout(timer);if(request===ctl&&ctl.signal.aborted)status.textContent='Try the globe again.';}
+ }
+ play.onclick=update;
+ sel.onchange=()=>{lang=sel.value;void update()};all('.close').forEach(b=>b.onclick=closeDialog);openDialog('help');void update();
 }
 function end(title,sub,stars=3){
  if(ended)return;ended=true;

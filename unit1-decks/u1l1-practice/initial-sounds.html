@@ -8,17 +8,30 @@
 .lmn-practice-return a:focus-visible{outline:3px solid #e0a400;outline-offset:2px}
 </style><nav class="lmn-practice-return" aria-label="Practice navigation"><a id="lmn-practice-home" href="../practice.html?lesson=1&amp;layout=storybook-cork1">← Practice &amp; Read</a></nav>
 <script>
+function activityLanguage(){
+ const p=new URLSearchParams(location.search);
+ const valid=v=>typeof v==='string'&&/^[a-z]{2,3}(?:[-_][a-z0-9]{1,8}){0,5}$/i.test(v)&&v.length<=35?v.replaceAll('_','-'):'';
+ const explicit=valid(p.get('lmnLang'));if(explicit)return explicit;
+ let frame;
+ try{if(window.parent!==window)frame=parent.LmnShortcutFrame?.context(window)}catch{}
+ const launch=valid(frame?.lang)||valid(frame?.language)||valid(frame?.lmnLang);if(launch)return launch;
+ const scope=p.get('from')==='demo'||p.get('preview')==='1'||frame?.preview?'preview':'code';
+ try{
+  if(sessionStorage.getItem('lmn.language-signed-out.v1')==='yes')return '';
+  return valid(sessionStorage.getItem('lmn.study-language.v1.'+scope))||valid(localStorage.getItem('lmnLang'));
+ }catch{return ''}
+}
+
 (()=>{
 const q=new URLSearchParams(location.search),a=document.getElementById('lmn-practice-home');
 const out=new URL('../practice.html',location.href);
 out.searchParams.set('lesson','1');out.searchParams.set('review','1');out.searchParams.set('layout','storybook-cork1');
 const mode=q.get('from');if(['student','demo'].includes(mode))out.searchParams.set('from',mode);
-const cleanLang=v=>v&&/^[a-zA-Z]{2,8}(?:[-_][a-zA-Z0-9]{1,8}){0,5}$/.test(v)?v:'';
-let lang=cleanLang(q.get('lmnLang'));try{lang||=cleanLang(sessionStorage.getItem('lmn.study-language.v1.code'))||cleanLang(localStorage.getItem('lmnLang'));}catch{}
+const lang=activityLanguage();if(q.get('preview')==='1')out.searchParams.set('preview','1');
 if(lang)out.searchParams.set('lmnLang',lang);a.href=out.href;
 })();
 </script>
-<link rel="stylesheet" href="/unit1-decks/practice-variety.css?v=1"><main><header><p class="brand">LMN TREE · UNIT 1 · LESSON 1</p><h1>What letter makes this sound?</h1></header>
+<link rel="stylesheet" href="/unit1-decks/practice-variety.css?v=1"><link rel="stylesheet" href="./ink.css?v=panel23"><script>function cueOpening(fn){if(document.hidden)document.addEventListener('visibilitychange',()=>{if(!document.hidden)fn()},{once:true});else fn()}</script><main><header><p class="brand">LMN TREE · UNIT 1 · LESSON 1</p><h1>What letter makes this sound?</h1></header>
 <nav class="groups" id="groups" aria-label="Letter groups"></nav>
 <section class="panel" aria-label="Directions">
 <div class="tools"><button id="instruction" aria-label="Listen to directions">🔊</button><button id="globe" aria-label="Hear directions in another language">🌐</button><button id="demoBtn" aria-label="Replay silent example">↻ Demo</button></div>
@@ -36,7 +49,7 @@ let group=({"a-d":0,"e-h":1,"i-m":2})[new URLSearchParams(location.search).get("
 function btn(text,f){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=f;return b}
 function sound(url,finished=()=>{},failed=()=>{}){const now=++token;track?.pause();track=null;if(!url){failed();return}const a=track=new Audio(url);a.onended=()=>{if(now===token)finished()};const fail=()=>{if(now===token){token++;failed()}};a.onerror=fail;a.play().catch(fail)}
 const word=()=>sets[group][idx],letter=()=>word()[0].toUpperCase();
-function next(q){token++;track?.pause();idx=q;done=false;ready=false;review=false;draw()}
+function next(q){token++;track?.pause();idx=q;done=false;ready=false;review=false;draw();if(A[word()])$('listen').click()}
 for(let g=0;g<3;g++) $('groups').append(btn(names[g],()=>{group=g;next(0)}));
 function draw(){
  [...$('groups').children].forEach((x,j)=>x.setAttribute('aria-pressed',String(j===group)));
@@ -62,30 +75,28 @@ function guess(l,b){
 }
 $('demoBtn').onclick=()=>{const d=$('demo').querySelector('i');d.classList.remove('move');void d.offsetWidth;d.classList.add('move')};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('demoBtn').click();
-$('instruction').disabled=!A.instruction;$('instruction').onclick=()=>sound(A.instruction);
+$('instruction').disabled=!A.instruction;$('instruction').onclick=()=>{$('directionStatus').textContent='';sound(A.instruction,()=>{if(!ready&&!done)$('listen').click()})};
 function connectInstructionGlobe({button,status,text,english,frozen,play,stop,interrupt=[]}){
  const live=location.origin==='https://app.lmntree-english.com';
- const valid=x=>typeof x==='string'&&/^[a-z]{2,8}(?:[-_][a-z0-9]{1,8}){0,5}$/i.test(x)?x:'';
- const stored=(n,k)=>{try{return valid(window[n].getItem(k))}catch{return ''}};
- const lang=()=>valid(new URLSearchParams(location.search).get('lmnLang'))||stored('sessionStorage','lmn.study-language.v1.code')||stored('localStorage','lmnLang');
+ const lang=activityLanguage;
  let req,n=0;const cancel=()=>{n++;req?.abort();req=null};
- window.addEventListener('pagehide',cancel);interrupt.forEach(e=>e?.addEventListener('click',cancel,true));
- const note=t=>{status.textContent=t};
- function safe(src){if(typeof src!=='string'||src.length>800000)return '';if(/^data:audio\/(mpeg|mp3|wav|ogg|mp4);base64,[a-z0-9+/]+=*$/i.test(src))return src;if(live){try{const u=new URL(src,location.href);if(u.origin===location.origin&&!u.username&&!u.password)return u.href}catch{}}return ''}
+ const leave=()=>{cancel();stop()};window.addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});interrupt.forEach(e=>e?.addEventListener('click',cancel,true));
+ const note=t=>{status.dir='auto';status.textContent=t};
+ function safe(src){if(typeof src!=='string'||src.length>1820100)return '';if(/^data:audio\/(mpeg|mp3|wav|ogg|mp4);base64,[a-z0-9+/]+=*$/i.test(src))return src;if(live){try{const u=new URL(src,location.href);if(u.origin===location.origin&&!u.username&&!u.password)return u.href}catch{}}return ''}
  button.onclick=async()=>{cancel();stop();const i=n,code=lang();
   if(!code){note(live?'Choose a language on the lesson screen first.':'No lesson language was passed to this offline preview.');return}
-  const normalized=code.replaceAll('_','-'),key=normalized.toLowerCase(),base=key.split('-')[0];let audio='';
+  const normalized=code.replaceAll('_','-'),key=normalized.toLowerCase(),base=key.split('-')[0];let audio='',written='';
   try{if(base==='en')audio=safe(english);
-   else if(live){const api=await import('/unit1-decks/translate.js');if(i!==n)return;req=new AbortController();note('Loading spoken translation…');const r=await api.resolveTranslation(text,['so','ti','rhg'].includes(base)?base:normalized,req.signal);audio=safe(r?.audio)}
+   else if(live){const api=await import('/unit1-decks/u1l3/translate.js?v=early23');if(i!==n)return;req=new AbortController();note('Loading spoken translation…');const r=await api.resolveTranslation(text,['so','ti','rhg'].includes(base)?base:normalized,req.signal,t=>{if(i===n)note(written=t)});audio=safe(r?.audio);written=r?.text||written}
    else{const r=frozen[key]||frozen[base];audio=safe(typeof r==='string'?r:r?.audio)}
   }catch{}
-  if(i!==n)return;if(!audio){note(live?'Spoken translation isn’t available for the selected language here.':'That spoken translation isn’t bundled in the offline preview.');return}
-  note('Playing spoken translation.');play(audio,()=>{if(i===n)note('Audio did not play. Try the globe again.')});
+  if(i!==n)return;if(!audio){if(written){note(written);return}note(live?'Spoken translation isn’t available for the selected language here.':'That spoken translation isn’t bundled in the offline preview.');return}
+  note(written||'Playing spoken translation.');play(audio,()=>{if(i===n)note(written||'Audio did not play. Try the globe again.')});
  };
 }
 
 connectInstructionGlobe({button:$('globe'),status:$('directionStatus'),text:'What letter makes this sound?',english:A.instruction,frozen:A.translations||{},stop(){token++;track?.pause()},interrupt:[$('groups'),$('choices'),$('actions'),$('listen'),$('instruction')],play(url,failed){sound(url,()=>{},failed)}});
 draw();
 // The first word follows the opening directions. All later listening controls remain replayable.
-if(A.instruction)sound(A.instruction,()=>{$('listen').click()},()=>{$('directionStatus').textContent='Tap the speaker to hear the directions.'});
+cueOpening(()=>{if(A.instruction)sound(A.instruction,()=>{$('listen').click()},()=>{$('directionStatus').textContent='Tap the speaker to hear the directions.'});});
 </script></html>

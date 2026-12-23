@@ -38,7 +38,9 @@ window.sentenceBuilderVideoButton=function(doc,stopPracticeAudio,options=null){
     if(options){
       const directions=el("button","sb-u1l1-demo-directions","Hear the directions");
       directions.type="button";directions.onclick=()=>options.spoken?.();
-      dialog.append(el("p","sb-u1l1-demo-transcript",options.transcript),directions);
+      const tools=el("div","sb-demo-instruction-tools sb-corkboard");
+      tools.append(directions);options.translate?.(tools);
+      dialog.append(el("p","sb-u1l1-demo-transcript",options.transcript),tools);
     }
     doc.body.append(dialog);
     let disposed=false;
