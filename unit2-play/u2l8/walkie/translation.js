@@ -9,6 +9,10 @@ function guide(src){stop(true);silenceModel();audio=new Audio(src);void audio.pl
 const guideURLs={'#rescue-direction':'/lesson-play/audio/rescue-intro.mp3','#move-direction':'/lesson-play/audio/radio-movement-intro.mp3'};
 document.querySelector('#rescue-speaker').onclick=()=>guide(guideURLs['#rescue-direction']);
 document.querySelector('#move-speaker').onclick=()=>guide(guideURLs['#move-direction']);
+// Narrate the two existing opening directions consecutively whenever the browser allows it.
+let introArmed=true;document.querySelector('#begin').addEventListener('click',()=>{introArmed=false;stop(true)},{capture:true});
+function autoGuide(){if(!introArmed||document.hidden||document.querySelector('#start').hidden)return;guide(guideURLs['#rescue-direction']);const first=audio;first.addEventListener('ended',()=>{if(introArmed&&audio===first&&!document.querySelector('#start').hidden)guide(guideURLs['#move-direction'])},{once:true})}
+requestAnimationFrame(autoGuide);
 document.querySelector('#walk-close').onclick=()=>stop(true);
 dialog.addEventListener('close',()=>stop());
 dialog.addEventListener('keydown',e=>e.stopPropagation());

@@ -2,6 +2,7 @@
 'use strict';
 const data=window.LMN_ARCADE_MEDIA, words={"1/c1":["Excuse me",33,"Noura"],"1/c4":["I'm Ahmed",43,"Ahmed"],"1/c5":["What's your name?",47,"Ahmed"],"1/c10":["Thank you",65,"Ahmed"],"2/c1":["Good morning",211,"Khaleed"],"2/c3":["What's your name?",213,"Khaleed"],"2/c5":["Nice to meet you",215,"Ahmed"],"2/c7":["Thank you",216,"Ahmed"],"2/c13":["My backpack",226,"Ahmed"],"2/c16":["Lunch",228,"Ms Jackson"],"2/c17":["Shoes",232,"Ms Jackson"],"2/c18":["Water bottle",234,"Ahmed"],"2/c33":["Put your lunch in your bin",256,"Ms Jackson"],"2/c57":["Pay attention.",5096,"Mr. Glover"],"3/c1":["Desk",346,"Ms Jackson"],"3/c2":["Chair",350,"Ms Jackson"],"3/c4":["Your desk",354,"Ms Jackson"],"3/c29":["Thanks",393,"Ahmed"],"3/c33":["I'm from Malaysia",401,"Ahmed"],"3/c47":["I speak Malay",419,"Ahmed"],"3/c28":["Nice to meet you",423,"Ahmed"],"4/c17":["Please stand",518,"Ms Jackson"],"4/c19":["Sit down",521,"Ms Jackson"],"4/c37":["Lunch",547,"Ahmed"],"4/c1":["Good morning, everyone",583,"Ms Jackson"],"4/c3":["What day is it?",587,"Ms Jackson"],"5/c1":["Quiet",641,"Ms Jackson"],"5/c3":["Listen",647,"Ms Jackson"],"5/c12":["I'm here",661,"Ahmed"],"5/c13":["Ahmed",5091,"Mr. Glover"],"5/c43":["Show me the office",714,"Ahmed"],"5/s26":["Take this paper.",682,"Ms Jackson"],"5/s32":["Go to the office.",745,"Ms Jackson"],"5/c30":["Please take this to the office",758,"Ms Jackson"],"6/c1":["Go",794,"Kyle"],"6/c2":["Let's go",798,"Kyle"],"6/c5":["Home",802,"Amara"],"6/c22":["I don't understand",843,"Ahmed"],"6/c25":["Please say it again",850,"Ahmed"],"6/c29":["I understand",858,"Ahmed"],"6/c52":["Follow me",911,"Kyle"],"6/c56":["Come on, follow us",927,"Kyle"],"6/c10":["We're going to the office",932,"Kyle"],"7/c1":["Hallway",1018,"Amara"],"7/c3":["This is the hallway",1022,"Amara"],"7/c15":["Where is the washroom?",1053,"Ahmed"],"7/c16":["The washroom is here",1057,"Kyle"],"7/c37":["Wash your hands",1105,"Kyle"],"8/say":["Listen and say it.",22,"Ms. Jackson"],"8/again":["No, try again.",5080,"Ms. Lee"],"8/good":["Well done!",5094,"Mr. Glover"],"8/done":["Congratulations!",5095,"Mr. Glover"],"8/c2":["Good morning",1228,"Amara"],"8/c4":["Paper",1232,"Amara"],"8/c5":["This paper",1236,"Amara"],"8/c8":["Here you go",1244,"Amara"],"8/c15":["Secretary",1252,"Ms Lopez"],"8/c16":["I'm Ms Lopez",1256,"Ms Lopez"],"8/c17":["I'm the secretary",1260,"Ms Lopez"],"8/c23":["Can you help me?",1277,"Ahmed"],"8/c24":["I can help you",1281,"Ms Lopez"],"8/c29":["I need help, please",1289,"Ahmed"],"8/c33":["Come in",1290,"Ms Lee"],"8/c34":["I'm Ms Lee",1294,"Ms Lee"],"8/c35":["Principal",1298,"Ms Lee"],"8/c36":["I'm the principal",1302,"Ms Lee"],"8/c40":["I help students",1309,"Ms Lee"],"8/c39":["What do you do here?",1313,"Ahmed"],"8/c41":["Students",1317,"Ahmed"],"8/c42":["Teachers",1321,"Ahmed"],"8/c45":["For me?",1333,"Ahmed"],"8/c46":["This is for you",1335,"Ms Lee"],"8/c47":["What is this?",1339,"Ahmed"],"8/c48":["Medal",4950,"Ms. Lee"],"8/c49":["It's your medal",4951,"Ms. Lee"],"8/c50":["Thank you, Ms Lee",1348,"Ahmed"],"8/c58":["Back to class",1353,"Ms Lopez"],"8/c52":["It's yours",1354,"Ms Lee"],"8/c55":["Take care of it",1355,"Ms Lee"],"8/s20":["I work here in the office.",1356,"Ms Lopez"],"8/s49":["It's your medal.",4951,"Ms. Lee"],"u1/juice":["juice",4100,"Mr. Glover"],"u1/cookie":["a cookie",4101,"Mr. Glover"],"u1/juiceP":["Juice, please.",4102,"Ahmed"],"u1/cookieP":["A cookie, please.",4103,"Ahmed"],"u1/chicken":["chicken",4300,"Mr. Glover"],"u1/chickenP":["Chicken, please.",4310,"Ahmed"],"u1/fish":["fish",4301,"Mr. Glover"],"u1/fishP":["Fish, please.",4311,"Yasmin"],"u1/apple":["an apple",4302,"Mr. Glover"],"u1/appleP":["An apple, please.",4312,"Yasmin"],"u1/water":["water",4303,"Mr. Glover"],"u1/waterP":["Water, please.",4313,"Yasmin"],"u1/tea":["tea",4304,"Mr. Glover"],"u1/teaP":["Tea for me, please.",4314,"Mom"],"intro":["Pay attention. What goes away?",4910,"Mr. Glover"],"which":["Which pictures match the words?",4911,"Ms. Lee"],"undercover":["Who is it? Cross out the people who are not talking.",4912,"Mr. Glover"],"mangaIntro":["Who says this? Put the words with the picture.",4913,"Ms. Lee"],"beatIntro":["Click on the correct picture when you see the star.",4914,"Mr. Glover"],"escapeIntro":["Pick the right numbers to get your medal.",4915,"Mr. Glover"],"walkIntro":["Walk around. Find who is talking.",4916,"Ms. Lee"],"imIntro":["Is this the person speaking? Yes or no?",4917,"Ms. Lee"],"beatReward":["Well done!",4920,"Mr. Glover"],"cafe/thanks":["Thank you.",5009,"Yasmin"],"cafe/canWater":["Can I have some water, please?",5010,"Yasmin"],"cafe/canApple":["Can I have an apple, please?",5011,"Yasmin"],"cafe/0":["I’ll have a cookie, please.",5050,"Mr. Glover"],"cafe/1":["Thanks!",5051,"Mr. Glover"],"cafe/2":["I’d like some juice, please.",5052,"Mr. Glover"],"cafe/3":["Awesome!",5053,"Mr. Glover"],"cafe/4":["May I have some chicken, please?",5054,"Mr. Glover"],"cafe/5":["Thank you!",5055,"Mr. Glover"],"imAgain":["No, try again.",5080,"Ms. Lee"],"imDifferent":["OK, it’s not the right person. So who is it?",5081,"Ms. Lee"],"imWho":["So who is it?",5082,"Ms. Lee"],"imName/ahmed":["Ahmed",5083,"Ms. Lee"],"imName/lopez":["Ms. Lopez",5084,"Ms. Lee"],"imName/lee":["Ms. Lee",5085,"Ms. Lee"],"imName/jackson":["Ms. Jackson",5086,"Ms. Lee"],"imName/noura":["Noura",5087,"Ms. Lee"],"grabIntro":["Listen and grab the right one.",5090,"Ms. Lee"],"avIntro":["Listen and pick the right answer.",5093,"Mr. Glover"],"pairsIntro":["Which pictures match the words?",4911,"Ms. Lee"]};
 const games={}, $=id=>document.getElementById(id),root=$('playfield');
+words.cafeIntro=['Listen to the customer. Choose the item. Serve it.',null,'Dmitri'];
 const menu=[
 ['pairs','Concentration','Match each word to its picture. Find 12 pairs. You have 30 tries. Only a mismatch costs a try.','Remember',1224,'8/c4'],
 ['vanish','The Disappearing Act','Pay attention. What goes away?','Remember',1225,'8/c48'],
@@ -9,7 +10,7 @@ const menu=[
 ['sleuth','Undercover Classmate','Who is it? Cross out the people who are not talking.','Listen',341,'8/c17'],
 ['manga','Manga Madness','Who says this? Put the words with the picture.','Speak',1225,'8/c39'],
 ['beat','Beat the Bell','Click on the correct picture when you see the star.','Listen',636,'4/c17'],
-['escape','The Great LMN Escape','Pick the right numbers to get your medal.','Build',1224,'8/c48'],
+['escape','The Great LMN Escape','Listen and pick the right answer.','Build',1224,'8/c48'],
 ['radio','Walkie-Talkie Rescue','Walk around. Find who is talking.','Listen',793,'7/c15'],
 ['cafe','The LMN Café','Listen to the customer. Choose the item. Serve it.','Speak',1224,'8/c8'],
 ['impostor','Spot the Impostor','Is this the person speaking? Yes or no?','Remember',1226,'8/c17'],
@@ -68,8 +69,8 @@ function playClip(src,keepGlobe=false,onFrame=null,warmed=null){quiet(keepGlobe)
 })}
 // Only teacher-approved WAVs go into the portable copy. Student takes never enter this map.
 const soundKey=k=>k==='8/s49'?'8/c49':k;
-const hasClip=k=>words[soundKey(k)]?.[1]!=null;
-const modelSrc=k=>hasClip(k)?url(words[soundKey(k)][1]):'';
+const hasClip=k=>k==='cafeIntro'||words[soundKey(k)]?.[1]!=null;
+const modelSrc=k=>k==='cafeIntro'?'/lesson-play/audio/cafe-intro.mp3':hasClip(k)?url(words[soundKey(k)][1]):'';
 const say=k=>!pausedForVoice&&hasClip(k)?playClip(modelSrc(k)):Promise.resolve(false);
 function updateListen(k){const b=$('listen');b.disabled=!hasClip(k);b.title=b.disabled?'Recording pending':'Listen';b.setAttribute('aria-label',b.title)}
 const arcadeLocale = (() => {
@@ -139,6 +140,8 @@ const written={"fr":["Associe chaque mot à son image. Trouve 12 paires. Tu peux
 const arcadeDirections=(()=>{
  const trigger=$('globe'),output=$('langOut'),chooser=$('language');
  const sign='<svg aria-hidden="true" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M3.2 8.2h17.6M3.2 15.8h17.6"/></svg>';
+ // The new visual escape uses the identical existing Adventure direction; reuse its exact fixed translations.
+ for(const translations of Object.values(written))translations[6]=translations[12]||'';
  const english=menu.map(game=>game[2]).concat([
   'Match each phrase to its picture. Find 12 pairs. You have 30 tries. Only a mismatch costs a try.',
   'Tap a word to hear it. Then drag it to the empty spot.',
@@ -154,7 +157,9 @@ const arcadeDirections=(()=>{
   for(const [code,translated] of Object.entries(translations))if(written[code])written[code][i]=translated
  }
  const pickerIndex=english.length;english.push('Play and learn! Choose a game.');
- const targets=['.pm-how>b','.pm-how>span','.pm-how>small','.pm-preview>strong','.pm-fail p:last-of-type','#cv-name','.cv-console>strong','.cv-question strong','#cv-hint','.qr-tools>span','.cd-case span','.cd-words','.cd-footer>div','.mm-hint','.mv-prompt','.qe-panel p','.walk-copy b','.cf-tray','.cf-response.cf-no','.im-names p','.im-slot','.ck-title>span','.ck-ribbon>span','.story-hint','#msg.no','#recorder #vStatus','#recorder .vc-wrap>small','#recorder #vTitle'].join(',');
+ const clueVoices=Object.fromEntries(['5/s26','8/c17','8/s49'].map(key=>[line(key),key]));
+ for(const phrase of Object.keys(clueVoices))if(!english.includes(phrase))english.push(phrase);
+ const targets=['.pm-how>b','.pm-how>span','.pm-how>small','.pm-preview>strong','.pm-fail p:last-of-type','#cv-name','.cv-console>strong','.cv-question strong','#cv-hint','.qr-tools>span','.cd-case span','.cd-words','.cd-footer>div','.mm-hint','.mv-prompt','.qe-panel p','.qe-panel h2','.walk-copy b','.cf-tray','.cf-response.cf-no','.im-names p','.im-slot','.ck-title>span','.ck-ribbon>span','.story-hint','#msg.no','#recorder #vStatus','#recorder .vc-wrap>small','#recorder #vTitle'].join(',');
  const generic={'Finish another game to unlock Concentration.':15,'Tap an answer to hear it.':21};
  function attach(){
   for(const label of document.querySelectorAll(targets)){
@@ -206,7 +211,6 @@ const arcadeDirections=(()=>{
  }
  function ids(){
   if(now===12)return [12];
-  if(now===6&&root.querySelector('.qe-code'))return [17];
   if(now===0)return [root.querySelector('.pm-fail')?15:root.querySelector('.pm-long')?13:0];
   if(now===1&&root.querySelector('.cv-answers'))return [14];
   const names=root.querySelector('.im-names');
@@ -295,7 +299,7 @@ const arcadeDirections=(()=>{
    let path='',message='';
    if(lang==='en'){
     if(lines[0]===pickerIndex&&pickerIntroReady)path=pickerIntroSrc;
-    const k=gameDirections[lines[0]]||(english[lines[0]]==='No, try again.'?'imAgain':null);
+    const k=gameDirections[lines[0]]||clueVoices[english[lines[0]]]||(english[lines[0]]==='No, try again.'?'imAgain':null);
     if(k&&hasClip(k))path=modelSrc(k);
     if(!path){note.textContent='';return}
    }else{
@@ -334,7 +338,7 @@ const arcadeDirections=(()=>{
 function closeGlobe(){arcadeDirections.close()}
 function globeOpen(){return arcadeDirections.open()}
 
-const gameDirections={0:'pairsIntro',13:'pairsIntro',1:'intro',2:'which',3:'undercover',4:'mangaIntro',5:'beatIntro',6:'escapeIntro',7:'walkIntro',9:'imIntro',11:'grabIntro',12:'avIntro',18:'imDifferent',19:'imWho'};
+const gameDirections={0:'pairsIntro',13:'pairsIntro',1:'intro',2:'which',3:'undercover',4:'mangaIntro',5:'beatIntro',6:'avIntro',7:'walkIntro',8:'cafeIntro',9:'imIntro',11:'grabIntro',12:'avIntro',18:'imDifferent',19:'imWho'};
 // Per-tab lesson session. No learner identifiers or permanent viewing history.
 const demoKey='lmn/u2-l8/undercover-demo-v1';
 let demoSeen=false;
@@ -1490,7 +1494,7 @@ games.cafe = g => {
     cue(reply).then(()=>{if(active())later(()=>{if(++turn===orders.length)win(reply);else next()},1050)})
    },duration+35)
   };
-  listen();
+  if(turn===0){busy=true;cue('cafeIntro').then(()=>{if(active())later(()=>{busy=false;listen()},50)})}else listen();
  }
  next()
 };
@@ -1506,16 +1510,16 @@ games.express = g => {
   ['2/c16',229,'Lunch']
  ];
  const $=s=>root.querySelector(s);
- let round=0,held=matchMedia('(prefers-reduced-motion: reduce)').matches,busy=false,job=0;
+ let round=0,held=true,busy=false,job=0;
  let belt=shuffle([0,1,2,3,4,5]);
- const claw='<svg viewBox="0 0 120 86" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" aria-hidden="true"><path d="M48 0V32h24V0" fill="#98acbb"/><path d="M40 22h40l7 23H33z" fill="#ffbf37"/><path d="M43 45 23 65 35 78l-1-15 21-18zm34 0 20 20-12 13 1-15-21-18z" fill="#daf1ff"/><circle cx="60" cy="34" r="5" fill="#fff"/></svg>';
- root.innerHTML='<section class="mv-express"><div class="mv-request"><div class="mv-caller"></div><button class="mv-hear"></button><button class="mv-min mv-hold"></button></div><div class="mv-factory"><div class="mv-window"><div class="mv-zone"></div><div class="mv-claw">'+claw+'</div><div class="mv-items"></div></div><div class="mv-rollers"></div></div><div class="mv-excontrols"><button class="action light mv-left" aria-label="Move belt left">'+icon('back')+'</button><button class="action mv-grab">Grab!</button><button class="action light mv-rightway" aria-label="Move belt right">'+icon('arrow')+'</button></div><div class="mv-boxes"></div></section>';
+ const claw=window.LMNClaw;
+ root.innerHTML='<section class="mv-express prize-machine"><div class="prize-marquee" aria-hidden="true">GRAB IT!</div><div class="mv-request"><div class="mv-caller"></div><button class="mv-hear"></button><button class="mv-min mv-hold prize-hold"></button></div><div class="mv-factory"><div class="mv-window prize-window">'+claw.rail+'<div class="mv-items"></div></div><div class="mv-rollers"></div></div><div class="mv-excontrols prize-controls">'+claw.joystick('<button class="action light mv-left" aria-label="Move prizes left">←</button>','<button class="action light mv-rightway" aria-label="Move prizes right">→</button>')+'<button class="action mv-grab prize-grab">Grab!</button></div><div class="mv-boxes"></div></section>';
  function boxes(){
   $('.mv-boxes').innerHTML=items.slice(0,4).map((it,n)=>n<round?'<span class="packed">'+pic(it[1],it[2],'')+icon('tick')+'</span>':'<span>'+(n+1)+'</span>').join('')
  }
  function render(dir){
   const strip=$('.mv-items');
-  strip.innerHTML=belt.slice(0,5).map((id,n)=>'<div class="mv-box mv-box'+id+(n===2?' center':'')+'">'+pic(items[id][1],items[id][2],'')+'</div>').join('');
+  strip.innerHTML=belt.slice(0,5).map((id,n)=>'<div class="mv-box mv-box'+id+(n===2?' center prize-center':'')+'">'+pic(items[id][1],items[id][2],'')+'</div>').join('');
   if(dir&&!matchMedia('(prefers-reduced-motion: reduce)').matches)strip.animate([{transform:'translateX('+(dir*20)+'%)'},{transform:'translateX(0)'}],{duration:310,easing:'ease-out'});
   $('.mv-grab').setAttribute('aria-label','Grab '+items[belt[2]][2]);
  }
@@ -1532,7 +1536,7 @@ games.express = g => {
  }
  function advance(dir,manual){
   if(busy||!active())return;
-  if(manual){held=true;toggle()}
+  if(manual){held=true;toggle();claw.nudge(root,-dir)}
   if(dir>0)belt.push(belt.shift());else belt.unshift(belt.pop());
   render(dir);schedule()
  }
@@ -1541,7 +1545,7 @@ games.express = g => {
   if(belt[2]===round)belt.unshift(belt.pop());
   const it=items[round];
   progress(round+1,4);
-  $('.mv-factory').classList.remove('mv-got');
+  $('.prize-window').classList.remove('prize-hit','prize-miss');
   $('.mv-caller').innerHTML=pic(it[4],'','')+'<b>'+it[3]+'</b>';
   $('.mv-hear').innerHTML=hasClip(it[0])?icon('sound')+' <span>Listen</span>':icon('eye')+' <span>'+line(it[0])+'</span>';
   $('.mv-hear').setAttribute('aria-label',hasClip(it[0])?'Listen to '+it[3]:line(it[0]));
@@ -1562,36 +1566,36 @@ games.express = g => {
    });
   }else{toggle();cue(it[0])}
  }
+ claw.bind(root,dir=>advance(dir,true));
  $('.mv-left').onclick=()=>advance(1,true);
  $('.mv-rightway').onclick=()=>advance(-1,true);
  $('.mv-hold').onclick=()=>{if(!busy){held=!held;toggle()}};
  $('.mv-grab').onclick=()=>{
   if(busy)return;
   clearTimeout(job);
-  if(belt[2]!==round){
-   tone('no');feedback('Try the arrows.',false);held=true;toggle();
-   if(hasClip(items[round][0]))$('.mv-hear').innerHTML=icon('sound')+' <span>'+line(items[round][0])+'</span>';return;
-  }
-  busy=true;tone('ok');
-  $('.mv-factory').classList.add('mv-got');
-  $('.mv-grab').innerHTML=icon('tick')+' '+items[round][2];
-  if(hasClip(items[round][0]))$('.mv-hear').innerHTML=icon('sound')+' <span>'+line(items[round][0])+'</span>';
-  later(()=>{round++;boxes();if(round===4)win('8/s49');else start()},1350)
+  const correct=belt[2]===round;
+  busy=true;if(!correct)held=true;claw.drop(root,correct);
+  later(()=>{
+   if(!active())return;
+   if(!correct){tone('no');feedback('Try the arrows.',false);$('.prize-window').classList.remove('prize-miss');busy=false;toggle();return;}
+   tone('ok');$('.mv-grab').innerHTML=icon('tick')+' '+items[round][2];
+   if(hasClip(items[round][0]))$('.mv-hear').innerHTML=icon('sound')+' <span>'+line(items[round][0])+'</span>';
+   later(()=>{round++;boxes();if(round===4)win('8/s49');else start()},260);
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?100:1100);
+
  };
  start();
 };
 
 games.escape = g => {
  const {root,pic,line,cue,progress,win,shuffle,later,tone,feedback,icon}=g;
- let level=0,busy=false,typed='';
- const clues=['5/s26','8/c17','8/c48'];
+ let level=0,busy=false;
+ const clues=['5/s26','8/c17','8/s49'];
  const objects=[
   [['screen',69,41,'Computer'],['paper',51,68,'Paper'],['cup',73,84,'Cup']],
   [['lopez',87,39,'Ms. Lopez'],['amara',23,27,'Amara'],['ahmed',53,17,'Ahmed']]
  ];
- const letters=shuffle([...'MEDAL']);
- if(letters.join('')==='MEDAL')letters.reverse();
- root.innerHTML=`<section class="qe-case">
+ root.innerHTML=`<section class="qe-case qe-visual">
  <div class="qe-photo">${pic(1224,'At the office counter','qe-office')}<div class="qe-find"></div></div>
  <div class="qe-safe">
  <div class="qe-locks">${[1,2,3].map(n=>`<span>${icon('lock')} ${n}</span>`).join('')}</div>
@@ -1604,22 +1608,19 @@ games.escape = g => {
   if(level<2){later(()=>{level++;busy=false;render()},650)}
   else{
    root.querySelector('.qe-photo').innerHTML=pic(1227,'Medal','qe-office');
-   dial.hidden=true;panel.innerHTML='<h2>Unlocked!</h2>';panel.innerHTML='<h2>Unlocked!</h2><p>'+line('8/s49')+'</p>';cue('8/s49');later(()=>win('8/c48'),2200)
+   dial.hidden=true;panel.innerHTML='<h2>Unlocked!</h2><p>'+line('8/s49')+'</p>';cue('8/s49');later(()=>win('8/c48'),2200)
   }
  }
  function render(){
   progress(level+1,3);
   locks[level].className='qe-lit';
+  dial.hidden=false;
+  dial.innerHTML=`<button aria-label="Hear the clue">${icon('sound')}</button>`;
+  dial.firstChild.onclick=()=>cue(clues[level]);
   if(level===0){
-   cue('escapeIntro').then(ok=>{if(ok&&g.active()&&!busy&&level===0)cue(clues[0])});
+   cue('avIntro').then(()=>{if(g.active())later(()=>{if(!busy&&level===0)cue(clues[0])},50)});
   }else cue(clues[level]);
-  if(level===2){
-   $('direction').textContent='Spell the last word.';$('readIntro').hidden=true;
-  }
   if(level<2){
-   dial.hidden=false;
-   dial.innerHTML=`<button aria-label="Hear the clue">${icon('sound')}</button>`;
-   dial.firstChild.onclick=()=>cue(clues[level]);
    panel.innerHTML=`<small>CLUE 0${level+1}</small><h2>${line(clues[level])}</h2><p>${level===0?'Tap the object.':'Tap the person.'}</p>`;
    find.innerHTML=objects[level].map(([k,x,y,n],i)=>`<button class="qe-hot" data-spot="${k}" aria-label="${n}" style="left:${x}%;top:${y}%"><span>${i+1}</span></button>`).join('');
    find.querySelectorAll('.qe-hot').forEach(b=>b.onclick=()=>{
@@ -1628,18 +1629,13 @@ games.escape = g => {
     else{b.innerHTML=icon('close');b.disabled=true;tone('no');feedback('Try another spot.',false)}
    })
   }else{
-   dial.hidden=true;
    root.querySelector('.qe-photo').innerHTML=pic(1226,'Ms. Lee gives Ahmed a gift','qe-office');
-   panel.innerHTML=`<small>FINAL CODE</small><h2>It’s your _____.</h2><p>Spell the last word.</p><div class="qe-code" aria-label="Code"></div><div class="qe-keys">${letters.map(l=>`<button data-letter="${l}">${l}</button>`).join('')}</div><button class="qe-hint">${icon('eye')} Show word</button>`;
-   const code=panel.querySelector('.qe-code');
-   function show(){code.innerHTML=[...'MEDAL'].map((l,i)=>'<b>'+(typed[i]||'')+'</b>').join('')}
-   show();
-   const hint=panel.querySelector('.qe-hint');
-   hint.onclick=()=>{panel.querySelector('h2').textContent='Medal';cue('8/c48');hint.disabled=true;hint.innerHTML=icon('check')+' Hint shown'};
-   panel.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>{
+   const prizes=shuffle([[1233,'Paper'],[227,'Backpack'],[1227,'Medal']]);
+   panel.innerHTML=`<small>FINAL LOCK</small><h2>${line(clues[level])}</h2><div class="qe-visual-options">${prizes.map(([id,name])=>`<button class="qe-final-choice" data-prize="${id}" type="button" aria-label="Choose ${name}">${pic(id,name,'')}</button>`).join('')}</div>`;
+   panel.querySelectorAll('[data-prize]').forEach(b=>b.onclick=()=>{
     if(busy||b.disabled)return;
-    if(b.dataset.letter==='MEDAL'[typed.length]){b.disabled=true;typed+=b.dataset.letter;show();if(typed.length===5)pass();else tone('tick')}
-    else{tone('no');b.classList.add('qe-bad');later(()=>b.classList.remove('qe-bad'),480);feedback('Try another letter.',false)}
+    if(Number(b.dataset.prize)===1227){b.classList.add('qe-yes');pass()}
+    else{tone('no');b.classList.add('qe-bad');later(()=>b.classList.remove('qe-bad'),480);feedback('Try another picture.',false)}
    })
   }
  }

@@ -1345,3 +1345,13 @@ footer{display:none}.poster{border-radius:13px}.poster:hover{transform:translate
 }
 /* The approved recorded picker cue sits directly beside its globe and title. */
 #pickerReplay{margin-right:auto;display:inline-grid;place-items:center;background:#102b54;color:#fff;border:2px solid #3b638b;border-radius:50%;padding:0;width:34px;height:34px;min-width:34px;min-height:34px}.subhead #pickerReplay[hidden]{display:none}#pickerReplay .ico{width:21px;height:21px;color:#fff}#pickerReplay:hover,#pickerReplay:focus-visible{background:#1c5284;outline:2px solid #f8cd46;outline-offset:2px}
+
+/* Escape final visual lock: hear the clue and choose a prize picture. */
+.qe-visual .qe-panel{width:100%;min-width:0}
+.qe-visual-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0 2px}
+.qe-visual .qe-final-choice{background:#fff9e3;border:2px solid #e8ba62;border-radius:12px;box-shadow:0 3px 0 #9d712b;padding:3px;min-width:0;aspect-ratio:1;overflow:hidden;transition:border-color .12s}
+.qe-visual .qe-final-choice img{width:100%;height:100%;object-fit:contain}
+.qe-visual .qe-final-choice:focus-visible{outline:3px solid #feec83;outline-offset:2px}
+.qe-visual .qe-final-choice.qe-bad{border-color:#f26865;box-shadow:0 0 0 3px #f2686555}
+.qe-visual .qe-final-choice.qe-yes{border-color:#5de294;box-shadow:0 0 0 3px #5de29455}
+@media(max-height:620px),(max-width:600px){.qe-case.qe-visual .qe-safe{gap:5px;padding:7px;min-height:0}.qe-case.qe-visual .qe-dial{width:clamp(55px,10svh,80px)}.qe-visual-options{max-width:340px;margin:5px auto;gap:5px}.qe-visual .qe-final-choice{max-height:85px}.qe-visual .qe-panel h2{font-size:clamp(16px,4vw,22px);line-height:1.12}}
