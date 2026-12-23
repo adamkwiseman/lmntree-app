@@ -1,0 +1,59 @@
+/* The prize cabinet intentionally has its own arcade palette, independent of each lesson's artwork. */
+.stage:has(.prize-machine),#stage:has(.prize-machine){--bg:none;background:radial-gradient(ellipse at 47% 16%,#77365f,#24152d 66%,#100f21);color:#fff1da}
+#stage:has(.prize-machine):before{background:radial-gradient(ellipse at 45% 15%,#77365f,#24152d 66%,#100f21)}
+.prize-machine{position:relative;isolation:isolate;box-sizing:border-box;border:3px solid #ffb975;border-radius:19px;background:linear-gradient(142deg,#b64f8c 0%,#57234e 48%,#24172f 100%);box-shadow:0 0 0 3px #27162e,0 9px 0 #180f25,0 0 32px #ed5cab44,inset 0 0 0 3px #fda5cb4a;padding:clamp(5px,1.1svh,12px);gap:clamp(5px,1svh,10px);max-width:920px}
+.prize-machine .prize-marquee{margin:0;text-align:center;display:flex;justify-content:center;align-items:center;gap:12px;font-size:clamp(16px,3svh,26px);font-style:italic;font-weight:950;letter-spacing:.11em;line-height:1.1;color:#fff4ca;text-shadow:2px 2px #52214c,-1px -1px #71324b;background:linear-gradient(105deg,#5b234b,#d569a1 46%,#a24077);border:2px solid #efb777;border-radius:9px;padding:4px 7px;box-shadow:inset 0 0 9px #ffc48459}
+.prize-marquee:before,.prize-marquee:after{content:"✦";font-style:normal;color:#ffe663;font-size:.85em}
+.prize-machine .glass,.prize-machine .mv-request{background:#3c2348;color:#fff5e0;border:2px solid #ed9dcc;box-shadow:0 3px #1d1029;padding:5px 10px;border-radius:11px;margin:0}
+.prize-machine .prompt{justify-content:center}
+.prize-machine .prompt p{color:#fff3de}
+.prize-machine .prize-window{position:relative;overflow:hidden;border:4px solid #1d172b;border-radius:12px;background:linear-gradient(112deg,#ffffff14 0 9%,transparent 9% 20%,#fff8d916 20% 23%,transparent 23% 76%,#ffe2f218 76% 79%,transparent 79%),radial-gradient(ellipse at 50% 8%,#955887,#71436f 33%,#282138 83%);box-shadow:inset 0 0 25px #d98bb263,0 0 0 2px #efb777;min-height:0}
+.prize-machine .factory{padding:clamp(60px,12svh,108px) 10px 14px;align-items:end}
+.prize-machine .factory:before{display:none}
+.prize-machine .mv-factory{padding:0;background:#30203f;border:0;box-shadow:none;border-radius:12px}
+.prize-machine .mv-window{height:clamp(165px,37svh,330px)}
+.prize-machine .belt,.prize-machine .mv-items{height:100%;align-items:end;position:relative;z-index:1;gap:7px}
+.prize-machine .mv-items{padding:clamp(55px,12svh,95px) 8px 14px;margin:0;width:100%}
+.prize-machine .mv-zone{display:none}
+.prize-machine .mv-rollers{height:10px;background:linear-gradient(#f9b579,#793751);animation:none;border:0}
+.prize-machine .belt .picture,.prize-machine .mv-box{background:#fff8e6;border:2px solid #ffe1a8;border-radius:12px;box-shadow:0 5px 0 #1a1228,0 8px 15px #20113177;height:clamp(64px,20svh,190px);min-height:0;width:100%;max-height:100%;align-self:end;overflow:hidden;transform:none;outline:none}
+.prize-machine .belt .picture img,.prize-machine .mv-box img{object-fit:contain;background:#fff8e6}
+.prize-machine .prize-center.belt,.prize-machine .belt .prize-center,.prize-machine .mv-box.prize-center{outline:3px solid #ffd978;outline-offset:1px;box-shadow:0 0 18px #ffc9639c,0 4px #281a30;z-index:3}
+.prize-rail{position:absolute;inset:9px 7px auto;height:14px;border:2px solid #2a1b31;border-radius:4px;background:linear-gradient(#c0bdc8,#f8e2cc 30%,#a19aaf 34%,#514960 55%,#e8d6d0 90%);box-shadow:0 2px 6px #190e20;z-index:3}
+.prize-trolley{position:absolute;left:50%;top:5px;transform:translateX(-50%);width:13%;height:23px;border:2px solid #342239;border-radius:5px;background:linear-gradient(130deg,#fff1bc,#d9985d 48%,#85516b);z-index:4}
+.prize-cable{position:absolute;left:calc(50% - 2px);top:23px;width:4px;height:13px;background:repeating-linear-gradient(135deg,#241e33 0 2px,#d5c5c8 2px 4px);z-index:4}
+.prize-claw{position:absolute;left:50%;transform:translateX(-50%);top:31px;height:clamp(35px,9svh,86px);width:auto;aspect-ratio:114/106;z-index:5;filter:drop-shadow(2px 3px 2px #260f28a8);pointer-events:none}
+.prize-claw svg{display:block;width:100%;height:100%}
+.prize-machine .prize-controls{display:flex;align-items:center;justify-content:center;gap:clamp(7px,3vw,40px);margin:0;padding:3px 8px 5px;border:2px solid #efb777;border-radius:11px;background:linear-gradient(175deg,#b95b85,#75365d 40%,#42233c);box-shadow:inset 0 2px 0 #ffdcba7d,0 3px #211427}
+.prize-joystick{min-width:98px;display:flex;flex-direction:column;align-items:center;gap:0}
+.prize-stick{position:relative;width:70px;height:clamp(23px,6svh,47px);transform-origin:center bottom;touch-action:none;cursor:grab}
+.prize-stick:active{cursor:grabbing}.prize-stick:before{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:10px;height:86%;border-radius:3px;background:linear-gradient(90deg,#342944,#e3e2eb,#635574);border:1px solid #201629;box-shadow:1px 2px 1px #291d2b}
+.prize-stick:after{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:clamp(22px,5svh,33px);aspect-ratio:1;border:2px solid #43223b;border-radius:50%;background:radial-gradient(circle at 33% 25%,#ffdfef,#ff6c9b 20%,#b51c65 70%,#6f2349);box-shadow:1px 3px #39152f}
+.prize-stick i{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:49px;height:9px;border:2px solid #261b2d;border-radius:50%;background:#2c2339}
+.prize-directions{display:flex;gap:7px}
+.prize-machine .prize-directions button{min-height:38px;min-width:43px;width:clamp(43px,7vw,70px);padding:4px;background:linear-gradient(#faf1c9,#d9a45e);border:2px solid #4f2943;border-radius:10px;color:#472437;box-shadow:0 3px #3b2036;font-size:21px;font-weight:950}
+.prize-machine .prize-grab{min-width:clamp(88px,20vw,205px);min-height:clamp(43px,8svh,65px);padding:4px 12px;border:3px solid #ffe595;border-radius:50px;background:radial-gradient(ellipse at 36% 20%,#ffe7b3 0 12%,#ffbd54 29%,#ee8036 64%,#ab3d55);color:#4b233b;box-shadow:0 5px 0 #57253e,0 0 14px #ffac7a59;font-weight:950;font-size:clamp(16px,3svh,24px)}
+.prize-machine .prize-hold{background:#39223d;color:#fff2d8;border:2px solid #f0a6cf;border-radius:9px;min-width:40px;min-height:40px;box-shadow:none}
+.prize-hit .prize-claw,.prize-miss .prize-claw{animation:prize-drop 1.08s ease-in-out both}
+.prize-hit .prize-cable,.prize-miss .prize-cable{animation:prize-cable 1.08s ease-in-out both}
+.prize-hit .prize-center{animation:prize-retrieve 1.08s ease-in-out both}
+.prize-miss .prize-center{outline-color:#ff8b97!important}
+@keyframes prize-drop{0%,100%{transform:translate(-50%,0)}38%,49%{transform:translate(-50%,var(--claw-drop,35px))}}
+@keyframes prize-cable{0%,100%{height:13px}38%,49%{height:calc(13px + var(--claw-drop,35px))}}
+@keyframes prize-retrieve{0%,49%{transform:translateY(0);opacity:1}85%{opacity:1}100%{transform:translateY(calc(-1 * var(--prize-rise,90px)));opacity:0}}
+.prize-machine .mv-boxes{gap:5px;margin:0}
+.prize-machine .mv-boxes span{background:#34243d;border-color:#c47aa7;width:clamp(29px,6svh,54px)}
+.prize-machine .mv-boxes span.packed{background:white;border-color:#ffd978}
+@media(max-width:600px){.prize-machine .mv-items,.prize-machine .belt{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);align-items:end}.prize-machine .mv-box:first-child,.prize-machine .mv-box:nth-child(5),.prize-machine .belt .picture:first-child,.prize-machine .belt .picture:nth-child(5){display:none}.prize-machine .mv-box,.prize-machine .belt .picture{height:clamp(75px,20svh,160px);width:100%}.prize-machine .mv-box.prize-center,.prize-machine .belt .prize-center{height:clamp(95px,25svh,190px)}.prize-machine .prize-controls{gap:10px}.prize-machine .prize-marquee{font-size:18px}.prize-machine .prize-joystick{min-width:87px}.prize-machine .mv-window{height:clamp(160px,36svh,270px)}}
+@media(max-height:600px){#stage:has(.prize-machine){padding-bottom:5px}.prize-machine{gap:5px}.prize-machine .mv-request{min-height:0}.prize-machine .mv-window{height:clamp(120px,34svh,229px)}.prize-machine .mv-items{padding-top:54px}.prize-machine .prize-grab{min-height:39px}.prize-machine .prize-joystick .prize-directions button{min-height:32px}.prize-machine .mv-boxes span{width:29px}}
+@media(prefers-reduced-motion:reduce){.prize-machine *{animation:none!important;transition:none!important}.prize-hit .prize-center{outline-color:#b8ffca!important}}
+.prize-claw .talon-left{transform-origin:35px 48px}
+.prize-claw .talon-right{transform-origin:79px 48px}
+.prize-hit .talon-left,.prize-miss .talon-left{animation:prize-pinch-left 1.08s both}
+.prize-hit .talon-right,.prize-miss .talon-right{animation:prize-pinch-right 1.08s both}
+@keyframes prize-pinch-left{0%,35%,100%{transform:rotate(0)}48%,87%{transform:rotate(-15deg)}}
+@keyframes prize-pinch-right{0%,35%,100%{transform:rotate(0)}48%,87%{transform:rotate(15deg)}}
+#stage:has(.prize-machine){padding-bottom:5px}
+.prize-machine .mv-box{height:clamp(64px,18svh,165px)}
+@media(max-width:600px){.prize-machine .mv-window{height:clamp(155px,31svh,248px)}.prize-machine .mv-box{height:clamp(68px,16svh,130px)}.prize-machine .mv-box.prize-center{height:clamp(80px,20svh,145px)}}
+@media(max-height:600px){.prize-machine .mv-window{height:clamp(135px,35svh,229px)}}
