@@ -1,0 +1,10 @@
+/* Scoped adjustments to the production ring-card layout for six-deck Unit 2 lessons. */
+.u2study-progress{font-weight:800;color:#123b3f;font-size:clamp(12px,1.7vw,22px);background:#ffffffad;padding:.18em .5em;border-radius:10px}
+.u2study-mark{font-size:clamp(12px,1.5cqw,17px);min-height:1.2em;text-align:center;font-weight:650;color:#254d4c}
+#drawer .lesson-links a{min-height:44px;min-width:44px;border:1px solid #d0b683;border-radius:12px;font-weight:800;display:grid;place-items:center;background:#fff6df;text-decoration:none;color:#173951}
+#drawer .lesson-links a[aria-current=page]{background:#fecd58;color:#17223b}
+#root .stackart{object-fit:cover!important;background:ivory;padding:0!important}
+#root .cardimg .natural img{object-fit:contain}
+#root .cardtext #translation{font-size:clamp(12px,1.9cqw,21px);overflow-wrap:anywhere}
+@media(max-width:850px){#root.desk .deskarea:has(.recos) .recos{flex-wrap:wrap}.u2study-progress{font-size:12px}}
+
