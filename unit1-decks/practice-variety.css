@@ -67,7 +67,9 @@ body[data-activity] #view .stage.practice .sentence-line{background:var(--pv-dee
 .exercise #app .panel[data-practice] .prompt b:not(:empty){padding:.1em .5em;border:1px solid var(--pv-edge)}
 /* Find: detective-view target rings and blade-shaped caption rail. */
 .exercise #app .panel[data-practice="find"] .spotimg{border:3px double var(--pv-edge);border-radius:7px;box-shadow:0 0 0 2px #112d2e}
-.exercise #app .panel[data-practice="find"] .spot:not(.bad):not(.right){background:#215d47e6;color:var(--pv-pop);border-color:var(--pv-pop);box-shadow:0 0 0 2px #113f3966}
+.exercise #app .panel[data-practice="find"] .spot:not(.bad):not(.right){background:#215d4714;color:var(--pv-pop);border-color:var(--pv-pop);box-shadow:0 0 0 1px #113f3966}
+
+.exercise #app .panel[data-practice="find"] .spot:not(.bad):not(.right):before{border-color:var(--pv-pop)}
 /* Reply: inked speech balloons (noninterfering tails tucked outside the text). */
 .exercise #app .panel[data-practice="reply"] .ask{background:var(--pv-soft);color:var(--pv-ink);border-radius:30px 16px 28px 4px;border:2px solid var(--pv-edge);box-shadow:3px 4px 0 #201332;padding:.2em .4em;position:relative}
 .exercise #app .panel[data-practice="reply"] .ask::after{content:"";position:absolute;bottom:-8px;left:13%;width:12px;height:12px;background:var(--pv-soft);border-bottom:2px solid var(--pv-edge);border-right:2px solid var(--pv-edge);transform:skewY(37deg);pointer-events:none}
