@@ -10,6 +10,26 @@
   let ready=false, lastStudent=null, animation=0, lastLevel=1, requestId=0;
   const isDemo=person=>person?.mode!=='code' && String(person?.display_name||'').trim().toLowerCase()==='lmn demo';
   const languages=[['so','Soomaali'],['en','English'],['ar','العربية'],['es','Español'],['fr','Français'],['ti','ትግርኛ'],['fa','فارسی'],['ur','اردو'],['pt','Português'],['zh-CN','中文']];
+  // Keep the familiar quick choices, then reuse the full site-wide catalogue.
+  // The Rohingya beta retains its existing eligibility gate.
+  function populateLanguages(select,chosen){
+    const catalogue=document.createElement('select');
+    if(typeof LANGS==='string')catalogue.innerHTML=LANGS;
+    const seen=new Set();
+    const append=(parent,code,label)=>{
+      if(!code||seen.has(code))return;
+      seen.add(code);parent.append(new Option(label,code));
+    };
+    const priority=document.createElement('optgroup');
+    priority.label='Common languages';
+    for(const [code,label] of languages)append(priority,code,label);
+    if(window.LmnSpokenPilot?.use('rhg'))append(priority,'rhg','Rohingya (Beta)');
+    select.append(priority);
+    const all=document.createElement('optgroup');all.label='All languages';
+    for(const option of catalogue.options)append(all,option.value,option.textContent);
+    if(all.children.length)select.append(all);
+    select.value=seen.has(chosen)?chosen:'so';
+  }
   // Source-pixel registration to the 2048 × 1152 splash master. Draw its actual
   // wheel, not a second wheel, so the original rim, spokes and logo stay aligned.
   const wheelCrop={x:500,y:600,width:400,height:408};
@@ -177,7 +197,7 @@
     const lang=(()=>{try{return localStorage.getItem('lmnLang')||'so';}catch{return 'so';}})();
     panel.innerHTML=
       '<div class="lmn-splash-guest">'+
-      '<select class="lmn-splash-language" aria-label="Choose your language">'+languages.map(([code,name])=>'<option value="'+code+'"'+(code===lang?' selected':'')+'>'+name+'</option>').join('')+'</select>'+
+      '<select class="lmn-splash-language" aria-label="Choose your language"></select>'+
       button('speaker','Hear the welcome message',91.4,27,4,7)+
       button('explore','Explore without saving progress',66.2,39.5,9,13)+
       button('new','I am new',76,39.5,9,13)+
@@ -191,6 +211,7 @@
       '<button type="button" class="lmn-splash-wheel-hit" style="'+wheelFrame+'" aria-label="Open your current level" hidden></button>'+
       '<section class="lmn-splash-signed lmn-splash-hidden" aria-label="Signed in"><h2 class="lmn-splash-heading">Welcome back!</h2><p class="lmn-splash-level-text">Finding your level…</p><button type="button" class="lmn-splash-primary" data-splash="enter">Open my level ▶</button><div class="lmn-splash-demo" hidden><button type="button" class="lmn-splash-primary" data-splash="demo-unit-1">Unit 1</button><button type="button" class="lmn-splash-primary" data-splash="demo-unit-2">Unit 2</button></div><button type="button" class="lmn-splash-secondary" data-splash="logout">Sign out</button></section>'+
       '<div class="lmn-splash-status lmn-splash-hidden" role="status" aria-live="polite"></div>';
+    populateLanguages(panel.querySelector('.lmn-splash-language'),lang);
     stage.appendChild(panel);
     const wheelHit=panel.querySelector('.lmn-splash-wheel-hit');wheelHit.hidden=false;
     panel.addEventListener('click',async event=>{
