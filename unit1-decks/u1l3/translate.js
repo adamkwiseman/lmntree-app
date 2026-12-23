@@ -32,8 +32,17 @@ async function pilot(){
   return provider;
 }
 // A caller can retain text independently for a study card or an instruction if audio fails.
+// Disambiguate these authored scavenger instructions for automatic translation.
+// English models and the exact approved special-language audio lookup remain unchanged.
+const concreteMeanings=Object.freeze({
+  'Go find the paper.':'Go find the sheet of paper.',
+  'Go find the line.':'Go find the line of students.',
+  'Go find the bin.':'Go find the storage bin.',
+  'Go find the hook.':'Go find the coat hook.'
+});
 export async function resolveTranslation(text,lang,signal,onText){
   if(!text||text.length>500||!lang||lang==='en'||signal?.aborted)return null;
+  const translationText=concreteMeanings[text]||text;
   const keepText=typeof onText==='function';
   if(special.has(lang)){
     let r;
@@ -57,7 +66,7 @@ export async function resolveTranslation(text,lang,signal,onText){
     onText(written);
     return {text:written,audio:null};
   }
-  const t=plain((await timedCall({action:'translate',text,lang},signal))?.translation);
+  const t=plain((await timedCall({action:'translate',text:translationText,lang},signal))?.translation);
   if(!t||signal?.aborted)return null;
   if(keepText)onText(t);
   const r=await timedCall({action:'speak',text:t,lang},signal);
