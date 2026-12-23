@@ -293,7 +293,7 @@ function openGame(s,id){
  if(rio){
   src.searchParams.set('episode',s);
   src.searchParams.set('embed','assessment');
-  if(typeof select.value==='string'&&/^[\\w-]{1,20}$/.test(select.value))src.searchParams.set('lmnLang',select.value);
+  if(typeof select.value==='string'&&/^[a-zA-Z0-9_-]{1,20}$/.test(select.value))src.searchParams.set('lmnLang',select.value);
  }
  if(id==='orbit-cup'){
   src.searchParams.set('v','cup-matches1');
