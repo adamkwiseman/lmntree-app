@@ -122,8 +122,8 @@ function catalog(data){
  const body=append(make('div',null,'cork-spotlight'),story,grid);
  app.replaceChildren(head,body,boardNav());
 }
-let generation=0,pending=null,transition=null;
-function stop(){generation++;clearTimeout(transition);clearTimeout(pending);clip.pause();clip.onended=null;clip.onerror=null;clip.removeAttribute('src');}
+let generation=0,pending=null,transition=null,directionRequest=null;
+function stop(){generation++;directionRequest?.abort();directionRequest=null;clearTimeout(transition);clearTimeout(pending);clip.pause();clip.onended=null;clip.onerror=null;clip.removeAttribute('src');}
 function play(src,done,onfail){stop();const token=generation;if(!src){onfail?.();return;}let finished=false;const end=(fail)=>{if(token!==generation||finished)return;finished=true;clearTimeout(pending);if(fail){clip.pause();onfail?.();}else done?.();};clip.src=src;clip.onended=()=>end(false);clip.onerror=()=>end(true);pending=setTimeout(()=>end(true),14000);const result=clip.play();if(result&&typeof result.catch==='function')result.catch(()=>end(true));}
 window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();if(running){running=false;showExposure();}}});
@@ -179,11 +179,36 @@ function arrangeTrial(mode){
 function tune(data,d,a){
   act=a; common(d,activityCue(a),title(a));
   const guide=spoken(a.type==='hotspots'?'Tap each spot':a.type==='word-picture'?'Listen and choose':a.type==='substitute'?'Your turn':'Choose the picture');
+  const cue=activityCue(a),guideNote=make('span','','sound-note');
+  guideNote.setAttribute('role','status');
   const guideButton=guide?bt('🔊 Hear what to do',()=>play(guide),'btn'):null;
-  if(guideButton)app.append(guideButton);
+  const guideGlobe=bt('🌐',async()=>{
+    const valid=value=>typeof value==='string'&&/^[a-zA-Z]{2,8}(?:[-_][a-zA-Z0-9]{1,8}){0,5}$/.test(value);
+    let selectedLanguage=qp.get('lmnLang');
+    if(!valid(selectedLanguage))try{selectedLanguage=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')}catch{}
+    const note=value=>{guideNote.textContent=value;announce(value)};
+    if(!valid(selectedLanguage)){note('Choose your language on the lesson screen first.');return}
+    const base=selectedLanguage.toLowerCase().split(/[-_]/)[0];
+    if(base==='en'){if(guide)play(guide);else note(cue);return}
+    stop();const token=generation,request=directionRequest=new AbortController();
+    note('Loading spoken directions…');
+    try{
+      const api=await import('./translate.js');if(generation!==token)return;
+      const result=await api.resolveTranslation(cue,['so','ti','rhg'].includes(base)?base:selectedLanguage,request.signal);
+      if(generation!==token)return;
+      let src=result?.audio;
+      if(src&&!/^data:audio\/(mpeg|mp3|ogg|wav);base64,[a-z0-9+/]+=*$/i.test(src)&&new URL(src,location.href).origin!==location.origin)src='';
+      if(!src){note('Spoken directions are unavailable in the selected language.');return}
+      note('');play(src,undefined,()=>note('Audio did not play. Tap the globe again.'));
+    }catch{if(generation===token)note('Spoken directions did not play. Tap the globe again.')}
+    finally{if(directionRequest===request)directionRequest=null}
+  },'btn');
+  guideGlobe.setAttribute('aria-label','Hear directions in your selected language');guideGlobe.title='Translate directions aloud';guideGlobe.style.minWidth='44px';
+  const guideTools=append(make('div',null,'row'),...(guideButton?[guideButton]:[]),guideGlobe,guideNote);
+  app.append(guideTools);
   const stage=make('section',null,'stage center');stage.id='stage';app.append(stage,append(make('div',null,'row'),link('Practice and Read',page('practice.html'),'btn'),...(learnerMode?[]:[link('Study cards',page('index.html',{deck:d.id}),'btn')])));
-  append(stage,bt((a.exposure?.length||a.type==='hotspots')?'▶ Start':'▶ Try it',()=>{if(a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore();else if(a.exposure?.length){running=a.type==='word-picture';showExposure(true);}else enter(0,true);},'primary'));
-  trialUI=trialShell(data,d,a,guideButton,stage);
+  append(stage,bt((a.exposure?.length||a.type==='hotspots')?'▶ Start':'▶ Try it',()=>{stop();if(a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore();else if(a.exposure?.length){running=a.type==='word-picture';showExposure(true);}else enter(0,true);},'primary'));
+  trialUI=trialShell(data,d,a,guideTools,stage);
   if(trial&&a.type==='hotspots'&&a.scene?.spots?.length&&media(a.scene.image||a.scene.art,'art'))showExplore(false);
   else arrangeTrial('start');
 }
