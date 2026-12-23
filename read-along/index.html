@@ -96,12 +96,16 @@ const LMN_TRANSLATE='https://us-central1-eco-groove-475802-i4.cloudfunctions.net
 const SPECIAL=new Set(['rhg','ti','so','ar-levant']);
 const SILENCE="data:audio/wav;base64,UklGRowBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YWgBAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=";
 const audioCache=new Map();
-const acceptLanguage=v=>typeof v==='string'&&Object.hasOwn(LMN_LANGUAGES,v)?v:'';
+const acceptLanguage=v=>{
+ if(typeof v!=='string')return '';
+ const code=v.trim().toLowerCase().replaceAll('_','-'),keys=Object.keys(LMN_LANGUAGES);
+ return keys.find(k=>k.toLowerCase()===code)||keys.find(k=>k.toLowerCase()===code.split('-')[0])||'';
+};
 const incoming=new URLSearchParams(location.search);
 function openMangaBook(n){
- const target=new URL(n===3?'/unit1-decks/practice.html?view=book&v=time-to-eat3':'/unit1-decks/'+(n===1?'u1l1-practice':'u1l2')+'/read-and-listen.html',location.origin);
+ const target=new URL(n===3?'/unit1-decks/practice.html?view=book&v=ink27':'/unit1-decks/'+(n===1?'u1l1-practice':'u1l2')+'/read-and-listen.html',location.origin);
  for(const key of ['from','lmnLang'])if(incoming.has(key))target.searchParams.set(key,incoming.get(key));
- target.searchParams.set('lesson',String(n));location.replace(target.href);
+ target.searchParams.set('lesson',String(n));target.searchParams.set('v','ink27');location.replace(target.href);
 }
 if(['1','2'].includes(incoming.get('lesson')))openMangaBook(Number(incoming.get('lesson')));
 const review=incoming.get('review')==='1';
@@ -131,10 +135,10 @@ function loadPack(n){
  return pending;
 }
 const asset=path=>mediaPacks.get(lesson)?.[path]||'';
-if(incoming.has('lmnLang'))lang=acceptLanguage(incoming.get('lmnLang'));
-else{
+lang=acceptLanguage(incoming.get('lmnLang'));
+if(!lang){
  try{
-  if(location.origin===LMN_ORIGIN)lang=acceptLanguage(sessionStorage.getItem('lmn.study-language.v1.code')??localStorage.getItem('lmnLang'));
+  if(location.origin===LMN_ORIGIN)lang=acceptLanguage(sessionStorage.getItem('lmn.study-language.v1.code'))||acceptLanguage(localStorage.getItem('lmnLang'));
   else lang=acceptLanguage(localStorage.getItem('lmn.storybook.language')); // Previously chosen in this private preview.
  }catch{}
 }
@@ -194,7 +198,7 @@ let providerLoad;
 function loadSameSiteProvider(){
  if(!providerLoad)providerLoad=(async()=>{
    const load=src=>new Promise((ok,fail)=>{const script=document.createElement('script');script.src=src;script.onload=ok;script.onerror=fail;document.head.append(script)});
-   try{await load('/spoken-pilot/provider-config.js?v=tigrinya-beta1');await load('/spoken-pilot/widget.js?v=tigrinya-beta1');return window.LmnSpokenPilot;}
+   try{await load('/spoken-pilot/provider-config.js?v=ink27');await load('/spoken-pilot/widget.js?v=ink27');return window.LmnSpokenPilot;}
    catch{return null;}
  })();
  return providerLoad;
@@ -209,7 +213,7 @@ async function translate(){
  translateAbort=c;translationPending=true;translationState();
  const current=()=>mine===translationRequest&&!c.signal.aborted&&!document.hidden;
  const stale=()=>mine!==translationRequest||document.hidden;
- const deadline=setTimeout(()=>c.abort(),12500);
+ const deadline=setTimeout(()=>c.abort(),lang==='ti'?30000:15500);
  try{
   const bundled=lang==='fr'||lang==='es'||lang==='en';
   if(!bundled){

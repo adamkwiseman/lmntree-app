@@ -7,7 +7,7 @@ if(u==='1'&&/^(?:0?[3-9]|1[0-5])$/.test(l)){
  // Practice area. Only a deliberate Builder selection should skip the board.
  if(Number(l)>=4&&params.get('view')!=='build'){
    const next=new URL('/unit1-decks/practice.html',location.origin);
-   next.search=new URLSearchParams({lesson:String(Number(l)),v:'scene1',review:'1',layout:'storybook-cork1'});
+   next.search=new URLSearchParams({lesson:String(Number(l)),v:'ink27',review:'1',layout:'storybook-cork1'});
    for(const key of ['lmnLang','preview','from'])if(params.has(key))next.searchParams.set(key,params.get(key));
    if(window.parent!==window&&!next.searchParams.has('from')){
      let demo=false;
@@ -17,8 +17,8 @@ if(u==='1'&&/^(?:0?[3-9]|1[0-5])$/.test(l)){
    location.replace(next.href);
    return;
  }
- const start=()=>Number(l)>=5?import('/unit1-decks/arrival/lesson.js?v=scene1'):
-   Number(l)===4?import('/unit1-decks/u1l4/lesson.js?v=scene1'):import('/unit1-decks/u1l3/lesson.js?v=3');
+ const start=()=>Number(l)>=5?import('/unit1-decks/arrival/lesson.js?v=ink27'):
+   Number(l)===4?import('/unit1-decks/u1l4/lesson.js?v=ink27'):import('/unit1-decks/u1l3/lesson.js?v=ink27');
  if(document.readyState==='complete')void start();
  else document.addEventListener('DOMContentLoaded',start,{once:true});
  return;
@@ -34,9 +34,9 @@ function localLink(path,more={}){
 }
 const existing='/practice/unit-2/lesson-1/build-a-sentence.html';
 const href=row=>{
- if(row.existing)return localLink(existing);
- const query={unit:row.unit,lesson:row.lesson};
- if(row.unit===1&&row.lesson>=4&&row.lesson<=15){query.view='build';query.v='scene1';}
+ if(row.existing)return localLink(existing,{v:"ink27"});
+ const query={unit:row.unit,lesson:row.lesson,v:"ink27"};
+ if(row.unit===1&&row.lesson>=4&&row.lesson<=15){query.view='build';}
  return localLink('./',query);
 };
 const json=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Practice unavailable');return r.json();};

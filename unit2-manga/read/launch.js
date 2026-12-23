@@ -11,7 +11,11 @@ const safeLang=v=>/^[a-z]{2,8}(?:[-_][a-z0-9]{1,8}){0,5}$/i.test(v||'')?v:'';
 function language(){
   const selected=safeLang(q.get('lmnLang'))||safeLang(context?.lang)||safeLang(context?.language)||safeLang(context?.lmnLang);
   if(selected)return selected;
-  try{return safeLang(sessionStorage.getItem('lmn.study-language.v1.code'))||safeLang(localStorage.getItem('lmnLang'));}catch{return '';}
+  try{
+    if(sessionStorage.getItem('lmn.language-signed-out.v1')==='yes')return '';
+    const scope=q.get('from')==='demo'||q.get('preview')==='1'?'preview':'code';
+    return safeLang(sessionStorage.getItem('lmn.study-language.v1.'+scope))||safeLang(localStorage.getItem('lmnLang'));
+  }catch{return '';}
 }
 function carry(url){
   const lang=language();if(lang)url.searchParams.set('lmnLang',lang);

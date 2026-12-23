@@ -65,7 +65,13 @@ function playClip(src,keepGlobe=false,onFrame=null,warmed=null){quiet(keepGlobe)
   player.onplaying=()=>{const step=()=>{if(done||player.paused)return;onFrame(player);requestAnimationFrame(step)};step()}
  }
  player.onended=()=>finish(true);player.onerror=()=>finish(false);$('listen').classList.add('speaking');
- player.play().catch(()=>finish(false))
+ player.play().catch(error=>{
+  if(!done&&error.name==='NotAllowedError'&&!keepGlobe){
+   const button=now===-1?$('pickerReplay'):$('readIntro');
+   if(button&&!button.hidden){button.classList.add('listen-needed');button.addEventListener('click',()=>button.classList.remove('listen-needed'),{once:true})}
+  }
+  finish(false)
+ })
 })}
 // Only teacher-approved WAVs go into the portable copy. Student takes never enter this map.
 const soundKey=k=>k==='8/s49'?'8/c49':k;
@@ -211,7 +217,8 @@ const arcadeDirections=(()=>{
  }
  function ids(){
   if(now===12)return [12];
-  if(now===0)return [root.querySelector('.pm-fail')?15:root.querySelector('.pm-long')?13:0];
+  // Index 2 is the exact recorded question. The board rules have their own globes.
+  if(now===0)return [root.querySelector('.pm-fail')?15:2];
   if(now===1&&root.querySelector('.cv-answers'))return [14];
   const names=root.querySelector('.im-names');
   if(now===9&&names)return [names.dataset.same==='yes'?19:18,20];
@@ -528,10 +535,10 @@ function launch(i){
  closeDialog($('congrats'));clearRun();
  now=i;const [id,title,dir,cat,bg,first]=menu[i],stamp=serial;saveFocus=id;model=first;updateListen(first);
  $('restart').disabled=false;$('restart').title='Restart';$('restart').setAttribute('aria-label','Restart');
- $('readIntro').hidden=!hasClip(gameDirections[i]);$('showDemo').hidden=i!==3;
+ $('readIntro').classList.remove('listen-needed');$('readIntro').hidden=!hasClip(gameDirections[i]);$('showDemo').hidden=i!==3;
  
  $('home').hidden=true;$('stage').hidden=false;$('stage').style.setProperty('--bg','url("'+url(bg)+'")');
- $('gameTitle').textContent=title;$('direction').textContent=dir;$('gameNumber').textContent='GAME '+pad(chosenGames.indexOf(i)+1)+'   /   '+cat;$('steps').textContent='';root.dataset.play=id;
+ $('gameTitle').textContent=title;$('direction').textContent=dir;$('gameNumber').textContent='GAME '+pad(chosenGames.indexOf(i)+1)+'   /   '+cat;$('steps').textContent='';root.dataset.play=id;$('stage').dataset.theme=id;
  $('gameTitle').focus({preventScroll:true});scrollTo(0,0);
  const active=()=>stamp===serial,sync=fn=>killers.push(fn);
  const later=(fn,ms)=>{let t=setTimeout(function run(){if(!active())return;if(pausedForVoice||globeOpen()){t=setTimeout(run,120);return}fn()},ms);sync(()=>clearTimeout(t));return t};

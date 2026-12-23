@@ -9,7 +9,14 @@ const trial=qp.get('look')==='trial'&&!learnerMode?({3:'oak',4:'credits'}[lesson
 const cleanId=(x)=>typeof x==='string'&&/^[a-z0-9-]{1,55}$/i.test(x)?x:'';
 const deckID=cleanId(qp.get('deck')),actID=cleanId(qp.get('activity'));
 let lang=qp.get('lmnLang')||'';
-if(!lang){try{lang=sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')||'';}catch{}}
+if(!lang&&window.parent!==window)try{
+ const ctx=parent.LmnShortcutFrame?.context(window);
+ lang=ctx?.lang||ctx?.lmnLang||ctx?.language||'';
+}catch{}
+if(!lang)try{
+ const scope=source==='demo'||qp.get('preview')==='1'?'preview':'code';
+ if(sessionStorage.getItem('lmn.language-signed-out.v1')!=='yes')lang=sessionStorage.getItem('lmn.study-language.v1.'+scope)||localStorage.getItem('lmnLang')||'';
+}catch{}
 if(!/^[A-Za-z0-9_-]{1,35}$/.test(lang))lang='';
 const page=(name,extra={},path='./')=>{const url=new URL(path+name,location.href);url.searchParams.set('lesson',lesson);url.searchParams.set('review','1');if(source)url.searchParams.set('from',source);if(name==='practice.html'){url.searchParams.set('layout','storybook-cork1');if(trial)url.searchParams.set('look','trial');}if(lang)url.searchParams.set('lmnLang',lang);for(const [k,v] of Object.entries(extra))if(v)url.searchParams.set(k,v);return url.href;};
 const home='/?go=lesson&unit=1&lesson='+lesson+(source?'':'&review=unit1-decks');
@@ -108,7 +115,7 @@ function catalog(data){
    const name=(lesson===1&&href&&updatedNames[d.id])||exact?.[0]||title(a);
    const detail=exact?.[1]||d.title;
    const ref=a.scene?.image||a.scene?.art||a.exposure?.[0]?.art||a.items?.[0]?.choices?.find(o=>o.art)?.art;
-   const src=exact?.[2]||(!mark?(media(ref,'art')||storyImage()):'');
+   const src=d.id==='mine-and-yours'?d.cards[2].image:exact?.[2]||(!mark?(media(ref,'art')||storyImage()):'');
    const target=href?new URL(href):null;
    if(target&&d.id==='letter-sounds-a-d'&&!deckID)target.searchParams.delete('group');
    grid.append(boardCard({name,detail:target&&d.id==='letter-sounds-a-d'&&!deckID?'Letter sounds: A–M':detail,href:target?.href||page('practice.html',{deck:d.id,activity:id}),src,mark:target&&d.id==='letter-sounds-a-d'&&!deckID?'A–M':mark}));
@@ -120,7 +127,52 @@ function catalog(data){
  const story=boardCard({name:'Read & Listen',detail:manga?(lesson===1?'We Sit Where?':'We Sit Together'):'Hear the story',href:storyLink(),src:cover,story:true});
  if(manga)story.classList.add('cork-manga-cover');
  const body=append(make('div',null,'cork-spotlight'),story,grid);
- app.replaceChildren(head,body,boardNav());
+ const nav=boardNav();
+ app.replaceChildren(head,body,nav);
+ if(lesson===1||lesson===2)pickerAudio(nav);
+}
+function pickerAudio(nav,clipURL='/unit1-decks/u1l3/audio/L3-003.mp3',cue='Pick an activity.',inline=false){
+ const tools=make('div',null,'picker-voices'),msg=make('div',null,'picker-translation');
+ msg.setAttribute('role','status');msg.dir='auto';msg.hidden=true;
+ let noticeTimer=0;
+ const status=(value,code='en',ttl=5500)=>{
+  clearTimeout(noticeTimer);msg.textContent=value;msg.lang=code;msg.hidden=!value;
+  if(value&&ttl)noticeTimer=setTimeout(()=>{msg.hidden=true},ttl);
+ };
+ const hear=()=>{status('');play(clipURL,null,()=>status('Tap the speaker to play.'))};
+ const translate=async()=>{
+  if(!lang){status('Choose a language on the lesson page first.');return}
+  const base=lang.toLowerCase().split(/[-_]/)[0];
+  if(base==='en'||base==='eng'){hear();return}
+  stop();
+  const token=generation,request=directionRequest=new AbortController();
+  let written='';
+  const fail=()=>status(written||'Translation unavailable. Tap the globe to retry.',written?lang:'en');
+  status('Getting spoken translation…','en',0);
+  clip.src='data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+  clip.play().catch(()=>{});
+  try{
+   const api=await import('./u1l3/translate.js?v=directions3');
+   if(token!==generation)return;
+   const result=await api.resolveTranslation(cue,['so','ti','rhg'].includes(base)?base:lang,request.signal,t=>{
+    if(token===generation)status(written=t,lang);
+   });
+   if(token!==generation)return;
+   written=result?.text||written;
+   if(written)status(written,lang);
+   const src=result?.audio;
+   if(!src||(!/^data:audio\/(?:mpeg|ogg|wav|mp3);base64,[a-z0-9+/=]+$/i.test(src)&&new URL(src,location.href).origin!==location.origin)){fail();return}
+   if(!written)status('');
+   play(src,null,fail)
+  }catch{if(token===generation)fail()}
+ };
+ const icon=(label,fn,shape)=>{
+  const b=bt('',fn,'picker-cue');b.setAttribute('aria-label',label);
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">'+shape+'</svg>';return b;
+ };
+ tools.append(icon('Hear directions',hear,'<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/>'),icon('Translate directions',translate,'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 9h18M3 15h18"/>'));
+ nav.insertBefore(tools,nav.children[2]||null);(inline?nav:app).append(msg);hear();
+ return {hear,translate};
 }
 let generation=0,pending=null,transition=null,directionRequest=null;
 function stop(){generation++;directionRequest?.abort();directionRequest=null;clearTimeout(transition);clearTimeout(pending);clip.pause();clip.onended=null;clip.onerror=null;clip.removeAttribute('src');}
@@ -175,6 +227,64 @@ function arrangeTrial(mode){
  }
  root.dataset.state=mode;
  root.replaceChildren(rails,...(work.childElementCount?[work]:[]),...(spots.childElementCount?[spots]:[]));
+}
+// The original pronoun exercise lives outside the five dedicated Lesson 1 pages.
+// The six approved examples and two questions keep their curriculum order.
+function pronouns(deck,activity){
+ document.body.classList.add('voice-comic');
+ const frame=make('section',null,'voice-spread'),nav=boardNav();
+ const menu=link('‹ Practice and Read',page('practice.html'),'voice-return');
+ nav.insertBefore(menu,nav.children[2]);app.replaceChildren(frame,nav);
+ const examples=activity.exposure.map(e=>deck.cards.find(c=>c.text===e.text));
+ const listen='/unit1-decks/u1l2/media/voice/L2-073.mp3',fill='/unit1-decks/u1l3/audio/L3-008.mp3';
+ const practice='Listen, then say it out loud.',test='Fill in the missing word.';
+ function stage(card,number,cue,url){
+  stop();const h=make('h1',activity.title),toc=make('div',number,'voice-count');
+  const art=picture(card.image,card.text||'','voice-shot');
+  const heading=append(make('header'),h,toc),info=make('div',null,'voice-info');
+  const lead=make('div',null,'voice-lead');lead.append(make('span',cue));
+  const copy=make('div',null,'voice-copy');
+  info.append(lead,copy);frame.replaceChildren(heading,art,info);
+  frame.scrollTop=0;moveFocus(h);
+  if(url){
+   pickerAudio(lead,url,cue,true);
+   if(examples.includes(card)&&url===card.audio){
+    lead.querySelector('.picker-cue').setAttribute('aria-label','Hear example');
+    lead.querySelector('.picker-cue:last-child').setAttribute('aria-label','Translate example');
+   }
+  }
+  return copy;
+ }
+ function example(n){
+  const card=examples[n],line=stage(card,(n+1)+' / '+examples.length,card.text,card.audio);
+  const nav=make('div',null,'row');
+  if(n)nav.append(bt('←',()=>example(n-1),'voice-prev'));
+  nav.append(bt(n+1===examples.length?'Try it →':'Next →',()=>n+1===examples.length?question(0):example(n+1),'voice-next'));
+  nav.querySelector('.voice-prev')?.setAttribute('aria-label','Previous example');
+  line.append(nav);
+ }
+ function question(n){
+  const item=activity.items[n],key=item.choices[item.answer],card=examples.find(c=>c.text===key+' seat');
+  const line=stage(card,(n+1)+' / '+activity.items.length,test,fill);
+  const answers=make('div',null,'row'),feedback=make('div',null,'voice-reply');feedback.setAttribute('role','status');
+  const sentence=make('p','This is ___ seat.');
+  line.append(sentence,answers,feedback);
+  for(const j of shuffled(item.choices.length)){
+   const b=bt(item.choices[j],()=>{
+    if(j!==item.answer){feedback.textContent='↻ Try again.';play('/unit1-decks/u1l3/audio/L3-012.mp3');return}
+    b.classList.add('voice-correct');for(const opt of answers.children)opt.disabled=true;
+    sentence.textContent='This is '+key+' seat.';feedback.textContent='✓ ';
+    const last=n===activity.items.length-1,next=bt(last?'Finish':'Next →',()=>last?finish():question(n+1),'voice-next');
+    feedback.append(next);next.focus();play(card.audio)
+   });answers.append(b);
+  }
+ }
+ function finish(){
+  const line=stage(examples[5],'✓','Great work!','/unit1-decks/u1l3/audio/L3-014.mp3');
+  line.append(bt('Try again',()=>example(0)),link('Practice and Read',page('practice.html'),'btn'));
+ }
+ const intro=stage(examples[2],'I · you · my · your',practice,listen);
+ const start=bt('▶',()=>example(0),'voice-start');start.setAttribute('aria-label','Start');intro.append(start);
 }
 function tune(data,d,a){
   act=a; common(d,activityCue(a),title(a));
@@ -310,7 +420,7 @@ async function main(){
     const a=d&&practiceList(d).find((p,j)=>actID?practiceId(p,j)===actID:practiceList(d).length===1);
     const upgrade=a?.u1l2?secondRoute(a.u1l2):a&&d&&newRoute(d.id,practiceId(a,practiceList(d).indexOf(a)));
     if(upgrade){location.replace(upgrade);return;}
-    if(a?.items?.length)tune(data,d,a);else catalog(data);
+    if(lesson===1&&d?.id==='mine-and-yours'&&a?.type==='substitute')pronouns(d,a);else if(a?.items?.length)tune(data,d,a);else catalog(data);
   }catch(e){common(null,'','Practice');app.append(make('p','The new activities could not open. Return to the lesson and try again.'),link('Back to lesson',home,'btn primary'));}
 }
 main();

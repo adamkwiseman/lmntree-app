@@ -1,11 +1,23 @@
 // Walkie-Talkie prompt and control translations use the previously selected learner locale.
 const dialog=document.querySelector('#walk-translation'), status=document.querySelector('#walk-translated'), replay=document.querySelector('#walk-repeat');
 const q=new URLSearchParams(location.search);
-function locale(){let code=q.get('lmnLang');try{code=code||parent.LmnShortcutFrame?.context(window)?.lang||sessionStorage.getItem('lmn.study-language.v1.code')||localStorage.getItem('lmnLang')}catch{}return /^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/i.test(code||'')?code:''}
+function locale(){
+ let lang=q.get('lmnLang'),ctx;
+ try{if(!lang&&sessionStorage.getItem('lmn.language-signed-out.v1')==='yes')return ''}catch{}
+ try{if(!lang&&parent!==self)ctx=parent.LmnShortcutFrame?.context(window)}catch{}
+ lang=lang||ctx?.lmnLang||ctx?.lang||ctx?.language;
+ const scope=q.get('from')==='demo'||q.get('preview')==='1'?'preview':'code';
+ try{lang=lang||sessionStorage.getItem('lmn.study-language.v1.'+scope)}catch{}
+ try{lang=lang||localStorage.getItem('lmnLang')}catch{}
+ return /^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,4}$/i.test(lang||'')?lang:''
+}
 let audio=null,controller=null,clip='';
 function stop(close=false){controller?.abort();controller=null;audio?.pause();audio=null;clip='';replay.hidden=true;if(close&&dialog.open)dialog.close()}
 function silenceModel(){document.dispatchEvent(new Event('lmn-walkie-pause-model'))}
-function guide(src){stop(true);silenceModel();audio=new Audio(src);void audio.play().catch(()=>{})}
+function guide(src){stop(true);silenceModel();audio=new Audio(src);const button=document.querySelector(src===guideURLs['#rescue-direction']?'#rescue-speaker':'#move-speaker');
+ button.classList.remove('listen-needed');
+ const current=audio;
+ void current.play().catch(e=>{if(audio===current&&e.name==='NotAllowedError')button.classList.add('listen-needed')})}
 const guideURLs={'#rescue-direction':'/lesson-play/audio/rescue-intro.mp3','#move-direction':'/lesson-play/audio/radio-movement-intro.mp3'};
 document.querySelector('#rescue-speaker').onclick=()=>guide(guideURLs['#rescue-direction']);
 document.querySelector('#move-speaker').onclick=()=>guide(guideURLs['#move-direction']);

@@ -1,3 +1,4 @@
+import {inkPanel, assignCue} from '/unit1-decks/ink-practice.js?v=ink27';
 // Shared Unit 1 study and practice controls. The course owns progress and language.
 import '/unit1-decks/u1l3/voice.js?v=1';
 export async function startPractice(PACK){
@@ -8,7 +9,7 @@ const loaded=new Promise(resolve=>{css.onload=css.onerror=resolve});
 document.head.append(css);
 await loaded;
 document.querySelectorAll('link[rel="stylesheet"]').forEach(e=>{if(e!==css)e.remove()});
-const variety=document.createElement('link');variety.rel='stylesheet';variety.href='/unit1-decks/practice-variety.css?v=1';document.head.append(variety);
+const variety=document.createElement('link');variety.rel='stylesheet';variety.href='/unit1-decks/ink-practice.css?v=ink27';document.head.append(variety);
 document.title=PACK.data.title+' · Practice & Read · Unit 2 Lesson '+number+' · LMN Tree English';
 document.body.innerHTML='<div id="root"><main id="app" tabindex="-1"></main><nav id="nav" data-lmn-frame-nav aria-label="Lesson navigation"></nav></div><dialog id="drawer" aria-label="Choose a deck"></dialog><div id="notice" role="status" hidden></div>';
 (()=>{
@@ -17,6 +18,7 @@ const {data:D,assets,timings,models,locales}=PACK,
  $=id=>document.getElementById(id), app=$('app'), root=$('root'), nav=$('nav'), q=new URLSearchParams(location.search),
  C=Object.fromEntries(D.clips.map(c=>[c.key,c])), acts=Object.fromEntries(D.activities.map(a=>[a.id,a])),
  src=name=>assets[name], speech=k=>C[k]?.text||'', media=k=>models[C[k]?.id]||null;
+assignCue(D.activities,C,models);
 const part=D.lesson;
 let lang=q.get('lmnLang')||'',current='',cleanup=null, inputKey=null, playing=null,sfx=null,cancel=null,epoch=0,noticeTimer=0,turn=0,cancelFX=0;
 // Match the route selected by the launcher, then the session and shared language.
@@ -27,8 +29,12 @@ function lessonLanguage(value){
 }
 lang=lessonLanguage(lang);
 if(!lang&&window.parent!==window)try{const c=parent.LmnShortcutFrame?.context(window);lang=lessonLanguage(c?.lang||c?.language||c?.lmnLang)}catch{}
-if(!lang&&window.parent===window)try{lang=lessonLanguage(sessionStorage.getItem('lmn.study-language.v1.code'))}catch{}
-if(!lang&&window.parent===window)try{lang=lessonLanguage(localStorage.getItem('lmnLang'))}catch{}
+if(!lang)try{
+ if(sessionStorage.getItem('lmn.language-signed-out.v1')!=='yes'){
+  const scope=q.get('from')==='demo'||q.get('preview')==='1'?'preview':'code';
+  lang=lessonLanguage(sessionStorage.getItem('lmn.study-language.v1.'+scope))||lessonLanguage(localStorage.getItem('lmnLang'));
+ }
+}catch{}
 const icons={
  speaker:'<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/>',
  globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 9h18M3 15h18"/>',
@@ -92,7 +98,7 @@ function globeStatus(type,message,value='',code=''){
  }
  const line=document.createElement('span');line.textContent=message;
  status.append(line);status.hidden=false;
- if(type==='missing')noticeTimer=setTimeout(clearGlobeStatus,value?7500:3800);
+ if(type==='missing'||type==='text')noticeTimer=setTimeout(clearGlobeStatus,value?7500:3800);
 }
 function languageName(code){
  try{return new Intl.DisplayNames(['en'],{type:'language'}).of(code)||code}catch{return code}
@@ -136,19 +142,22 @@ async function translate(key){
  const job=globeRequest={audio,controller,timer:0};
  const valid=()=>globeRequest===job&&!controller.signal.aborted&&!document.hidden&&lessonLanguage(lang)===code;
  const strip=current==='study'&&$('translation');
- const direction=directions.has(key);
+ const allowText=current!=='reader'||directions.has(key)||key==='openBook';
  let written='';
  const fail=(msg,retain=false)=>{
    if(globeRequest!==job)return false;
    if(!pilot&&!retain)globeCache.delete(cacheKey);
    cancelTranslation();
-   if(!document.hidden)globeStatus('missing',msg,direction?written:'',code);
+   if(!document.hidden)globeStatus('missing',msg,written,code);
    return false;
  };
  function showText(value){
-  if(!valid()||!value)return;
+  if(!valid()||!value||!allowText)return;
   written=String(value).trim().slice(0,500);
-  if(!strip||!strip.isConnected)return;
+  if(!strip||!strip.isConnected){
+   if(!strip&&written)globeStatus('loading',languageName(code),written,code);
+   return;
+  }
   clearGlobeStatus();
   strip.lang=code;strip.dir='auto';strip.textContent=written;
   strip.style.overflowWrap='anywhere';strip.style.unicodeBidi='isolate';
@@ -167,7 +176,7 @@ async function translate(key){
    audio.play().catch(()=>{});
    const {resolveTranslation}=await import('/unit1-decks/u1l3/translate.js?v=directions3');
    if(!valid())return false;
-   result=await resolveTranslation(text,target,controller.signal,strip||direction?showText:null);
+   result=await resolveTranslation(text,target,controller.signal,allowText?showText:null);
   }
   if(!valid())return false;
   clearTimeout(job.timer);
@@ -179,9 +188,13 @@ async function translate(key){
   audio.onplaying=()=>{
    if(!valid()||audio.paused||audio.currentSrc!==new URL(result.audio,location.href).href)return;
    clearTimeout(job.timer);
-   if(!strip)globeStatus('playing','Playing '+languageName(code));
+   if(!strip)globeStatus('playing',languageName(code),written,code);
   };
-  audio.onended=()=>{if(globeRequest===job)cancelTranslation()};
+  audio.onended=()=>{
+   if(globeRequest!==job)return;
+   cancelTranslation();
+   if(written&&!strip)globeStatus('text',languageName(code),written,code);
+  };
   audio.onerror=unavailable;
   await audio.play();
   return valid();
@@ -317,6 +330,7 @@ function picker(){
 }
 function panel(a,body,label,extra='',cls=''){
  view('exercise','<section class="panel '+cls+'" data-practice="'+a.id+'" data-practice-kind="'+a.type+'" data-practice-order="'+D.activities.indexOf(a)+'"><header>'+btn('dirs',icon('speaker'),'Hear directions','round listen')+'<h1>'+a.title+'</h1>'+btn('dirg',icon('globe'),'Translate directions','round violet')+'</header>'+body+'</section>',backBtn('Practice and Read')+(label?'<b class="step">'+label+'</b>':'')+extra,picker);
+ inkPanel(root,D.activities.indexOf(a));
  bg(D.backgrounds[a.id]||'family');on('back',picker);on('dirs',()=>say(a.dir,{manual:true}));on('dirg',()=>translate(a.dir))
 }
 function intro(id){
@@ -325,6 +339,10 @@ function intro(id){
  let a=acts[id],demo=a.demo;
  panel(a,'<div class="demo">'+art(demo)+'<div><p>'+speech(a.dir)+'</p>'+btn('start',icon('play'),'Start','gold start')+'</div></div>','','','intro');
  const spoken=say(a.dir),initial=epoch;
+ spoken.then(ok=>{
+  if(!ok&&epoch===initial&&$('dirs'))$('dirs').classList.add('needs-tap');
+ });
+ $('dirs').addEventListener('click',e=>e.currentTarget.classList.remove('needs-tap'));
  on('start',async()=>{
   const button=$('start'),t=turn;
   if(button.disabled)return;
@@ -352,6 +370,7 @@ function example(a,i){
 function finish(id){
  if(id==='build'&&!completedBuilder()){round(id,firstSentence());return}
  roundDone.add(id);
+ if(id==='story')delete root.dataset.edition;
  view('exercise','<div class="finale"><div class="confetti" aria-hidden="true">'+Array.from({length:25},(_,i)=>'<i style="--a:'+i*14.4+'deg;--h:'+i*41+'"></i>').join('')+'</div><h1>Great work!</h1>'+btn('back',icon('grid')+'Practice &amp; Read','Practice and Read','gold')+'</div>','',picker);bg(id==='build'?'classroom':'family');on('back',picker);let t=turn;say('done').then(()=>{if(t===turn)fx('finish')})
 }
 function round(id,n){
@@ -412,7 +431,7 @@ function round(id,n){
   function bindDrag(el,s){
    el.draggable=true;el.ondragstart=e=>{if(locked){e.preventDefault();return}
     selected=s;paint();e.dataTransfer.setData('text/plain',s);e.dataTransfer.effectAllowed='move';say(s)};
-   el.onpointerdown=e=>{if(e.pointerType==='mouse'||locked)return;drag={x:e.clientX,y:e.clientY,s,el};el.setPointerCapture(e.pointerId)};
+   el.onpointerdown=e=>{if(e.pointerType==='mouse'||locked||drag)return;drag={x:e.clientX,y:e.clientY,s,el};el.setPointerCapture(e.pointerId)};
    el.onpointermove=e=>{if(!drag||drag.s!==s)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){
      if(!drag.moved){drag.moved=true;selected=s;paint();say(s)}
      el.style.transform='translate('+(e.clientX-drag.x)+'px,'+(e.clientY-drag.y)+'px)';el.style.zIndex=10;
