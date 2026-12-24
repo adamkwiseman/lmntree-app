@@ -18,7 +18,7 @@
   function mount(stage, config){
     stopGuide();
     if(!stage||!config.lessons||!Object.keys(config.lessons).length)return false;
-    const level=config.level===1?1:2;
+    const level=config.level===1?1:config.level===3?3:2;
     const levelLabel='Level '+level;
     const chapterTitle=level===2?'At school':clean(config.unitTitle);
     const showChapter=chapterTitle&&!/^(?:level|unit)\s*1$/i.test(chapterTitle);
@@ -52,7 +52,7 @@
       const item=node('article','u2p-poster'+(isFeatured?' u2p-featured':'')+(entry.state==='locked'?' u2p-locked':''));
       const label=node('h2','','Part '+entry.number+' · '+entryTitle(entry));
       const frame=node('div','u2p-picture');
-      const img=node('img');img.src=imageFolder+'part-'+entry.number+'.webp'+(level===2&&entry.number===1?'?v=26s':'');img.alt='';img.decoding='async';img.loading=isFeatured?'eager':'lazy';
+      const img=node('img');img.src=level===3?clean(entry.lesson.art_url):imageFolder+'part-'+entry.number+'.webp'+(level===2&&entry.number===1?'?v=26s':'');img.alt='';img.decoding='async';img.loading=isFeatured?'eager':'lazy';
       img.addEventListener('error',()=>img.remove(),{once:true});frame.append(img);
       if(entry.state!=='available'){const lock=node('span','u2p-tile-lock','🔒');lock.setAttribute('aria-hidden','true');frame.append(lock);}
       const call=btn(entry.state==='locked'?'🔒 Later':entry.state==='done'?'Review':isFeatured?'Continue ▶︎':'Open ▶︎','u2p-open',()=>enter(entry));
@@ -133,6 +133,7 @@
       const missing='Audio is unavailable in this language. You can still read the translation.';
       translated.textContent='Translating…';
       try{
+        if(lang==='en'&&level===3){translated.textContent=instruction;translated.lang='en';stopGuide();return;}
         const result=lang==='en'?{text:instruction,path:prefix+'guide-audio/level-'+level+'.mp3'}:
           guides.get(lang)||await config.translateGuide?.(instruction,lang,controller.signal);
         if(!current())return;
@@ -162,7 +163,7 @@
       }
     }
     select.addEventListener('change',()=>{if(!guidePanel.hidden)void showTranslation();});
-    guideActions.append(listen,translate);
+    guideActions.append(...(level===3?[translate]:[listen,translate]));
     const position=node('span','u2p-position');position.setAttribute('aria-live','polite');
     const previous=btn('‹','u2p-arrow',()=>moveTo(intent-1,true));previous.setAttribute('aria-label','Previous lesson preview');
     const next=btn('›','u2p-arrow',()=>moveTo(intent+1,true));next.setAttribute('aria-label','Next lesson preview');
@@ -232,7 +233,7 @@
     const meter=node('progress');meter.max=entries.length;meter.value=done;meter.setAttribute('aria-label',levelLabel+' lesson progress');
     progress.append(node('strong','',levelLabel),node('span','','Part '+featured.number),(config.preview?node('span','','Sign in to save your progress'):node('span','',done+' of '+entries.length+' lessons complete')),
       ...(config.preview?[]:[meter]),
-      btn('Classic picker','u2p-classic',()=>{stopGuide();config.classic();}));
+      ...(level===3?[]:[btn('Classic picker','u2p-classic',()=>{stopGuide();config.classic();})]));
     board.append(top,titleRow,carousel,strip,all,progress);
     stage.replaceChildren(board);
     stage.classList.add('u2p-stage');

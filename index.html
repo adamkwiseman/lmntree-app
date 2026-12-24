@@ -310,7 +310,7 @@ html[data-lmn-shell] #activityScreen[data-lmn-surface="story-reader"]>#lessonNav
 <script src="/private-demo/demo-signin.js?v=1"></script>
 <link rel="stylesheet" href="splash-v2.css?v=clean-header1">
 <link rel="stylesheet" href="/unit2-picker/picker.css?v=fit-screen1">
-<script src="/unit2-picker/picker.js?v=clean-header1"></script>
+<script src="/unit2-picker/picker.js?v=unit3-video1"></script>
 <link rel="stylesheet" href="/comic-lesson/pilot.css?v=practice-read1">
 <style>
 .zone[data-n]:is(.done,.locked){backdrop-filter:grayscale(1);background:#19191933}.zone[data-n]:is(.done,.locked)::after{content:"🔒";filter:grayscale(1);position:absolute;inset:auto 5% auto auto;top:4%;width:1.8em;height:1.8em;display:grid;place-items:center;border:1px solid white;border-radius:7px;background:#263343;color:white;font-size:clamp(12px,2.0vw,24px);text-shadow:none}.zone[data-n].done:hover{background:#fff2}
@@ -1351,11 +1351,11 @@ ui('loading','');return api;
         && currentStudent?.mode!=="code";
       document.getElementById("unitPrivateTools").classList.toggle("hidden", !showPrivateLink);
       const boardLevel=Number(currentUnit?.unit_number);
-      const canShowCorkboard=Boolean(window.LMNUnit2Picker) && (LMN_PREVIEW?boardLevel===2:[1,2].includes(boardLevel)&&Boolean(currentStudent));
+      const canShowCorkboard=Boolean(window.LMNUnit2Picker) && (LMN_PREVIEW?boardLevel===2:[1,2,3].includes(boardLevel)&&Boolean(currentStudent));
       if(canShowCorkboard && !classicCorkboardUnits.has(boardLevel)){
         try {
           if(window.LMNUnit2Picker.mount(stage,{
-            level:boardLevel, unitTitle:currentUnit?.title, lessons:lessonsByNumber, stateFor, openLesson, language:boardLevel===1?mealLanguage():currentLang, preview:LMN_PREVIEW,
+            level:boardLevel, unitTitle:boardLevel===3?currentUnit?.subtitle:currentUnit?.title, lessons:lessonsByNumber, stateFor, openLesson, language:boardLevel===1?mealLanguage():currentLang, preview:LMN_PREVIEW,
             languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
             setLanguage(value){currentLang=selectedLanguage=value;if(boardLevel===1)saveMealChoice(value);try{localStorage.setItem('lmnLang',value);}catch{}},
             async translateGuide(text,lang,signal){
@@ -1714,6 +1714,18 @@ ui('loading','');return api;
     function buildHub(){
 
       const stage=document.getElementById('hubStage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
+      // An approved film can be published ahead of its lesson activities.
+      if(Number(currentUnit?.unit_number)===3 && currentLesson.subtitle==='Video only' && currentLesson.video_url){
+        stage.classList.remove('lmc-stage');
+        stage.style.backgroundImage='linear-gradient(145deg,#122b43,#071622)';
+        const title=document.createElement('h1');title.textContent='Lesson '+currentLesson.lesson_number+' · '+currentLesson.title;
+        title.style.cssText='position:absolute;left:8%;top:3%;width:84%;margin:0;text-align:center;color:white;font-weight:800;font-size:clamp(16px,3vw,40px);';
+        const box=document.createElement('div');box.id='hubVideo';box.style.cssText='position:absolute;left:10%;top:13%;width:80%;height:76%;background:#000;';
+        const video=document.createElement('video');video.src=currentLesson.video_url;video.poster=currentLesson.art_url||videoPoster(video.src);video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label','Main lesson video');video.onplay=()=>stopOtherAudio(video);box.append(video);
+        const notice=document.createElement('p');notice.textContent='Study Cards and Practice are coming soon.';notice.style.cssText='position:absolute;left:8%;bottom:3%;width:84%;margin:0;text-align:center;color:#d8e8f8;font-size:clamp(12px,1.6vw,22px);';
+        stage.append(title,box,notice);
+        return;
+      }
 
       const status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson.video_url,access=lessonTrack(status,extra,hasVideo),unlocked=access.study;
       stage.classList.remove('lmc-stage');
