@@ -174,6 +174,11 @@
       drawWheel(0);
       area.querySelector('.lmn-splash-heading').textContent='Welcome, LMN Demo!';
       area.querySelector('.lmn-splash-level-text').textContent='Choose a unit.';
+      const unit3=choices.querySelector('[data-splash=demo-unit-3]');unit3.hidden=true;
+      try{
+        const result=await db.from('units').select('unit_number').eq('unit_number',3).limit(1);
+        if(id===requestId&&who===currentStudent&&!result.error&&result.data?.length)unit3.hidden=false;
+      }catch{/* The already available demo units remain usable. */}
       return;
     }
     area.querySelector('.lmn-splash-heading').textContent='Welcome back!';
@@ -209,7 +214,7 @@
       '</div>'+
       '<canvas class="lmn-splash-wheel" width="'+wheelCrop.width+'" height="'+wheelCrop.height+'" style="'+wheelFrame+'" aria-hidden="true"></canvas>'+
       '<button type="button" class="lmn-splash-wheel-hit" style="'+wheelFrame+'" aria-label="Open your current level" hidden></button>'+
-      '<section class="lmn-splash-signed lmn-splash-hidden" aria-label="Signed in"><h2 class="lmn-splash-heading">Welcome back!</h2><p class="lmn-splash-level-text">Finding your level…</p><button type="button" class="lmn-splash-primary" data-splash="enter">Open my level ▶</button><div class="lmn-splash-demo" hidden><button type="button" class="lmn-splash-primary" data-splash="demo-unit-1">Unit 1</button><button type="button" class="lmn-splash-primary" data-splash="demo-unit-2">Unit 2</button></div><button type="button" class="lmn-splash-secondary" data-splash="logout">Sign out</button></section>'+
+      '<section class="lmn-splash-signed lmn-splash-hidden" aria-label="Signed in"><h2 class="lmn-splash-heading">Welcome back!</h2><p class="lmn-splash-level-text">Finding your level…</p><button type="button" class="lmn-splash-primary" data-splash="enter">Open my level ▶</button><div class="lmn-splash-demo" hidden><button type="button" class="lmn-splash-primary" data-splash="demo-unit-1">Unit 1</button><button type="button" class="lmn-splash-primary" data-splash="demo-unit-2">Unit 2</button><button type="button" class="lmn-splash-primary" data-splash="demo-unit-3" hidden>Unit 3</button></div><button type="button" class="lmn-splash-secondary" data-splash="logout">Sign out</button></section>'+
       '<div class="lmn-splash-status lmn-splash-hidden" role="status" aria-live="polite"></div>';
     populateLanguages(panel.querySelector('.lmn-splash-language'),lang);
     stage.appendChild(panel);
@@ -225,6 +230,7 @@
       if(action==='speaker')return playPrompt('welcome',true);
       if(isDemo(currentStudent)&&action==='demo-unit-1')return pickUnit(1);
       if(isDemo(currentStudent)&&action==='demo-unit-2')return pickUnit(2);
+      if(isDemo(currentStudent)&&action==='demo-unit-3'&&!b.hidden)return pickUnit(3);
       if(action==='enter'&&!isDemo(currentStudent))return pickUnit(lastLevel);
       if(action==='logout')return logout();
     });
