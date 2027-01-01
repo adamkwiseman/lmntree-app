@@ -311,13 +311,13 @@ html[data-lmn-shell] #activityScreen[data-lmn-surface="story-reader"]>#lessonNav
 <link rel="stylesheet" href="splash-v2.css?v=unit3-video1">
 <link rel="stylesheet" href="/unit2-picker/picker.css?v=fit-screen1">
 <script src="/unit2-picker/picker.js?v=unit3-video1"></script>
-<link rel="stylesheet" href="/comic-lesson/pilot.css?v=practice-read1">
+<link rel="stylesheet" href="/comic-lesson/pilot.css?v=unit3-video-panels1">
 <style>
 .zone[data-n]:is(.done,.locked){backdrop-filter:grayscale(1);background:#19191933}.zone[data-n]:is(.done,.locked)::after{content:"🔒";filter:grayscale(1);position:absolute;inset:auto 5% auto auto;top:4%;width:1.8em;height:1.8em;display:grid;place-items:center;border:1px solid white;border-radius:7px;background:#263343;color:white;font-size:clamp(12px,2.0vw,24px);text-shadow:none}.zone[data-n].done:hover{background:#fff2}
 .hub-muted{backdrop-filter:grayscale(1);background:#23304729}.activity-badge:is(.done,.locked){filter:grayscale(1)}.classic-panel-lock{position:absolute;top:6%;right:6%;padding:.26em .4em;border-radius:6px;background:#273549;color:#fff;filter:grayscale(1);pointer-events:none;font-size:clamp(11px,1.8vw,24px);z-index:2}.classic-muted-panel{filter:grayscale(1)}.hub-video-playing .classic-video-lock{display:none}
 </style>
 <script src="/lesson-play/released.js?v=lesson-rollout2"></script>
-<script src="/comic-lesson/pilot.js?v=lesson-rollout1"></script>
+<script src="/comic-lesson/pilot.js?v=unit3-video-panels1"></script>
 <link rel="stylesheet" href="/unit1-study5/cards.css?v=2">
 <link rel="stylesheet" href="/unit1-study5/ring-final.css?v=classroom-desks1">
 <script src="/unit1-study5/cards.js?v=3" defer></script>
@@ -824,6 +824,7 @@ ui('loading','');return api;
     const releasedPracticeArcades=new Set(window.LmnPlayReleasedLessons||['2:8']);
     const releasedPracticeArcade=(lesson=currentLesson)=>releasedPracticeArcades.has(Number(currentUnit?.unit_number??currentUnit?.id)+':'+Number(lesson?.lesson_number));
     function lessonTrack(status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson?.video_url){
+      if(unit3VideoOnly())return {study:false,practice:false,play:false,assessment:false};
       const hasArcade=releasedPracticeArcade();
       if(demoAccount())return {study:true,practice:true,play:hasArcade,assessment:true};
       const videoReady=!hasVideo||!!status.video;
@@ -1651,16 +1652,20 @@ ui('loading','');return api;
       launchActivity(url,kind==='practice'?'Practice':'Show What You Know',kind);
       return true;
     }
+    function unit3VideoOnly(lesson=currentLesson){
+      return !!lesson&&Number(lesson.unit_id)===3&&lesson.subtitle==='Video only'&&!!lesson.video_url;
+    }
     function buildComicLesson(stage,status,hasVideo){
       const u=Number(currentUnit?.unit_number??currentUnit?.id), l=Number(currentLesson?.lesson_number);
-      if(!publishedComicLesson(u,l)||useClassicComic||!window.LMNComicLesson||(!currentStudent&&!LMN_PREVIEW))return false;
+      const videoOnly=unit3VideoOnly();
+      if((!videoOnly&&(!publishedComicLesson(u,l)||useClassicComic))||!window.LMNComicLesson||(!currentStudent&&!LMN_PREVIEW))return false;
       const lesson=currentLesson;
       const extras=optionalProgress(lesson),access=lessonTrack(status,extras,hasVideo);
       window.LMNComicLesson.mount(stage,{
         level:u,part:l,title:lesson.title?.trim(),preview:LMN_PREVIEW,video:lesson.video_url||'',
-        poster:'/unit'+u+'-picker/part-'+l+'.webp'+(u===2&&l===1?'?v=26s':''),
-        watchFirst:hasVideo&&!status.video&&!status.speak,watched:!!status.video,spoken:!!status.speak,extras,access,
-        hasReading:!!(newDeckReviewPart('practice',lesson)||u2MangaPart(lesson)),hasPracticeArcade:releasedPracticeArcade(lesson),
+        videoOnly,poster:videoOnly?(lesson.art_url||videoPoster(lesson.video_url)):'/unit'+u+'-picker/part-'+l+'.webp'+(u===2&&l===1?'?v=26s':''),
+        watchFirst:videoOnly||(hasVideo&&!status.video&&!status.speak),watched:!!status.video,spoken:!videoOnly&&!!status.speak,extras:videoOnly?{}:extras,access,
+        hasReading:videoOnly||!!(newDeckReviewPart('practice',lesson)||u2MangaPart(lesson)),hasPracticeArcade:!videoOnly&&releasedPracticeArcade(lesson),
         completed:(hasVideo&&status.video?1:0)+(status.speak?1:0)+requiredLessonSteps.filter(k=>extras[k]).length,total:hasVideo?4:3,
         language:mealLanguageContext()?mealLanguage():currentLang,languageOptions:LANGS+(window.LmnSpokenPilot?.use('rhg')?'<option value="rhg">Rohingya (Beta)</option>':''),
         languageChanged(value){stopOtherAudio();currentLang=selectedLanguage=value;if(mealLanguageContext())saveMealChoice(value);try{localStorage.setItem('lmnLang',value);}catch{}},
@@ -1705,9 +1710,9 @@ ui('loading','');return api;
           try{await audio.play();return true;}
           catch{if(curAudio===audio){curAudio=null;toast('Could not play the direction.');}return false;}
         },
-        finishVideo:async()=>{if(currentLesson!==lesson||await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();},
+        finishVideo:async()=>{if(videoOnly||currentLesson!==lesson||await setActivity('video')===false)return;await saveLessonCompletion();if(currentLesson===lesson)buildHub();},
         playVideo:video=>stopOtherAudio(video),missingVideo:()=>toast('Lesson video is unavailable.'),
-        listen:()=>openSlides(),activity:kind=>openLessonActivity(kind,lesson),parts:()=>goToTile('lessons'),home:()=>goToTile('home'),
+        listen:()=>{if(!videoOnly)return openSlides();},activity:kind=>{if(!videoOnly)return openLessonActivity(kind,lesson);},parts:()=>goToTile('lessons'),home:()=>goToTile('home'),
         classic(){stopOtherAudio();useClassicComic=true;buildHub();}
       });
       return true;
@@ -1715,8 +1720,17 @@ ui('loading','');return api;
     function buildHub(){
 
       const stage=document.getElementById('hubStage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
-      // An approved film can be published ahead of its lesson activities.
-      if(Number(currentUnit?.unit_number)===3 && currentLesson.subtitle==='Video only' && currentLesson.video_url){
+      const status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson.video_url,access=lessonTrack(status,extra,hasVideo),unlocked=access.study;
+      stage.classList.remove('lmc-stage');
+      try{if(buildComicLesson(stage,status,hasVideo)){
+        if(!document.getElementById('hubScreen').classList.contains('hidden'))placeShortcuts('hubScreen');
+        return;
+      }}catch(error){
+        console.warn('Using the classic lesson layout.',error);stage.classList.remove('lmc-stage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
+      }
+
+      // If the comic component fails to load, preserve direct video playback.
+      if(unit3VideoOnly()){
         stage.classList.remove('lmc-stage');
         stage.style.backgroundImage='linear-gradient(145deg,#122b43,#071622)';
         const title=document.createElement('h1');title.textContent='Lesson '+currentLesson.lesson_number+' · '+currentLesson.title;
@@ -1726,15 +1740,6 @@ ui('loading','');return api;
         const notice=document.createElement('p');notice.textContent='Study Cards and Practice are coming soon.';notice.style.cssText='position:absolute;left:8%;bottom:3%;width:84%;margin:0;text-align:center;color:#d8e8f8;font-size:clamp(12px,1.6vw,22px);';
         stage.append(title,box,notice);
         return;
-      }
-
-      const status=activities(),extra=optionalProgress(),hasVideo=!!currentLesson.video_url,access=lessonTrack(status,extra,hasVideo),unlocked=access.study;
-      stage.classList.remove('lmc-stage');
-      try{if(buildComicLesson(stage,status,hasVideo)){
-        if(!document.getElementById('hubScreen').classList.contains('hidden'))placeShortcuts('hubScreen');
-        return;
-      }}catch(error){
-        console.warn('Using the classic lesson layout.',error);stage.classList.remove('lmc-stage');stage.replaceChildren();stage.style.backgroundImage='url("lesson-menu.png")';
       }
 
       const title=document.createElement('section');title.className='hub-title';const number=document.createElement('h1');number.textContent='Lesson '+currentLesson.lesson_number;const phrase=document.createElement('p');phrase.textContent=currentLesson.title?.trim()||'Your lesson';title.append(number,phrase);stage.append(title);
