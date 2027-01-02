@@ -7,7 +7,8 @@ let mode='cover',current=null,next=0,retry=[],round=1,prevOrder={},order=[],choi
 const tries=new Map(), points=new Map();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=id=>'assets/'+A[id];
-const narration=id=>'audio/'+id+'.mp3';
+const RECAST_ORIGINAL_IDS = new Set(["A07-MODEL","A09-MODEL","A10-MODEL","B07-SCENE","B09-SCENE","B10-SCENE","B16-SCENE","C02-CUE","C03-CUE","C04-CUE","C05-CUE","C06-CUE","C07-CUE-AHM","C07-CUE-NOU","C08-CUE","C09-CUE","C10-CUE","C10-CUE-AHM","T042-AHM","T043-AHM","T044-AHM","T045-AHM","T046-NOU","T050-NOU","T051-AHM","T051-NOU","T052-AHM","T052-NOU","T053-AHM","T054-AHM","T055-AHM","T056-AHM","T057-AHM","T058-AHM","T059-AHM","T060-AHM","T061-AHM","T063-NOU","T064-NOU","T066-NOU","T067-NOU","T068-NOU","T069-NOU","T070-AHM","T071-AHM","T072-NOU","T073-NOU","T074-NOU"]);
+const narration=id=>'audio/'+(RECAST_ORIGINAL_IDS.has(id)?'recast-20270102/':'')+id+'.mp3';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const speechErrors=new Set();
 function announce(s){$('#announce').textContent=s;}
